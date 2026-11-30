@@ -10,19 +10,20 @@ C9;1;180 pF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,03;estimativa;—
 C11, C12, C13, C16, C109, C110;6;22 uF 10 V;C_1206_3216Metric;Murata;GRM31 X5R/X7R (10–22 uF);0,15;0,90;estimativa;—
 C14;1;100 uF 10 V polímero;CP_Elec_6.3x7.7;Panasonic;série OS-CON 10 V;0,80;0,80;estimativa;—
 C15;1;10 uF 10 V;C_0603_1608Metric;Murata;GRM18 X5R (4,7–10 uF);0,08;0,08;estimativa;—
-C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C33, C36, C40, C41, C42, C48, C49, C61, C62, C66, C71, C72, C76, C81, C83, C84, C86, C87, C88, C89, C90, C92, C94, C100, C101, C102, C104, C106;39;100 nF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;1,17;estimativa;—
+C20, C21, C22, C23, C24, C25, C26, C27, C28, C29, C30, C33, C36, C40, C41, C42, C48, C49, C61, C62, C66, C71, C72, C76, C81, C83, C84, C86, C87, C88, C89, C90, C92, C94, C100, C101, C102, C104, C106, C112, C113, C116, C117;43;100 nF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;1,29;estimativa;—
 C31, C43;2;4,7 uF;C_0603_1608Metric;Murata;GRM18 X5R (4,7–10 uF);0,08;0,16;estimativa;—
 C32, C44, C93, C95;4;1 uF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,12;estimativa;—
 C34, C35;2;2,2 uF (baixa ESR);C_0805_2012Metric;Murata;GRM21 X7R 2,2 uF;0,06;0,12;estimativa;—
 C37, C38, C46, C47;4;15 pF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,12;estimativa;—
 C45;1;470 pF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,03;estimativa;—
 C50;1;1 nF 2 kV;C_1206_3216Metric;Vishay;VJ1206 1 nF 2 kV;0,30;0,30;estimativa;—
-C60, C64, C70, C74, C80, C82, C96, C103, C105;9;10 uF;C_1206_3216Metric;Murata;GRM31 X5R/X7R (10–22 uF);0,15;1,35;estimativa;—
+C60, C64, C70, C74, C80, C82, C96, C103, C105, C114, C115;11;10 uF;C_1206_3216Metric;Murata;GRM31 X5R/X7R (10–22 uF);0,15;1,65;estimativa;—
 C63, C67, C73, C77, C85;5;10 nF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,15;estimativa;—
 C65, C75;2;220 nF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,06;estimativa;—
 C68, C78;2;4,7 nF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,06;estimativa;—
-C107;1;100 nF 100 V (VIN do LM5177);C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,03;estimativa;—
-C108;1;100 nF 100 V (alta freq.);C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,03;estimativa;—
+C107;1;100 nF 100 V X7R (VIN do LM5177);C_0805_2012Metric;Murata;GRM21BR72A104KA01L (100 nF 100 V X7R);0,08;0,08;estimativa;—
+C108;1;100 nF 100 V X7R (alta freq.);C_0805_2012Metric;Murata;GRM21BR72A104KA01L (100 nF 100 V X7R);0,08;0,08;estimativa;—
+C111;1;100 nF 25 V (alta freq. boost);C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,03;estimativa;—
 D1;1;SMCJ60CA (V_BR 66,7 V);D_SMC;Littelfuse;SMCJ60CA;0,45;0,45;consultado;DigiKey (EUR, 1 un., 23/11/2026)
 D2;1;MB510 (100 V, 5 A, SMC);D_SMC;Panjit;MB510_R1_00001;0,51;0,51;consultado;DigiKey (EUR, 1 un., 23/11/2026)
 D3;1;Verde;LED_0603_1608Metric;Würth;150060VS75000;0,08;0,08;estimativa;—
@@ -32,20 +33,20 @@ D7, D8;2;PRTR5V0U2X;SOT-143;Nexperia;PRTR5V0U2X,215;0,71;1,42;consultado;DigiKey
 D9, D10;2;ESDA6V1-5SC6;SOT-23-6;STMicroelectronics;ESDA6V1-5SC6;0,25;0,50;consultado;DigiKey (EUR, 1 un., 23/11/2026)
 F1;1;3 A 125 V DC (0451003.MRL);Fuse_Littelfuse-NANO2-451_453;Littelfuse;0451003.MRL (3 A, 125 V DC);1,20;1,20;estimativa;—
 FB1, FB2, FB3, FB4, FB5, FB6;6;600 Ohm @ 100 MHz;L_0603_1608Metric;Murata;BLM18AG601SN1D;0,05;0,30;estimativa;—
-J1;1;Entrada 5-60 V;TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal;Phoenix Contact;MKDS 1,5/2-5,08;0,60;0,60;estimativa;—
-J2;1;SWD (CN4 da NUCLEO);PinHeader_1x06_P2.54mm_Vertical;genérico;2,54 mm;0,10;0,10;estimativa;—
+J1;1;Entrada 5-60 V;Molex_Micro-Fit_3.0_43650-0210_1x02-1MP_P3.00mm_Horizontal;Molex;0436500210 (8,5 A, 600 V);2,55;2,55;consultado;DigiKey (EUR, 1 un., 30/11/2026)
+J2;1;SWD (CN4 da NUCLEO);PinHeader_1x06_P2.54mm_Vertical_SMD_Pin1Left;genérico;2,54 mm 1x6 SMD;0,25;0,25;estimativa;—
 J3;1;HR911105A (magnéticos integrados);RJ45_Hanrun_HR911105A_Horizontal;HanRun;HR911105A;1,15;1,15;consultado;LCSC (1,24 USD, 1 un., 23/11/2026, conversão aproximada)
-J4;1;CAN FD 1;TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal;Phoenix Contact;MKDS 1,5/3-5,08;0,80;0,80;estimativa;—
-J5;1;CAN FD 2;TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal;Phoenix Contact;MKDS 1,5/3-5,08;0,80;0,80;estimativa;—
-J6;1;RS485 (A, B, GND isolada);TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal;Phoenix Contact;MKDS 1,5/3-5,08;0,80;0,80;estimativa;—
-J7;1;RS232 (DE-9 fêmea, DCE);DSUB-9_Female_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm;genérico;DE-9 fêmea 90° com fixação;1,50;1,50;estimativa;—
-J8;1;I2C1 (VPU, SDA, SCL, GND);JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical;JST;B4B-PH-K-S;0,20;0,20;estimativa;—
-J9;1;I2C2 (VPU, SDA, SCL, GND);JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical;JST;B4B-PH-K-S;0,20;0,20;estimativa;—
-J10;1;GPS (3V3, GND, TX, RX, PPS);JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical;JST;B5B-PH-K-S;0,25;0,25;estimativa;—
-J11;1;PWM isolado (PWM1-3, FALHA, VISO, GND_ISO);JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical;JST;B6B-PH-K-S;0,30;0,30;estimativa;—
-JP1, JP2, JP3;3;Terminação 120 Ohm;PinHeader_1x02_P2.54mm_Vertical;genérico;2,54 mm;0,05;0,15;estimativa;—
-JP4, JP5;2;VPU: 3,3 V (1-2) ou 5 V (2-3);PinHeader_1x03_P2.54mm_Vertical;genérico;2,54 mm;0,05;0,10;estimativa;—
-JP6;1;BOOT0 (fechar = bootloader);PinHeader_1x02_P2.54mm_Vertical;genérico;2,54 mm;0,05;0,05;estimativa;—
+J4;1;CAN FD 1 (CANH, CANL, GND_ISO);JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical;JST;B3B-PH-SM4-TB;0,47;0,47;consultado;DigiKey (EUR, 1 un., 30/11/2026)
+J5;1;CAN FD 2 (CANH, CANL, GND_ISO);JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical;JST;B3B-PH-SM4-TB;0,47;0,47;consultado;DigiKey (EUR, 1 un., 30/11/2026)
+J6;1;RS485 (A, B, GND isolada);JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical;JST;B3B-PH-SM4-TB;0,47;0,47;consultado;DigiKey (EUR, 1 un., 30/11/2026)
+J7;1;RS232 (TX, RX, GND, reserva);JST_PH_B4B-PH-SM4-TB_1x04-1MP_P2.00mm_Vertical;JST;B4B-PH-SM4-TB;0,59;0,59;consultado;DigiKey (EUR, 1 un., 30/11/2026)
+J8;1;I2C1 (VPU, SDA, SCL, GND);JST_PH_B4B-PH-SM4-TB_1x04-1MP_P2.00mm_Vertical;JST;B4B-PH-SM4-TB;0,59;0,59;consultado;DigiKey (EUR, 1 un., 30/11/2026)
+J9;1;I2C2 (VPU, SDA, SCL, GND);JST_PH_B4B-PH-SM4-TB_1x04-1MP_P2.00mm_Vertical;JST;B4B-PH-SM4-TB;0,59;0,59;consultado;DigiKey (EUR, 1 un., 30/11/2026)
+J10;1;GPS (3V3, GND, TX, RX, PPS);JST_PH_B5B-PH-SM4-TB_1x05-1MP_P2.00mm_Vertical;JST;B5B-PH-SM4-TB;0,62;0,62;consultado;DigiKey (EUR, 1 un., 30/11/2026)
+J11;1;PWM isolado (PWM1-3, FALHA, VISO, GND_ISO);JST_PH_B6B-PH-SM4-TB_1x06-1MP_P2.00mm_Vertical;JST;B6B-PH-SM4-TB;0,67;0,67;consultado;DigiKey (EUR, 1 un., 30/11/2026)
+JP1, JP2, JP3;3;Terminação 120 Ohm;SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
+JP4, JP5;2;VPU: 3,3 V (1-2) ou 5 V (2-3);SolderJumper-3_P1.3mm_Bridged12_Pad1.0x1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
+JP6;1;BOOT0 (fechar = bootloader);SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
 L1;1;SRP1245A-180M (18 uH, Isat 11 A);L_Bourns_SRP1245A;Bourns;SRP1245A-180M;1,25;1,25;consultado;DigiKey (EUR, 1 un., 23/11/2026)
 L2;1;2,2 uH;L_Bourns_SRN6045TA;Bourns;SRN6045TA-2R2M;0,40;0,40;estimativa;—
 Q1;1;BSC070N10LS5 (buck alto);TDSON-8-1;Infineon;BSC070N10LS5ATMA1;1,60;1,60;estimativa;—
@@ -86,7 +87,7 @@ TP7;1;PWM3;TestPoint_Pad_D1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
 TP8;1;GND_PWM;TestPoint_Pad_D1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
 TP9;1;PPS;TestPoint_Pad_D1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
 U1;1;LM5177;HTSSOP-38-1EP_4.4x9.7mm_P0.5mm_EP2.9x4.7mm;Texas Instruments;LM5177DCPR;6,45;6,45;consultado;Capítulo Projecto (nov. 2026)
-U2;1;TPS62162;WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias;Texas Instruments;TPS62162DSGR;1,35;1,35;consultado;Capítulo Projecto (nov. 2026)
+U2;1;TPS62162;Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias;Texas Instruments;TPS62162DSGR;1,35;1,35;consultado;Capítulo Projecto (nov. 2026)
 U3;1;STM32H743ZIT6;LQFP-144_20x20mm_P0.5mm;STMicroelectronics;STM32H743ZIT6;12,83;12,83;consultado;Capítulo Projecto (nov. 2026)
 U4;1;LAN8742A-CZ;VQFN-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm_ThermalVias;Microchip;LAN8742A-CZ-TR;1,30;1,30;consultado;Capítulo Projecto (nov. 2026)
 U5, U6;2;ADM3057EBRWZ;SOIC-20W_7.5x12.8mm_P1.27mm;Analog Devices;ADM3057EBRWZ;13,67;27,34;consultado;Capítulo Projecto (nov. 2026)
@@ -97,18 +98,19 @@ U11, U12, U13;3;74AHCT1G125;SOT-23-5;Texas Instruments;SN74AHCT1G125DBVR;0,12;0,
 U14;1;ADuM6401ARWZ;SOIC-16W_7.5x10.3mm_P1.27mm;Analog Devices;ADUM6401ARWZ;14,91;14,91;consultado;Capítulo Projecto (nov. 2026)
 Y1, Y2;2;25 MHz (C_L 10 pF);Crystal_SMD_3225-4Pin_3.2x2.5mm;CTS;425F22A025M0000 (C_L 10 pF);0,65;1,30;consultado;DigiKey (0,70 USD, 1 un., 23/11/2026, conversão aproximada)
 
-;;Placa: total consultado;;;;;95,04
-;;Placa: total estimativa;;;;;23,95
-;;Placa: total;;;;;118,99
+;;Placa: total consultado;;;;;102,06
+;;Placa: total estimativa;;;;;18,90
+;;Placa: total;;;;;120,96
 
 Fora do esquema;Qtd;Item;;Fabricante;Referência do fabricante;Preço unit. (€);Subtotal (€);Tipo de preço;Fonte
 ;1;Placa de avaliação para o firmware;;STMicroelectronics;NUCLEO-H753ZI;34,68;34,68;consultado;DigiKey (EUR, 1 un., 23/11/2026)
 ;1;Recetor GPS com saída PPS;;Adafruit;746 (Ultimate GPS, PA1616S);39,37;39,37;consultado;RS (EUR, 1 un., 23/11/2026)
-;1;Fabrico da PCB (4 camadas, até 10x10 cm, 5 un.);;JLCPCB;FR4 1,6 mm, HASL;6,50;6,50;consultado;JLCPCB (desde 7 USD, 23/11/2026, conversão aproximada)
+;1;Fabrico da PCB (4 camadas, 70x70 mm, 5 un.);;JLCPCB;FR4 1,6 mm, HASL;6,50;6,50;consultado;JLCPCB (desde 7 USD, 23/11/2026, conversão aproximada)
 ;1;Envio e alfândega da PCB;;—;—;20,00;20,00;estimativa;—
-;4;Fichas JST PH (PHR-4 x2, PHR-5, PHR-6);;JST;PHR-4 / PHR-5 / PHR-6;0,10;0,40;consultado;RS (0,85 GBP por 10, conversão aproximada)
+;1;Ficha Molex Micro-Fit 3.0 2 vias + contactos;;Molex;0436450200 + 0430300001;0,80;0,80;estimativa;—
+;8;Fichas JST PH (PHR-3 x3, PHR-4 x3, PHR-5, PHR-6);;JST;PHR-3 / PHR-4 / PHR-5 / PHR-6;0,10;0,80;consultado;RS (0,85 GBP por 10, conversão aproximada)
 ;1;Contactos JST PH para cravar (fita de 250);;JST;SPH-002T-P0.5S;6,50;6,50;consultado;RS (EUR, 23/11/2026)
-;1;Cabos para ensaios (Ethernet, DE-9, par entrançado, alimentação);;—;—;15,00;15,00;estimativa;—
-;;Fora do esquema: total;;;;;122,45
+;1;Cabos para ensaios (Ethernet, adaptador JST-PH/DE-9, par entrançado, alimentação);;—;—;15,00;15,00;estimativa;—
+;;Fora do esquema: total;;;;;123,65
 
-;;Projeto (placa + fora do esquema);;;;;241,44
+;;Projeto (placa + fora do esquema);;;;;244,61

@@ -26,6 +26,7 @@ def i2c(f, n, y):
     f.comp(f'U{8 + n}', 'Interface:TCA9406DC', 'TCA9406DCUR', 170, y, {
         'GND': 'GND', 'VCCA': '+3V3', 'SCL_A': f'I2C{n}_SCL', 'SDA_A': f'I2C{n}_SDA',
         'SDA_B': sda, 'SCL_B': scl, 'VCCB': vpu, 'OE': 'I2C_OE'}, 'Package_SO:VSSOP-8_2.3x2mm_P0.5mm')
+    f.comp(f'C{115 + n}', C, '100 nF', 135, y + 5, {1: '+3V3', 2: 'GND'}, C0603)  # desacoplamento VCCA
     f.comp(f'C{90 + 2 * n}', C, '100 nF', 230, y + 5, {1: vpu, 2: 'GND'}, C0603)
     f.comp(f'R{r + 1}', R, '2,2k', 110, y - 20, {1: '+3V3', 2: f'I2C{n}_SCL'}, R0603)
     f.comp(f'R{r + 2}', R, '2,2k', 120, y - 20, {1: '+3V3', 2: f'I2C{n}_SDA'}, R0603)
@@ -36,8 +37,8 @@ def i2c(f, n, y):
     f.comp(f'C{91 + 2 * n}', C, '1 uF', 300, y + 10, {1: vpu, 2: 'GND'}, C0603)
     f.comp(f'D{6 + n}', 'Power_Protection:PRTR5V0U2X', 'PRTR5V0U2X', 315, y - 25, {
         'GND': 'GND', 'I/O1': sda, 'I/O2': scl, 'VCC': vpu})
-    f.comp(f'J{7 + n}', 'Connector_Generic:Conn_01x04', f'I2C{n} (VPU, SDA, SCL, GND)', 335, y, {
-        1: vpu, 2: sda, 3: scl, 4: 'GND'}, jst_ph(4))
+    f.comp(f'J{7 + n}', 'Connector_Generic_MountingPin:Conn_01x04_MountingPin', f'I2C{n} (VPU, SDA, SCL, GND)', 335, y, {
+        1: vpu, 2: sda, 3: scl, 4: 'GND'}, jst_ph(4), nc=('MP',))
 
 
 def folha():
@@ -48,8 +49,8 @@ def folha():
     i2c(f, 1, 70)
     i2c(f, 2, 150)
 
-    f.comp('J10', 'Connector_Generic:Conn_01x05', 'GPS (3V3, GND, TX, RX, PPS)', 335, 215, {
-        1: '+3V3', 2: 'GND', 3: '/GPS_TXD', 4: '/GPS_RXD', 5: '/GPS_PPS_IN'}, jst_ph(5))
+    f.comp('J10', 'Connector_Generic_MountingPin:Conn_01x05_MountingPin', 'GPS (3V3, GND, TX, RX, PPS)', 335, 215, {
+        1: '+3V3', 2: 'GND', 3: '/GPS_TXD', 4: '/GPS_RXD', 5: '/GPS_PPS_IN'}, jst_ph(5), nc=('MP',))
     f.comp('R80', R, '33', 200, 215, {1: '/GPS_TXD', 2: 'GPS_RX'}, R0603)
     f.comp('R81', R, '33', 225, 215, {1: 'GPS_TX', 2: '/GPS_RXD'}, R0603)
     f.comp('R82', R, '100', 250, 215, {1: '/GPS_PPS_IN', 2: 'GPS_PPS'}, R0603)

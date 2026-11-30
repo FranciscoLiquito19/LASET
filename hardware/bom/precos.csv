@@ -27,6 +27,7 @@ R 2512 shunt;Vishay;WSL2512R0100FEA (10 mOhm 1 W);0.60;—;estimativa
 C 0603 pequeno;Murata;GRM18 X7R/C0G;0.03;—;estimativa
 C 0603 grande;Murata;GRM18 X5R (4,7–10 uF);0.08;—;estimativa
 C 0805;Murata;GRM21 X7R 2,2 uF;0.06;—;estimativa
+C 0805 100 V;Murata;GRM21BR72A104KA01L (100 nF 100 V X7R);0.08;—;estimativa
 C 1206;Murata;GRM31 X5R/X7R (10–22 uF);0.15;—;estimativa
 C 1206 2 kV;Vishay;VJ1206 1 nF 2 kV;0.30;—;estimativa
 C 1210 100 V;Murata;GRM32 4,7 uF 100 V;0.60;—;estimativa
@@ -34,13 +35,11 @@ CP 47 uF 100 V;Panasonic;EEE-FK2A470P;0.50;—;estimativa
 CP 100 uF polímero;Panasonic;série OS-CON 10 V;0.80;—;estimativa
 Ferrite 0603;Murata;BLM18AG601SN1D;0.05;—;estimativa
 LED 0603;Würth;150060VS75000;0.08;—;estimativa
-Borne 2 vias;Phoenix Contact;MKDS 1,5/2-5,08;0.60;—;estimativa
-Borne 3 vias;Phoenix Contact;MKDS 1,5/3-5,08;0.80;—;estimativa
-JST PH 4;JST;B4B-PH-K-S;0.20;—;estimativa
-JST PH 5;JST;B5B-PH-K-S;0.25;—;estimativa
-JST PH 6;JST;B6B-PH-K-S;0.30;—;estimativa
-Barra 1x02;genérico;2,54 mm;0.05;—;estimativa
-Barra 1x03;genérico;2,54 mm;0.05;—;estimativa
-Barra 1x06;genérico;2,54 mm;0.10;—;estimativa
-DE-9 fêmea;genérico;DE-9 fêmea 90° com fixação;1.50;—;estimativa
+Molex Micro-Fit 2p SMD;Molex;0436500210 (8,5 A, 600 V);2.55;DigiKey (EUR, 1 un., 30/11/2026);consultado
+JST PH SMD 3;JST;B3B-PH-SM4-TB;0.47;DigiKey (EUR, 1 un., 30/11/2026);consultado
+JST PH SMD 4;JST;B4B-PH-SM4-TB;0.59;DigiKey (EUR, 1 un., 30/11/2026);consultado
+JST PH SMD 5;JST;B5B-PH-SM4-TB;0.62;DigiKey (EUR, 1 un., 30/11/2026);consultado
+JST PH SMD 6;JST;B6B-PH-SM4-TB;0.67;DigiKey (EUR, 1 un., 30/11/2026);consultado
+Barra 1x06 SMD;genérico;2,54 mm 1x6 SMD;0.25;—;estimativa
+Ponte de solda SMD;—;pad na PCB;0.00;—;sem custo
 Ponto de teste;—;pad na PCB;0.00;—;sem custo

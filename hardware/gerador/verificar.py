@@ -18,6 +18,8 @@ import sys
 import tempfile
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+from comum import kicad_cli
 SCH = os.path.join(AQUI, '..', 'laset_gateway.kicad_sch')
 ALIM = {'GND', '+3V3', '+5V'}
 LOCAIS_OK = {'VIN'}  # rede global usada só na folha de alimentação
@@ -26,15 +28,15 @@ LOCAIS_OK = {'VIN'}  # rede global usada só na folha de alimentação
 def main():
     with tempfile.TemporaryDirectory() as d:
         net = os.path.join(d, 'n.net')
-        subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadsexpr', '-o', net, SCH],
+        subprocess.run([kicad_cli(), 'sch', 'export', 'netlist', '--format', 'kicadsexpr', '-o', net, SCH],
                        check=True, capture_output=True)
         t = open(net, encoding='utf-8').read()
-    folha_de = dict(re.findall(r'\(comp \(ref "([^"]+)"\).*?\(sheetpath \(names "([^"]*)"', t, re.S))
+    folha_de = dict(re.findall(r'\(comp\s+\(ref "([^"]+)"\).*?\(sheetpath\s+\(names "([^"]*)"', t, re.S))
     erros = []
-    blocos = t.split('(net (code')[1:]
+    blocos = re.split(r'\(net\s+\(code', t)[1:]
     for b in blocos:
         nome = re.search(r'\(name "([^"]*)"\)', b).group(1)
-        refs = re.findall(r'\(node \(ref "([^"]+)"\)', b)
+        refs = re.findall(r'\(node\s+\(ref "([^"]+)"\)', b)
         if len(refs) < 2 and 'no_connect' not in b:
             erros.append(f'rede com um só pino: {nome} {refs}')
         global_ = not (nome.startswith('/') or nome.startswith('unconnected') or nome.startswith('Net-'))
@@ -43,7 +45,7 @@ def main():
     rede_de = {}
     for b in blocos:
         nome = re.search(r'\(name "([^"]*)"\)', b).group(1)
-        for r, p in re.findall(r'\(node \(ref "([^"]+)"\) \(pin "([^"]+)"\)', b):
+        for r, p in re.findall(r'\(node\s+\(ref "([^"]+)"\)\s+\(pin "([^"]+)"\)', b):
             rede_de[(r, p)] = nome
     lig = os.path.join(AQUI, 'ligacoes.csv')
     if os.path.exists(lig):

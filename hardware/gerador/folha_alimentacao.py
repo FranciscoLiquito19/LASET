@@ -28,6 +28,7 @@ I_O,max = 2 A, C_O efetiva ~140 uF, V_IN,min = 4,5 V (D_max = 0,19 com 90 % de r
   Confirmar a margem de fase no protótipo (ou no WEBENCH) antes de fechar.
 """
 from hw import Folha
+from comum import C0805, MOLEX_2P_SMD
 
 R0603 = 'Resistor_SMD:R_0603_1608Metric'
 C0603 = 'Capacitor_SMD:C_0603_1608Metric'
@@ -45,9 +46,9 @@ def folha():
     ])
     R, C = 'Device:R', 'Device:C'
 
-    # Entrada e proteção
-    f.comp('J1', 'Connector:Screw_Terminal_01x02', 'Entrada 5-60 V', 25, 60, {1: '/VIN_RAW', 2: 'GND'},
-           'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal')
+    # Entrada e proteção (J1 Molex Micro-Fit 3.0 SMD 2 vias: 8,5 A, 600 V)
+    f.comp('J1', 'Connector_Generic_MountingPin:Conn_01x02_MountingPin', 'Entrada 5-60 V', 25, 60,
+           {1: '/VIN_RAW', 2: 'GND'}, MOLEX_2P_SMD, nc=('MP',))
     f.comp('F1', 'Device:Fuse', '3 A 125 V DC (0451003.MRL)', 45, 60, {1: '/VIN_RAW', 2: '/VIN_F'},
            'Fuse:Fuse_Littelfuse-NANO2-451_453')
     f.comp('D1', 'Device:D_TVS', 'SMCJ60CA (V_BR 66,7 V)', 60, 75, {1: '/VIN_F', 2: 'GND'}, 'Diode_SMD:D_SMC')
@@ -80,7 +81,7 @@ def folha():
     f.comp('R7', R, '40,2k', 110, 180, {1: '+5V', 2: '/FB'}, R0603)
     f.comp('R8', R, '10k', 110, 200, {1: '/FB', 2: 'GND'}, R0603)
     f.comp('C7', C, '47 uF 10 V X5R (VCC)', 130, 185, {1: '/VCC', 2: 'GND'}, C1206)
-    f.comp('C107', C, '100 nF 100 V (VIN do LM5177)', 190, 250, {1: 'VIN', 2: 'GND'}, C0603)
+    f.comp('C107', C, '100 nF 100 V X7R (VIN do LM5177)', 190, 250, {1: 'VIN', 2: 'GND'}, C0805)
     f.comp('R9', R, '10k', 140, 205, {1: '+3V3', 2: 'PG_5V'}, R0603)
 
     # Andar de potência
@@ -92,7 +93,7 @@ def folha():
     f.comp('R12', R, '10', 285, 130, {1: '/LA', 2: '/CSB'}, R0603)
     f.comp('C9', C, '180 pF', 280, 150, {1: '/CSA', 2: '/CSB'}, C0603)
     f.comp('L1', 'Device:L', 'SRP1245A-180M (18 uH, Isat 11 A)', 305, 100, {1: '/LA', 2: '/SW2'}, 'Inductor_SMD:L_Bourns_SRP1245A')
-    f.comp('C108', C, '100 nF 100 V (alta freq.)', 205, 250, {1: 'VIN', 2: 'GND'}, C0603)
+    f.comp('C108', C, '100 nF 100 V X7R (alta freq.)', 205, 250, {1: 'VIN', 2: 'GND'}, C0805)
     f.comp('C10', C, '100 nF 25 V', 320, 70, {1: '/HB2', 2: '/SW2'}, C0603)
     f.comp('Q3', MOSFET, 'BSC070N10LS5 (boost alto)', 335, 85, {'D': '/5V_PRE', 'G': '/HO2', 'S': '/SW2'})
     f.comp('Q4', MOSFET, 'BSC070N10LS5 (boost baixo)', 335, 115, {'D': '/SW2', 'G': '/LO2', 'S': 'GND'})
@@ -101,6 +102,7 @@ def folha():
         f.comp(f'C{11 + i}', C, '22 uF 10 V', x, 130, {1: '/5V_PRE' if i == 0 else '+5V', 2: 'GND'}, C1206)
     for i, x in enumerate((220, 235)):
         f.comp(f'C{109 + i}', C, '22 uF 10 V', x, 250, {1: '/5V_PRE', 2: 'GND'}, C1206)
+    f.comp('C111', C, '100 nF 25 V (alta freq. boost)', 250, 250, {1: '/5V_PRE', 2: 'GND'}, C0603)
     f.comp('C14', 'Device:C_Polarized', '100 uF 10 V polímero', 380, 130, {1: '+5V', 2: 'GND'}, 'Capacitor_SMD:CP_Elec_6.3x7.7')
     f.flag('+5V', 380, 70)
 

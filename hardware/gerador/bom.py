@@ -15,6 +15,8 @@ import tempfile
 import xml.etree.ElementTree as ET
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+from comum import kicad_cli
 HW = os.path.join(AQUI, '..')
 SCH = os.path.join(HW, 'laset_gateway.kicad_sch')
 PRECOS = os.path.join(HW, 'bom', 'precos.csv')
@@ -58,18 +60,24 @@ def chave(ref, valor, fp):
         if '1206' in fp:
             return 'C 1206 2 kV' if '2 kV' in valor else 'C 1206'
         if '0805' in fp:
-            return 'C 0805'
+            return 'C 0805 100 V' if '100 V' in valor else 'C 0805'
         grande = any(valor.startswith(v) for v in ('4,7 uF', '10 uF'))
         return 'C 0603 grande' if grande else 'C 0603 pequeno'
     if ref.startswith('J') or ref.startswith('JP'):
+        if 'SolderJumper' in fp:
+            return 'Ponte de solda SMD'
+        if 'Molex_Micro-Fit' in fp:
+            return 'Molex Micro-Fit 2p SMD'
         if 'TerminalBlock' in fp:
             return 'Borne 3 vias' if '1x03' in fp else 'Borne 2 vias'
         if 'JST_PH' in fp:
-            return 'JST PH ' + fp.split('_1x0')[1][0]
+            return 'JST PH SMD ' + fp.split('_1x0')[1][0]
         if 'DSUB' in fp:
             return 'DE-9 fêmea'
         if 'RJ45' in fp:
             return 'HR911105A'
+        if 'PinHeader_1x06' in fp and 'SMD' in fp:
+            return 'Barra 1x06 SMD'
         for n in ('02', '03', '06'):
             if f'1x{n}' in fp:
                 return f'Barra 1x{n}'
@@ -79,7 +87,7 @@ def chave(ref, valor, fp):
 def main():
     with tempfile.TemporaryDirectory() as d:
         net = os.path.join(d, 'n.xml')
-        subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', net, SCH],
+        subprocess.run([kicad_cli(), 'sch', 'export', 'netlist', '--format', 'kicadxml', '-o', net, SCH],
                        check=True, capture_output=True)
         raiz = ET.parse(net).getroot()
     precos = {l['chave']: l for l in csv.DictReader(open(PRECOS, encoding='utf-8'), delimiter=';')}

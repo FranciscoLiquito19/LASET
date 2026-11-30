@@ -15,7 +15,17 @@ from kiutils.items.schitems import (Connection, GlobalLabel, HierarchicalSheet, 
 from kiutils.schematic import Schematic
 from kiutils.symbol import SymbolLib
 
-KICAD_LIBS = '/usr/share/kicad/symbols'
+def _kicad_symbols():
+    for p in (os.environ.get('KICAD_SYMBOLS', ''), '/usr/share/kicad/symbols',
+              r'C:\Program Files\KiCad\10.0\share\kicad\symbols',
+              r'C:\Program Files\KiCad\9.0\share\kicad\symbols',
+              r'C:\Program Files\KiCad\8.0\share\kicad\symbols'):
+        if p and os.path.isdir(p):
+            return p
+    return '/usr/share/kicad/symbols'
+
+
+KICAD_LIBS = _kicad_symbols()
 AQUI = os.path.dirname(os.path.abspath(__file__))
 LIB_PROJETO = os.path.join(AQUI, '..', 'lib', 'laset.kicad_sym')
 
