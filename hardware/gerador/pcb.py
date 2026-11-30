@@ -119,11 +119,15 @@ ANCORAS = {
     'C109':('c', 40.5, 7.8, 0, 'F'),            # 22 uF /5V_PRE
     'C110':('c', 33.0, 22.2, 90, 'F'),          # 22 uF /5V_PRE junto a Q3.D
     'C14': ('c', 39.2, 23.0, 0, 'F'),           # 100 uF polímero +5V (9,5 x 7,2? -> usar rot=90: 7,2 x 9,5 -> x=35,6..42,8)
-    # Passivos críticos do LM5177 (<= 3 mm dos pinos, fora do pad térmico PTH de U1 em x=24,4..29,2, y=20,0..23,0):
-    'C8':  ('c', 21.8, 18.6, 90, 'B'),          # Bootstrap buck (HB1/SW1)
-    'C10': ('c', 29.2, 18.6, 90, 'B'),          # Bootstrap boost (HB2/SW2)
-    'C7':  ('c', 25.5, 18.6, 0, 'B'),           # 47 uF VCC (1206) diretamente por baixo dos pinos 30/31 (<= 1 mm!)
+    # Passivos críticos do LM5177 (<= 3 mm dos pinos, deixando livre o corredor y=16,8..17,8):
+    'C8':  ('c', 21.8, 19.4, 0, 'B'),           # Bootstrap buck (HB1/SW1)
+    'C10': ('c', 29.8, 19.4, 0, 'B'),           # Bootstrap boost (HB2/SW2)
+    'C7':  ('c', 25.8, 19.2, 0, 'B'),           # 47 uF VCC (1206) <= 1,5 mm de U1.31!
     'C107':('c', 21.2, 25.4, 0, 'B'),           # 100 nF 100 V 0805 junto ao pino 3 (VIN)
+    'C108':('c', 16.8, 19.8, 0, 'B'),           # 100 nF 100 V 0805 alta freq. junto a Q1.D (VIN)
+    'R11': ('c', 19.4, 19.2, 90, 'B'),          # Filtro Kelvin CSA junto a U1.37/38
+    'R12': ('c', 19.4, 22.4, 90, 'B'),          # Filtro Kelvin CSB junto a U1.37/38
+    'C9':  ('c', 22.5, 22.0, 0, 'B'),           # 180 pF entre CSA e CSB junto a U1.37/38
 
     # --- 3,3 V (TPS62162) ---
     'U2':  ('c', 41.2, 20.2, 0, 'F'),           # TPS62162 junto a +5V
@@ -322,7 +326,7 @@ ANCORAS.update({
     'C14': ('c', 38.4, 9.5, 0, 'F'),            # 9,5 x 7,2 -> x=33,7..43,1, y=5,9..13,1 (logo abaixo de R13!)
     'C11': ('c', 38.4, 13.5, 0, 'B'),           # 22 uF /5V_PRE em B.Cu junto a Q3.D (fora de PROIB_B x>33,5!)
     'C109':('c', 38.4, 16.5, 0, 'B'),           # 22 uF /5V_PRE em B.Cu junto a Q3.D
-    'C110':('c', 35.2, 22.8, 0, 'B'),           # 22 uF /5V_PRE em B.Cu junto a Q3.D
+    'C110':('c', 39.2, 24.5, 0, 'B'),           # 22 uF /5V_PRE em B.Cu fora de Q3.5 (com espaço p/ 4 vias GND!)
     'C1':  ('c', 14.5, 16.4, 90, 'B'),          # 4,7 uF 100 V em B.Cu por baixo de Q1.D (VIN, fora de PROIB_B x<17,5!)
     'C2':  ('c', 10.5, 16.4, 90, 'B'),          # 4,7 uF 100 V em B.Cu
     'U2':  ('c', 41.2, 22.0, 0, 'F'),           # TPS62162 (3,1 x 2,6 -> x=39,6..42,8, y=20,7..23,3)
@@ -466,7 +470,7 @@ ANCORAS['U6']  = ('c', 44.0, Y_ISO_H, 270, 'F')   # CAN2: x=37,3..50,7 -> U14 co
 ANCORAS['U6']  = ('c', 41.2, Y_ISO_H, 270, 'F')
 ANCORAS['J5']  = ('borda', 'baixo', 41.2, 0, 'F')
 ANCORAS['L2']  = ('c', 40.0, 29.0, 0, 'F')        # espera, U3 é x=20,1..43,5! Pôr L2 em (46,5, 19,5)? J2 está em (46,5, 11,5 -> y=3,3..19,7)!
-ANCORAS['R10'] = ('c', 25.5, 15.6, 0, 'F')
+ANCORAS['R10'] = ('c', 25.5, 14.6, 0, 'F')
 ANCORAS['J2']  = ('c', 46.8, 8.6, 0, 'F')         # x=43,3..50,3, y=0,4..16,8
 ANCORAS['L2']  = ('c', 46.5, 20.2, 0, 'F')        # x=42,9..50,1, y=16,9..23,5
 ANCORAS['U4']  = ('c', 45.6, 26.6, 180, 'F')      # x=42,9..48,3, y=23,9..29,3
@@ -944,6 +948,25 @@ def zonas(b, netinfo):
     proibida(b, ISO['CAN2'][2], BAR_H[1], W, H, 'isolamento')                   # CAN2-H4/PWM
     proibida(b, BAR_V[1], ISO['485'][3], W, ISO['PWM'][1], 'isolamento')        # 3,0 mm 485-PWM
 
+    # Área de regra junto ao LM5177 (permite 0,15 mm nos pinos de passo 0,5 mm de U1/R10)
+    z_lm = pcbnew.ZONE(b)
+    z_lm.SetIsRuleArea(True)
+    z_lm.SetZoneName('lm5177')
+    ls = pcbnew.LSET()
+    for l in (pcbnew.F_Cu, pcbnew.B_Cu):
+        ls.AddLayer(l)
+    z_lm.SetLayerSet(ls)
+    z_lm.SetDoNotAllowTracks(False)
+    z_lm.SetDoNotAllowVias(False)
+    z_lm.SetDoNotAllowPads(False)
+    z_lm.SetDoNotAllowFootprints(False)
+    if hasattr(z_lm, 'SetDoNotAllowCopperPour'):
+        z_lm.SetDoNotAllowCopperPour(False)
+    else:
+        z_lm.SetDoNotAllowZoneFills(False)
+    retangulo(z_lm, 19.5, 13.4, 32.5, 25.8)
+    b.Add(z_lm)
+
     # Lado lógico: GND em In1, +3V3 em In2 (com zona +5V na fonte e junto aos isoladores)
     zona(b, pcbnew.In1_Cu, netinfo['GND'], m, m, W - m, H - m, 0)
     zona(b, pcbnew.In2_Cu, netinfo['+3V3'], m, m, W - m, H - m, 0)
@@ -1016,6 +1039,10 @@ DRU = '''(version 1)
 (rule "HV dentro dos componentes de potência"
   (constraint clearance (min 0.15mm))
   (condition "A.NetClass == 'HV' && (A.intersectsCourtyard('U1') || A.intersectsCourtyard('Q1') || A.intersectsCourtyard('Q2') || A.intersectsCourtyard('Q3') || A.intersectsCourtyard('Q4') || A.intersectsCourtyard('D1') || A.intersectsCourtyard('D2') || A.intersectsCourtyard('F1') || A.intersectsCourtyard('J1') || A.intersectsCourtyard('C8') || A.intersectsCourtyard('C10') || A.intersectsCourtyard('C107') || A.intersectsCourtyard('C108') || A.intersectsCourtyard('C9') || A.intersectsCourtyard('R11') || A.intersectsCourtyard('R12') || A.intersectsCourtyard('R1'))"))
+
+(rule "HV junto ao LM5177"
+  (constraint clearance (min 0.15mm))
+  (condition "(A.NetClass == 'HV' || B.NetClass == 'HV') && A.insideArea('lm5177')"))
 
 (rule "Faixa de isolamento"
   (constraint clearance (min 0.2mm))

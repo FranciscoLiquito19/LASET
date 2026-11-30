@@ -189,7 +189,11 @@ def main():
     def tem_ref(x, y, camada):
         p = pcbnew.VECTOR2I(pcbnew.FromMM(OX + x), pcbnew.FromMM(OY + y))
         zs = zonas_in1 if camada in (pcbnew.F_Cu, pcbnew.In2_Cu) else zonas_in2
-        return any(z.FilledPolysList().Contains(p) for z in zs)
+        for z in zs:
+            polys = z.GetFilledPolysList(z.GetLayer()) if hasattr(z, 'GetFilledPolysList') else z.FilledPolysList()
+            if polys.Contains(p):
+                return True
+        return False
 
     sem_ref = []
     for n, ts in tracks_by_net.items():

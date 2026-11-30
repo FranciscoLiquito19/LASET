@@ -274,7 +274,7 @@
       (reference "#PWR030") (unit 1) (value "GND") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/f4b64515-8cdc-5381-bd85-d88e18e1817d"
-      (reference "R10") (unit 1) (value "10 mOhm 1 W (R_CS)") (footprint "Resistor_SMD:R_2512_6332Metric")
+      (reference "R10") (unit 1) (value "10 mOhm 1 W (R_CS, WSL1206)") (footprint "Resistor_SMD:R_1206_3216Metric")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/7540b121-ff5e-5b04-9663-704376345aff"
       (reference "R11") (unit 1) (value "10") (footprint "Resistor_SMD:R_0603_1608Metric")

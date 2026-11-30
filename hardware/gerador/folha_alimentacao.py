@@ -88,7 +88,7 @@ def folha():
     f.comp('C8', C, '100 nF 25 V', 225, 85, {1: '/HB1', 2: '/SW1'}, C0603)
     f.comp('Q1', MOSFET, 'BSC070N10LS5 (buck alto)', 250, 85, {'D': 'VIN', 'G': '/HO1', 'S': '/SW1'})
     f.comp('Q2', MOSFET, 'BSC070N10LS5 (buck baixo)', 250, 115, {'D': '/SW1', 'G': '/LO1', 'S': 'GND'})
-    f.comp('R10', R, '10 mOhm 1 W (R_CS)', 275, 100, {1: '/SW1', 2: '/LA'}, 'Resistor_SMD:R_2512_6332Metric')
+    f.comp('R10', R, '10 mOhm 1 W (R_CS, WSL1206)', 275, 100, {1: '/SW1', 2: '/LA'}, 'Resistor_SMD:R_1206_3216Metric')
     f.comp('R11', R, '10', 275, 130, {1: '/SW1', 2: '/CSA'}, R0603)
     f.comp('R12', R, '10', 285, 130, {1: '/LA', 2: '/CSB'}, R0603)
     f.comp('C9', C, '180 pF', 280, 150, {1: '/CSA', 2: '/CSB'}, C0603)
