@@ -1,5 +1,11 @@
 # Revisão final do relatório LaSET
 
+> **PCB (30 de novembro de 2026):** a placa de 100 × 100 mm foi auditada
+> ([`auditoria_pcb.md`](auditoria_pcb.md)) e vai ser refeita a **70 × 70 mm, com componentes
+> SMD nos dois lados**, a pedido do docente ([`prompt_pcb_70x70.md`](prompt_pcb_70x70.md)).
+> Quando estiver pronta, atualizar no Capítulo 5 a DP05, os conectores, a BOM, o orçamento e
+> a figura da placa, e no Anexo A o PDF da placa.
+
 > **Estado atual (23 de novembro de 2026):** o relatório tem 18 RF e 8 RNF, dois CAN FD,
 > Ethernet só para o PC e configuração em flash (sem microSD). As secções abaixo de
 > outubro descrevem a versão de então (17 RF) e ficam como histórico. A fase de Projeto

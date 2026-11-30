@@ -51,8 +51,11 @@ O Anexo A inclui o esquema elétrico diretamente de `hardware/laset_gateway.pdf`
 - `template_laset/bibliografia.bib`: referências bibliográficas em BibTeX.
 - `template_laset/build/`: PDF oficial versionado e auxiliares de compilação ignorados pelo Git.
 - `hardware/`: projeto KiCad gerado por código (`hardware/gerador`): esquema, placa de
-  quatro camadas (disposição e planos feitos, encaminhamento de sinais por fazer) e lista
-  de material em `hardware/bom/bom.csv`; ver o [README do hardware](hardware/README.md).
+  quatro camadas de 100 × 100 mm (encaminhada, a refazer a 70 × 70 mm com SMD nos dois
+  lados) e lista de material em `hardware/bom/bom.csv`; ver o
+  [README do hardware](hardware/README.md).
+- `docs/auditoria_pcb.md`: auditoria da placa atual; `docs/prompt_pcb_70x70.md`: plano e
+  critérios para a placa nova.
 - `firmware/`: firmware do STM32H7 com FreeRTOS (CMake); ver o [README do firmware](firmware/README.md).
 - `.github/workflows/ci.yml`: compila o relatório, verifica o esquema, corre o ERC e o DRC
   do KiCad 9 (com paridade esquema/placa), compila o firmware e corre os testes em cada
