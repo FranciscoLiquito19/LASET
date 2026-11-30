@@ -42,6 +42,15 @@ componentes na interface é seguro só depois de congelarmos o gerador (fase de 
 
 ## Placa de circuito impresso (`laset_gateway.kicad_pcb`)
 
+> **A refazer (30/11/2026).** O docente pediu uma placa de **70 × 70 mm, com componentes SMD
+> nos dois lados** (a atual tem 100 × 100 mm, componentes só por cima e conectores em furo
+> passante). A auditoria da placa atual, que passa o DRC mas tem problemas no andar de
+> potência, no desacoplamento e nos pares Ethernet/CAN/RS485, está em
+> [`docs/auditoria_pcb.md`](../docs/auditoria_pcb.md). O plano da refação, com requisitos,
+> conectores SMD, fases e critérios de aceitação, está em
+> [`docs/prompt_pcb_70x70.md`](../docs/prompt_pcb_70x70.md). O que se segue descreve a placa
+> de 100 × 100 mm, que fica como referência até a nova estar pronta.
+
 Também é gerada por código, em dois passos, a partir do esquema:
 
 ```sh
@@ -384,4 +393,8 @@ A 60 V são ≈ 0,12 A.
   um erro aceite: os dois pinos VCAP do STM32H743 são saídas de alimentação ligadas entre
   si, como a ST pede para o LQFP144 (2 × 2,2 µF e os VCAP unidos); o KiCad acusa duas
   saídas de alimentação na mesma rede.
-- **Encaminhamento da placa** (ver "Placa de circuito impresso").
+- **Placa nova de 70 × 70 mm, SMD nos dois lados** (pedido do docente): refazer a disposição e
+  o encaminhamento segundo `docs/prompt_pcb_70x70.md`, corrigindo os pontos de
+  `docs/auditoria_pcb.md` (andar de potência do LM5177, desacoplamento, pares Ethernet, RMII,
+  CAN/RS485). Os conectores passam a SMD; o RJ45 com magnéticos pode ficar em furo passante
+  se não houver alternativa (confirmar com o docente).
