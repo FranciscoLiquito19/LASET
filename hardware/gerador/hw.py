@@ -134,9 +134,9 @@ class Folha:
         s.entryName = sym.entryName
         s.position = Position(x, y, rot)
         s.unit = 1
-        # Furos de fixação e pontos de teste não se compram: fora da lista de material,
-        # como nos footprints da biblioteca (senão o DRC do KiCad 9 acusa a diferença)
-        s.inBom = not ref.startswith(('#', 'TP')) and not re.match(r'H\d', ref)
+        # Furos de fixação, pontos de teste e pontes de solda (SolderJumper) não se compram:
+        # fora da lista de material, como nos footprints da biblioteca (paridade ERC/DRC).
+        s.inBom = not ref.startswith(('#', 'TP', 'JP')) and not re.match(r'H\d', ref)
         s.onBoard = not ref.startswith('#')
         s.uuid = _u('sym:%s:%s' % (self.ficheiro, ref))
         base = {p.key: p.value for p in sym.properties}

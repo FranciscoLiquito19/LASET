@@ -462,12 +462,6 @@
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/71f14507-866c-52f3-a570-b3bc02e44b12"
       (reference "H2") (unit 1) (value "M3") (footprint "MountingHole:MountingHole_3.2mm_M3")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/a5150757-a12f-53be-847d-0eb3669278c2"
-      (reference "H3") (unit 1) (value "M3") (footprint "MountingHole:MountingHole_3.2mm_M3")
-    )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/6eed7d03-4da4-5ce9-8dfe-b3b92e08e428"
-      (reference "H4") (unit 1) (value "M3") (footprint "MountingHole:MountingHole_3.2mm_M3")
-    )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/546e8254-6923-5360-bea0-55e90b36fe40"
       (reference "U3") (unit 1) (value "STM32H743ZIT6") (footprint "Package_QFP:LQFP-144_20x20mm_P0.5mm")
     )

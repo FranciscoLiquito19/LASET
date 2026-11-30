@@ -2450,7 +2450,7 @@
   )
 
   (symbol (lib_id "Jumper:Jumper_2_Open") (at 285 80 0) (unit 1)
-    (in_bom yes) (on_board yes)
+    (in_bom no) (on_board yes)
     (uuid b6c5c422-4d7c-5f8e-8f85-65015f474b43)
     (property "Reference" "JP3" (id 0) (at 285 77 0)
       (effects (font (size 1.27 1.27)))

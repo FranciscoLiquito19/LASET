@@ -1872,7 +1872,7 @@
   )
 
   (symbol (lib_id "Jumper:Jumper_3_Bridged12") (at 290 55 0) (unit 1)
-    (in_bom yes) (on_board yes)
+    (in_bom no) (on_board yes)
     (uuid 02d02032-4653-5e70-8ab0-2735b6cc4767)
     (property "Reference" "JP4" (id 0) (at 290 52 0)
       (effects (font (size 1.27 1.27)))
@@ -2309,7 +2309,7 @@
   )
 
   (symbol (lib_id "Jumper:Jumper_3_Bridged12") (at 290 135 0) (unit 1)
-    (in_bom yes) (on_board yes)
+    (in_bom no) (on_board yes)
     (uuid 84af790d-ae28-5fbb-9fa0-5d364f8db9d0)
     (property "Reference" "JP5" (id 0) (at 290 132 0)
       (effects (font (size 1.27 1.27)))

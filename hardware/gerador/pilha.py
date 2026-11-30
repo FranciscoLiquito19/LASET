@@ -37,8 +37,11 @@ PILHA = '''    (stackup
 
 def main():
     t = open(PCB, encoding='utf-8').read()
-    t = re.sub(r'    \(stackup\n.*?\n    \)\n', '', t, flags=re.S)
-    i = t.index('  (setup\n') + len('  (setup\n')
+    t = re.sub(r'[ \t]+\(stackup\r?\n.*?\r?\n[ \t]+\)\r?\n', '', t, flags=re.S)
+    m = re.search(r'([ \t]+)\(setup\r?\n', t)
+    if not m:
+        raise SystemExit('secção (setup) não encontrada no .kicad_pcb')
+    i = m.end()
     t = t[:i] + PILHA + t[i:]
     open(PCB, 'w', encoding='utf-8').write(t)
     print('pilha JLC04161H-7628 escrita')

@@ -119,6 +119,8 @@ def folha():
     # Pontos de teste e furos de fixação
     for i, (rede, x) in enumerate([('VIN', 30), ('+5V', 45), ('+3V3', 60), ('GND', 75)]):
         f.comp(f'TP{i + 1}', 'Connector:TestPoint', rede, x, 255, {1: rede}, 'TestPoint:TestPoint_Pad_D1.5mm')
-    for i in range(4):
+    # Dois furos M3 em diagonal (H1 canto sup. esq., H2 canto inf. dir.): na placa de 70 x 70 mm
+    # os outros dois cantos ficam ocupados pelo RJ45 e pelo conector RS232.
+    for i in range(2):
         f.comp(f'H{i + 1}', 'Mechanical:MountingHole', 'M3', 110 + 15 * i, 260, {}, 'MountingHole:MountingHole_3.2mm_M3')
     return f

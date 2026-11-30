@@ -4748,7 +4748,7 @@
   )
 
   (symbol (lib_id "Jumper:Jumper_2_Open") (at 66 145 0) (unit 1)
-    (in_bom yes) (on_board yes)
+    (in_bom no) (on_board yes)
     (uuid 83bfcf1c-7076-5e22-81b8-3ed661d16e63)
     (property "Reference" "JP6" (id 0) (at 66 142 0)
       (effects (font (size 1.27 1.27)))

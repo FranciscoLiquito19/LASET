@@ -2189,7 +2189,7 @@
   )
 
   (symbol (lib_id "Jumper:Jumper_2_Open") (at 295 85 0) (unit 1)
-    (in_bom yes) (on_board yes)
+    (in_bom no) (on_board yes)
     (uuid 2a005e44-bafe-550b-8526-65e284975795)
     (property "Reference" "JP1" (id 0) (at 295 82 0)
       (effects (font (size 1.27 1.27)))
@@ -2822,7 +2822,7 @@
   )
 
   (symbol (lib_id "Jumper:Jumper_2_Open") (at 295 215 0) (unit 1)
-    (in_bom yes) (on_board yes)
+    (in_bom no) (on_board yes)
     (uuid 09f98d0c-dad1-50e1-9276-773aaf2e0d45)
     (property "Reference" "JP2" (id 0) (at 295 212 0)
       (effects (font (size 1.27 1.27)))
