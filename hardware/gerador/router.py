@@ -147,7 +147,8 @@ class Router:
             nc = t.GetNetCode()
             if t.GetClass() == 'PCB_VIA':
                 cx, cy = loc(t.GetPosition())
-                r = pcbnew.ToMM(t.GetWidth()) / 2.0
+                w_via = t.GetWidth(pcbnew.F_Cu) if hasattr(t, 'GetWidth') else mm(0.5)
+                r = pcbnew.ToMM(w_via) / 2.0
                 for li in (0, 1):
                     self._paint_rect(li, cx - r, cy - r, cx + r, cy + r, nc)
                 self._block_via_area(cx, cy, r + 0.35)
@@ -230,12 +231,13 @@ class Router:
         return obs, gx0, gy0
 
     def route(self, net, p0, l0, p1, l1, width=0.2, clear=0.18, via_d=0.5, via_drill=0.25,
-              max_vias=4, allow_layers=(0, 1), margin=8.0, max_nodes=120000):
+              max_vias=4, allow_layers=(0, 1), margin=8.0, max_nodes=80000):
         """Encaminha entre p0=(x0,y0) em camada l0 e p1=(x1,y1) em camada l1. Devolve True se conseguiu."""
         nc = net.GetNetCode()
         sx, sy = to_g(*p0)
         ex, ey = to_g(*p1)
-        rad = int(math.ceil((width / 2.0 + clear) / STEP))
+        # Usar arredondamento exato (floor + 0,49) para não inflar excessivamente em passo 0,5 mm
+        rad = max(1, int(math.floor((width / 2.0 + clear) / STEP + 0.45)))
         bx0 = max(0, min(sx, ex) - int(margin / STEP))
         by0 = max(0, min(sy, ey) - int(margin / STEP))
         bx1 = min(NX - 1, max(sx, ex) + int(margin / STEP))
@@ -244,22 +246,22 @@ class Router:
         bh, bw = obs.shape[1], obs.shape[2]
 
         # Libertar corredor de saída junto aos terminais (pads de passo 0,5 mm):
-        # dentro de 0,6 mm dos terminais usa rad_loc baseado na largura REAL + 0,15 mm
+        # em torno de p0/p1 (<= 1,0 mm), qualquer célula livre (grid == -1 ou nc) fica acessível
+        # se não tocar diretamente (dist <= 1 célula = 0,1 mm) em cobre de outra rede.
         lsx, lsy = sx - ox, sy - oy
         lex, ley = ex - ox, ey - oy
-        rad_loc = min(rad, max(1, int(math.ceil((width / 2.0 + 0.15) / STEP))))
         raw_sub = (self.grid[:, oy:oy + bh, ox:ox + bw] != -1) & (self.grid[:, oy:oy + bh, ox:ox + bw] != nc)
         for lx, ly, ll in ((lsx, lsy, l0), (lex, ley, l1)):
-            for dy in range(-6, 7):
-                for dx in range(-6, 7):
+            for dy in range(-10, 11):
+                for dx in range(-10, 11):
                     nx_, ny_ = lx + dx, ly + dy
-                    if 0 <= nx_ < bw and 0 <= ny_ < bh and dx * dx + dy * dy <= 36:
-                        y0_ = max(0, ny_ - rad_loc)
-                        y1_ = min(bh, ny_ + rad_loc + 1)
-                        x0_ = max(0, nx_ - rad_loc)
-                        x1_ = min(bw, nx_ + rad_loc + 1)
-                        if not np.any(raw_sub[ll, y0_:y1_, x0_:x1_]):
-                            obs[ll, ny_, nx_] = False
+                    if 0 <= nx_ < bw and 0 <= ny_ < bh and dx * dx + dy * dy <= 100:
+                        if not raw_sub[ll, ny_, nx_]:
+                            # verificar vizinhança imediata (1 célula)
+                            y0_, y1_ = max(0, ny_ - 1), min(bh, ny_ + 2)
+                            x0_, x1_ = max(0, nx_ - 1), min(bw, nx_ + 2)
+                            if not np.any(raw_sub[ll, y0_:y1_, x0_:x1_]):
+                                obs[ll, ny_, nx_] = False
             if 0 <= lx < bw and 0 <= ly < bh:
                 obs[ll, ly, lx] = False
 
