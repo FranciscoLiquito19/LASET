@@ -71,7 +71,7 @@ def redes_no_caminho(b, base_k, cam, k):
     for t in b.GetTracks():
         if chave(t) in base_k or t.GetNetCode() == k:
             continue
-        if t.GetClass() == 'PCB_VIA':
+        if t.Type() == pcbnew.PCB_VIA_T:
             x, y = E.loc(t.GetPosition())
             gm.segmento(None, t.GetNetCode(), x, y, x, y, E.VIA_D, 0)
         else:

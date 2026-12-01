@@ -147,7 +147,7 @@ class Router:
         # Pistas e vias já existentes
         for t in self.b.GetTracks():
             nc = t.GetNetCode()
-            if t.GetClass() == 'PCB_VIA':
+            if t.Type() == pcbnew.PCB_VIA_T:
                 cx, cy = loc(t.GetPosition())
                 w_via = t.GetWidth(pcbnew.F_Cu) if hasattr(t, 'GetWidth') else mm(0.5)
                 r = pcbnew.ToMM(w_via) / 2.0

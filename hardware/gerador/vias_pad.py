@@ -48,7 +48,7 @@ def na_area_lm(x, y):
 
 
 def em_pad(b, v, pads):
-    c = pcbnew.SHAPE_CIRCLE(v.GetPosition(), v.GetWidth() // 2)
+    c = pcbnew.SHAPE_CIRCLE(v.GetPosition(), v.GetWidth(pcbnew.F_Cu) // 2)
     for p in pads:
         for L in (pcbnew.F_Cu, pcbnew.B_Cu):
             if p.IsOnLayer(L) and p.GetEffectiveShape(L).Collide(c, 0):
@@ -62,7 +62,7 @@ def main():
     for n in b.GetNetsByNetcode().values():
         classe[n.GetNetCode()] = n.GetNetClassName()
     pads = [p for f in b.GetFootprints() for p in f.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD]
-    vias = [t for t in b.GetTracks() if t.GetClass() == 'PCB_VIA']
+    vias = [t for t in b.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
     maus, termicos = [], []
     for v in vias:
         p = em_pad(b, v, pads)
@@ -83,14 +83,14 @@ def main():
         rede = v.GetNetCode()
         hv = classe.get(rede) == 'HV'
         ox, oy = loc(v.GetPosition())
-        vd = pcbnew.ToMM(v.GetWidth())
+        vd = pcbnew.ToMM(v.GetWidth(pcbnew.F_Cu))
         fr = pcbnew.ToMM(v.GetDrill()) / 2
         # pistas ligadas ao ponto antigo, por camada
         ligadas = {}
         pontas = {}   # camada -> pontos das pistas dentro da via
-        raio = v.GetWidth() / 2
+        raio = v.GetWidth(pcbnew.F_Cu) / 2
         for t in b.GetTracks():
-            if t.GetClass() == 'PCB_VIA' or t.GetNetCode() != rede:
+            if t.Type() == pcbnew.PCB_VIA_T or t.GetNetCode() != rede:
                 continue
             for e in (t.GetStart(), t.GetEnd()):
                 if math.hypot(e.x - v.GetPosition().x, e.y - v.GetPosition().y) <= raio:
@@ -105,7 +105,7 @@ def main():
         for t in b.GetTracks():
             if t is v or t.m_Uuid.AsString() == v.m_Uuid.AsString():
                 continue
-            if t.GetClass() == 'PCB_VIA':
+            if t.Type() == pcbnew.PCB_VIA_T:
                 for L in CAMADAS:
                     itens.append((L, t.GetEffectiveShape(L), t.GetNetCode()))
                 x, y = loc(t.GetPosition())

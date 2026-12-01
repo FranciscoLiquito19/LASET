@@ -181,9 +181,9 @@ def carregar(b, ignorar=None):
         k = t.GetNetCode()
         if ignorar is not None and ignorar(t):
             continue
-        if t.GetClass() == 'PCB_VIA':
+        if t.Type() == pcbnew.PCB_VIA_T:
             x, y = loc(t.GetPosition())
-            rr = pcbnew.ToMM(t.GetWidth()) / 2
+            rr = pcbnew.ToMM(t.GetWidth(pcbnew.F_Cu)) / 2
             g.segmento(None, k, x, y, x, y, 2 * rr, BASE + AFAST.get(t.GetNetClassName(), 0.15) - 0.15)
             g.furo(x, y)
         else:
@@ -457,7 +457,7 @@ def retirar_rotas(rotas):
             rede = it.GetNetname()
             if rede not in alvo:
                 continue
-            if it.GetClass() == 'PCB_VIA':
+            if it.Type() == pcbnew.PCB_VIA_T:
                 p = loc(it.GetPosition())
                 if any(i[0] == 'V' and math.dist(p, i[2]) < 0.01 for i in alvo[rede]):
                     b.Remove(it)
@@ -490,7 +490,7 @@ def limpar():
             return
         n = 0
         for it in list(b.GetTracks()):
-            if it.GetClass() == 'PCB_VIA':
+            if it.Type() == pcbnew.PCB_VIA_T:
                 q = it.GetPosition()
                 if any(math.hypot(pcbnew.FromMM(x) - q.x, pcbnew.FromMM(y) - q.y) < pcbnew.FromMM(0.05) for x, y in maus):
                     b.Remove(it)

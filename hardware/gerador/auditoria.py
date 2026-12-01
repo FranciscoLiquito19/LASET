@@ -96,7 +96,7 @@ def main():
     vias_by_net = collections.defaultdict(list)
     for t in b.GetTracks():
         n = t.GetNetname()
-        if t.GetClass() == 'PCB_VIA':
+        if t.Type() == pcbnew.PCB_VIA_T:
             vias_by_net[n].append(t)
         else:
             tracks_by_net[n].append(t)

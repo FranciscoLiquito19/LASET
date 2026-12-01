@@ -113,9 +113,9 @@ def grelha(b, k, ignorar=None):
     for t in b.GetTracks():
         k = t.GetNetCode()
         r = E.BASE + E.AFAST.get(t.GetNetClassName(), 0.15) - 0.15
-        if t.GetClass() == 'PCB_VIA':
+        if t.Type() == pcbnew.PCB_VIA_T:
             x, y = E.loc(t.GetPosition())
-            gi.segmento(0, k, x, y, x, y, pcbnew.ToMM(t.GetWidth()), r)
+            gi.segmento(0, k, x, y, x, y, pcbnew.ToMM(t.GetWidth(pcbnew.F_Cu)), r)
         elif t.GetLayer() == pcbnew.In2_Cu:
             (xa, ya), (xb, yb) = E.loc(t.GetStart()), E.loc(t.GetEnd())
             gi.segmento(0, k, xa, ya, xb, yb, pcbnew.ToMM(t.GetWidth()), r)

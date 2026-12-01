@@ -292,7 +292,7 @@ def main():
             break
         n = 0
         for it in list(b.GetTracks()):
-            if it.GetClass() == 'PCB_VIA':
+            if it.Type() == pcbnew.PCB_VIA_T:
                 q = it.GetPosition()
                 if any(math.hypot(pcbnew.FromMM(x) - q.x, pcbnew.FromMM(y) - q.y) < pcbnew.FromMM(0.05) for x, y in maus):
                     b.Remove(it)
