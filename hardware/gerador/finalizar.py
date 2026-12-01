@@ -60,7 +60,7 @@ def fanout_planos(b, rt):
     # Vias já existentes por rede
     vias_net = collections.defaultdict(list)
     for t in b.GetTracks():
-        if t.GetClass() == 'PCB_VIA':
+        if t.Type() == pcbnew.PCB_VIA_T:
             vias_net[t.GetNetname()].append(loc(t.GetPosition()))
 
     n_vias = 0
@@ -133,7 +133,7 @@ def pares_em_falta(b):
         n = t.GetNetname()
         if not n:
             continue
-        if t.GetClass() == 'PCB_VIA':
+        if t.Type() == pcbnew.PCB_VIA_T:
             vias_net[n].append(loc(t.GetPosition()))
         else:
             L = t.GetLayer()
@@ -251,7 +251,9 @@ def _limpar_drc_worker():
     b = pcbnew.LoadBoard(PCB)
     n = 0
     for it in list(b.GetTracks()):
-        if it.GetClass() == 'PCB_VIA':
+        if it.IsLocked():
+            continue
+        if it.Type() == pcbnew.PCB_VIA_T:
             q = it.GetPosition()
             c1 = (round(pcbnew.ToMM(q.x), 2), round(pcbnew.ToMM(q.y), 2))
             if c1 in maus:

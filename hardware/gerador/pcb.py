@@ -57,9 +57,9 @@ FOLGA_LOGICO = float(os.environ.get('FOLGA', 0.25))
 #   - Horizontal em baixo para CAN1 e CAN2: y = 51,7 .. 58,5 (centro 55,1)
 #   - Vertical à direita para RS485 e PWM:  x = 50,8 .. 57,6 (centro 54,2), y = 25,0 .. 58,5
 BAR_H = (51.8, 58.6)
-BAR_V = (51.2, 58.0)
+BAR_V = (51.7, 58.2)
 Y_ISO_H = (BAR_H[0] + BAR_H[1]) / 2.0   # 55,2
-X_ISO_V = (BAR_V[0] + BAR_V[1]) / 2.0   # 54,6
+X_ISO_V = (BAR_V[0] + BAR_V[1]) / 2.0   # 54,95 (liberta canal p/ TX/RX Ethernet à direita de U4!)
 
 # Domínios isolados (x0, y0, x1, y1), separados >= 2,5 mm entre si:
 ISO = {
@@ -175,7 +175,7 @@ ANCORAS = {
     # --- Isoladores sobre as barreiras ---
     'U5':  ('c', 16.0, Y_ISO_H, 270, 'F'),      # CAN1 (13,4 x 12,0 -> x=9,3..22,7, y=49,1..61,1)
     'U6':  ('c', 39.5, Y_ISO_H, 270, 'F'),      # CAN2 (13,4 x 12,0 -> x=32,8..46,2, y=49,1..61,1)
-    'U7':  ('c', X_ISO_V, 32.5, 0, 'F'),        # RS485 (12,0 x 13,4 -> x=48,2..60,2, y=25,8..39,2)
+    'U7':  ('c', 55.15, 32.5, 0, 'F'),        # RS485 (12,0 x 13,4 -> +0,55 mm p/ libertar canal TX/RX sem tocar em J6)
     'U14': ('c', X_ISO_V, 46.0, 0, 'F'),        # PWM (12,0 x 10,9 -> x=48,2..60,2, y=40,5..51,5)
 
     # --- Conectores dos 4 barramentos isolados nos bordos ---
@@ -469,30 +469,35 @@ ANCORAS['J7']  = ('c', 7.0, 65.4, 0, 'F')
 ANCORAS['J8']  = ('c', 4.6, 40.2, 90, 'F')
 ANCORAS['J9']  = ('c', 4.6, 54.0, 90, 'F')
 ANCORAS['J10'] = ('c', 14.6, 41.2, 90, 'F')
-ANCORAS['U5']  = ('c', 23.0, Y_ISO_H, 270, 'F')   # CAN1: x=16,3..29,7
-ANCORAS['J4']  = ('borda', 'baixo', 23.0, 0, 'F') # CAN1: x=17,2..28,8, y=61,1..69,7
-ANCORAS['U6']  = ('c', 44.0, Y_ISO_H, 270, 'F')   # CAN2: x=37,3..50,7 -> U14 começa em 48,2! U6 em x=41,2 (34,5..47,9)!
-ANCORAS['U6']  = ('c', 41.2, Y_ISO_H, 270, 'F')
-ANCORAS['J5']  = ('borda', 'baixo', 41.2, 0, 'F')
+ANCORAS['U5']  = ('c', 24.8, Y_ISO_H, 270, 'F')   # CAN1: alinhado com J4 (18,1..31,5)
+ANCORAS['J4']  = ('borda', 'baixo', 21.3, 0, 'F') # CAN1: x=15,5..27,1, y=61,1..69,7
+ANCORAS['U6']  = ('c', 44.0, Y_ISO_H, 270, 'F')   # CAN2: x=37,3..50,7 -> U14 começa em 48,2! U6 em x=41,7 (35,0..48,4)!
+ANCORAS['U6']  = ('c', 42.1, Y_ISO_H, 270, 'F')
+ANCORAS['J5']  = ('borda', 'baixo', 39.9, 0, 'F')
 ANCORAS['L2']  = ('c', 40.0, 29.0, 0, 'F')        # espera, U3 é x=20,1..43,5! Pôr L2 em (46,5, 19,5)? J2 está em (46,5, 11,5 -> y=3,3..19,7)!
 ANCORAS['R10'] = ('c', 25.5, 14.6, 0, 'F')
 ANCORAS['J2']  = ('c', 46.8, 8.6, 0, 'F')         # x=43,3..50,3, y=0,4..16,8
 ANCORAS['L2']  = ('c', 46.5, 20.2, 0, 'F')        # x=42,9..50,1, y=16,9..23,5
 ANCORAS['U4']  = ('c', 45.6, 26.6, 270, 'F')      # TX/RX p/ direita (J3), RMII p/ esquerda/baixo (U3)!
-ANCORAS['R94'] = ('c', 45.6, 29.4, 0, 'B')        # 33 Ohm série REF_CLK junto a U4.14!
+ANCORAS['R94'] = ('c', 42.30, 29.70, 180, 'B')      # 33 Ohm série REF_CLK entre U4 e U3: fora de C32 e liberta U4.13..18!
 ANCORAS['Y2']  = ('c', 45.8, 31.6, 0, 'F')        # x=43,6..48,0, y=29,8..33,4
 ANCORAS['Y1']  = ('c', 45.8, 36.8, 90, 'F')       # x=44,0..47,6, y=34,6..39,0
 ANCORAS['U2']  = ('c', 42.2, 20.2, 0, 'B')        # TPS62162 em B.Cu para libertar canal em F.Cu
 ANCORAS['C15'] = ('c', 39.2, 20.2, 90, 'B')       # 10 uF entrada TPS62162 junto a U2.2/3
 ANCORAS['C16'] = ('c', 46.8, 20.2, 0, 'B')        # 22 uF saída TPS62162 por baixo de L2 (fora de PROIB_B x>=50)
+ANCORAS['C21'] = ('c', 36.98, 26.55, 0, 'B')      # 100 nF +3V3 junto a U3.39 (<= 1,95 mm; livre de C110 e C32!)
+ANCORAS['C32'] = ('c', 39.35, 27.80, 90, 'B')     # 1 uF VDDA recuado p/ esquerda: abre x=40,1..42,7 p/ RXD0 e CRS_DV!
+ANCORAS['C33'] = ('c', 38.97, 30.42, 180, 'B')    # 100 nF VDDA junto a U3.32/33 (<= 1,8 mm)
+ANCORAS['C41'] = ('c', 43.25, 26.60, 90, 'B')     # 100 nF +3V3 vertical junto a U4.9 (<= 1,0 mm); abre x=40,5..42,7 p/ vias/corredor RMII!
+ANCORAS['TP1'] = ('c', 7.5, 24.5, 0, 'B')         # ponto de teste VIN na zona de potência (fora do núcleo U3!)
 ANCORAS['U3']  = ('c', 31.0, 37.3, 180, 'F')      # x=19,3..42,7, y=25,6..49,0 (mantém U3.72<=2mm de C24)
-ANCORAS['J4']  = ('c', 23.0, 65.6, 180, 'F')      # rot=180 alinha CANL/CANH com U5 sem cruzar!
-ANCORAS['J5']  = ('c', 41.2, 65.6, 180, 'F')      # rot=180 alinha CANL/CANH com U6 sem cruzar!
+ANCORAS['J4']  = ('c', 21.3, 65.6, 180, 'F')      # rot=180 alinha CANL/CANH com U5 sem cruzar!
+ANCORAS['J5']  = ('c', 39.9, 65.6, 180, 'F')      # rot=180 alinha CANL/CANH com U6 sem cruzar!
 ANCORAS['C50'] = ('c', 55.0, 24.5, 0, 'B')        # em B.Cu para deixar corredor livre aos pares Ethernet em F.Cu!
 ANCORAS['R38'] = ('c', 61.0, 24.5, 0, 'B')
 
-ISO['CAN1'] = (15.5, BAR_H[1], 33.0, H)
-ISO['CAN2'] = (36.0, BAR_H[1], 54.5, H)
+ISO['CAN1'] = (15.5, BAR_H[1], 31.6, H)
+ISO['CAN2'] = (34.1, BAR_H[1], 54.5, H)
 PROIB_B = [
     (18.5, 0.0, 33.8, 16.5),    # L1 e R10 (nós SW1, LA, SW2; deixa y>=16,6 livre para C8/C10 em B.Cu)
     (50.0, 0.0, 70.0, 22.8),    # J3 RJ45 (magnéticos e furo passante)
@@ -752,8 +757,16 @@ def dominio_de(ref, comps, redes_de):
 
 def dispor(b, fps, comps, redes):
     gf, gb = Grelha('F'), Grelha('B')
-    # Manter o andar de potência em F.Cu livre de passivos automáticos (vão todos para B.Cu)
+    # Manter o andar de potência e o corredor Ethernet U4->J3 em F.Cu livres de passivos automáticos (vão todos para B.Cu)
     gf.ocup[idx(0.5):idx(26.2), idx(10.0):idx(43.0)] = True
+    gf.ocup[idx(22.0):idx(29.0), idx(47.8):idx(65.5)] = True
+    # Reservar bolsos de vias B.Cu junto a U4 e no núcleo de U3 (RMII/REF_CLK/SWD) para dispor() não os tapar
+    gb.marcar((41.2, 24.5, 43.3, 25.7))
+    gb.marcar((41.2, 27.1, 43.0, 28.1))
+    gb.marcar((43.3, 28.2, 48.5, 31.4))
+    gb.marcar((39.4, 28.3, 40.9, 29.4))
+    gb.marcar((39.4, 32.5, 40.9, 34.4))
+    gb.marcar((31.5, 45.8, 35.2, 47.2))
     grelhas = {'F': gf, 'B': gb}
 
     # Marcar fiduciais nas grelhas
