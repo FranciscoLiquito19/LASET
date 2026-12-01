@@ -22,8 +22,8 @@ from pcb import OX, OY, W, H  # noqa: E402
 STEP = 0.1  # mm
 NX = int(round(W / STEP)) + 1
 NY = int(round(H / STEP)) + 1
-L_F, L_B = 0, 1
-LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu)
+L_F, L_B, L_IN2 = 0, 1, 2
+LAYERS = (pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In2_Cu)
 
 # 8 direções (45 graus)
 DIRS = [
@@ -55,8 +55,8 @@ def loc(pos):
 class Router:
     def __init__(self, board):
         self.b = board
-        # -1 = livre, -2 = keepout/borda/furo, >=0 = netcode
-        self.grid = np.full((2, NY, NX), -1, dtype=np.int32)
+        # -1 = livre, -2 = keepout/borda/furo, >=0 = netcode (3 camadas: F.Cu, B.Cu, In2.Cu)
+        self.grid = np.full((3, NY, NX), -1, dtype=np.int32)
         self.via_bloq = np.zeros((NY, NX), dtype=bool)
         self.smd_pads = np.zeros((NY, NX), dtype=bool)
         self._init_board()
@@ -89,7 +89,7 @@ class Router:
     def _init_board(self):
         # Borda 0,55 mm
         m = int(math.ceil(0.55 / STEP))
-        for li in (0, 1):
+        for li in (0, 1, 2):
             self.grid[li, :m, :] = -2
             self.grid[li, -m:, :] = -2
             self.grid[li, :, :m] = -2
@@ -103,7 +103,7 @@ class Router:
                 bb = z.GetBoundingBox()
                 x0, y0 = pcbnew.ToMM(bb.GetX()) - OX, pcbnew.ToMM(bb.GetY()) - OY
                 x1, y1 = pcbnew.ToMM(bb.GetRight()) - OX, pcbnew.ToMM(bb.GetBottom()) - OY
-                for li in (0, 1):
+                for li in (0, 1, 2):
                     self._paint_rect(li, x0, y0, x1, y1, -2)
                 ix0, iy0 = max(0, int(x0 / STEP)), max(0, int(y0 / STEP))
                 ix1, iy1 = min(NX - 1, int(x1 / STEP)), min(NY - 1, int(y1 / STEP))
@@ -121,25 +121,27 @@ class Router:
                     self._paint_rect(L_F, x0, y0, x1, y1, val)
                 if p.IsOnLayer(pcbnew.B_Cu):
                     self._paint_rect(L_B, x0, y0, x1, y1, val)
-                # Proibir vias dentro de pads SMD pequenos (regra "Via fora dos pads SMD")
+                if p.IsOnLayer(pcbnew.In2_Cu):
+                    self._paint_rect(L_IN2, x0, y0, x1, y1, val)
+                # Proibir vias dentro de pads SMD pequenos (via 0,45 -> raio 0,225 + 0,05 = 0,275 mm)
                 if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
                     sx, sy = pcbnew.ToMM(p.GetSize().x), pcbnew.ToMM(p.GetSize().y)
                     if not (sx > 1.6 and sy > 1.6):
-                        ix0 = max(0, int(math.floor((x0 - 0.35) / STEP)))
-                        iy0 = max(0, int(math.floor((y0 - 0.35) / STEP)))
-                        ix1 = min(NX - 1, int(math.ceil((x1 + 0.35) / STEP)))
-                        iy1 = min(NY - 1, int(math.ceil((y1 + 0.35) / STEP)))
+                        ix0 = max(0, int(math.floor((x0 - 0.27) / STEP)))
+                        iy0 = max(0, int(math.floor((y0 - 0.27) / STEP)))
+                        ix1 = min(NX - 1, int(math.ceil((x1 + 0.27) / STEP)))
+                        iy1 = min(NY - 1, int(math.ceil((y1 + 0.27) / STEP)))
                         self.smd_pads[iy0:iy1 + 1, ix0:ix1 + 1] = True
                 if p.GetDrillSize().x > 0:
                     cx, cy = loc(p.GetPosition())
-                    r = pcbnew.ToMM(p.GetDrillSize().x) / 2.0 + 0.35
+                    r = pcbnew.ToMM(p.GetDrillSize().x) / 2.0 + 0.30
                     ix0 = max(0, int(math.floor((cx - r) / STEP)))
                     iy0 = max(0, int(math.floor((cy - r) / STEP)))
                     ix1 = min(NX - 1, int(math.ceil((cx + r) / STEP)))
                     iy1 = min(NY - 1, int(math.ceil((cy + r) / STEP)))
                     self.via_bloq[iy0:iy1 + 1, ix0:ix1 + 1] = True
                     if p.GetAttribute() == pcbnew.PAD_ATTRIB_NPTH:
-                        for li in (0, 1):
+                        for li in (0, 1, 2):
                             self._paint_rect(li, cx - r, cy - r, cx + r, cy + r, -2)
 
         # Pistas e vias já existentes
@@ -149,13 +151,13 @@ class Router:
                 cx, cy = loc(t.GetPosition())
                 w_via = t.GetWidth(pcbnew.F_Cu) if hasattr(t, 'GetWidth') else mm(0.5)
                 r = pcbnew.ToMM(w_via) / 2.0
-                for li in (0, 1):
+                for li in (0, 1, 2):
                     self._paint_rect(li, cx - r, cy - r, cx + r, cy + r, nc)
-                self._block_via_area(cx, cy, r + 0.35)
+                self._block_via_area(cx, cy, r + 0.28)
             else:
                 L = t.GetLayer()
                 if L in LAYERS:
-                    li = L_F if L == pcbnew.F_Cu else L_B
+                    li = LAYERS.index(L)
                     x0, y0 = loc(t.GetStart())
                     x1, y1 = loc(t.GetEnd())
                     self._paint_seg(li, x0, y0, x1, y1, pcbnew.ToMM(t.GetWidth()) / 2.0, nc)
@@ -190,9 +192,9 @@ class Router:
         v.SetNet(net)
         self.b.Add(v)
         r = d / 2.0
-        for li in (0, 1):
+        for li in (0, 1, 2):
             self._paint_rect(li, x - r, y - r, x + r, y + r, nc)
-        self._block_via_area(x, y, r + 0.35)
+        self._block_via_area(x, y, r + 0.28)
 
     def can_place_via(self, netcode, x, y, d=0.5, clear=0.18, allow_smd=False):
         gx, gy = to_g(x, y)
@@ -203,25 +205,24 @@ class Router:
         if not allow_smd and self.smd_pads[gy, gx]:
             return False
         r = int(math.ceil((d / 2.0 + clear) / STEP))
-        for li in (0, 1):
+        for li in (0, 1, 2):
             sub = self.grid[li, max(0, gy - r):min(NY, gy + r + 1), max(0, gx - r):min(NX, gx + r + 1)]
             if np.any((sub != -1) & (sub != netcode)):
                 return False
         return True
 
     def _build_obs(self, netcode, rad_cells, bbox):
-        """Constrói máscara booleana de obstáculos (2, bh, bw) dilatada por rad_cells."""
+        """Constrói máscara booleana de obstáculos (3, bh, bw) dilatada por rad_cells."""
         x0, y0, x1, y1 = bbox
         m = rad_cells + 2
         gx0, gy0 = max(0, x0 - m), max(0, y0 - m)
         gx1, gy1 = min(NX - 1, x1 + m), min(NY - 1, y1 + m)
         sub = self.grid[:, gy0:gy1 + 1, gx0:gx1 + 1]
         raw = (sub != -1) & (sub != netcode)
-        # Dilatação rápida por soma acumulada (aproximação quadrada conservadora)
         k = rad_cells
         if k > 0:
             obs = np.zeros_like(raw)
-            for li in (0, 1):
+            for li in (0, 1, 2):
                 a = np.pad(raw[li].astype(np.int32), ((k + 1, k), (k + 1, k))).cumsum(0).cumsum(1)
                 w = 2 * k + 1
                 s = a[w:, w:] - a[:-w, w:] - a[w:, :-w] + a[:-w, :-w]
@@ -236,8 +237,8 @@ class Router:
         nc = net.GetNetCode()
         sx, sy = to_g(*p0)
         ex, ey = to_g(*p1)
-        # Usar arredondamento exato (floor + 0,49) para não inflar excessivamente em passo 0,5 mm
-        rad = max(1, int(math.floor((width / 2.0 + clear) / STEP + 0.45)))
+        # Dilatação equilibrada: 2 células (0,20 mm) para pistas finas 0,15 mm, permitindo fuga em passo 0,5 mm
+        rad = max(1, int(math.floor((width / 2.0 + clear) / STEP + 0.25)))
         bx0 = max(0, min(sx, ex) - int(margin / STEP))
         by0 = max(0, min(sy, ey) - int(margin / STEP))
         bx1 = min(NX - 1, max(sx, ex) + int(margin / STEP))
@@ -290,20 +291,21 @@ class Router:
                         prev[st] = (li, x, y)
                         h = math.hypot(lex - nx_, ley - ny_) + (via_cost if li != l1 else 0.0)
                         heapq.heappush(pq, (ng + h, ng, nv, li, nx_, ny_))
-            # Mudança de camada por via
+            # Mudança de camada por via (suporta F.Cu, B.Cu e opcionalmente In2.Cu para sinais lentos)
             if nv < max_vias and len(allow_layers) > 1:
-                oli = 1 - li
-                if oli in allow_layers and not obs[oli, y, x]:
-                    gx, gy = x + ox, y + oy
-                    if not self.via_bloq[gy, gx] and not self.smd_pads[gy, gx]:
-                        if self.can_place_via(nc, gx * STEP, gy * STEP, via_d, clear):
-                            ng = g + via_cost
-                            st = (oli, x, y)
-                            if ng < best.get(st, 1e18):
-                                best[st] = ng
-                                prev[st] = (li, x, y)
-                                h = math.hypot(lex - x, ley - y) + (via_cost if oli != l1 else 0.0)
-                                heapq.heappush(pq, (ng + h, ng, nv + 1, oli, x, y))
+                gx, gy = x + ox, y + oy
+                if not self.via_bloq[gy, gx] and not self.smd_pads[gy, gx]:
+                    if self.can_place_via(nc, gx * STEP, gy * STEP, via_d, clear):
+                        for oli in allow_layers:
+                            if oli != li and not obs[oli, y, x]:
+                                extra = 15.0 if oli == L_IN2 else 0.0
+                                ng = g + via_cost + extra
+                                st = (oli, x, y)
+                                if ng < best.get(st, 1e18):
+                                    best[st] = ng
+                                    prev[st] = (li, x, y)
+                                    h = math.hypot(lex - x, ley - y) + (via_cost if oli != l1 else 0.0)
+                                    heapq.heappush(pq, (ng + h, ng, nv + 1, oli, x, y))
 
         if found is None:
             return False

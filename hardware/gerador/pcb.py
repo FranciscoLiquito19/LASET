@@ -481,10 +481,10 @@ ANCORAS['U2']  = ('c', 41.2, 20.2, 0, 'F')        # x=39,6..42,8, y=18,9..21,5
 ANCORAS['C15'] = ('c', 38.6, 20.2, 90, 'B')       # fora do pad térmico PTH de U2
 ANCORAS['C16'] = ('c', 46.5, 20.2, 0, 'B')
 ANCORAS['U3']  = ('c', 31.0, 37.2, 180, 'F')      # x=19,3..42,7, y=25,5..48,9
-ANCORAS['J4']  = ('c', 23.0, 65.6, 0, 'F')        # y=61,3..69,9
-ANCORAS['J5']  = ('c', 41.2, 65.6, 0, 'F')        # y=61,3..69,9
-ANCORAS['C50'] = ('c', 54.0, 24.0, 0, 'F')
-ANCORAS['R38'] = ('c', 60.0, 24.0, 0, 'F')
+ANCORAS['J4']  = ('c', 23.0, 65.6, 180, 'F')      # rot=180 alinha CANL/CANH com U5 sem cruzar!
+ANCORAS['J5']  = ('c', 41.2, 65.6, 180, 'F')      # rot=180 alinha CANL/CANH com U6 sem cruzar!
+ANCORAS['C50'] = ('c', 55.0, 24.5, 0, 'B')        # em B.Cu para deixar corredor livre aos pares Ethernet em F.Cu!
+ANCORAS['R38'] = ('c', 61.0, 24.5, 0, 'B')
 
 ISO['CAN1'] = (15.5, BAR_H[1], 33.0, H)
 ISO['CAN2'] = (36.0, BAR_H[1], 54.5, H)
