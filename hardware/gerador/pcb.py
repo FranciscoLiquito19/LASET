@@ -81,7 +81,7 @@ ALIM = {'GND', '+3V3', '+5V', 'VIN'}
 # Peças proibidas em B.Cu (pesadas, altas > 2 mm, ou conectores/furos)
 SO_CIMA = {'J1', 'J2', 'J3', 'J4', 'J5', 'J6', 'J7', 'J8', 'J9', 'J10', 'J11',
            'H1', 'H2', 'H3', 'H4', 'L1', 'L2', 'C3', 'C14', 'D1', 'D2', 'F1',
-           'Q1', 'Q2', 'Q3', 'Q4', 'R10', 'R13', 'U1', 'U2', 'U3', 'U4', 'U5', 'U6', 'U7', 'U14', 'Y1', 'Y2'}
+           'Q1', 'Q2', 'Q3', 'Q4', 'R10', 'R13', 'U1', 'U3', 'U4', 'U5', 'U6', 'U7', 'U14', 'Y1', 'Y2'}
 
 # Áreas proibidas em B.Cu (por baixo de L1, J3 RJ45 e zonas de comutação SW1/SW2/LA)
 PROIB_B = [
@@ -119,10 +119,10 @@ ANCORAS = {
     'C109':('c', 40.5, 7.8, 0, 'F'),            # 22 uF /5V_PRE
     'C110':('c', 33.0, 22.2, 90, 'F'),          # 22 uF /5V_PRE junto a Q3.D
     'C14': ('c', 39.2, 23.0, 0, 'F'),           # 100 uF polímero +5V (9,5 x 7,2? -> usar rot=90: 7,2 x 9,5 -> x=35,6..42,8)
-    # Passivos críticos do LM5177 (<= 3 mm dos pinos, deixando livre o corredor y=16,8..17,8):
-    'C8':  ('c', 21.8, 19.4, 0, 'B'),           # Bootstrap buck (HB1/SW1)
-    'C10': ('c', 29.8, 19.4, 0, 'B'),           # Bootstrap boost (HB2/SW2)
-    'C7':  ('c', 25.8, 19.2, 0, 'B'),           # 47 uF VCC (1206) <= 1,5 mm de U1.31!
+    # Passivos críticos do LM5177 (<= 3 mm dos pinos, fora dos caminhos LO1/HO2 e fora de R10):
+    'C8':  ('c', 22.0, 17.5, 0, 'B'),           # Bootstrap buck (HB1/SW1)
+    'C10': ('c', 29.8, 17.5, 0, 'B'),           # Bootstrap boost (HB2/SW2)
+    'C7':  ('c', 25.9, 19.1, 0, 'B'),           # 47 uF VCC (1206) <= 1,5 mm de U1.31!
     'C107':('c', 21.2, 25.4, 0, 'B'),           # 100 nF 100 V 0805 junto ao pino 3 (VIN)
     'C108':('c', 16.8, 19.8, 0, 'B'),           # 100 nF 100 V 0805 alta freq. junto a Q1.D (VIN)
     'R11': ('c', 19.4, 19.2, 90, 'B'),          # Filtro Kelvin CSA junto a U1.37/38
@@ -477,9 +477,9 @@ ANCORAS['U4']  = ('c', 45.6, 26.6, 270, 'F')      # TX/RX p/ direita (J3), RMII 
 ANCORAS['R94'] = ('c', 45.6, 29.4, 0, 'B')        # 33 Ohm série REF_CLK junto a U4.14!
 ANCORAS['Y2']  = ('c', 45.8, 31.6, 0, 'F')        # x=43,6..48,0, y=29,8..33,4
 ANCORAS['Y1']  = ('c', 45.8, 36.8, 90, 'F')       # x=44,0..47,6, y=34,6..39,0
-ANCORAS['U2']  = ('c', 41.2, 20.2, 0, 'F')        # x=39,6..42,8, y=18,9..21,5
-ANCORAS['C15'] = ('c', 38.6, 20.2, 90, 'B')       # fora do pad térmico PTH de U2
-ANCORAS['C16'] = ('c', 46.5, 20.2, 0, 'B')
+ANCORAS['U2']  = ('c', 42.2, 20.2, 0, 'B')        # TPS62162 em B.Cu para libertar canal em F.Cu
+ANCORAS['C15'] = ('c', 39.2, 20.2, 90, 'B')       # 10 uF entrada TPS62162 junto a U2.2/3
+ANCORAS['C16'] = ('c', 46.8, 20.2, 0, 'B')        # 22 uF saída TPS62162 por baixo de L2 (fora de PROIB_B x>=50)
 ANCORAS['U3']  = ('c', 31.0, 37.2, 180, 'F')      # x=19,3..42,7, y=25,5..48,9
 ANCORAS['J4']  = ('c', 23.0, 65.6, 180, 'F')      # rot=180 alinha CANL/CANH com U5 sem cruzar!
 ANCORAS['J5']  = ('c', 41.2, 65.6, 180, 'F')      # rot=180 alinha CANL/CANH com U6 sem cruzar!
@@ -489,7 +489,7 @@ ANCORAS['R38'] = ('c', 61.0, 24.5, 0, 'B')
 ISO['CAN1'] = (15.5, BAR_H[1], 33.0, H)
 ISO['CAN2'] = (36.0, BAR_H[1], 54.5, H)
 PROIB_B = [
-    (17.5, 0.0, 33.5, 17.5),    # L1 e R10 (nós SW1, LA, SW2)
+    (18.5, 0.0, 33.8, 16.5),    # L1 e R10 (nós SW1, LA, SW2; deixa y>=16,6 livre para C8/C10 em B.Cu)
     (50.0, 0.0, 70.0, 22.8),    # J3 RJ45 (magnéticos e furo passante)
 ]
 
@@ -767,10 +767,11 @@ def dispor(b, fps, comps, redes):
         if ref.startswith('H') or ref == 'J3':
             grelhas['B' if lado == 'F' else 'F'].marcar(c)
         # Pads térmicos PTH (vias térmicas no footprint de U1, U2, U4) bloqueiam o lado oposto!
+        opp = 'B' if lado == 'F' else 'F'
         for pad in fp.Pads():
             if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH or (pad.IsOnLayer(pcbnew.B_Cu) and lado == 'F'):
                 bb = pad.GetBoundingBox()
-                grelhas['B'].marcar((pcbnew.ToMM(bb.GetX()) - OX - 0.25, pcbnew.ToMM(bb.GetY()) - OY - 0.25,
+                grelhas[opp].marcar((pcbnew.ToMM(bb.GetX()) - OX - 0.25, pcbnew.ToMM(bb.GetY()) - OY - 0.25,
                                      pcbnew.ToMM(bb.GetRight()) - OX + 0.25, pcbnew.ToMM(bb.GetBottom()) - OY + 0.25))
         colocados.add(ref)
 
@@ -858,7 +859,7 @@ def dispor(b, fps, comps, redes):
         tx = sum(p[1][0] for p in alv) / len(alv)
         ty = sum(p[1][1] for p in alv) / len(alv)
 
-        lados = ['F'] if ref in SO_CIMA else (['B', 'F'] if prefer_b else ['F', 'B'])
+        lados = ['F'] if ref in SO_CIMA else ['B', 'F']
         melhor = None
         for idx_l, lado in enumerate(lados):
             g = grelhas[lado]
