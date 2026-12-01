@@ -120,14 +120,19 @@ ANCORAS = {
     'C110':('c', 33.0, 22.2, 90, 'F'),          # 22 uF /5V_PRE junto a Q3.D
     'C14': ('c', 39.2, 23.0, 0, 'F'),           # 100 uF polímero +5V (9,5 x 7,2? -> usar rot=90: 7,2 x 9,5 -> x=35,6..42,8)
     # Passivos críticos do LM5177 (<= 3 mm dos pinos, fora dos caminhos LO1/HO2 e fora de R10):
-    'C8':  ('c', 22.0, 17.5, 0, 'B'),           # Bootstrap buck (HB1/SW1)
-    'C10': ('c', 29.8, 17.5, 0, 'B'),           # Bootstrap boost (HB2/SW2)
-    'C7':  ('c', 25.9, 19.1, 0, 'B'),           # 47 uF VCC (1206) <= 1,5 mm de U1.31!
-    'C107':('c', 21.2, 25.4, 0, 'B'),           # 100 nF 100 V 0805 junto ao pino 3 (VIN)
+    'C8':  ('c', 20.6, 15.4, 90, 'B'),          # Bootstrap buck (HB1/SW1), fora de x>=21,5 p/ LO1!
+    'C10': ('c', 30.8, 15.4, 0, 'B'),           # Bootstrap boost (HB2/SW2), horizontal deixa y=16,6..18,5 livre p/ LO2!
+    'C7':  ('c', 26.5, 19.3, 0, 'B'),           # 47 uF VCC (1206) <= 1,5 mm de U1.31 (deixa x<=24,1 p/ LO1)!
+    'C12': ('c', 33.6, 16.5, 90, 'B'),          # 22 uF +5V em B.Cu <= 2,7 mm de U1.20/22 (fora de LO2/HO2!)
+    'C13': ('c', 39.0, 10.2, 0, 'B'),           # 22 uF +5V em B.Cu sob C14 (longe de HO2!)
+    'C44': ('c', 44.3, 23.7, 0, 'B'),           # 1 uF VDDCR direto por baixo de U4.6!
+    'C80': ('c', 49.5, 27.2, 90, 'B'),          # 100 nF +3V3 junto a U7.2 (<= 1,5 mm)!
+    'C81': ('c', 49.5, 35.6, 90, 'B'),          # 100 nF +3V3 junto a U7.8 (<= 1,5 mm)!
+    'C107':('c', 25.4, 25.5, 0, 'B'),           # 100 nF 100 V 0805 junto ao pino 3 (VIN) de U1 (via VIN em 23,30, 25,48)
     'C108':('c', 16.8, 19.8, 0, 'B'),           # 100 nF 100 V 0805 alta freq. junto a Q1.D (VIN)
-    'R11': ('c', 19.4, 19.2, 90, 'B'),          # Filtro Kelvin CSA junto a U1.37/38
-    'R12': ('c', 19.4, 22.4, 90, 'B'),          # Filtro Kelvin CSB junto a U1.37/38
-    'C9':  ('c', 22.5, 22.0, 0, 'B'),           # 180 pF entre CSA e CSB junto a U1.37/38
+    'R12': ('c', 20.4, 22.4, 90, 'B'),           # Filtro Kelvin CSB à esquerda (simétrico com R11)
+    'R11': ('c', 22.1, 22.4, 90, 'B'),           # Filtro Kelvin CSA à direita (simétrico com R12)
+    'C9':  ('c', 21.25, 19.8, 180, 'B'),         # 180 pF horizontal (.2 CSB esq, .1 CSA dir -> 0 cruzamentos!)
 
     # --- 3,3 V (TPS62162) ---
     'U2':  ('c', 41.2, 20.2, 0, 'F'),           # TPS62162 junto a +5V
@@ -137,7 +142,7 @@ ANCORAS = {
 
     # --- Desacoplamento crítico VCAP do STM32 (diretamente por baixo dos pinos 71 e 106 em B.Cu!) ---
     # U3 em (31,0, 37,2) rot=180: pino 71 (VCAP) fica em cima-esq (~22,0, 26,6); pino 106 (VCAP) à esq-baixo (~20,4, 46,0)
-    'C34': ('c', 22.0, 27.5, 0, 'B'),           # 2,2 uF VCAP1 (pino 71)
+    'C34': ('c', 22.0, 27.7, 0, 'B'),           # 2,2 uF VCAP1 (pino 71)
     'C35': ('c', 21.5, 45.8, 90, 'B'),          # 2,2 uF VCAP2 (pino 106)
     # Desacoplamento crítico U8, U9, U10, U14:
     'C90': ('c', 16.0, 23.4, 0, 'B'),           # 100 nF +3V3 junto a U8.12/15/16
@@ -480,7 +485,7 @@ ANCORAS['Y1']  = ('c', 45.8, 36.8, 90, 'F')       # x=44,0..47,6, y=34,6..39,0
 ANCORAS['U2']  = ('c', 42.2, 20.2, 0, 'B')        # TPS62162 em B.Cu para libertar canal em F.Cu
 ANCORAS['C15'] = ('c', 39.2, 20.2, 90, 'B')       # 10 uF entrada TPS62162 junto a U2.2/3
 ANCORAS['C16'] = ('c', 46.8, 20.2, 0, 'B')        # 22 uF saída TPS62162 por baixo de L2 (fora de PROIB_B x>=50)
-ANCORAS['U3']  = ('c', 31.0, 37.2, 180, 'F')      # x=19,3..42,7, y=25,5..48,9
+ANCORAS['U3']  = ('c', 31.0, 37.3, 180, 'F')      # x=19,3..42,7, y=25,6..49,0 (mantém U3.72<=2mm de C24)
 ANCORAS['J4']  = ('c', 23.0, 65.6, 180, 'F')      # rot=180 alinha CANL/CANH com U5 sem cruzar!
 ANCORAS['J5']  = ('c', 41.2, 65.6, 180, 'F')      # rot=180 alinha CANL/CANH com U6 sem cruzar!
 ANCORAS['C50'] = ('c', 55.0, 24.5, 0, 'B')        # em B.Cu para deixar corredor livre aos pares Ethernet em F.Cu!
@@ -625,6 +630,11 @@ class Grelha:
         log[idx(BAR_H[0]):, idx(14.5):] = False
         log[idx(24.5):, idx(BAR_V[0]):] = False
         self.dominio['logico'] = log
+        # Impedir passivos automáticos de invadirem a zona de comutação de B.Cu junto a C110/5V_PRE,
+        # o corredor HO2/LO2 e a zona de saída dos pinos superiores de U1 (x=20..34,5, y=16..20,2)
+        if lado == 'B':
+            self.ocup[idx(23.5):idx(25.8), idx(33.5):idx(38.0)] = True
+            self.ocup[idx(16.0):idx(24.6), idx(20.0):idx(34.5)] = True
         for d, (x0, y0, x1, y1) in ISO.items():
             m = np.zeros_like(self.ocup)
             m[idx(y0):idx(y1), idx(x0):idx(x1)] = True
@@ -742,6 +752,8 @@ def dominio_de(ref, comps, redes_de):
 
 def dispor(b, fps, comps, redes):
     gf, gb = Grelha('F'), Grelha('B')
+    # Manter o andar de potência em F.Cu livre de passivos automáticos (vão todos para B.Cu)
+    gf.ocup[idx(0.5):idx(26.2), idx(10.0):idx(43.0)] = True
     grelhas = {'F': gf, 'B': gb}
 
     # Marcar fiduciais nas grelhas
@@ -863,7 +875,7 @@ def dispor(b, fps, comps, redes):
         melhor = None
         for idx_l, lado in enumerate(lados):
             g = grelhas[lado]
-            g.folga = FOLGA if (ref in desacopl_b or dom != 'logico') else FOLGA_LOGICO
+            g.folga = 0.05 if ref in desacopl_b else (FOLGA if dom != 'logico' else FOLGA_LOGICO)
             for rot in ROTS:
                 por(fp, 0, 0, rot, lado)
                 x0, y0, x1, y1 = caixa(fp, 'crt')
@@ -950,14 +962,14 @@ def zonas(b, netinfo):
     proibida(b, ISO['CAN2'][2], BAR_H[1], W, H, 'isolamento')                   # CAN2-H4/PWM
     proibida(b, BAR_V[1], ISO['485'][3], W, ISO['PWM'][1], 'isolamento')        # 3,0 mm 485-PWM
 
-    # Área de regra junto ao LM5177 (permite 0,15 mm nos pinos de passo 0,5 mm de U1/R10)
+    # Área de regra junto ao LM5177 (permite 0,15 mm nos pinos de passo 0,5 mm de U1/R10/Q1-Q4)
     z_lm = pcbnew.ZONE(b)
     z_lm.SetIsRuleArea(True)
     z_lm.SetZoneName('lm5177')
-    ls = pcbnew.LSET()
-    for l in (pcbnew.F_Cu, pcbnew.B_Cu):
-        ls.AddLayer(l)
-    z_lm.SetLayerSet(ls)
+    ls_lm = pcbnew.LSET()
+    for l in (pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.B_Cu):
+        ls_lm.AddLayer(l)
+    z_lm.SetLayerSet(ls_lm)
     z_lm.SetDoNotAllowTracks(False)
     z_lm.SetDoNotAllowVias(False)
     z_lm.SetDoNotAllowPads(False)
@@ -966,14 +978,30 @@ def zonas(b, netinfo):
         z_lm.SetDoNotAllowCopperPour(False)
     else:
         z_lm.SetDoNotAllowZoneFills(False)
-    retangulo(z_lm, 19.5, 13.4, 32.5, 25.8)
+    retangulo(z_lm, 13.5, 12.8, 39.5, 25.8)
     b.Add(z_lm)
+
+    # Área de regra junto ao TPS62162 (permite 0,15 mm nos pinos de passo 0,5 mm de U2)
+    z_u2 = pcbnew.ZONE(b)
+    z_u2.SetIsRuleArea(True)
+    z_u2.SetZoneName('tps62162')
+    z_u2.SetLayerSet(ls_lm)
+    z_u2.SetDoNotAllowTracks(False)
+    z_u2.SetDoNotAllowVias(False)
+    z_u2.SetDoNotAllowPads(False)
+    z_u2.SetDoNotAllowFootprints(False)
+    if hasattr(z_u2, 'SetDoNotAllowCopperPour'):
+        z_u2.SetDoNotAllowCopperPour(False)
+    else:
+        z_u2.SetDoNotAllowZoneFills(False)
+    retangulo(z_u2, 39.8, 18.5, 44.0, 22.0)
+    b.Add(z_u2)
 
     # Lado lógico: GND em In1, +3V3 em In2 (com zona +5V na fonte e junto aos isoladores)
     zona(b, pcbnew.In1_Cu, netinfo['GND'], m, m, W - m, H - m, 0)
     zona(b, pcbnew.In2_Cu, netinfo['+3V3'], m, m, W - m, H - m, 0)
-    # Zona +5V em In2: fonte (lado boost/saída) e alimentação dos isoladores CAN/PWM
-    zona(b, pcbnew.In2_Cu, netinfo['+5V'], 32.0, 2.0, 42.5, 25.5, 1)
+    # Zona +5V em In2: lado boost (depois de R13 em x>=35,5 para evitar fenda sob U1/HO2/LO2!) e isoladores
+    zona(b, pcbnew.In2_Cu, netinfo['+5V'], 35.5, 2.0, 42.5, 25.5, 1)
     zona(b, pcbnew.In2_Cu, netinfo['+5V'], 15.0, 46.5, BAR_V[0], BAR_H[0], 1)
 
     # Andar de potência em F.Cu (polígonos definidos na Fase 3)
@@ -1045,6 +1073,10 @@ DRU = '''(version 1)
 (rule "HV junto ao LM5177"
   (constraint clearance (min 0.15mm))
   (condition "(A.NetClass == 'HV' || B.NetClass == 'HV') && A.insideArea('lm5177')"))
+
+(rule "P5V junto ao TPS62162"
+  (constraint clearance (min 0.15mm))
+  (condition "(A.NetClass == 'P5V' || B.NetClass == 'P5V') && A.insideArea('tps62162')"))
 
 (rule "Faixa de isolamento"
   (constraint clearance (min 0.2mm))

@@ -8,6 +8,10 @@
   (constraint clearance (min 0.15mm))
   (condition "(A.NetClass == 'HV' || B.NetClass == 'HV') && A.insideArea('lm5177')"))
 
+(rule "P5V junto ao TPS62162"
+  (constraint clearance (min 0.15mm))
+  (condition "(A.NetClass == 'P5V' || B.NetClass == 'P5V') && A.insideArea('tps62162')"))
+
 (rule "Faixa de isolamento"
   (constraint clearance (min 0.2mm))
   (condition "A.insideArea('isolamento')"))

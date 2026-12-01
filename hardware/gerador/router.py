@@ -153,7 +153,7 @@ class Router:
                 r = pcbnew.ToMM(w_via) / 2.0
                 for li in (0, 1, 2):
                     self._paint_rect(li, cx - r, cy - r, cx + r, cy + r, nc)
-                self._block_via_area(cx, cy, r + 0.28)
+                self._block_via_area(cx, cy, r + 0.34)
             else:
                 L = t.GetLayer()
                 if L in LAYERS:
@@ -167,7 +167,7 @@ class Router:
         iy0, iy1 = max(0, int(math.floor((cy - r) / STEP))), min(NY - 1, int(math.ceil((cy + r) / STEP)))
         self.via_bloq[iy0:iy1 + 1, ix0:ix1 + 1] = True
 
-    def add_track(self, net, li, largura, pts):
+    def add_track(self, net, li, largura, pts, locked=False):
         nc = net.GetNetCode()
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             if math.hypot(x1 - x0, y1 - y0) < 1e-4:
@@ -178,10 +178,12 @@ class Router:
             t.SetWidth(mm(largura))
             t.SetLayer(LAYERS[li])
             t.SetNet(net)
+            if locked and hasattr(t, 'SetLocked'):
+                t.SetLocked(True)
             self.b.Add(t)
             self._paint_seg(li, x0, y0, x1, y1, largura / 2.0, nc)
 
-    def add_via(self, net, x, y, d=0.5, furo=0.25):
+    def add_via(self, net, x, y, d=0.5, furo=0.25, locked=False):
         nc = net.GetNetCode()
         v = pcbnew.PCB_VIA(self.b)
         v.SetPosition(P(x, y))
@@ -190,11 +192,13 @@ class Router:
         v.SetWidth(mm(d))
         v.SetDrill(mm(furo))
         v.SetNet(net)
+        if locked and hasattr(v, 'SetLocked'):
+            v.SetLocked(True)
         self.b.Add(v)
         r = d / 2.0
         for li in (0, 1, 2):
             self._paint_rect(li, x - r, y - r, x + r, y + r, nc)
-        self._block_via_area(x, y, r + 0.28)
+        self._block_via_area(x, y, r + 0.34)
 
     def can_place_via(self, netcode, x, y, d=0.5, clear=0.18, allow_smd=False):
         gx, gy = to_g(x, y)
@@ -232,7 +236,7 @@ class Router:
         return obs, gx0, gy0
 
     def route(self, net, p0, l0, p1, l1, width=0.2, clear=0.18, via_d=0.5, via_drill=0.25,
-              max_vias=4, allow_layers=(0, 1), margin=8.0, max_nodes=80000):
+              max_vias=4, allow_layers=(0, 1), margin=8.0, max_nodes=80000, locked=False):
         """Encaminha entre p0=(x0,y0) em camada l0 e p1=(x1,y1) em camada l1. Devolve True se conseguiu."""
         nc = net.GetNetCode()
         sx, sy = to_g(*p0)
@@ -326,19 +330,19 @@ class Router:
             li, x, y = path[idx_p]
             px, py = from_g(x + ox, y + oy)
             if li != seg_l:
-                self._commit_simplified(net, seg_l, width, pts)
+                self._commit_simplified(net, seg_l, width, pts, locked=locked)
                 vx, vy = pts[-1]
-                self.add_via(net, vx, vy, via_d, via_drill)
+                self.add_via(net, vx, vy, via_d, via_drill, locked=locked)
                 vias_placed.append((vx, vy))
                 seg_l = li
                 pts = [(vx, vy)]
             else:
                 pts.append((px, py))
         pts[-1] = p1
-        self._commit_simplified(net, seg_l, width, pts)
+        self._commit_simplified(net, seg_l, width, pts, locked=locked)
         return True
 
-    def _commit_simplified(self, net, li, width, pts):
+    def _commit_simplified(self, net, li, width, pts, locked=False):
         if len(pts) < 2:
             return
         simp = [pts[0]]
@@ -353,4 +357,4 @@ class Router:
                 continue
             simp.append((x1, y1))
         simp.append(pts[-1])
-        self.add_track(net, li, width, simp)
+        self.add_track(net, li, width, simp, locked=locked)
