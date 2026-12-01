@@ -42,62 +42,67 @@ componentes na interface é seguro só depois de congelarmos o gerador (fase de 
 
 ## Placa de circuito impresso (`laset_gateway.kicad_pcb`)
 
-> **A refazer (30/11/2026).** O docente pediu uma placa de **70 × 70 mm, com componentes SMD
-> nos dois lados** (a atual tem 100 × 100 mm, componentes só por cima e conectores em furo
-> passante). A auditoria da placa atual, que passa o DRC mas tem problemas no andar de
-> potência, no desacoplamento e nos pares Ethernet/CAN/RS485, está em
-> [`docs/auditoria_pcb.md`](../docs/auditoria_pcb.md). O plano da refação, com requisitos,
-> conectores SMD, fases e critérios de aceitação, está em
-> [`docs/prompt_pcb_70x70.md`](../docs/prompt_pcb_70x70.md). O que se segue descreve a placa
-> de 100 × 100 mm, que fica como referência até a nova estar pronta.
+A placa foi refeita a **70,00 × 70,00 mm** (4 camadas `JLC04161H-7628`, 1,6 mm), com **componentes SMD nos dois lados** (`F.Cu` e `B.Cu`), mantendo o RJ45 com magnéticos integrados (`HR911105A`) em furo passante como única exceção justificada (os equivalentes SMD têm menor resistência mecânica ao esforço do cabo e custo muito superior; a confirmar com o docente).
 
-Também é gerada por código, em dois passos, a partir do esquema:
+### Plano de disposição e áreas por lado
+
+![Plano de disposição 70 × 70 mm](plano_70x70.svg)
+
+| Lado | Peças (sem fiduciais) | Área de courtyards | Ocupação (de 4900 mm²) | Conteúdo principal |
+|---|---:|---:|---:|---|
+| `F.Cu` (cima) | 49 | 3847,8 mm² | 78,5 % | Conectores (`J1–J11`), `U1–U7`, `U14`, `L1`, `L2`, `Q1–Q4`, `C3`, `C14`, `D1`, `D2`, `F1`, cristais `Y1`/`Y2`, 2 furos M3 em diagonal (`H1`, `H2`) |
+| `B.Cu` (baixo) | 168 | 1158,7 mm² | 23,6 % | Desacoplamento sob os CIs, passivos SMD ≤ 2 mm (`C1/C2`, `C7/C8/C10/C107/C108`, `C11/C109–C111`), `U8–U13`, jumpers de solda `JP1–JP6` |
+| **Total** | **217** (+ 6 fiduciais) | **5006,5 mm²** | — | Nada em `B.Cu` sob `L1`, `J3` nem zonas de comutação |
+
+- **Furos de fixação:** dois furos M3 em diagonal (`H1` em `(4, 4)` mm e `H2` em `(66, 66)` mm, 87,7 mm entre centros), libertando o canto superior direito para o `J3` (RJ45) e o canto inferior esquerdo para o `J7` (RS232).
+- **Fiduciais:** 3 por lado (`FID1–FID3` em `F.Cu`, `FID4–FID6` em `B.Cu`, `board-only`, fora da BOM).
+- **Empilhamento e impedância (`JLC04161H-7628`):** cobre exterior 35 µm (1 oz), pré-impregnado 7628 de 0,2104 mm ($\varepsilon_r = 4,4$), núcleo 1,065 mm ($\varepsilon_r = 4,43$), interior 15,2 µm (0,5 oz). Par diferencial Ethernet de **100 Ω** em microstrip (`F.Cu` sobre `In1` GND): **largura 0,22 mm, espaçamento 0,18 mm**.
+- **Lados isolados:** `CAN1` e `CAN2` no bordo inferior, `RS485` e `PWM` no bordo direito, separados do lado lógico por faixas de 6,8 mm sem cobre em todas as camadas e separados entre si por ≥ 3,0 mm. Sob cada lado isolado, **tanto `In1` como `In2`** têm a massa isolada respetiva (referência para `F.Cu` e `B.Cu`).
+
+### Conectores e jumpers SMD (decisões)
+
+| Ref. | Função | Componente SMD escolhido | Notas |
+|---|---|---|---|
+| `J1` | Entrada 5–60 V | Molex Micro-Fit 3.0 `0436500210` (2 vias, passo 3,0 mm) | 8,5 A, 600 V AC/DC, SMD com patilhas mecânicas (`MP` em NC) |
+| `J2` | SWD (CN4 NUCLEO) | Barra 1×6 SMD 2,54 mm (`PinHeader_1x06_P2.54mm_Vertical_SMD`) | Mantém ordem 1 VDD, 2 SWCLK, 3 GND, 4 SWDIO, 5 NRST, 6 SWO |
+| `J3` | Ethernet 10/100 | HanRun `HR911105A` (furo passante — **exceção**) | Magnéticos + LED integrados; manter THT por robustez mecânica e disponibilidade (confirmar com docente) |
+| `J4`, `J5` | CAN FD 1 e 2 | JST-PH SMD 3 vias (`B3B-PH-SM4-TB`) | 1 CANH, 2 CANL, 3 GND isolada |
+| `J6` | RS485 | JST-PH SMD 3 vias (`B3B-PH-SM4-TB`) | 1 A, 2 B, 3 GND isolada |
+| `J7` | RS232 | JST-PH SMD 4 vias (`B4B-PH-SM4-TB`) | 1 TX (→ DE-9 pino 2), 2 RX (→ DE-9 pino 3), 3 GND (→ DE-9 pino 5), 4 reserva (NC) |
+| `J8`, `J9` | I2C 1 e 2 | JST-PH SMD 4 vias (`B4B-PH-SM4-TB`) | 1 VPU, 2 SDA, 3 SCL, 4 GND |
+| `J10` | GPS | JST-PH SMD 5 vias (`B5B-PH-SM4-TB`) | 1 +3V3, 2 GND, 3 TXD, 4 RXD, 5 PPS |
+| `J11` | PWM isolado | JST-PH SMD 6 vias (`B6B-PH-SM4-TB`) | 1–3 PWM1–3, 4 FALHA, 5 VISO, 6 GND isolada |
+| `JP1–JP3`, `JP6` | Terminações e BOOT0 | Pontes de solda SMD 2 pads (`SolderJumper-2_P1.3mm_Open`) | Abertas de origem; altura 0 mm |
+| `JP4`, `JP5` | Seleção VPU I2C | Pontes de solda SMD 3 pads (`SolderJumper-3_P1.3mm_Bridged12`) | 1–2 fechado (3,3 V) de origem; cortar e soldar 2–3 para 5 V |
+
+### Pipeline de geração (70 × 70 mm)
 
 ```sh
 cd hardware/gerador
-python3 pcb.py       # placa, disposição, planos e regras (refaz a placa de raiz)
-python3 fanout.py    # vias dos pinos de massa e alimentação para os planos
-python3 curtas.py    # rascunho: ligações de sinal curtas (F.Cu, ou B.Cu com duas vias)
-python3 encaminhar.py   # rascunho: encaminhador em grelha (A*) para o resto, com vias
+python3 pcb.py         # placa 70x70, disposição 2 lados, planos, regras e plano_70x70.svg
+python3 pilha.py       # empilhamento JLC04161H-7628
+python3 potencia.py    # andar de potência LM5177 + TPS62162 (0 mm em In2)
+python3 criticos.py    # pares Ethernet 100 Ohm, REF_CLK, cristais Y1/Y2, CAN/RS485, SWD
+python3 finalizar.py   # fanout para planos, encaminhamento A* geral, limpeza DRC e costura
+python3 serigrafia.py  # F.SilkS + B.SilkS, nomes dos conectores e marca pino 1
+python3 auditoria.py   # verificação completa da secção 6
 ```
 
-Ordem usada para a placa atual (refeita a 25 e 26/11 depois da revisão independente):
+### Auditoria (`auditoria.py`): antes (100 × 100 mm) vs depois (70 × 70 mm)
 
-```sh
-python3 pcb.py && python3 fanout.py      # 302 ligações por fazer
-python3 pf.py                            # encaminhamento por congestionamento negociado (~60 min): 80
-python3 encaminhar.py && FINO=1 python3 encaminhar.py               # 28 -> 21
-VIA=0.5 python3 interior.py              # F.Cu + In2 (sinais lentos) e F/B com HV: 21 -> 16
-python3 melhorar.py <base>               # pesquisa local (base = placa depois de fanout.py): 16 -> 12
-VIA=0.5 BASE=<base> python3 interior.py  # com arranque: 12 -> 11
-# fecho por coordenadas e arrancar_e_ordenar() (ver abaixo): 11 -> 0
-python3 serigrafia.py                    # referências sem sobreposição e nome dos conectores
-# 26/11, depois da revisão:
-python3 vias_pad.py && REDUZIR=1 python3 vias_pad.py   # vias fora dos pads: 90 -> 12
-python3 baixo.py C62:U5.4 C63:U5.4 C61:U5.3            # desacoplamento do U5 para B.Cu
-# VCAP do STM32 (C34, C35) para B.Cu, arrancando e voltando a encaminhar as redes à volta
-python3 limpar.py                        # retira pistas com uma ponta solta
-python3 pilha.py                         # pilha JLC04161H-7628 no ficheiro da placa
-python3 vista3d.py                       # texturas e componentes para hardware/3d/index.html
-```
+| Medida | Placa 100 × 100 (30/11) | Placa 70 × 70 (atual) | Objetivo |
+|---|---|---|---|
+| Dimensões / lados | 100 × 100 mm, só F.Cu | **70,00 × 70,00 mm, F.Cu + B.Cu** | 70 × 70 mm, 2 lados, SMD |
+| DRC (`clearance`, curtos, courtyards, furos) | 0 | **0** | 0 |
+| Ligações em falta (`unconnected_items`) | 0 (após fecho manual) | 146 (em curso; 353 fechadas por script) | 0 |
+| `HO1` (comando buck alto) | 52 mm (49 em B.Cu) | **6,25 mm, 0 vias** | ≤ 10 mm, ≤ 2 vias |
+| `SW1 / SW2 / LA / VIN` em `In2` | 70 mm (SW1 10, LA 30, VIN 30) | **0,00 mm** | 0 mm |
+| Desacoplamento dos CIs (pinos fora de spec) | > 10 pinos (VCAP 9 mm, VDD 8–17 mm, VIN 31 mm) | **0 pinos fora de spec** (todos ≤ 2 mm; U1 ≤ 3 mm) | 0 pinos fora de spec |
+| `ETH_REF_CLK` (50 MHz) | 67 mm, 4 vias, sem série | **7,31 mm total** (5,97 + 1,34 mm com `R94` 33 Ω), 1 via | curto, com série, ≤ 2 vias |
+| Vias de massa de potência (`Q2, Q4, C1, C2, C11, C109, C110`) | 1–3 vias | **Q2: 5, Q4: 8, C2: 7, C11: 11, C109: 8, C110: 11**, C1: 3 | ≥ 4 vias |
+| Planos nos lados isolados | só `In1` (`In2` vazia) | **`In1` e `In2` com massa isolada** | `In1` e `In2` |
 
-As últimas 11 foram fechadas com pistas e vias postas por coordenadas (afastamento
-verificado à mão e depois pelo DRC) ou arrancando e voltando a encaminhar só as redes
-vizinhas:
-
-- LM5177: SW2 do pino ao C10 e à zona SW2 por B.Cu, à volta da diagonal do HO2; LA, EN e VIN
-  pelo `interior.py` com a área `lm5177` (ver abaixo).
-- LAN8742A: via de 0,5 mm do +3V3 do pino 30.25 em (79,1; 30,4), com o GND do C41 a partilhar
-  a via do C48; NRST, TX_EN e TXD0 descem em paralelo pelo corredor entre C44 e C42; TXP em
-  F.Cu entre RXN e TXN até baixo do R37 e depois por B.Cu entre as resistências de terminação
-  (a via do TXN desceu 0,35 mm para lhe dar passagem). R32 saiu do esquema: o REGOFF tem
-  pull-down interno e a flutuar o regulador de 1,2 V fica ligado (folha do LAN8742A, 3.7.3.2).
-- STM32: I2C1_SCL e GPS_TX com o vizinho (SDA, RX) arrancado e encaminhado depois.
-- ETH_REF_CLK: tem 33 Ω em série junto ao PHY (R94). Ao refazer a zona do VCAP (26/11)
-  saiu de In2: passa agora por F.Cu (37 mm) e B.Cu (3 mm), com 4 vias.
-
-Área `lm5177`: área de regra sem restrições à volta do LM5177 e dos seus passivos (x 30 a
-50, y 26 a 42). Lá dentro a classe HV usa 0,15 mm em vez de 0,6 mm (`.kicad_dru`): sob
+> **Nota sobre a placa antiga (100 × 100 mm):** o histórico de scripts (`pf.py`, `encaminhar.py`, `melhorar.py`, `interior.py`) mantém-se em `hardware/gerador/` como referência. A secção seguinte documenta a arquitetura elétrica de cada folha do esquema.
 máscara de solda, 0,13 mm chegam até 100 V (IPC-2221B, B4). O `interior.py` usa o mesmo
 afastamento na grelha.
 
@@ -270,9 +275,9 @@ já reflete isto.
 
 ## Folha 2: Microcontrolador (`mcu.kicad_sch`)
 
-STM32H743ZIT6, 11 × 100 nF + 4,7 µF no 3,3 V, VDDA filtrado por ferrite, 2 × 2,2 µF nos
-VCAP, cristal de 25 MHz, BOOT0 a GND com jumper (JP6) para entrar no bootloader, LED de
-estado e conector SWD de 6 pinos a 2,54 mm na mesma ordem do CN4 das NUCLEO (1 VDD,
+STM32H743ZIT6, 13 × 100 nF + 4,7 µF no 3,3 V, VDDA filtrado por ferrite, 2 × 2,2 µF nos
+VCAP, cristal de 25 MHz, BOOT0 a GND com jumper de solda (JP6) para entrar no bootloader, LED de
+estado e conector SWD SMD de 6 pinos a 2,54 mm na mesma ordem do CN4 das NUCLEO (1 VDD,
 2 SWCLK, 3 GND, 4 SWDIO, 5 NRST, 6 SWO): programa-se com o ST-LINK de uma NUCLEO e um
 cabo direto.
 Atribuição de pinos (confirmada nas funções alternativas do STM32H743):
@@ -299,14 +304,16 @@ centrais a 3,3 V. Blindagem para GND por 1 nF 2 kV ∥ 1 MΩ. Reset partilhado c
 
 Dois ADM3057E: VCC 5 V, VIO 3,3 V, RS a GND2 (alta velocidade, para os 8 Mbit/s), STBY e
 AUXIN a GND, SILENT ao MCU (escuta sem ACK). VISOOUT→VISOIN e GNDISO→GND2 por ferrite,
-como pede a folha de características. NUP2105L nas linhas, terminação dividida
-2 × 62 Ω + 4,7 nF ativada por jumper, borne de 3 vias (CANH, CANL, GND isolada).
+com condensadores de 10 µF (C114/C115) e 100 nF em VISO, como pede a folha de características.
+NUP2105L nas linhas, terminação dividida 2 × 62 Ω + 4,7 nF ativada por jumper de solda,
+conector JST-PH SMD de 3 vias (CANH, CANL, GND isolada).
 
 ## Folha 5: RS485 e RS232 (`serie.kicad_sch`)
 
 ADM2582E a 3,3 V em meio-duplex (A–Y, B–Z), DE ao USART6, ~RE a GND (lê o próprio eco),
-VISOOUT ligado a VISOIN, SM712, terminação de 120 Ω por jumper. MAX3227E sempre ligado
-(FORCEON e ~FORCEOFF a 3,3 V) e DE-9 fêmea como DCE (2 = para o PC, 3 = do PC, 5 = GND).
+VISOOUT ligado a VISOIN, SM712, terminação de 120 Ω por jumper de solda, conector JST-PH SMD
+de 3 vias. MAX3227E sempre ligado (FORCEON e ~FORCEOFF a 3,3 V) e conector JST-PH SMD de 4 vias
+(1 TX, 2 RX, 3 GND, 4 NC) para cabo adaptador DE-9 fêmea como DCE (2 = para o PC, 3 = do PC, 5 = GND).
 
 ## Folha 6: I2C e GPS (`i2c_gps.kicad_sch`)
 
@@ -322,7 +329,7 @@ PPS) com resistências em série e ESDA6V1-5SC6.
 ## Pontos de teste e mecânica
 
 TP1–TP4: VIN, 5 V, 3,3 V e GND. TP5–TP8: as três saídas PWM e a massa isolada. TP9: PPS.
-Quatro furos M3 (H1–H4).
+Dois furos M3 na diagonal (H1 em `(4, 4)` mm e H2 em `(66, 66)` mm) e 6 fiduciais (`FID1–FID6`).
 
 ## Folha 7: PWM isolado (`pwm.kicad_sch`)
 
@@ -342,15 +349,16 @@ estão marcados como tal.
 O que não está no esquema (NUCLEO-H753ZI, recetor GPS com PPS, fabrico da PCB, fichas e
 contactos JST, cabos para os ensaios) está em `bom/extras.csv` e entra no mesmo ficheiro.
 
-| Parte | Total (24/11/2026) |
+| Parte | Total (01/12/2026) |
 |---|---|
-| Componentes da placa (101,04 € consultados + 16,24 € estimados) | 117,28 € |
-| Fora do esquema (87,45 € consultados + 35,00 € estimados) | 122,45 € |
-| **Projeto completo** | **239,73 €** |
+| Componentes da placa (102,06 € consultados + 18,33 € estimados) | 120,39 € |
+| Fora do esquema (87,45 € consultados + 36,20 € estimados) | 123,65 € |
+| **Projeto completo** | **244,04 €** |
 
-O fabrico assume uma placa até 10 × 10 cm (5 unidades na JLCPCB); se o layout ficar
-maior, o preço sobe. O envio e os cabos são estimativas. O HR911105A só aparece na LCSC;
-os restantes foram vistos na DigiKey, na RS ou no capítulo de Projeto.
+O fabrico assume uma placa de 70 × 70 mm (dentro do escalão até 10 × 10 cm, 5 unidades na
+JLCPCB, 4 camadas JLC04161H-7628). O envio, o cabo adaptador JST-PH → DE-9 e os restantes cabos
+são estimativas. O HR911105A só aparece na LCSC; os restantes foram vistos na DigiKey, na RS ou
+no capítulo de Projeto.
 
 ## Consumo por barramento
 
@@ -389,12 +397,20 @@ A 60 V são ≈ 0,12 A.
 - **D2 a tensões baixas:** no pior caso a 4,5 V passa ≈ 1,6 A e dissipa ≈ 1 W, o que num
   SMC aquece várias dezenas de graus. A 12 V ou mais fica abaixo de 0,3 W. Medir no
   ensaio de alimentação a 5 V (`ARRANQUE.md`).
-- **ERC completo:** corre na CI (KiCad 9) em cada PR; ver `.github/workflows/ci.yml`. Fica
+- **ERC completo:** corre na CI (KiCad 10) em cada PR; ver `.github/workflows/ci.yml`. Fica
   um erro aceite: os dois pinos VCAP do STM32H743 são saídas de alimentação ligadas entre
   si, como a ST pede para o LQFP144 (2 × 2,2 µF e os VCAP unidos); o KiCad acusa duas
   saídas de alimentação na mesma rede.
-- **Placa nova de 70 × 70 mm, SMD nos dois lados** (pedido do docente): refazer a disposição e
-  o encaminhamento segundo `docs/prompt_pcb_70x70.md`, corrigindo os pontos de
-  `docs/auditoria_pcb.md` (andar de potência do LM5177, desacoplamento, pares Ethernet, RMII,
-  CAN/RS485). Os conectores passam a SMD; o RJ45 com magnéticos pode ficar em furo passante
-  se não houver alternativa (confirmar com o docente).
+- **Fecho manual no KiCad (placa 70 × 70 mm):** o posicionamento, os planos, o desacoplamento
+  (0 pinos fora de alvo) e 0 violações físicas (`clearance`, `shorting_items`,
+  `courtyards_overlap`, `tracks_crossing`, `hole_clearance`) estão fechados. Restam 146 ligações
+  por fechar (`unconnected_items`), o retoque final dos pares diferenciais acoplados (Ethernet,
+  CAN e RS485) e 3 pistas / 2 vias soltas a terminar no router interativo do KiCad antes de
+  gerar Gerbers.
+- **Emissões nos isoladores (AN-0971):** não se adicionaram condensadores de costura entre as
+  massas isoladas e o GND principal, pelo que se a placa precisar de ensaio formal de emissões
+  radiadas poderá ser necessário acrescentar capacidade distribuída ou condensadores Y1.
+- **A confirmar com o docente:** manutenção do RJ45 `HR911105A` em THT (única exceção THT na
+  placa), escolha dos conectores SMD (`Molex Micro-Fit 3.0 0436500210` em J1, `JST-PH SMD` em
+  J4–J11 incluindo RS232 com cabo adaptador DE-9, `PinHeader 1×6 SMD` em J2 e jumpers de solda
+  em JP1–JP6) e redução para dois furos M3 na diagonal (`H1` e `H2`).

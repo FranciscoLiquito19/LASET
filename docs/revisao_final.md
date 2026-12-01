@@ -1,10 +1,15 @@
 # Revisão final do relatório LaSET
 
-> **PCB (30 de novembro de 2026):** a placa de 100 × 100 mm foi auditada
-> ([`auditoria_pcb.md`](auditoria_pcb.md)) e vai ser refeita a **70 × 70 mm, com componentes
-> SMD nos dois lados**, a pedido do docente ([`prompt_pcb_70x70.md`](prompt_pcb_70x70.md)).
-> Quando estiver pronta, atualizar no Capítulo 5 a DP05, os conectores, a BOM, o orçamento e
-> a figura da placa, e no Anexo A o PDF da placa.
+> **PCB 70 × 70 mm (30 de novembro de 2026):** a placa foi refeita a **70,00 × 70,00 mm,
+> com componentes SMD nos dois lados** (branch `pcb-70x70`), conforme o pedido do docente
+> ([`prompt_pcb_70x70.md`](prompt_pcb_70x70.md)). Todos os conectores e jumpers passaram a SMD
+> (Molex Micro-Fit 3.0 em J1, JST-PH SMD em J4–J11, barra SMD em J2, pontes de solda em
+> JP1–JP6), mantendo o RJ45 `HR911105A` em furo passante como única exceção justificada.
+> O Capítulo 5 (DP05, conectores, BOM de 120,39 €/244,04 €, riscos) e o Anexo A (`laset_gateway_pcb.pdf`
+> com as 4 camadas e serigrafia dos dois lados) foram atualizados. O `auditoria.py` confirma
+> 0 violações de clearance/curto/courtyard, 0 pinos de desacoplamento fora de spec e 0 mm de
+> nós de comutação na In2; restam 146 ligações por fechar à mão no KiCad e o afinamento final
+> dos pares diferenciais Ethernet/CAN/RS485.
 
 > **Estado atual (23 de novembro de 2026):** o relatório tem 18 RF e 8 RNF, dois CAN FD,
 > Ethernet só para o PC e configuração em flash (sem microSD). As secções abaixo de
