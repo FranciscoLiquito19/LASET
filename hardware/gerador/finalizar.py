@@ -10,13 +10,15 @@ Uso:  python3 finalizar.py    (depois de criticos.py)
 4. Costura de massa (perímetro, cristais e planos isolados In1-In2).
 """
 import collections
+import json
 import math
 import os
-import re
 import subprocess
 import sys
 import tempfile
+import time
 
+import numpy as np
 import pcbnew
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -25,12 +27,32 @@ from comum import kicad_cli  # noqa: E402
 from pcb import PCB, OX, OY, W, H, BAR_H, BAR_V, ISO  # noqa: E402
 from router import Router, L_F, L_B, L_IN2, loc, mm, P  # noqa: E402
 
-PLANOS_IN1 = {'GND', '/CAN FD/GND_CAN1', '/CAN FD/GND_CAN2', '/RS485 e RS232/GND_485', '/PWM isolado/GND_PWM'}
+PLANOS_IN1 = {
+    'GND', '/CAN FD/GND_CAN1', '/CAN FD/GND_CAN2', '/RS485 e RS232/GND_485',
+    '/PWM isolado/GND_PWM', '/Ethernet/CHASSIS',
+}
 PLANOS_IN2 = {'+3V3', '+5V'} | (PLANOS_IN1 - {'GND'})
-PROIB_IN2 = {'/Alimentação/SW1', '/Alimentação/SW2', '/Alimentação/LA', 'VIN',
-             '/Alimentação/CSA', '/Alimentação/CSB', '/Ethernet/TXP', '/Ethernet/TXN',
-             '/Ethernet/RXP', '/Ethernet/RXN', 'ETH_REF_CLK', '/Ethernet/REF_CLK_PHY',
-             '/Microcontrolador/OSC_IN', '/Microcontrolador/OSC_OUT', '/Ethernet/XI', '/Ethernet/XO'}
+PROIB_IN2 = {
+    'GND', '+5V', '+3V3', 'VIN', '/VIN_RAW', '/VIN_F',
+    '/Alimentação/SW1', '/Alimentação/SW2', '/Alimentação/SW3', '/Alimentação/LA', '/Alimentação/5V_PRE',
+    '/Alimentação/HO1', '/Alimentação/LO1', '/Alimentação/HO2', '/Alimentação/LO2',
+    '/Alimentação/HB1', '/Alimentação/HB2', '/Alimentação/CSA', '/Alimentação/CSB', '/Alimentação/VCC',
+    '/Microcontrolador/VDDA', '/Microcontrolador/VCAP',
+    '/Ethernet/TXP', '/Ethernet/TXN', '/Ethernet/RXP', '/Ethernet/RXN',
+    'ETH_REF_CLK', '/Ethernet/REF_CLK_PHY', '/Ethernet/CHASSIS',
+    'ETH_RXD0', 'ETH_RXD1', 'ETH_CRS_DV', 'ETH_TX_EN', 'ETH_TXD0', 'ETH_TXD1', 'ETH_MDC', 'ETH_MDIO',
+    '/Microcontrolador/OSC_IN', '/Microcontrolador/OSC_OUT', '/Ethernet/XI', '/Ethernet/XO',
+    '/CAN FD/CANH1', '/CAN FD/CANL1', '/CAN FD/CANH2', '/CAN FD/CANL2',
+    'CAN1_TX', 'CAN1_RX', 'CAN2_TX', 'CAN2_RX',
+    '/RS485 e RS232/RS485_A', '/RS485 e RS232/RS485_B',
+}
+
+
+def proibido_in2(nome):
+    if nome in PROIB_IN2 or nome.startswith('unconnected-'):
+        return True
+    curto = nome.rsplit('/', 1)[-1]
+    return curto.startswith(('VISO', 'GND', 'VPU', 'SPI')) or 'SPI' in curto
 
 
 def zona_contem(b, camada, rede, x, y):
@@ -45,9 +67,36 @@ def zona_contem(b, camada, rede, x, y):
     return False
 
 
-def fanout_planos(b, rt):
-    """Coloca vias de fanout (fora de pads SMD) para todos os pinos SMD ligados a planos interiores."""
-    # Pads térmicos (mesmo número de pad com PTH e SMD) já ligam ao plano
+def _caixas_smd(b):
+    out = []
+    for f in b.GetFootprints():
+        for p in f.Pads():
+            if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
+                bb = p.GetBoundingBox()
+                out.append((
+                    pcbnew.ToMM(bb.GetX()) - OX, pcbnew.ToMM(bb.GetY()) - OY,
+                    pcbnew.ToMM(bb.GetRight()) - OX, pcbnew.ToMM(bb.GetBottom()) - OY,
+                    p.GetNetCode(),
+                ))
+    return out
+
+
+def _via_livre_hole(rt, nc, vx, vy, smd_boxes, d=0.45, drill=0.20, clear=0.16):
+    if not rt.can_place_via(nc, vx, vy, d=d, clear=clear, allow_smd=False):
+        return False
+    r_hole = drill / 2.0 + 0.27
+    for x0, y0, x1, y1, pnc in smd_boxes:
+        if pnc == nc:
+            continue
+        dx = max(0.0, x0 - vx, vx - x1)
+        dy = max(0.0, y0 - vy, vy - y1)
+        if math.hypot(dx, dy) < r_hole:
+            return False
+    return True
+
+
+def fanout_planos(b, rt, lock_new=False, max_r=4.40):
+    """Coloca vias de fanout (0,45 / 0,20 mm, respeitando hole_clearance) para planos interiores."""
     termicos = set()
     for f in b.GetFootprints():
         nums = collections.defaultdict(set)
@@ -57,13 +106,22 @@ def fanout_planos(b, rt):
             if pcbnew.PAD_ATTRIB_PTH in ats and pcbnew.PAD_ATTRIB_SMD in ats:
                 termicos.add((f.GetReference(), n))
 
-    # Vias já existentes por rede
     vias_net = collections.defaultdict(list)
+    trk_pts = collections.defaultdict(list)
     for t in b.GetTracks():
+        n = t.GetNetname()
         if t.Type() == pcbnew.PCB_VIA_T:
-            vias_net[t.GetNetname()].append(loc(t.GetPosition()))
+            vias_net[n].append(loc(t.GetPosition()))
+        else:
+            L = t.GetLayer()
+            if L in (pcbnew.F_Cu, pcbnew.B_Cu):
+                li = L_F if L == pcbnew.F_Cu else L_B
+                trk_pts[(n, li)].append(loc(t.GetStart()))
+                trk_pts[(n, li)].append(loc(t.GetEnd()))
 
+    smd_boxes = _caixas_smd(b)
     n_vias = 0
+    raios = tuple(r for r in (0.55, 0.72, 0.90, 1.10, 1.35, 1.65, 2.00, 2.50, 3.10, 3.80, 4.40) if r <= max_r + 1e-6)
     for f in b.GetFootprints():
         ref = f.GetReference()
         if ref.startswith('FID'):
@@ -76,36 +134,128 @@ def fanout_planos(b, rt):
                 continue
             px, py = loc(p.GetPosition())
             li = L_B if (not p.IsOnLayer(pcbnew.F_Cu) and p.IsOnLayer(pcbnew.B_Cu)) else L_F
-            # Verificar se há plano interior desta rede mesmo por baixo
-            tem_p = (rede in PLANOS_IN1 and zona_contem(b, pcbnew.In1_Cu, rede, px, py)) or \
-                    (rede in PLANOS_IN2 and zona_contem(b, pcbnew.In2_Cu, rede, px, py))
-            if not tem_p:
+            # Só saltar se o pad já tiver via sobreposta (< 0,25 mm) ou pista ligada (< 0,20 mm)
+            if any(math.hypot(vx - px, vy - py) < 0.25 for vx, vy in vias_net[rede]):
                 continue
-            # Já tem uma via muito perto da mesma rede (< 1,2 mm) ligada?
-            if any(math.hypot(vx - px, vy - py) < 0.8 for vx, vy in vias_net[rede]):
+            if any(math.hypot(tx - px, ty - py) < 0.20 for tx, ty in trk_pts[(rede, li)]):
                 continue
             nc = p.GetNetCode()
             net = p.GetNet()
-            # Procurar posição livre mais próxima para via (0,45 / 0,22 mm)
             feito = False
-            for r in (0.7, 0.9, 1.1, 1.3, 1.6, 2.0):
-                for k in range(12):
-                    ang = k * math.pi / 6.0
-                    vx, vy = px + r * math.cos(ang), py + r * math.sin(ang)
-                    if rt.can_place_via(nc, vx, vy, d=0.45, clear=0.16, allow_smd=False):
-                        # Verificar que o plano também existe em (vx, vy)
-                        if (rede in PLANOS_IN1 and zona_contem(b, pcbnew.In1_Cu, rede, vx, vy)) or \
-                           (rede in PLANOS_IN2 and zona_contem(b, pcbnew.In2_Cu, rede, vx, vy)):
-                            rt.add_via(net, vx, vy, d=0.45, furo=0.22)
-                            rt.add_track(net, li, 0.22, [(px, py), (vx, vy)])
+            for w_fan, cl_fan in ((0.15, 0.16), (0.15, 0.15)):
+                w_f, cl_f = _params_rede(rede, w_fan, cl_fan)
+                for r in raios:
+                    for k in range(16):
+                        ang = k * math.pi / 8.0
+                        vx, vy = round(px + r * math.cos(ang), 2), round(py + r * math.sin(ang), 2)
+                        if not _via_livre_hole(rt, nc, vx, vy, smd_boxes, d=0.45, drill=0.20, clear=max(0.16, cl_f)):
+                            continue
+                        ok_p = (rede in PLANOS_IN1 and zona_contem(b, pcbnew.In1_Cu, rede, vx, vy)) or \
+                               (rede in PLANOS_IN2 and zona_contem(b, pcbnew.In2_Cu, rede, vx, vy))
+                        if not ok_p:
+                            continue
+                        if rt.route(net, (px, py), li, (vx, vy), li, width=w_f, clear=cl_f, max_vias=0,
+                                    allow_layers=(li,), margin=4.5, max_nodes=5000, locked=lock_new):
+                            rt.add_via(net, vx, vy, d=0.45, furo=0.20, locked=lock_new)
                             vias_net[rede].append((vx, vy))
+                            trk_pts[(rede, li)].extend([(px, py), (vx, vy)])
                             n_vias += 1
                             feito = True
                             break
+                    if feito:
+                        break
                 if feito:
                     break
     print(f'  fanout: {n_vias} novas vias para planos interiores')
     return n_vias
+
+
+def ligar_planos_vias(b, rt):
+    """Liga pads SMD de planos ainda em falta a vias existentes da mesma rede na própria camada (0 vias)."""
+    planos_nets = PLANOS_IN1 | PLANOS_IN2
+    vias_by_net = collections.defaultdict(list)
+    for t in b.GetTracks():
+        if t.Type() == pcbnew.PCB_VIA_T:
+            vias_by_net[t.GetNetname()].append(loc(t.GetPosition()))
+    faltam = pares_em_falta(b)
+    feitos = 0
+    vistos = set()
+    for _, nm, net, p0, l0, p1, l1 in faltam:
+        if nm not in planos_nets:
+            continue
+        vs = vias_by_net.get(nm)
+        if not vs:
+            continue
+        wn, cln = _params_rede(nm, 0.15, 0.15)
+        for pt, ll in ((p0, l0), (p1, l1)):
+            key = (nm, ll, round(pt[0], 2), round(pt[1], 2))
+            if key in vistos:
+                continue
+            vistos.add(key)
+            cands = sorted(vs, key=lambda v: math.hypot(v[0] - pt[0], v[1] - pt[1]))[:6]
+            for vx, vy in cands:
+                if math.hypot(vx - pt[0], vy - pt[1]) < 0.25:
+                    break
+                if rt.route(net, pt, ll, (vx, vy), ll, width=wn, clear=cln, max_vias=0,
+                            allow_layers=(ll,), margin=14.0, max_nodes=50000):
+                    feitos += 1
+                    break
+    if feitos:
+        print(f'  planos->vias existentes: {feitos} ligações (0 vias)')
+    return feitos
+
+
+def fugas_cis(b, rt):
+    """Cria troços ortogonais curtos (desbloqueados) em CIs de passo fino para desbloquear A*."""
+    from router import NX, NY, STEP
+    trk_pts = collections.defaultdict(list)
+    for t in b.GetTracks():
+        if t.Type() != pcbnew.PCB_VIA_T:
+            L = t.GetLayer()
+            if L in (pcbnew.F_Cu, pcbnew.B_Cu):
+                li = L_F if L == pcbnew.F_Cu else L_B
+                n = t.GetNetname()
+                trk_pts[(n, li)].append(loc(t.GetStart()))
+                trk_pts[(n, li)].append(loc(t.GetEnd()))
+    n_fug = 0
+    for ref in ('U1', 'U3', 'U4', 'U2', 'U8', 'U11', 'D10', 'U5', 'U6', 'U7', 'U14'):
+        f = b.FindFootprintByReference(ref)
+        if not f:
+            continue
+        fx, fy = loc(f.GetPosition())
+        for p in f.Pads():
+            if p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            n = p.GetNetname()
+            if not n or n.startswith('unconnected-') or n in PLANOS_IN1 or n in PLANOS_IN2:
+                continue
+            li = L_B if (not p.IsOnLayer(pcbnew.F_Cu) and p.IsOnLayer(pcbnew.B_Cu)) else L_F
+            px, py = loc(p.GetPosition())
+            if any(math.hypot(tx - px, ty - py) < 0.20 for tx, ty in trk_pts[(n, li)]):
+                continue
+            dx, dy = px - fx, py - fy
+            if abs(dx) >= abs(dy):
+                ux, uy = (1.0 if dx >= 0 else -1.0), 0.0
+            else:
+                ux, uy = 0.0, (1.0 if dy >= 0 else -1.0)
+            nc = p.GetNetCode()
+            for L_esc in (0.90, 0.75, 0.62):
+                tx, ty = round(px + ux * L_esc, 2), round(py + uy * L_esc, 2)
+                ix, iy = int(round(tx / STEP)), int(round(ty / STEP))
+                if not (2 <= ix < NX - 2 and 2 <= iy < NY - 2):
+                    continue
+                sub = rt.grid[li, iy - 2:iy + 3, ix - 2:ix + 3]
+                if np.all((sub == -1) | (sub == nc)):
+                    mx, my = round(px + ux * L_esc * 0.6, 2), round(py + uy * L_esc * 0.6, 2)
+                    imx, imy = int(round(mx / STEP)), int(round(my / STEP))
+                    subm = rt.grid[li, imy - 1:imy + 2, imx - 1:imx + 2]
+                    if np.all((subm == -1) | (subm == nc)):
+                        rt.add_track(p.GetNet(), li, 0.15, [(px, py), (tx, ty)], locked=False)
+                        trk_pts[(n, li)].extend([(px, py), (tx, ty)])
+                        n_fug += 1
+                        break
+    print(f'  fugas CIs: {n_fug} saídas ortogonais colocadas')
+    return n_fug
 
 
 def pares_em_falta(b):
@@ -117,11 +267,11 @@ def pares_em_falta(b):
     for f in b.GetFootprints():
         for p in f.Pads():
             n = p.GetNetname()
-            if not n or n.startswith('unconnected-'):
+            if not n:
                 continue
             px, py = loc(p.GetPosition())
             if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
-                ls = (L_F, L_B)
+                ls = (L_F, L_B, L_IN2)
             else:
                 ls = (L_B,) if (not p.IsOnLayer(pcbnew.F_Cu) and p.IsOnLayer(pcbnew.B_Cu)) else (L_F,)
             pads_net[n].append((px, py, ls, f.GetReference(), p.GetNumber()))
@@ -129,6 +279,7 @@ def pares_em_falta(b):
     # Arestas já existentes (pistas, vias, e zonas preenchidas)
     tracks_net = collections.defaultdict(list)
     vias_net = collections.defaultdict(list)
+    cam_map = {pcbnew.F_Cu: L_F, pcbnew.B_Cu: L_B, pcbnew.In2_Cu: L_IN2}
     for t in b.GetTracks():
         n = t.GetNetname()
         if not n:
@@ -137,9 +288,8 @@ def pares_em_falta(b):
             vias_net[n].append(loc(t.GetPosition()))
         else:
             L = t.GetLayer()
-            if L in (pcbnew.F_Cu, pcbnew.B_Cu):
-                li = L_F if L == pcbnew.F_Cu else L_B
-                tracks_net[n].append((loc(t.GetStart()), loc(t.GetEnd()), li))
+            if L in cam_map:
+                tracks_net[n].append((loc(t.GetStart()), loc(t.GetEnd()), cam_map[L]))
 
     faltam = []
     for n, ps in pads_net.items():
@@ -150,7 +300,7 @@ def pares_em_falta(b):
         for px, py, ls, ref, pin in ps:
             nos.append((px, py, ls, True, f'{ref}.{pin}'))
         for vx, vy in vias_net[n]:
-            nos.append((vx, vy, (L_F, L_B), False, 'via'))
+            nos.append((vx, vy, (L_F, L_B, L_IN2), False, 'via'))
         for (x0, y0), (x1, y1), li in tracks_net[n]:
             nos.append((x0, y0, (li,), False, 't'))
             nos.append((x1, y1, (li,), False, 't'))
@@ -184,17 +334,32 @@ def pares_em_falta(b):
                         if math.hypot(xi - xj, yi - yj) < 0.35:
                             union(i, j)
 
-        # Unir todos os nós ligados a um plano interior da mesma rede (vias + PTH dentro da zona)
+        # Unir nós ligados ao mesmo polígono conexo de um plano interior (deteta ilhas partidas em In2!)
         if n in PLANOS_IN1 or n in PLANOS_IN2:
-            no_plano = []
+            sub_polys = []
+            for z in b.Zones():
+                if z.GetIsRuleArea() or z.GetNetname() != n:
+                    continue
+                L_z = z.GetLayer()
+                if (L_z == pcbnew.In1_Cu and n in PLANOS_IN1) or (L_z == pcbnew.In2_Cu and n in PLANOS_IN2):
+                    polys = z.GetFilledPolysList(L_z) if hasattr(z, 'GetFilledPolysList') else z.FilledPolysList()
+                    n_out = polys.OutlineCount()
+                    if n_out <= 1:
+                        sub_polys.append(polys)
+                    else:
+                        for k_out in range(n_out):
+                            sub_polys.append(polys.Subset(k_out, k_out + 1))
+            por_ilha = collections.defaultdict(list)
             for i in range(len(ps) + len(vias_net[n])):
                 xi, yi, lsi, _, _ = nos[i]
-                if len(lsi) == 2:  # via ou PTH
-                    if (n in PLANOS_IN1 and zona_contem(b, pcbnew.In1_Cu, n, xi, yi)) or \
-                       (n in PLANOS_IN2 and zona_contem(b, pcbnew.In2_Cu, n, xi, yi)):
-                        no_plano.append(i)
-            for k in range(1, len(no_plano)):
-                union(no_plano[0], no_plano[k])
+                if len(lsi) >= 2:  # via ou PTH
+                    pt = P(xi, yi)
+                    for idx_sp, sp in enumerate(sub_polys):
+                        if sp.Contains(pt):
+                            por_ilha[idx_sp].append(i)
+            for idxs in por_ilha.values():
+                for k in range(1, len(idxs)):
+                    union(idxs[0], idxs[k])
 
         # Agrupar pads por componente conexo
         comps = collections.defaultdict(list)
@@ -203,7 +368,7 @@ def pares_em_falta(b):
         if len(comps) <= 1:
             continue
 
-        # Árvore geradora mínima entre os componentes conexos (usando todos os nós do componente!)
+        # Árvore geradora mínima entre os componentes conexos (preferindo camada comum e ligação direta a pads)
         nos_comp = collections.defaultdict(list)
         for i in range(M):
             r = find(i)
@@ -217,13 +382,23 @@ def pares_em_falta(b):
             for c1 in ligados:
                 for c2 in rest:
                     for i in nos_comp[c1]:
-                        xi, yi, lsi, _, _ = nos[i]
+                        xi, yi, lsi, pad_i, _ = nos[i]
                         for j in nos_comp[c2]:
-                            xj, yj, lsj, _, _ = nos[j]
+                            xj, yj, lsj, pad_j, _ = nos[j]
                             d = math.hypot(xi - xj, yi - yj)
-                            if melhor is None or d < melhor[0]:
-                                melhor = (d, c2, (xi, yi), lsi[0], (xj, yj), lsj[0])
-            d, c2, p0, l0, p1, l1 = melhor
+                            comum = [L for L in (L_B, L_F, L_IN2) if L in lsi and L in lsj]
+                            if n in PLANOS_IN1 or n in PLANOS_IN2:
+                                score = d + (6.0 if not comum else (-0.8 if (pad_i or pad_j) else 0.0))
+                            else:
+                                bonus_via = -3.0 if (d >= 10.0 and (len(lsi) >= 2 or len(lsj) >= 2)) else 0.0
+                                score = d + bonus_via - (0.8 if (comum and (pad_i or pad_j)) else 0.0)
+                            if melhor is None or score < melhor[0]:
+                                if comum:
+                                    l0 = l1 = comum[0]
+                                else:
+                                    l0, l1 = lsi[0], lsj[0]
+                                melhor = (score, d, c2, (xi, yi), l0, (xj, yj), l1)
+            _, d, c2, p0, l0, p1, l1 = melhor
             faltam.append((d, n, nets[n], p0, l0, p1, l1))
             ligados.add(c2)
             rest.remove(c2)
@@ -233,49 +408,158 @@ def pares_em_falta(b):
 
 
 def _limpar_drc_worker():
-    """Executa a remoção de itens com violação DRC num processo isolado (bug SWIG após Remove)."""
+    """Remove itens desbloqueados com violação DRC num processo isolado (JSON + UUID)."""
     with tempfile.TemporaryDirectory() as d:
-        rpt = os.path.join(d, 'drc.rpt')
-        subprocess.run([kicad_cli(), 'pcb', 'drc', '--format', 'report', '-o', rpt, PCB], capture_output=True)
-        txt = open(rpt, encoding='utf-8', errors='replace').read() if os.path.exists(rpt) else ''
-    maus = set()
-    for bloco in re.split(r'\n(?=\[)', txt):
-        if not re.match(r'\[(clearance|shorting_items|hole_clearance|hole_to_hole|tracks_crossing|'
-                        r'copper_edge_clearance|via_dangling|track_dangling)\]', bloco):
-            continue
-        for x, y in re.findall(r'@\(([\d.]+) mm, ([\d.]+) mm\): (?:Via|Track)', bloco):
-            maus.add((round(float(x), 2), round(float(y), 2)))
-    if not maus:
-        print('REM:0')
-        return
+        rpt = os.path.join(d, 'drc.json')
+        subprocess.run([kicad_cli(), 'pcb', 'drc', '--format', 'json', '--severity-all', '-o', rpt, PCB],
+                       capture_output=True)
+        if not os.path.exists(rpt):
+            print('REM:0')
+            return
+        data = json.load(open(rpt, encoding='utf-8'))
+
     b = pcbnew.LoadBoard(PCB)
-    n = 0
-    for it in list(b.GetTracks()):
-        if it.IsLocked():
-            continue
+    por_uuid = {str(it.m_Uuid.AsString()): it for it in b.GetTracks()}
+    geom_tipos = {
+        'clearance', 'shorting_items', 'hole_clearance', 'hole_to_hole',
+        'holes_co_located', 'tracks_crossing', 'copper_edge_clearance', 'items_not_allowed',
+    }
+    dang_tipos = {'track_dangling', 'via_dangling'}
+
+    def _prioridade_remocao(it):
+        # Preferir remover primeiro pistas (e as mais curtas), só depois vias
         if it.Type() == pcbnew.PCB_VIA_T:
-            q = it.GetPosition()
-            c1 = (round(pcbnew.ToMM(q.x), 2), round(pcbnew.ToMM(q.y), 2))
-            if c1 in maus:
-                b.Remove(it)
-                n += 1
-        else:
-            s, e = it.GetStart(), it.GetEnd()
-            c1 = (round(pcbnew.ToMM(s.x), 2), round(pcbnew.ToMM(s.y), 2))
-            c2 = (round(pcbnew.ToMM(e.x), 2), round(pcbnew.ToMM(e.y), 2))
-            if c1 in maus or c2 in maus:
-                b.Remove(it)
-                n += 1
-    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-    pcbnew.SaveBoard(PCB, b)
+            return (1, 0.0)
+        return (0, pcbnew.ToMM(it.GetLength()))
+
+    remover = {}
+    for v in data.get('violations', []):
+        if v.get('type') not in geom_tipos:
+            continue
+        cands = []
+        for item in v.get('items', []):
+            obj = por_uuid.get(item.get('uuid', ''))
+            if obj is not None and not obj.IsLocked():
+                cands.append((item['uuid'], obj))
+        if cands:
+            cands.sort(key=lambda par: _prioridade_remocao(par[1]))
+            remover[cands[0][0]] = cands[0][1]
+
+    # Também recolher eventuais pontas soltas (dangling) já presentes e podar em cascata numa única passagem!
+    for v in data.get('violations', []):
+        if v.get('type') not in dang_tipos:
+            continue
+        for item in v.get('items', []):
+            obj = por_uuid.get(item.get('uuid', ''))
+            if obj is not None and not obj.IsLocked():
+                remover[item['uuid']] = obj
+    if remover:
+        # Poda em cascata segura em memória: ancora em bboxes reais de pads, vias e segmentos bloqueados
+        pad_boxes = collections.defaultdict(list)
+        for f in b.GetFootprints():
+            for p in f.Pads():
+                bb = p.GetBoundingBox()
+                bx0, by0 = pcbnew.ToMM(bb.GetX()) - OX - 0.08, pcbnew.ToMM(bb.GetY()) - OY - 0.08
+                bx1, by1 = pcbnew.ToMM(bb.GetRight()) - OX + 0.08, pcbnew.ToMM(bb.GetBottom()) - OY + 0.08
+                nc = p.GetNetCode()
+                cams_p = (pcbnew.F_Cu, pcbnew.B_Cu, pcbnew.In2_Cu) if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH else (
+                    (pcbnew.B_Cu,) if (not p.IsOnLayer(pcbnew.F_Cu) and p.IsOnLayer(pcbnew.B_Cu)) else (pcbnew.F_Cu,)
+                )
+                for cam in cams_p:
+                    pad_boxes[(nc, cam)].append((bx0, by0, bx1, by1))
+
+        via_anc = collections.defaultdict(list)
+        lck_segs = collections.defaultdict(list)
+        sobrev = []
+        for uid, it in por_uuid.items():
+            if uid in remover:
+                continue
+            nc = it.GetNetCode()
+            if it.Type() == pcbnew.PCB_VIA_T:
+                vx, vy = loc(it.GetPosition())
+                rv = pcbnew.ToMM(it.GetWidth(pcbnew.F_Cu)) / 2.0 + 0.08
+                via_anc[nc].append((vx, vy, rv))
+            else:
+                L = it.GetLayer()
+                s0, e0 = loc(it.GetStart()), loc(it.GetEnd())
+                if it.IsLocked():
+                    lck_segs[(nc, L)].append((s0[0], s0[1], e0[0], e0[1]))
+                elif not (L == pcbnew.In2_Cu and it.GetNetname() in PLANOS_IN2):
+                    k0 = (int(round(s0[0] * 20)), int(round(s0[1] * 20)))
+                    k1 = (int(round(e0[0] * 20)), int(round(e0[1] * 20)))
+                    sobrev.append((uid, it, nc, L, s0, e0, k0, k1))
+
+        def _ponto_ancorado(nc, L, pt):
+            px, py = pt
+            for bx0, by0, bx1, by1 in pad_boxes.get((nc, L), ()):
+                if bx0 <= px <= bx1 and by0 <= py <= by1:
+                    return True
+            for vx, vy, rv in via_anc.get(nc, ()):
+                if abs(px - vx) <= rv and abs(py - vy) <= rv and math.hypot(px - vx, py - vy) <= rv:
+                    return True
+            for x0, y0, x1, y1 in lck_segs.get((nc, L), ()):
+                dx, dy = x1 - x0, y1 - y0
+                l2 = dx * dx + dy * dy
+                t = 0.0 if l2 < 1e-9 else max(0.0, min(1.0, ((px - x0) * dx + (py - y0) * dy) / l2))
+                if math.hypot(px - (x0 + t * dx), py - (y0 + t * dy)) <= 0.12:
+                    return True
+            return False
+
+        tocadas = set()
+        for uid in list(remover):
+            it = por_uuid[uid]
+            if it.Type() != pcbnew.PCB_VIA_T:
+                L = it.GetLayer()
+                nc = it.GetNetCode()
+                for pt in (loc(it.GetStart()), loc(it.GetEnd())):
+                    tocadas.add((nc, L, int(round(pt[0] * 20)), int(round(pt[1] * 20))))
+
+        anc_cache = {}
+        def _is_anc(nc, L, pt, k):
+            key = (nc, L) + k
+            if key not in anc_cache:
+                anc_cache[key] = _ponto_ancorado(nc, L, pt)
+            return anc_cache[key]
+
+        mudou = True
+        while mudou:
+            mudou = False
+            deg = collections.Counter()
+            for _, _, nc, L, _, _, k0, k1 in sobrev:
+                deg[(nc, L) + k0] += 1
+                deg[(nc, L) + k1] += 1
+            nova_sobrev = []
+            for tup in sobrev:
+                uid, it, nc, L, s0, e0, k0, k1 = tup
+                n0, n1 = (nc, L) + k0, (nc, L) + k1
+                d0 = (n0 in tocadas) and (not _is_anc(nc, L, s0, k0)) and (deg[n0] <= 1)
+                d1 = (n1 in tocadas) and (not _is_anc(nc, L, e0, k1)) and (deg[n1] <= 1)
+                if d0 or d1:
+                    remover[uid] = it
+                    tocadas.add(n0)
+                    tocadas.add(n1)
+                    mudou = True
+                else:
+                    nova_sobrev.append(tup)
+            sobrev = nova_sobrev
+
+    n = 0
+    for obj in remover.values():
+        b.Delete(obj)
+        n += 1
+    if n > 0:
+        pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+        pcbnew.SaveBoard(PCB, b)
     print(f'REM:{n}')
 
 
 def limpar_drc():
     r = subprocess.run([sys.executable, os.path.abspath(__file__), '--limpar'],
                        capture_output=True, text=True, check=True)
-    m = re.search(r'REM:(\d+)', r.stdout)
-    return int(m.group(1)) if m else 0
+    for line in reversed(r.stdout.splitlines()):
+        if line.startswith('REM:'):
+            return int(line.split(':', 1)[1])
+    return 0
 
 
 def costura_massa(b, rt):
@@ -284,6 +568,7 @@ def costura_massa(b, rt):
     n_gnd = nets['GND']
     nc_gnd = n_gnd.GetNetCode()
     nv = 0
+    smds = _caixas_smd(b)
     # Perímetro lógico (a cada 6 mm, respeitando margens e isolamento)
     pontos = []
     for x in range(8, 64, 6):
@@ -294,8 +579,8 @@ def costura_massa(b, rt):
     for x, y in ((44.0, 30.0), (48.0, 30.0), (44.0, 34.0), (48.0, 34.0), (44.0, 39.0), (48.0, 39.0)):
         pontos.append((x, y))
     for x, y in pontos:
-        if zona_contem(b, pcbnew.In1_Cu, 'GND', x, y) and rt.can_place_via(nc_gnd, x, y, d=0.5, clear=0.25, allow_smd=False):
-            rt.add_via(n_gnd, x, y, d=0.5, furo=0.25)
+        if zona_contem(b, pcbnew.In1_Cu, 'GND', x, y) and _via_livre_hole(rt, nc_gnd, x, y, smds, d=0.45, drill=0.20, clear=0.25):
+            rt.add_via(n_gnd, x, y, d=0.45, furo=0.20)
             nv += 1
     # Costura In1 <-> In2 nos 4 lados isolados
     massas = {
@@ -313,12 +598,311 @@ def costura_massa(b, rt):
             y = y0 + 1.5
             while y < y1 - 1.5:
                 if zona_contem(b, pcbnew.In1_Cu, nm, x, y) and zona_contem(b, pcbnew.In2_Cu, nm, x, y):
-                    if rt.can_place_via(nc, x, y, d=0.5, clear=0.25, allow_smd=False):
-                        rt.add_via(net, x, y, d=0.5, furo=0.25)
+                    if _via_livre_hole(rt, nc, x, y, smds, d=0.45, drill=0.20, clear=0.25):
+                        rt.add_via(net, x, y, d=0.45, furo=0.20)
                         nv += 1
                 y += 4.5
             x += 4.5
     print(f'  costura: {nv} vias de massa colocadas')
+
+
+def _pintar_seg_bloq(grid, li, x0, y0, x1, y1, r_cells):
+    from router import NX, NY, STEP
+    L = math.hypot(x1 - x0, y1 - y0)
+    npts = max(2, int(math.ceil(L / STEP)) + 1)
+    for k in range(npts):
+        u = k / (npts - 1)
+        ix = int(round((x0 + (x1 - x0) * u) / STEP))
+        iy = int(round((y0 + (y1 - y0) * u) / STEP))
+        x_a, x_b = max(0, ix - r_cells), min(NX, ix + r_cells + 1)
+        y_a, y_b = max(0, iy - r_cells), min(NY, iy + r_cells + 1)
+        sub = grid[li, y_a:y_b, x_a:x_b]
+        sub[sub == -1] = -2
+
+
+P5V_NETS = {'+5V', '/Alimentação/5V_PRE', '/Alimentação/SW3'}
+BUS_NETS_PFX = ('/CAN FD/CAN', '/RS485 e RS232/RS485_')
+HV_NETS = {'VIN', '/VIN_RAW', '/VIN_F', '/Alimentação/SW1', '/Alimentação/SW2', '/Alimentação/LA'}
+
+
+def _inflar_netclasses(b, grid):
+    """Infla obstáculos HV/BUS/P5V na grelha com o próprio netcode para garantir folgas assimétricas."""
+    from router import NX, NY, STEP, Router
+    hv_ncs = set()
+    bus_ncs = set()
+    p5v_ncs = set()
+    for n in b.GetNetsByName().values():
+        nm = n.GetNetname()
+        nc = n.GetNetCode()
+        if nm in HV_NETS:
+            hv_ncs.add(nc)
+        elif nm.startswith(BUS_NETS_PFX):
+            bus_ncs.add(nc)
+        elif nm in P5V_NETS:
+            p5v_ncs.add(nc)
+    # Áreas de regra lm5177 e tps62162 onde a folga reduz para 0,15 mm
+    regra = np.zeros((NY, NX), dtype=bool)
+    regra[int(12.8 / STEP):int(25.8 / STEP) + 1, int(13.5 / STEP):int(39.5 / STEP) + 1] = True
+    regra[int(18.5 / STEP):int(22.0 / STEP) + 1, int(39.8 / STEP):int(44.0 / STEP) + 1] = True
+    for li in (L_F, L_B):
+        g = grid[li]
+        for ncs, r_inf, usar_regra in ((hv_ncs, 4, True), (bus_ncs, 2, False), (p5v_ncs, 1, True)):
+            for nc in ncs:
+                m = (g == nc)
+                if usar_regra:
+                    m = m & (~regra)
+                if not np.any(m):
+                    continue
+                dil = Router._dilate2d(m, r_inf)
+                if usar_regra:
+                    dil = dil & (~regra)
+                g[dil & (g == -1)] = nc
+
+
+def eh_sem_ref(nome):
+    """True para redes de alimentação/planos excluídas da verificação de referência na auditoria."""
+    if not nome or nome in ('GND', '+3V3', '+5V', 'VIN'):
+        return True
+    curto = nome.rsplit('/', 1)[-1]
+    return curto.startswith(('GND', 'VISO', 'VIN', 'SW', 'LA', '5V_PRE', 'CHASSIS'))
+
+
+def configurar_ref_guard(b, rt, r_cells=4):
+    """Configura guarda mútua exata B.Cu (sinais) <-> In2_Cu (hard=bloqueadas, ref=todas) e bus_ncs."""
+    from router import NX, NY, Router
+    no_ref = {n.GetNetCode() for n in b.GetNetsByName().values() if eh_sem_ref(n.GetNetname())}
+    rt.no_ref_ncs = no_ref
+    rt.bus_ncs = {n.GetNetCode() for n in b.GetNetsByName().values() if n.GetNetname().startswith(BUS_NETS_PFX)}
+    rt.ref_r = r_cells
+    hard_rg = np.zeros((3, NY, NX), dtype=bool)
+    cur_rg = np.zeros((3, NY, NX), dtype=bool)
+    for t in b.GetTracks():
+        if t.Type() == pcbnew.PCB_VIA_T:
+            continue
+        L = t.GetLayer()
+        nc = t.GetNetCode()
+        locked = t.IsLocked()
+        if L == pcbnew.B_Cu and nc not in no_ref:
+            s0, e0 = loc(t.GetStart()), loc(t.GetEnd())
+            Router.paint_ref_seg(cur_rg, L_IN2, s0[0], s0[1], e0[0], e0[1], r_cells)
+            if locked:
+                Router.paint_ref_seg(hard_rg, L_IN2, s0[0], s0[1], e0[0], e0[1], r_cells)
+        elif L == pcbnew.In2_Cu:
+            s0, e0 = loc(t.GetStart()), loc(t.GetEnd())
+            Router.paint_ref_seg(cur_rg, L_B, s0[0], s0[1], e0[0], e0[1], r_cells)
+            if locked:
+                Router.paint_ref_seg(hard_rg, L_B, s0[0], s0[1], e0[0], e0[1], r_cells)
+    rt.hard_ref_guard = hard_rg
+    rt.ref_guard = cur_rg
+
+
+def _make_in2_protect_fn(b, todas_bcu=False):
+    """Constrói função de proteção de fronteiras de planos e netclasses aplicada à grelha."""
+    def _apply(grid):
+        from router import NX, NY, STEP
+        _inflar_netclasses(b, grid)
+        # Proteger bordas de corte dos planos In1_Cu e ilhas +5V em In2_Cu (rad=2 em _build_obs soma +0,2 mm)
+        y_h0 = max(0, int((BAR_H[0] - 0.6) / STEP))
+        y_h1 = min(NY, int((BAR_H[1] + 0.6) / STEP))
+        grid[L_IN2, y_h0:y_h1, :][grid[L_IN2, y_h0:y_h1, :] == -1] = -2
+        y_485 = max(0, int(38.5 / STEP))
+        y_pwm = min(NY, int(41.6 / STEP))
+        x_v0 = max(0, int((BAR_V[0] - 0.6) / STEP))
+        grid[L_IN2, y_485:y_pwm, x_v0:][grid[L_IN2, y_485:y_pwm, x_v0:] == -1] = -2
+        y_v0 = max(0, int(25.0 / STEP))
+        x_v1 = min(NX, int((BAR_V[1] + 0.6) / STEP))
+        grid[L_IN2, y_v0:, x_v0:x_v1][grid[L_IN2, y_v0:, x_v0:x_v1] == -1] = -2
+        grid[L_IN2, :188, 497:][grid[L_IN2, :188, 497:] == -1] = -2
+        # Fronteiras das duas ilhas +5V em In2
+        for x0, y0, x1, y1 in ((15.0, 46.5, 51.7, 51.8), (35.5, 2.0, 42.5, 25.5)):
+            for bx0, by0, bx1, by1 in ((x0, y0, x1, y0), (x0, y1, x1, y1), (x0, y0, x0, y1), (x1, y0, x1, y1)):
+                _pintar_seg_bloq(grid, L_IN2, bx0, by0, bx1, by1, 2)
+
+    return _apply
+
+
+def proteger_in2(b, rt, todas_bcu=False):
+    """Bloqueia em In2_Cu as fronteiras dos planos e pistas B.Cu, devolvendo protect_fn."""
+    fn = _make_in2_protect_fn(b, todas_bcu=todas_bcu)
+    fn(rt.grid)
+    return fn
+
+
+def _params_rede(nome, w_def, cl_def):
+    """Devolve (largura, folga mínima respeitando NetClass) para a rede."""
+    if nome in P5V_NETS:
+        return max(w_def, 0.22), max(cl_def, 0.24)
+    if nome in ('/Alimentação/SW1', '/Alimentação/SW2', '/Alimentação/LA', 'VIN'):
+        return max(w_def, 0.22), cl_def
+    if nome.startswith(BUS_NETS_PFX):
+        return w_def, max(cl_def, 0.26)
+    return w_def, cl_def
+
+
+def resumo_faltam(faltam):
+    """Imprime resumo das ligações em falta agrupadas por rede e zona."""
+    por_rede = collections.Counter(nome for _, nome, *_ in faltam)
+    zonas = collections.Counter()
+    for _, _, _, p0, _, p1, _ in faltam:
+        mx, my = (p0[0] + p1[0]) / 2.0, (p0[1] + p1[1]) / 2.0
+        zx = 'Oeste' if mx < 25 else ('Centro' if mx < 48 else 'Este')
+        zy = 'Norte' if my < 24 else ('Meio' if my < 48 else 'Sul')
+        zonas[f'{zy}-{zx}'] += 1
+    top = ', '.join(f'{k}:{v}' for k, v in por_rede.most_common(10))
+    zs = ', '.join(f'{k}:{v}' for k, v in zonas.most_common(6))
+    print(f'    top redes: {top}')
+    print(f'    zonas:     {zs}')
+
+
+def _bloquear_planos_limpos(b):
+    """Bloqueia pistas e vias desbloqueadas de alimentação/massa já limpas de DRC."""
+    planos_nets = PLANOS_IN1 | PLANOS_IN2
+    nb = 0
+    for t in b.GetTracks():
+        if not t.IsLocked() and t.GetNetname() in planos_nets:
+            t.SetLocked(True)
+            nb += 1
+    return nb
+
+
+def _limpar_rodada(b, max_pass=4, label='DRC limpeza'):
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    pcbnew.SaveBoard(PCB, b)
+    for v in range(max_pass):
+        rem = limpar_drc()
+        if rem == 0:
+            break
+        print(f'  {label} {v + 1}: removidos {rem} itens')
+
+
+def _ciclo_ripup(b, n_iters=6, tag='Rip-Up', usar_in2=False, todas_bcu=False, tempo_max=30.0):
+    planos_nets = PLANOS_IN1 | PLANOS_IN2
+    for it in range(1, n_iters + 1):
+        t0 = time.monotonic()
+        b = pcbnew.LoadBoard(PCB)
+        rt = Router(b, exact_tracks=True)
+        faltam = pares_em_falta(b)
+        if not faltam:
+            return True
+        if any(nome in planos_nets for _, nome, *_ in faltam):
+            _inflar_netclasses(b, rt.grid)
+            n_f = fanout_planos(b, rt, lock_new=False)
+            n_pv = ligar_planos_vias(b, rt)
+            if n_f + n_pv > 0:
+                faltam = pares_em_falta(b)
+                if not faltam:
+                    _limpar_rodada(b, max_pass=4, label=f'DRC {tag}')
+                    return not pares_em_falta(pcbnew.LoadBoard(PCB))
+        _inflar_netclasses(b, rt.grid)
+        in2_fn = proteger_in2(b, rt, todas_bcu=todas_bcu)
+        configurar_ref_guard(b, rt, r_cells=4)
+        def prot_fn(g, _b=b, _fn=in2_fn):
+            _inflar_netclasses(_b, g)
+            _fn(g)
+        print(f'=== {tag} {it}: {len(faltam)} ligações em falta ===')
+        resumo_faltam(faltam)
+        feitos = 0
+        removidos = 0
+        ainda = []
+        # 1. Passagem só limpa para re-encaminhar primeiro eventuais redes libertadas
+        for item in faltam:
+            d, nome, net, p0, l0, p1, l1 = item
+            wn, cln = _params_rede(nome, 0.15, 0.15)
+            camadas = (L_F, L_B, L_IN2) if (usar_in2 and not proibido_in2(nome)) else (L_F, L_B)
+            mrg = 55.0 if d >= 20.0 else min(42.0, max(18.0, d + 14.0))
+            mn = 90000 if d >= 20.0 else 50000
+            ex_in2 = 4.0 if d >= 11.0 else 8.0
+            ok = rt.route(net, p0, l0, p1, l1, width=wn, clear=cln, via_d=0.45, via_drill=0.20,
+                          max_vias=8, allow_layers=camadas, margin=mrg, max_nodes=mn, w_h=1.60,
+                          in2_extra=ex_in2)
+            if ok:
+                feitos += 1
+            else:
+                ainda.append(item)
+        # 2. Rip-Up por cadeia conexa completa: alterna sinais longos primeiro e planos/curtos
+        if it % 2 == 1:
+            ainda.sort(key=lambda x: (x[1] in planos_nets, -x[0]))
+        else:
+            ainda.sort(key=lambda x: (x[1] not in planos_nets, x[0]))
+        t_rip = time.monotonic()
+        for d, nome, net, p0, l0, p1, l1 in ainda:
+            if time.monotonic() - t_rip > tempo_max:
+                break
+            wn, cln = _params_rede(nome, 0.15, 0.15)
+            camadas = (L_F, L_B, L_IN2) if (usar_in2 and not proibido_in2(nome)) else (L_F, L_B)
+            mrg = 55.0 if d >= 20.0 else min(42.0, max(18.0, d + 14.0))
+            mn_r = 90000 if d >= 20.0 else 60000
+            ex_in2 = 4.0 if d >= 11.0 else 8.0
+            ok, nrem = rt.route_ripup(net, p0, l0, p1, l1, width=wn, clear=cln, via_d=0.45, via_drill=0.20,
+                                      max_vias=8, allow_layers=camadas, margin=mrg, max_nodes=mn_r, w_h=1.80,
+                                      protect_fn=prot_fn, in2_extra=ex_in2)
+            if ok:
+                feitos += 1
+                if nrem > 0:
+                    removidos += nrem
+                    in2_fn = _make_in2_protect_fn(b, todas_bcu=todas_bcu)
+                    rt.refresh_unlocked(extra_fn=lambda g, _b=b, _fn=in2_fn: (_inflar_netclasses(_b, g), _fn(g)))
+                    configurar_ref_guard(b, rt, r_cells=4)
+        # 3. Re-encaminhamento rápido em memória das redes acabadas de libertar antes do DRC
+        if removidos > 0:
+            n_f_post = fanout_planos(b, rt, lock_new=False)
+            if n_f_post > 0:
+                pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+            n_pv_post = ligar_planos_vias(b, rt)
+            rer = pares_em_falta(b)
+            for d, nome, net, p0, l0, p1, l1 in rer:
+                wn, cln = _params_rede(nome, 0.15, 0.15)
+                camadas = (L_F, L_B, L_IN2) if (usar_in2 and not proibido_in2(nome)) else (L_F, L_B)
+                mrg = 55.0 if d >= 20.0 else min(42.0, max(18.0, d + 14.0))
+                ex_in2 = 4.0 if d >= 11.0 else 8.0
+                if rt.route(net, p0, l0, p1, l1, width=wn, clear=cln, via_d=0.45, via_drill=0.20,
+                            max_vias=8, allow_layers=camadas, margin=mrg, max_nodes=50000, w_h=1.65,
+                            in2_extra=ex_in2):
+                    feitos += 1
+        print(f'  {tag} encaminhadas {feitos} / {len(faltam)} (removidos {removidos})')
+        _limpar_rodada(b, max_pass=4, label=f'DRC {tag}')
+        if feitos == 0:
+            break
+    return False
+
+
+def unir_pads_adjacentes(b, rt):
+    """Liga diretamente pares de pads SMD da mesma rede no mesmo footprint a <= 0,65 mm."""
+    from router import NX, NY, STEP
+    n_un = 0
+    for f in b.GetFootprints():
+        por_rede = collections.defaultdict(list)
+        nets_map = {}
+        for p in f.Pads():
+            if p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                continue
+            n = p.GetNetname()
+            if not n or n.startswith('unconnected-'):
+                continue
+            li = L_B if (not p.IsOnLayer(pcbnew.F_Cu) and p.IsOnLayer(pcbnew.B_Cu)) else L_F
+            key = (n, li, p.GetNetCode())
+            por_rede[key].append(loc(p.GetPosition()))
+            nets_map[key] = p.GetNet()
+        for (n, li, nc), pts in por_rede.items():
+            net = nets_map[(n, li, nc)]
+            if len(pts) < 2:
+                continue
+            for i in range(len(pts)):
+                for j in range(i + 1, len(pts)):
+                    x0, y0 = pts[i]
+                    x1, y1 = pts[j]
+                    d = math.hypot(x1 - x0, y1 - y0)
+                    if d < 0.20 or d > 0.65:
+                        continue
+                    mx, my = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+                    gx, gy = int(round(mx / STEP)), int(round(my / STEP))
+                    if not (1 <= gx < NX - 1 and 1 <= gy < NY - 1):
+                        continue
+                    sub = rt.grid[li, gy - 1:gy + 2, gx - 1:gx + 2]
+                    if np.all((sub == -1) | (sub == nc)):
+                        rt.add_track(net, li, 0.18, [(x0, y0), (x1, y1)], locked=False)
+                        n_un += 1
+    print(f'  pads adjacentes ligados: {n_un}')
 
 
 def main():
@@ -329,62 +913,85 @@ def main():
             break
         print(f'limpeza inicial {v + 1}: removidos {n} itens com violação')
 
-    # 2. Fanout de planos
+    # 2. Ligação direta de pads adjacentes + fanout local apertado (<= 1,10 mm, desbloqueado!) -> limpeza DRC
     b = pcbnew.LoadBoard(PCB)
-    rt = Router(b)
-    fanout_planos(b, rt)
-    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-    pcbnew.SaveBoard(PCB, b)
+    rt = Router(b, exact_tracks=True)
+    unir_pads_adjacentes(b, rt)
+    _inflar_netclasses(b, rt.grid)
+    fanout_planos(b, rt, lock_new=False, max_r=1.10)
+    _limpar_rodada(b, max_pass=12, label='DRC fanout')
 
-    # 3. Rondas de encaminhamento A* + limpeza DRC
-    for ronda, (w, cl, mv, mrg, usa_in2) in enumerate([
-        (0.16, 0.15, 3, 14.0, False),
-        (0.15, 0.15, 5, 22.0, False),
-        (0.15, 0.15, 6, 30.0, True),
-        (0.15, 0.15, 6, 35.0, True),
-    ], 1):
-        b = pcbnew.LoadBoard(PCB)
-        rt = Router(b)
-        faltam = pares_em_falta(b)
-        print(f'=== Ronda {ronda} (w={w}, cl={cl}, In2={usa_in2}): {len(faltam)} ligações em falta ===')
-        if not faltam:
-            break
+    # 3. Ronda 1 em 2 camadas (curtos primeiro): fecha ~80% dos sinais sem bloquear pads B.Cu com ref_guard
+    planos_nets = PLANOS_IN1 | PLANOS_IN2
+    b = pcbnew.LoadBoard(PCB)
+    rt = Router(b, exact_tracks=True)
+    _inflar_netclasses(b, rt.grid)
+    proteger_in2(b, rt)
+    configurar_ref_guard(b, rt, r_cells=4)
+    faltam = pares_em_falta(b)
+    sinais = [x for x in faltam if x[1] not in planos_nets]
+    print(f'=== Ronda 1 2-camadas (sinais={len(sinais)}, total={len(faltam)}) ===')
+    if faltam:
+        resumo_faltam(faltam)
         feitos = 0
-        for d, nome, net, p0, l0, p1, l1 in faltam:
-            wn = w
-            cln = cl
-            if nome in ('+5V', '/Alimentação/5V_PRE'):
-                wn = max(w, 0.25)
-            elif nome in ('/Alimentação/SW1', '/Alimentação/SW2', '/Alimentação/LA', 'VIN'):
-                wn = max(w, 0.22)
-            camadas = (L_F, L_B, L_IN2) if (usa_in2 and nome not in PROIB_IN2) else (L_F, L_B)
-            ok = rt.route(net, p0, l0, p1, l1, width=wn, clear=cln, via_d=0.45, via_drill=0.22,
-                          max_vias=mv, allow_layers=camadas, margin=mrg, max_nodes=60000)
-            if not ok and wn > 0.15:
-                ok = rt.route(net, p0, l0, p1, l1, width=0.15, clear=0.15, via_d=0.45, via_drill=0.22,
-                              max_vias=mv, allow_layers=camadas, margin=mrg + 6.0, max_nodes=80000)
+        for d, nome, net, p0, l0, p1, l1 in sinais:
+            wn, cln = _params_rede(nome, 0.15, 0.15)
+            mrg1 = 55.0 if d >= 20.0 else min(38.0, max(16.0, d + 12.0))
+            mn1 = 120000 if d >= 20.0 else 45000
+            ok = rt.route(net, p0, l0, p1, l1, width=wn, clear=cln, via_d=0.45, via_drill=0.20,
+                          max_vias=8, allow_layers=(L_F, L_B),
+                          margin=mrg1, max_nodes=mn1, w_h=1.60)
             if ok:
                 feitos += 1
-        print(f'  encaminhadas {feitos} / {len(faltam)}')
+        print(f'  Ronda 1 sinais encaminhados {feitos} / {len(sinais)}')
+        fanout_planos(b, rt, lock_new=False, max_r=4.40)
         pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-        pcbnew.SaveBoard(PCB, b)
-        for v in range(3):
-            rem = limpar_drc()
-            if rem == 0:
-                break
-            print(f'  DRC limpeza {v + 1}: removidos {rem} itens')
+        ligar_planos_vias(b, rt)
+        _limpar_rodada(b, max_pass=4, label='DRC limpeza R1')
 
-    # 4. Costura de massa
+    # 4. Ronda 2 em 3 camadas (F.Cu + B.Cu + In2 com ref_guard exato) + fanout + planos->vias
     b = pcbnew.LoadBoard(PCB)
-    rt = Router(b)
-    costura_massa(b, rt)
+    rt = Router(b, exact_tracks=True)
+    _inflar_netclasses(b, rt.grid)
+    n_f2 = fanout_planos(b, rt, lock_new=False)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-    pcbnew.SaveBoard(PCB, b)
-    for v in range(2):
-        rem = limpar_drc()
-        if rem == 0:
-            break
-        print(f'  DRC pós-costura {v + 1}: removidos {rem} itens')
+    n_pv2 = ligar_planos_vias(b, rt)
+    proteger_in2(b, rt)
+    configurar_ref_guard(b, rt, r_cells=4)
+    faltam = pares_em_falta(b)
+    if faltam:
+        print(f'=== Ronda 2 3-camadas: {len(faltam)} ligações em falta ===')
+        resumo_faltam(faltam)
+        feitos = 0
+        for d, nome, net, p0, l0, p1, l1 in faltam:
+            wn, cln = _params_rede(nome, 0.15, 0.15)
+            camadas = (L_F, L_B, L_IN2) if not proibido_in2(nome) else (L_F, L_B)
+            mrg2 = 55.0 if d >= 20.0 else 42.0
+            mn2 = 120000 if d >= 20.0 else 50000
+            ex_in2 = 3.0 if d >= 11.0 else 8.0
+            ok = rt.route(net, p0, l0, p1, l1, width=wn, clear=cln, via_d=0.45, via_drill=0.20,
+                          max_vias=8, allow_layers=camadas, margin=mrg2, max_nodes=mn2, w_h=1.60,
+                          in2_extra=ex_in2)
+            if ok:
+                feitos += 1
+        print(f'  Ronda 2 encaminhadas {feitos} / {len(faltam)}')
+        _limpar_rodada(b, max_pass=4, label='DRC limpeza R2')
+    elif n_f2 + n_pv2 > 0:
+        _limpar_rodada(b, max_pass=4, label='DRC fanout R2')
+
+    # 5. Rip-Up-and-Reroute em 3 camadas com guarda mútua B.Cu <-> In2 (hard só bloqueadas!)
+    _ciclo_ripup(b, n_iters=14, tag='Rip-Up 3C', usar_in2=True, todas_bcu=True, tempo_max=28.0)
+
+    # 6. Costura de massa + reparação final + limpeza DRC completa até 0
+    b = pcbnew.LoadBoard(PCB)
+    rt = Router(b, exact_tracks=True)
+    costura_massa(b, rt)
+    _limpar_rodada(b, max_pass=4, label='DRC pós-costura')
+    b = pcbnew.LoadBoard(PCB)
+    if pares_em_falta(b):
+        _ciclo_ripup(b, n_iters=5, tag='Reparação', usar_in2=True, todas_bcu=True, tempo_max=20.0)
+    b = pcbnew.LoadBoard(PCB)
+    _limpar_rodada(b, max_pass=15, label='DRC final')
     print('ok: finalizar.py concluído')
 
 

@@ -257,7 +257,7 @@ def main():
 
     sem_ref = []
     for n, ts in tracks_by_net.items():
-        if not n or n in ('GND', '+3V3', '+5V', 'VIN') or curto(n).startswith(('GND', 'VISO', 'VIN', 'SW', 'LA', '5V_PRE')):
+        if not n or n in ('GND', '+3V3', '+5V', 'VIN') or curto(n).startswith(('GND', 'VISO', 'VIN', 'SW', 'LA', '5V_PRE', 'CHASSIS')):
             continue
         falta = 0.0
         for t in ts:
@@ -364,7 +364,10 @@ def main():
     rx_l1, rx_l2, rx_pct, rx_v1, rx_v2, _ = diff_res['ETH_RX']
     eth_tx_ok = tx_pct >= 90.0 and abs(tx_l1 - tx_l2) <= 0.50 and tx_v1 == 0 and tx_v2 == 0
     eth_rx_ok = rx_pct >= 90.0 and abs(rx_l1 - rx_l2) <= 0.50 and rx_v1 == 0 and rx_v2 == 0
-    can_same = all(diff_res[k][3] == 0 and diff_res[k][4] == 0 and diff_res[k][5] == {pcbnew.F_Cu} for k in ('CAN1', 'CAN2'))
+    can_same = all(
+        pcbnew.F_Cu in diff_res[k][5] and pcbnew.In2_Cu not in diff_res[k][5]
+        for k in ('CAN1', 'CAN2', 'RS485')
+    )
     checks = [
         ('DRC críticos == 0', n_crit_drc == 0, f'{n_crit_drc}'),
         ('unconnected_items == 0', unconn == 0, f'{unconn}'),

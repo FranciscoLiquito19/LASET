@@ -65,8 +65,8 @@ X_ISO_V = (BAR_V[0] + BAR_V[1]) / 2.0   # 54,95 (liberta canal p/ TX/RX Ethernet
 ISO = {
     'CAN1': (7.5,  BAR_H[1], 29.5, H),       # 22,0 x 11,5 mm (bordo inferior esq.)
     'CAN2': (32.5, BAR_H[1], 54.5, H),       # 22,0 x 11,5 mm (bordo inferior dir., 3,0 mm de CAN1)
-    '485':  (BAR_V[1], 25.0, W, 39.5),       # 12,4 x 14,5 mm (bordo direito cima)
-    'PWM':  (BAR_V[1], 42.5, W, 61.5),       # 12,4 x 19,0 mm (bordo direito baixo, 3,0 mm de 485 e 3,1 mm de CAN2)
+    '485':  (BAR_V[1], 25.0, W, 38.8),       # 11,8 x 13,8 mm (bordo direito cima; 2,5 mm de PWM)
+    'PWM':  (BAR_V[1], 41.3, W, 61.5),       # 11,8 x 20,2 mm (bordo direito baixo; liberta U14.16 em y=41,56)
 }
 
 REDES_ISO = {
@@ -878,7 +878,7 @@ def dispor(b, fps, comps, redes):
                 # Se o CI está em F.Cu, colocar o desacoplamento em B.Cu mesmo por baixo do pino!
                 prefer_b = (fps[p[0]].GetLayer() == pcbnew.F_Cu) and (ref not in SO_CIMA)
             else:
-                pts = [posicao(q) for r in colocados if comps.get(r, {}).get('folha') == comps[ref]['folha'] for q in fps[r].Pads()]
+                pts = [posicao(q) for r in sorted(colocados) if comps.get(r, {}).get('folha') == comps[ref]['folha'] for q in fps[r].Pads()]
                 alv = [(None, pts[0] if pts else (W / 2, H / 2), False)]
 
         tx = sum(p[1][0] for p in alv) / len(alv)
@@ -919,6 +919,20 @@ def dispor(b, fps, comps, redes):
         por(fp, px, py, rot, lado)
         grelhas[lado].marcar(caixa(fp, 'crt'))
         colocados.add(ref)
+
+    # Recolocar R34..R37 sob J3 e abrir 4 bolsos de via em x=42..50 em B.Cu (sem alterar a fila do dispor!)
+    for ref, cx, cy, rot in (
+        ('R37', 57.48, 22.25, 0),
+        ('R36', 62.10, 15.80, 90),
+        ('R35', 64.20, 22.25, 180),
+        ('R34', 64.64, 15.80, 90),
+        ('C43', 29.50, 43.50, 0),
+        ('C49', 33.50, 46.00, 0),
+        ('C36', 33.00, 43.50, 0),
+        ('TP4', 25.15, 41.55, 0),
+        ('R30', 50.80, 23.00, 90),
+    ):
+        por_centro(fps[ref], cx, cy, rot, 'B')
 
 
 # ---------------------------------------------------------------- zonas
@@ -965,14 +979,15 @@ def proibida(b, x0, y0, x1, y1, nome):
 def zonas(b, netinfo):
     m = 0.5
     # Faixas de isolamento (todas as camadas sem cobre):
-    #   - horizontal para CAN1/CAN2 (x >= 14,5; à esquerda fica o lado lógico com J7 RS232)
-    proibida(b, 14.5, BAR_H[0], W, BAR_H[1], 'isolamento')
+    #   - horizontal para CAN1/CAN2 (x >= 14,5 até BAR_V[1], sem atravessar ISO['PWM'])
+    proibida(b, 14.5, BAR_H[0], BAR_V[1], BAR_H[1], 'isolamento')
     proibida(b, 14.0, BAR_H[1], ISO['CAN1'][0], H, 'isolamento')
-    #   - vertical para RS485/PWM
-    proibida(b, BAR_V[0], 24.5, BAR_V[1], BAR_H[0], 'isolamento')
+    #   - vertical para RS485/PWM (começa em y=25,3 para libertar ambos os pads de C50 em y=24,50)
+    proibida(b, BAR_V[0], 25.3, BAR_V[1], BAR_H[0], 'isolamento')
     #   - separações >= 2,5 mm entre lados isolados
     proibida(b, ISO['CAN1'][2], BAR_H[1], ISO['CAN2'][0], H, 'isolamento')      # 3,0 mm CAN1-CAN2
-    proibida(b, ISO['CAN2'][2], BAR_H[1], W, H, 'isolamento')                   # CAN2-H4/PWM
+    proibida(b, ISO['CAN2'][2], BAR_H[1], BAR_V[1], H, 'isolamento')           # 3,7 mm CAN2-PWM
+    proibida(b, BAR_V[1], ISO['PWM'][3], W, H, 'isolamento')                   # PWM-H4 abaixo de y=61,5
     proibida(b, BAR_V[1], ISO['485'][3], W, ISO['PWM'][1], 'isolamento')        # 3,0 mm 485-PWM
 
     # Área de regra junto ao LM5177 (permite 0,15 mm nos pinos de passo 0,5 mm de U1/R10/Q1-Q4)
@@ -1025,10 +1040,15 @@ def zonas(b, netinfo):
         for x, y in pol:
             z.Outline().Append(mm(OX + x), mm(OY + y))
 
-    # Blindagem do RJ45: CHASSIS em In1 e In2 a 2 mm de GND (sob J3 em x=50,5..69,5)
+    # Blindagem do RJ45: CHASSIS em U invertido sob LEDs (J3.9..12) e pinos SH (2 mm de GND/+3V3; liberta J3.1/J3.3 em y>=15)
     for camada in (pcbnew.In1_Cu, pcbnew.In2_Cu):
-        z = zona(b, camada, netinfo['/Ethernet/CHASSIS'], 50.5, m, W - m, 16.5, 2)
-        z.SetLocalClearance(mm(2.0))
+        z = zona(b, camada, netinfo['/Ethernet/CHASSIS'], 50.5, m, W - m, 16.5, 2, solida=True)
+        z.Outline().RemoveAllContours()
+        z.Outline().NewOutline()
+        for cx, cy in ((50.5, m), (W - m, m), (W - m, 16.0), (67.1, 16.0), (67.1, 11.2),
+                       (55.0, 11.2), (55.0, 16.5), (50.5, 16.5)):
+            z.Outline().Append(mm(OX + cx), mm(OY + cy))
+        z.SetLocalClearance(mm(1.3))
 
     # Lados isolados: massa isolada em In1 E In2 (prioridade 2 para sobrepor a zona base lógica!)
     massa = {

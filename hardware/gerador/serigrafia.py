@@ -14,7 +14,7 @@ from pcb import PCB, OX, OY, W, H  # noqa: E402
 ALTURA = 0.8          # mm (mínimo do .kicad_pro)
 ESPESSURA = 0.12
 FOLGA = 0.18          # mm entre a serigrafia e os pads
-MARGEM_BORDO = 0.75   # evita avisos silk_edge_clearance
+MARGEM_BORDO = 1.30   # evita avisos silk_edge_clearance
 
 NOMES = {
     'J1': 'VIN 5-60V', 'J2': 'SWD', 'J3': 'ETH', 'J4': 'CAN1', 'J5': 'CAN2', 'J6': 'RS485',
@@ -107,9 +107,9 @@ def colocar(texto, cands, ocup):
 
 
 def limpar_serigrafia_bordo(b):
-    """Move linhas gráficas de serigrafia demasiado perto do bordo (< 0,3 mm) para Fab."""
-    x0, y0 = OX + 0.25, OY + 0.25
-    x1, y1 = OX + W - 0.25, OY + H - 0.25
+    """Move linhas gráficas de serigrafia demasiado perto do bordo (< 1,25 mm) para Fab."""
+    x0, y0 = OX + 1.25, OY + 1.25
+    x1, y1 = OX + W - 1.25, OY + H - 1.25
     for f in b.GetFootprints():
         for g in f.GraphicalItems():
             if g.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS):

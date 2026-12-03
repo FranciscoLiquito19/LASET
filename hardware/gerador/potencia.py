@@ -282,6 +282,12 @@ def main():
     ligar_com_fuga(rt, b, 'U2', 7, 'L2', 1, dx1=+0.65, width=0.25, clear=0.20, max_vias=2, allow_layers=(L_F, L_B), tag='SW3')
     ligar(rt, b, 'L2', 2, 'C16', 1, width=0.6, clear=0.22, max_vias=2, allow_layers=(L_F, L_B), tag='3V3_C16')
     ligar(rt, b, 'U2', 6, 'C16', 1, width=0.22, clear=0.16, max_vias=0, allow_layers=(L_B,), tag='3V3_VOS')
+    p_u1_20, _, n_5v = pad_info(b, 'U1', 20)
+    p_u1_22, _, _ = pad_info(b, 'U1', 22)
+    rt.add_track(n_5v, L_F, 0.22, [
+        p_u1_22, (p_u1_22[0], 17.85), (p_u1_22[0] + 0.20, 17.65),
+        (p_u1_20[0], 17.65), p_u1_20
+    ], locked=True)
 
     # 8. Vias de massa de potência (>= 4 vias por pad, sempre fora de pads SMD!)
     for ref in ('Q2', 'Q4', 'C1', 'C2', 'C11', 'C109', 'C110'):
