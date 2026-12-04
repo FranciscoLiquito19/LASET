@@ -18,7 +18,7 @@ projeto CubeMX da placa de avaliação):
   Estado         PB0 LED; PF2 PG_5V; PF3 PG_3V3
 """
 from hw import Folha, simbolo, pinos
-from comum import (R, C, FB, R0603, C0603, C0805, FB0603, LED0603, XTAL3225, JP2, desacoplamento)
+from comum import (R, C, FB, R0603, C0603, C0805, FB0603, LED0603, XTAL3225, JP2, JP2_SIM, SWD_SMD, desacoplamento)
 
 MCU = 'MCU_ST_STM32H7:STM32H743ZITx'
 
@@ -62,9 +62,10 @@ def folha():
         assert k in nomes, k
     f.comp('U3', MCU, 'STM32H743ZIT6', 210, 150, PINOS, nc_resto=True)
 
-    # Desacoplamento do domínio digital: um 100 nF por pino VDD + 4,7 uF de reserva
-    refs = [f'C{20 + i}' for i in range(12)]
-    desacoplamento(f, refs, ['100 nF'] * 11 + ['4,7 uF'], '+3V3', 'GND', 30, 40, passo=9)
+    # Desacoplamento do domínio digital: um 100 nF por pino VDD (11) + 4,7 uF de reserva, e um
+    # 100 nF para o VBAT (6) e outro para o VDD33_USB (95), que também estão a 3,3 V
+    refs = [f'C{20 + i}' for i in range(12)] + ['C112', 'C113']
+    desacoplamento(f, refs, ['100 nF'] * 11 + ['4,7 uF', '100 nF', '100 nF'], '+3V3', 'GND', 25, 40, passo=8)
 
     # VDDA e VREF+ filtrados
     f.comp('FB1', FB, '600 Ohm @ 100 MHz', 40, 80, {1: '+3V3', 2: '/VDDA'}, FB0603)
@@ -78,18 +79,17 @@ def folha():
     # Reset e arranque
     f.comp('C36', C, '100 nF', 40, 130, {1: 'NRST', 2: 'GND'}, C0603)
     f.comp('R20', R, '10k', 52, 130, {1: '/BOOT0', 2: 'GND'}, R0603)
-    f.comp('JP6', 'Jumper:Jumper_2_Open', 'BOOT0 (fechar = bootloader)', 66, 145, {1: '+3V3', 2: '/BOOT0'}, JP2)
+    f.comp('JP6', JP2_SIM, 'BOOT0 (soldar = bootloader)', 66, 145, {1: '+3V3', 2: '/BOOT0'}, JP2)
 
     # Oscilador HSE
     f.comp('Y1', 'Device:Crystal_GND24', '25 MHz (C_L 10 pF)', 60, 165, {1: '/OSC_IN', 3: '/OSC_OUT', 2: 'GND', 4: 'GND'}, XTAL3225)
     f.comp('C37', C, '15 pF', 40, 180, {1: '/OSC_IN', 2: 'GND'}, C0603)
     f.comp('C38', C, '15 pF', 80, 180, {1: '/OSC_OUT', 2: 'GND'}, C0603)
 
-    # SWD
-    # Mesma ordem do CN4 (SWD) do ST-LINK das placas NUCLEO: cabo direto de 6 vias
+    # SWD: barra SMD 1x6 de 2,54 mm na mesma ordem do CN4 (SWD) do ST-LINK das placas NUCLEO,
+    # para um cabo direto de 6 vias
     f.comp('J2', 'Connector_Generic:Conn_01x06', 'SWD (CN4 da NUCLEO)', 340, 70, {
-        1: '+3V3', 2: '/SWCLK', 3: 'GND', 4: '/SWDIO', 5: 'NRST', 6: '/SWO'},
-        'Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical')
+        1: '+3V3', 2: '/SWCLK', 3: 'GND', 4: '/SWDIO', 5: 'NRST', 6: '/SWO'}, SWD_SMD)
 
     # LED de estado
     f.comp('R21', R, '1k', 330, 130, {1: '/LED', 2: '/LED_A'}, R0603)

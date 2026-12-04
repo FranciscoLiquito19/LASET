@@ -589,12 +589,12 @@
       )
     )
 
-    (symbol "Connector_Generic:Conn_01x06" (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
+    (symbol "Connector_Generic_MountingPin:Conn_01x06_MountingPin" (pin_names (offset 1.016) hide) (in_bom yes) (on_board yes)
       (property "Reference" "J" (at 0 7.62 0)
         (effects (font (size 1.27 1.27)))
       )
-      (property "Value" "Conn_01x06" (at 0 -10.16 0)
-        (effects (font (size 1.27 1.27)))
+      (property "Value" "Conn_01x06_MountingPin" (at 1.27 -10.16 0)
+        (effects (font (size 1.27 1.27)) (justify left))
       )
       (property "Footprint" "" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
@@ -605,13 +605,13 @@
       (property "ki_keywords" "connector" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
-      (property "ki_description" "Generic connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)" (at 0 0 0)
+      (property "ki_description" "Generic connectable mounting pin connector, single row, 01x06, script generated (kicad-library-utils/schlib/autogen/connector/)" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
-      (property "ki_fp_filters" "Connector*:*_1x??_*" (at 0 0 0)
+      (property "ki_fp_filters" "Connector*:*_1x??-1MP*" (at 0 0 0)
         (effects (font (size 1.27 1.27)) hide)
       )
-      (symbol "Conn_01x06_1_1"
+      (symbol "Conn_01x06_MountingPin_1_1"
         (rectangle (start -1.27 -7.493) (end 0 -7.747)
           (stroke (width 0.1524) (type default))
           (fill (type none))
@@ -640,6 +640,17 @@
           (stroke (width 0.254) (type default))
           (fill (type background))
         )
+        (polyline
+          (pts
+            (xy -1.016 -9.652)
+            (xy 1.016 -9.652)
+          )
+          (stroke (width 0.1524) (type default))
+          (fill (type none))
+        )
+        (text "Mounting" (at 0 -9.271 0)
+          (effects (font (size 0.381 0.381)))
+        )
         (pin passive line (at -5.08 5.08 0) (length 3.81)
           (name "Pin_1" (effects (font (size 1.27 1.27))))
           (number "1" (effects (font (size 1.27 1.27))))
@@ -663,6 +674,10 @@
         (pin passive line (at -5.08 -7.62 0) (length 3.81)
           (name "Pin_6" (effects (font (size 1.27 1.27))))
           (number "6" (effects (font (size 1.27 1.27))))
+        )
+        (pin passive line (at 0 -12.7 90) (length 3.048)
+          (name "MountPin" (effects (font (size 1.27 1.27))))
+          (number "MP" (effects (font (size 1.27 1.27))))
         )
       )
     )
@@ -710,6 +725,7 @@
   )
 
   (no_connect (at 305.08 159.92) (uuid 4a311db6-f154-580d-9c93-1ceebbf7ae15))
+  (no_connect (at 335 132.7) (uuid 971f3c81-e2f8-5766-9e41-155d6dbcf200))
 
   (wire (pts (xy 80 39.84) (xy 80.0 37.300000000000004))
     (stroke (width 0.0))
@@ -1025,7 +1041,7 @@
   )
   (wire (pts (xy 395 40) (xy 395.0 42.54))
     (stroke (width 0.0))
-    (uuid 971f3c81-e2f8-5766-9e41-155d6dbcf200)
+    (uuid 40903381-3f7c-5068-aabb-8d02f276b866)
   )
 
   (text "Três PWM isolados a 5 kV (RF15). Saídas a nível baixo até existir configuração válida (firmware) e sem alimentação primária (isolador)."
@@ -1213,7 +1229,7 @@
   )
   (label "GND_PWM" (at 395.0 42.54 270)
     (effects (font (size 1.27 1.27)) (justify right))
-    (uuid 40903381-3f7c-5068-aabb-8d02f276b866)
+    (uuid d62334b1-e13a-56cf-a009-bff455260d56)
   )
 
   (global_label "PWM1" (shape bidirectional) (at 62.220000000000006 50.0 180)
@@ -2233,7 +2249,7 @@
     (pin "1" (uuid 1aacccfe-73cc-5f25-a661-03afc8645649))
   )
 
-  (symbol (lib_id "Connector_Generic:Conn_01x06") (at 335 120 0) (unit 1)
+  (symbol (lib_id "Connector_Generic_MountingPin:Conn_01x06_MountingPin") (at 335 120 0) (unit 1)
     (in_bom yes) (on_board yes)
     (uuid d33cb43e-5705-5f5a-afdf-c23515025a91)
     (property "Reference" "J11" (id 0) (at 335 117 0)
@@ -2242,7 +2258,7 @@
     (property "Value" "PWM isolado (PWM1-3, FALHA, VISO, GND_ISO)" (id 1) (at 335 123 0)
       (effects (font (size 1.27 1.27)))
     )
-    (property "Footprint" "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical" (id 2) (at 335 120 0)
+    (property "Footprint" "Connector_JST:JST_PH_B6B-PH-SM4-TB_1x06-1MP_P2.00mm_Vertical" (id 2) (at 335 120 0)
       (effects (font (size 1.27 1.27)) hide)
     )
     (property "Datasheet" "~" (id 3) (at 335 120 0)
@@ -2254,6 +2270,7 @@
     (pin "4" (uuid cc90de4d-122e-5439-b350-af3e4419db88))
     (pin "5" (uuid b8c866ea-035c-515d-b93f-d894a5f39664))
     (pin "6" (uuid 51025408-122f-5858-9930-862ca5e29d8a))
+    (pin "MP" (uuid cf18c0ea-07aa-5930-ad69-e344f0303ca9))
   )
 
   (symbol (lib_id "power:PWR_FLAG") (at 395 40 0) (unit 1)

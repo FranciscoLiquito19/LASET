@@ -12,7 +12,7 @@ RS232, MAX3227E: um emissor e um recetor (TX/RX do USART2). FORCEON e ~FORCEOFF 
 para o PC, pino 3 = dados do PC, pino 5 = massa (cabo direto para o PC).
 """
 from hw import Folha
-from comum import R, C, FB, R0603, C0603, C1206, FB0603, SOT23, JP2, BORNE3, desacoplamento
+from comum import R, C, FB, R0603, C0603, C1206, FB0603, SOT23, JP2, JP2_SIM, jst_ph, conn_mp, desacoplamento
 
 
 def folha():
@@ -32,9 +32,9 @@ def folha():
     f.comp('FB6', FB, '600 Ohm @ 100 MHz', 100, 110, {1: gi, 2: g}, FB0603)
     f.comp('D6', 'Diode:SM712_SOT23', 'SM712', 245, 65, {1: '/RS485_A', 2: '/RS485_B', 3: g}, SOT23)
     f.comp('R45', R, '120 1%', 265, 65, {1: '/RS485_A', 2: '/T485'}, R0603)
-    f.comp('JP3', 'Jumper:Jumper_2_Open', 'Terminação 120 Ohm', 285, 80, {1: '/T485', 2: '/RS485_B'}, JP2)
-    f.comp('J6', 'Connector:Screw_Terminal_01x03', 'RS485 (A, B, GND isolada)', 330, 80, {
-        1: '/RS485_A', 2: '/RS485_B', 3: g}, BORNE3)
+    f.comp('JP3', JP2_SIM, 'Terminação 120 Ohm (ponte de solda)', 285, 80, {1: '/T485', 2: '/RS485_B'}, JP2)
+    f.comp('J6', conn_mp(3), 'RS485 (A, B, GND isolada)', 330, 80, {
+        1: '/RS485_A', 2: '/RS485_B', 3: g}, jst_ph(3), nc=('MP',))
 
     # RS232
     f.comp('U8', 'Interface_UART:MAX3227', 'MAX3227EEAE', 170, 205, {
@@ -46,9 +46,9 @@ def folha():
     f.comp('C88', C, '100 nF', 64, 190, {1: '/VP', 2: 'GND'}, C0603)
     f.comp('C89', C, '100 nF', 76, 190, {1: '/VN', 2: 'GND'}, C0603)
     f.comp('C90', C, '100 nF', 88, 190, {1: '+3V3', 2: 'GND'}, C0603)
-    f.comp('J7', 'Connector:DE9_Receptacle', 'RS232 (DE-9 fêmea, DCE)', 320, 205, {
-        2: '/RS232_TXD', 3: '/RS232_RXD', 5: 'GND'}, nc=(1, 4, 6, 7, 8, 9),
-        footprint='Connector_Dsub:DSUB-9_Female_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm')
+    # JST PH SMD de 3 vias; cabo adaptador para DE-9 fêmea a fazer de DCE (1 -> pino 2, 2 -> pino 3, 3 -> pino 5)
+    f.comp('J7', conn_mp(3), 'RS232 (TXD, RXD, GND; cabo para DE-9)', 320, 205, {
+        1: '/RS232_TXD', 2: '/RS232_RXD', 3: 'GND'}, jst_ph(3), nc=('MP',))
     # PWR_FLAG: redes alimentadas por ferrite, resistência ou regulador interno (ERC)
     f.flag('/GNDISO_485', 395, 40)
     f.flag('/GND_485', 395, 55)

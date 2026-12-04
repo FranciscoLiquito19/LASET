@@ -16,7 +16,7 @@ O PPS segue por 100 Ohm para PA0 (TIM2_CH1, captura do flanco). Resistências de
 em série nas linhas UART limitam correntes se o módulo for ligado com a placa desligada.
 """
 from hw import Folha
-from comum import R, C, R0603, C0603, C1206, JP3, jst_ph
+from comum import R, C, R0603, C0603, C1206, JP3, JP3_SIM, jst_ph, conn_mp
 
 
 def i2c(f, n, y):
@@ -31,13 +31,13 @@ def i2c(f, n, y):
     f.comp(f'R{r + 2}', R, '2,2k', 120, y - 20, {1: '+3V3', 2: f'I2C{n}_SDA'}, R0603)
     f.comp(f'R{r + 3}', R, '4,7k', 255, y - 20, {1: vpu, 2: scl}, R0603)
     f.comp(f'R{r + 4}', R, '4,7k', 265, y - 20, {1: vpu, 2: sda}, R0603)
-    f.comp(f'JP{3 + n}', 'Jumper:Jumper_3_Bridged12', 'VPU: 3,3 V (1-2) ou 5 V (2-3)', 290, y - 15, {
+    f.comp(f'JP{3 + n}', JP3_SIM, 'VPU: 3,3 V (1-2, de origem) ou 5 V (cortar 1-2, soldar 2-3)', 290, y - 15, {
         1: '+3V3', 2: vpu, 3: '+5V'}, JP3)
     f.comp(f'C{91 + 2 * n}', C, '1 uF', 300, y + 10, {1: vpu, 2: 'GND'}, C0603)
     f.comp(f'D{6 + n}', 'Power_Protection:PRTR5V0U2X', 'PRTR5V0U2X', 315, y - 25, {
         'GND': 'GND', 'I/O1': sda, 'I/O2': scl, 'VCC': vpu})
-    f.comp(f'J{7 + n}', 'Connector_Generic:Conn_01x04', f'I2C{n} (VPU, SDA, SCL, GND)', 335, y, {
-        1: vpu, 2: sda, 3: scl, 4: 'GND'}, jst_ph(4))
+    f.comp(f'J{7 + n}', conn_mp(4), f'I2C{n} (VPU, SDA, SCL, GND)', 335, y, {
+        1: vpu, 2: sda, 3: scl, 4: 'GND'}, jst_ph(4), nc=('MP',))
 
 
 def folha():
@@ -48,8 +48,8 @@ def folha():
     i2c(f, 1, 70)
     i2c(f, 2, 150)
 
-    f.comp('J10', 'Connector_Generic:Conn_01x05', 'GPS (3V3, GND, TX, RX, PPS)', 335, 215, {
-        1: '+3V3', 2: 'GND', 3: '/GPS_TXD', 4: '/GPS_RXD', 5: '/GPS_PPS_IN'}, jst_ph(5))
+    f.comp('J10', conn_mp(5), 'GPS (3V3, GND, TX, RX, PPS)', 335, 215, {
+        1: '+3V3', 2: 'GND', 3: '/GPS_TXD', 4: '/GPS_RXD', 5: '/GPS_PPS_IN'}, jst_ph(5), nc=('MP',))
     f.comp('R80', R, '33', 200, 215, {1: '/GPS_TXD', 2: 'GPS_RX'}, R0603)
     f.comp('R81', R, '33', 225, 215, {1: 'GPS_TX', 2: '/GPS_RXD'}, R0603)
     f.comp('R82', R, '100', 250, 215, {1: '/GPS_PPS_IN', 2: 'GPS_PPS'}, R0603)

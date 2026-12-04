@@ -28,6 +28,7 @@ I_O,max = 2 A, C_O efetiva ~140 uF, V_IN,min = 4,5 V (D_max = 0,19 com 90 % de r
   Confirmar a margem de fase no protótipo (ou no WEBENCH) antes de fechar.
 """
 from hw import Folha
+from comum import MICROFIT2, conn_mp
 
 R0603 = 'Resistor_SMD:R_0603_1608Metric'
 C0603 = 'Capacitor_SMD:C_0603_1608Metric'
@@ -46,8 +47,9 @@ def folha():
     R, C = 'Device:R', 'Device:C'
 
     # Entrada e proteção
-    f.comp('J1', 'Connector:Screw_Terminal_01x02', 'Entrada 5-60 V', 25, 60, {1: '/VIN_RAW', 2: 'GND'},
-           'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal')
+    # Micro-Fit 3.0 SMD (0436500224): 8,5 A por contacto, 600 V; as patilhas (MP) só fixam
+    f.comp('J1', conn_mp(2), 'Entrada 5-60 V (Micro-Fit 3.0)', 25, 60, {1: '/VIN_RAW', 2: 'GND'},
+           MICROFIT2, nc=('MP',))
     f.comp('F1', 'Device:Fuse', '3 A 125 V DC (0451003.MRL)', 45, 60, {1: '/VIN_RAW', 2: '/VIN_F'},
            'Fuse:Fuse_Littelfuse-NANO2-451_453')
     f.comp('D1', 'Device:D_TVS', 'SMCJ60CA (V_BR 66,7 V)', 60, 75, {1: '/VIN_F', 2: 'GND'}, 'Diode_SMD:D_SMC')
@@ -101,6 +103,8 @@ def folha():
         f.comp(f'C{11 + i}', C, '22 uF 10 V', x, 130, {1: '/5V_PRE' if i == 0 else '+5V', 2: 'GND'}, C1206)
     for i, x in enumerate((220, 235)):
         f.comp(f'C{109 + i}', C, '22 uF 10 V', x, 250, {1: '/5V_PRE', 2: 'GND'}, C1206)
+    # 100 nF de alta frequência na saída do boost, junto a Q3/Q4 (laço de comutação curto)
+    f.comp('C111', C, '100 nF 25 V', 250, 250, {1: '/5V_PRE', 2: 'GND'}, C0603)
     f.comp('C14', 'Device:C_Polarized', '100 uF 10 V polímero', 380, 130, {1: '+5V', 2: 'GND'}, 'Capacitor_SMD:CP_Elec_6.3x7.7')
     f.flag('+5V', 380, 70)
 
@@ -117,6 +121,7 @@ def folha():
     # Pontos de teste e furos de fixação
     for i, (rede, x) in enumerate([('VIN', 30), ('+5V', 45), ('+3V3', 60), ('GND', 75)]):
         f.comp(f'TP{i + 1}', 'Connector:TestPoint', rede, x, 255, {1: rede}, 'TestPoint:TestPoint_Pad_D1.5mm')
-    for i in range(4):
+    # Dois furos M3 em cantos opostos: numa placa pequena os outros dois cantos ficam para conectores
+    for i in range(2):
         f.comp(f'H{i + 1}', 'Mechanical:MountingHole', 'M3', 110 + 15 * i, 260, {}, 'MountingHole:MountingHole_3.2mm_M3')
     return f

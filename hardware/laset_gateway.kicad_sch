@@ -109,7 +109,7 @@
 
   (symbol_instances
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/c723e7d1-c003-5787-be37-37698d9cc458"
-      (reference "J1") (unit 1) (value "Entrada 5-60 V") (footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal")
+      (reference "J1") (unit 1) (value "Entrada 5-60 V (Micro-Fit 3.0)") (footprint "Connector_Molex:Molex_Micro-Fit_3.0_43650-0224_1x02-1MP_P3.00mm_Vertical")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/be861199-6b90-5cac-90be-3bf3f9bd7afc"
       (reference "#PWR001") (unit 1) (value "GND") (footprint "")
@@ -354,32 +354,35 @@
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/7409877a-dd55-54b9-98da-4ca9c54b6364"
       (reference "#PWR042") (unit 1) (value "GND") (footprint "")
     )
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/5fcd6b97-7a6a-5e07-8250-6c1794c171be"
+      (reference "C111") (unit 1) (value "100 nF 25 V") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/2cd1226c-9e3a-5b12-a304-300480330553"
+      (reference "#PWR043") (unit 1) (value "GND") (footprint "")
+    )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/0f8488e9-7c9f-5ca9-b110-9a730dc0d25c"
       (reference "C14") (unit 1) (value "100 uF 10 V polímero") (footprint "Capacitor_SMD:CP_Elec_6.3x7.7")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/2cd1226c-9e3a-5b12-a304-300480330553"
-      (reference "#PWR043") (unit 1) (value "+5V") (footprint "")
-    )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/c47cb161-381c-5e76-95ca-578f51514544"
-      (reference "#PWR044") (unit 1) (value "GND") (footprint "")
+      (reference "#PWR044") (unit 1) (value "+5V") (footprint "")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/27803231-a528-5ab4-a0f9-8afe74d7ae29"
-      (reference "#FLG045") (unit 1) (value "PWR_FLAG") (footprint "")
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/21a6071a-ad1e-5a17-b0e3-816e09a07f62"
+      (reference "#PWR045") (unit 1) (value "GND") (footprint "")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/59d33046-bfa0-58fc-9e96-9e5f61f304b6"
-      (reference "#PWR046") (unit 1) (value "+5V") (footprint "")
-    )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/0973a4ce-9273-58d1-ad71-b65b266a8380"
-      (reference "U2") (unit 1) (value "TPS62162") (footprint "Package_SON:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias")
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/b78bed7e-646a-5c8a-b842-f1c41d6895d4"
+      (reference "#FLG046") (unit 1) (value "PWR_FLAG") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/c75e64e0-6de0-52f2-95b7-5ca73a5279d4"
       (reference "#PWR047") (unit 1) (value "+5V") (footprint "")
+    )
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/0973a4ce-9273-58d1-ad71-b65b266a8380"
+      (reference "U2") (unit 1) (value "TPS62162") (footprint "Package_SON:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/5afbc8bd-05da-5b05-aa66-293f269a9afc"
       (reference "#PWR048") (unit 1) (value "+5V") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/523cfeaa-526c-5ef2-bd94-06e34f6a19f9"
-      (reference "#PWR049") (unit 1) (value "GND") (footprint "")
+      (reference "#PWR049") (unit 1) (value "+5V") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/11d60967-eaf1-5668-bc51-f2dbf78428d1"
       (reference "#PWR050") (unit 1) (value "GND") (footprint "")
@@ -388,46 +391,49 @@
       (reference "#PWR051") (unit 1) (value "GND") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/00e3de3c-6fd2-5eba-9462-320ce3045709"
-      (reference "#PWR052") (unit 1) (value "+3V3") (footprint "")
+      (reference "#PWR052") (unit 1) (value "GND") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/b753a3ae-d9f3-54bd-9159-17bfa982ecb5"
-      (reference "#PWR053") (unit 1) (value "GND") (footprint "")
+      (reference "#PWR053") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/088d0016-c430-50b9-adf0-d5574c073175"
+      (reference "#PWR054") (unit 1) (value "GND") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/8d72723a-67db-54c7-9720-857a2b5f8c3f"
       (reference "C15") (unit 1) (value "10 uF 10 V") (footprint "Capacitor_SMD:C_0603_1608Metric")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/088d0016-c430-50b9-adf0-d5574c073175"
-      (reference "#PWR054") (unit 1) (value "+5V") (footprint "")
-    )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/d4c97cc8-0a87-5106-bb7b-c5f53c42ed23"
-      (reference "#PWR055") (unit 1) (value "GND") (footprint "")
+      (reference "#PWR055") (unit 1) (value "+5V") (footprint "")
+    )
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/84b3b259-55d5-53b2-9681-31f2646dfeb6"
+      (reference "#PWR056") (unit 1) (value "GND") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/fc8dfe9b-f82c-5185-9163-ece1f82add38"
       (reference "L2") (unit 1) (value "2,2 uH") (footprint "Inductor_SMD:L_Bourns_SRN6045TA")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/84b3b259-55d5-53b2-9681-31f2646dfeb6"
-      (reference "#PWR056") (unit 1) (value "+3V3") (footprint "")
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/7aa1b434-ee23-5e6b-8833-2d5790b0e3ee"
+      (reference "#PWR057") (unit 1) (value "+3V3") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/33c5d5cb-6752-5a4d-8126-078ee7ad7027"
       (reference "C16") (unit 1) (value "22 uF 10 V") (footprint "Capacitor_SMD:C_1206_3216Metric")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/7aa1b434-ee23-5e6b-8833-2d5790b0e3ee"
-      (reference "#PWR057") (unit 1) (value "+3V3") (footprint "")
-    )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/0178ae79-41ac-52fb-9345-b44ecd6a5198"
-      (reference "#PWR058") (unit 1) (value "GND") (footprint "")
+      (reference "#PWR058") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/ccc6a280-4a3a-5f7c-b12e-52a388599ea7"
+      (reference "#PWR059") (unit 1) (value "GND") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/76b3da82-c97b-59f8-9bb7-3d88783b5de5"
       (reference "R14") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0603_1608Metric")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/ccc6a280-4a3a-5f7c-b12e-52a388599ea7"
-      (reference "#PWR059") (unit 1) (value "+3V3") (footprint "")
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/74a3be84-f999-51f9-bedf-aa95b6ad1ed3"
+      (reference "#PWR060") (unit 1) (value "+3V3") (footprint "")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/5adf797f-1269-5a79-ab05-8e1edb0b423c"
-      (reference "#FLG060") (unit 1) (value "PWR_FLAG") (footprint "")
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/f84c39f9-3cd3-5c52-b2e5-bc22160b2377"
+      (reference "#FLG061") (unit 1) (value "PWR_FLAG") (footprint "")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/7a5856cd-872d-544b-b9eb-a5607ec7cac2"
-      (reference "#PWR061") (unit 1) (value "+3V3") (footprint "")
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/a5b32143-4c2f-5962-9667-73578fe801c3"
+      (reference "#PWR062") (unit 1) (value "+3V3") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/7e4791a1-ea6b-51a6-87f1-3c80cda73be9"
       (reference "TP1") (unit 1) (value "VIN") (footprint "TestPoint:TestPoint_Pad_D1.5mm")
@@ -435,32 +441,26 @@
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/0738b985-2ca9-5e22-9f3b-d325cca6dbc8"
       (reference "TP2") (unit 1) (value "+5V") (footprint "TestPoint:TestPoint_Pad_D1.5mm")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/a5b32143-4c2f-5962-9667-73578fe801c3"
-      (reference "#PWR062") (unit 1) (value "+5V") (footprint "")
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/5477e76a-5e2c-527d-9382-519b9af0039a"
+      (reference "#PWR063") (unit 1) (value "+5V") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/787a1f30-583a-560e-b36d-977f15108793"
       (reference "TP3") (unit 1) (value "+3V3") (footprint "TestPoint:TestPoint_Pad_D1.5mm")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/5477e76a-5e2c-527d-9382-519b9af0039a"
-      (reference "#PWR063") (unit 1) (value "+3V3") (footprint "")
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/e7a95c76-be77-51c5-8f5b-cbeae0542e59"
+      (reference "#PWR064") (unit 1) (value "+3V3") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/f764e411-8238-5873-bbc7-a6eaec0e9076"
       (reference "TP4") (unit 1) (value "GND") (footprint "TestPoint:TestPoint_Pad_D1.5mm")
     )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/e7a95c76-be77-51c5-8f5b-cbeae0542e59"
-      (reference "#PWR064") (unit 1) (value "GND") (footprint "")
+    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/a8cce637-c8d3-5968-9590-a9f1e7b7780f"
+      (reference "#PWR065") (unit 1) (value "GND") (footprint "")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/14cff172-593a-528f-98d0-ee19b9bfee3a"
       (reference "H1") (unit 1) (value "M3") (footprint "MountingHole:MountingHole_3.2mm_M3")
     )
     (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/71f14507-866c-52f3-a570-b3bc02e44b12"
       (reference "H2") (unit 1) (value "M3") (footprint "MountingHole:MountingHole_3.2mm_M3")
-    )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/a5150757-a12f-53be-847d-0eb3669278c2"
-      (reference "H3") (unit 1) (value "M3") (footprint "MountingHole:MountingHole_3.2mm_M3")
-    )
-    (path "/e1fa7857-44d4-574c-a274-4200b1f5ed64/6eed7d03-4da4-5ce9-8dfe-b3b92e08e428"
-      (reference "H4") (unit 1) (value "M3") (footprint "MountingHole:MountingHole_3.2mm_M3")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/546e8254-6923-5360-bea0-55e90b36fe40"
       (reference "U3") (unit 1) (value "STM32H743ZIT6") (footprint "Package_QFP:LQFP-144_20x20mm_P0.5mm")
@@ -645,83 +645,101 @@
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/de4a81e5-e653-5248-aee9-8b455d19c9b2"
       (reference "#PWR048") (unit 1) (value "GND") (footprint "")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/8718e8dd-9c21-5261-893f-6040ad8ac36e"
-      (reference "FB1") (unit 1) (value "600 Ohm @ 100 MHz") (footprint "Inductor_SMD:L_0603_1608Metric")
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/5638c6b3-4588-5d8c-9f7c-423f6291d25a"
+      (reference "C112") (unit 1) (value "100 nF") (footprint "Capacitor_SMD:C_0603_1608Metric")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/3a0b294c-af6b-576a-9494-43782d7e52eb"
       (reference "#PWR049") (unit 1) (value "+3V3") (footprint "")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/ff457dc2-800c-573d-8c93-fd9501497ff5"
-      (reference "C32") (unit 1) (value "1 uF") (footprint "Capacitor_SMD:C_0603_1608Metric")
-    )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/d044f4f1-0f3e-5750-9c22-73f78205ced7"
       (reference "#PWR050") (unit 1) (value "GND") (footprint "")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/897f1046-2bd6-5fe4-9275-ffe7c0b4c601"
-      (reference "C33") (unit 1) (value "100 nF") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/3238ea05-8b02-5e7d-a0d2-57bff45123b5"
+      (reference "C113") (unit 1) (value "100 nF") (footprint "Capacitor_SMD:C_0603_1608Metric")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/f1689f30-4045-538b-91ae-193083805f3d"
-      (reference "#PWR051") (unit 1) (value "GND") (footprint "")
-    )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/33d95068-cc30-5033-b0c2-116fc3ffbc53"
-      (reference "C34") (unit 1) (value "2,2 uF (baixa ESR)") (footprint "Capacitor_SMD:C_0805_2012Metric")
+      (reference "#PWR051") (unit 1) (value "+3V3") (footprint "")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/4eedc5e4-f79b-5290-9211-a8740d45d2f6"
       (reference "#PWR052") (unit 1) (value "GND") (footprint "")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/1d0d4889-8f60-504f-807e-3c8dfb36f9ac"
-      (reference "C35") (unit 1) (value "2,2 uF (baixa ESR)") (footprint "Capacitor_SMD:C_0805_2012Metric")
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/8718e8dd-9c21-5261-893f-6040ad8ac36e"
+      (reference "FB1") (unit 1) (value "600 Ohm @ 100 MHz") (footprint "Inductor_SMD:L_0603_1608Metric")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/cff63b24-e2df-5cad-b30c-0a8d0bcdabc7"
-      (reference "#PWR053") (unit 1) (value "GND") (footprint "")
+      (reference "#PWR053") (unit 1) (value "+3V3") (footprint "")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/305d4707-6d17-5432-814e-9f30f253ee57"
-      (reference "C36") (unit 1) (value "100 nF") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/ff457dc2-800c-573d-8c93-fd9501497ff5"
+      (reference "C32") (unit 1) (value "1 uF") (footprint "Capacitor_SMD:C_0603_1608Metric")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/876603a1-aed6-5c22-817b-0a20480e9b04"
       (reference "#PWR054") (unit 1) (value "GND") (footprint "")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/bdb23c12-b27b-5c02-9f7e-5aa4401df418"
-      (reference "R20") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0603_1608Metric")
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/897f1046-2bd6-5fe4-9275-ffe7c0b4c601"
+      (reference "C33") (unit 1) (value "100 nF") (footprint "Capacitor_SMD:C_0603_1608Metric")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/e9e6d58a-7a3b-518a-96f4-f6f23556e3a5"
       (reference "#PWR055") (unit 1) (value "GND") (footprint "")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/83bfcf1c-7076-5e22-81b8-3ed661d16e63"
-      (reference "JP6") (unit 1) (value "BOOT0 (fechar = bootloader)") (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/33d95068-cc30-5033-b0c2-116fc3ffbc53"
+      (reference "C34") (unit 1) (value "2,2 uF (baixa ESR)") (footprint "Capacitor_SMD:C_0805_2012Metric")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/b6bff9d5-cbfb-5209-8f0b-3b54e814391d"
-      (reference "#PWR056") (unit 1) (value "+3V3") (footprint "")
+      (reference "#PWR056") (unit 1) (value "GND") (footprint "")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/014c825d-f73f-58a3-ae67-6ac6315efdd7"
-      (reference "Y1") (unit 1) (value "25 MHz (C_L 10 pF)") (footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/1d0d4889-8f60-504f-807e-3c8dfb36f9ac"
+      (reference "C35") (unit 1) (value "2,2 uF (baixa ESR)") (footprint "Capacitor_SMD:C_0805_2012Metric")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/e4c9f425-5f1a-5a39-8dfd-098aa69d82e9"
       (reference "#PWR057") (unit 1) (value "GND") (footprint "")
     )
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/305d4707-6d17-5432-814e-9f30f253ee57"
+      (reference "C36") (unit 1) (value "100 nF") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/f7b4dfe1-48cd-579a-9f63-45a5935b40f8"
       (reference "#PWR058") (unit 1) (value "GND") (footprint "")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/240b01c0-db5f-5221-b98b-a6dd3efe2cec"
-      (reference "C37") (unit 1) (value "15 pF") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/bdb23c12-b27b-5c02-9f7e-5aa4401df418"
+      (reference "R20") (unit 1) (value "10k") (footprint "Resistor_SMD:R_0603_1608Metric")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/46c163e2-16af-5778-b39f-0780c55d22ee"
       (reference "#PWR059") (unit 1) (value "GND") (footprint "")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/ab8f3f23-78fc-576c-a23f-4ba185ace76c"
-      (reference "C38") (unit 1) (value "15 pF") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/83bfcf1c-7076-5e22-81b8-3ed661d16e63"
+      (reference "JP6") (unit 1) (value "BOOT0 (soldar = bootloader)") (footprint "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/3c79d968-9000-5da6-abeb-215b64049656"
-      (reference "#PWR060") (unit 1) (value "GND") (footprint "")
+      (reference "#PWR060") (unit 1) (value "+3V3") (footprint "")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/a8cee2f2-0ae1-5493-b7de-ca1a896aef47"
-      (reference "J2") (unit 1) (value "SWD (CN4 da NUCLEO)") (footprint "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical")
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/014c825d-f73f-58a3-ae67-6ac6315efdd7"
+      (reference "Y1") (unit 1) (value "25 MHz (C_L 10 pF)") (footprint "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/d12438d7-504f-5fb0-9110-40c1a98ac580"
-      (reference "#PWR061") (unit 1) (value "+3V3") (footprint "")
+      (reference "#PWR061") (unit 1) (value "GND") (footprint "")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/4af9c191-cb48-5f72-8d4e-d9fff10b6946"
       (reference "#PWR062") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/240b01c0-db5f-5221-b98b-a6dd3efe2cec"
+      (reference "C37") (unit 1) (value "15 pF") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/e870a02f-4c5e-56ac-8fe1-232a78e6a521"
+      (reference "#PWR063") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/ab8f3f23-78fc-576c-a23f-4ba185ace76c"
+      (reference "C38") (unit 1) (value "15 pF") (footprint "Capacitor_SMD:C_0603_1608Metric")
+    )
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/806f1263-f60c-510d-9a39-d6525f52ab82"
+      (reference "#PWR064") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/a8cee2f2-0ae1-5493-b7de-ca1a896aef47"
+      (reference "J2") (unit 1) (value "SWD (CN4 da NUCLEO)") (footprint "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical_SMD_Pin1Left")
+    )
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/82335738-0667-5ef5-aecf-46adc6aa228a"
+      (reference "#PWR065") (unit 1) (value "+3V3") (footprint "")
+    )
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/53dc0f65-1c89-56ee-aaed-4d47ddc0cd40"
+      (reference "#PWR066") (unit 1) (value "GND") (footprint "")
     )
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/57c5fb30-9646-54fc-bc8d-dc639d888174"
       (reference "R21") (unit 1) (value "1k") (footprint "Resistor_SMD:R_0603_1608Metric")
@@ -729,11 +747,11 @@
     (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/9eb9f7c2-ebd3-5472-a94e-79844ddabbf6"
       (reference "D3") (unit 1) (value "Verde") (footprint "LED_SMD:LED_0603_1608Metric")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/e870a02f-4c5e-56ac-8fe1-232a78e6a521"
-      (reference "#PWR063") (unit 1) (value "GND") (footprint "")
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/147b2f48-5a0f-5a93-a514-08edb6535e03"
+      (reference "#PWR067") (unit 1) (value "GND") (footprint "")
     )
-    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/703a3617-cbe5-5391-ae2c-d5bbff61cb4c"
-      (reference "#FLG064") (unit 1) (value "PWR_FLAG") (footprint "")
+    (path "/9d04728e-1d5e-5e53-991f-d1799d6d64d0/c67aae95-661d-57ec-b305-55acbc599d17"
+      (reference "#FLG068") (unit 1) (value "PWR_FLAG") (footprint "")
     )
     (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/5396c653-044c-5167-b9e6-a0d40257fc4b"
       (reference "U4") (unit 1) (value "LAN8742A-CZ") (footprint "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm_ThermalVias")
@@ -883,7 +901,7 @@
       (reference "#PWR029") (unit 1) (value "GND") (footprint "")
     )
     (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/813a96b9-5411-5fb7-8138-585200d6aafc"
-      (reference "J3") (unit 1) (value "HR911105A (magnéticos integrados)") (footprint "Connector_RJ:RJ45_Hanrun_HR911105A_Horizontal")
+      (reference "J3") (unit 1) (value "JXD6-0001NL (SMD, magnéticos integrados)") (footprint "Connector_RJ:RJ45_Pulse_JXD6-0001NL_Horizontal")
     )
     (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/1696795c-8507-5138-95ec-b255e3037772"
       (reference "#PWR030") (unit 1) (value "+3V3") (footprint "")
@@ -891,20 +909,20 @@
     (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/64cb48cb-ff0e-569d-9c0a-9fbd51c3cb04"
       (reference "#PWR031") (unit 1) (value "+3V3") (footprint "")
     )
-    (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/bb651e9c-a8a5-5fc8-a114-a8f8b681609f"
-      (reference "#PWR032") (unit 1) (value "GND") (footprint "")
-    )
     (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/9813a45a-ae9f-50f8-a348-06f2d8b9a7c4"
       (reference "C50") (unit 1) (value "1 nF 2 kV") (footprint "Capacitor_SMD:C_1206_3216Metric")
     )
-    (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/06837f59-0807-53dc-aa6d-6ca1ee53aa49"
-      (reference "#PWR033") (unit 1) (value "GND") (footprint "")
+    (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/bb651e9c-a8a5-5fc8-a114-a8f8b681609f"
+      (reference "#PWR032") (unit 1) (value "GND") (footprint "")
     )
     (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/0710afe7-2af4-5b42-bbfc-ef3ecccb6333"
       (reference "R38") (unit 1) (value "1M") (footprint "Resistor_SMD:R_1206_3216Metric")
     )
-    (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/7d5848ee-d7d0-5511-a664-aad21990f6b3"
-      (reference "#PWR034") (unit 1) (value "GND") (footprint "")
+    (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/06837f59-0807-53dc-aa6d-6ca1ee53aa49"
+      (reference "#PWR033") (unit 1) (value "GND") (footprint "")
+    )
+    (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/2f9016a6-32ea-5273-8ce0-2f31b49fdfd2"
+      (reference "#FLG034") (unit 1) (value "PWR_FLAG") (footprint "")
     )
     (path "/21ae1676-f6cb-5b92-b211-0c231034d1e1/08eb2a41-9ec0-5d4b-8837-24a15bed444a"
       (reference "#FLG035") (unit 1) (value "PWR_FLAG") (footprint "")
@@ -1000,10 +1018,10 @@
       (reference "C68") (unit 1) (value "4,7 nF") (footprint "Capacitor_SMD:C_0603_1608Metric")
     )
     (path "/c40b3429-dd9e-5138-830f-69e69ba4d75d/2a005e44-bafe-550b-8526-65e284975795"
-      (reference "JP1") (unit 1) (value "Terminação 120 Ohm") (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+      (reference "JP1") (unit 1) (value "Terminação 120 Ohm (ponte de solda)") (footprint "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm")
     )
     (path "/c40b3429-dd9e-5138-830f-69e69ba4d75d/b4b1dcf8-eaea-5db0-83fb-85752fa55fd9"
-      (reference "J4") (unit 1) (value "CAN FD 1") (footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal")
+      (reference "J4") (unit 1) (value "CAN FD 1 (CANH, CANL, GND isolada)") (footprint "Connector_JST:JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical")
     )
     (path "/c40b3429-dd9e-5138-830f-69e69ba4d75d/483c6a44-341f-5508-a8ae-13f0d3c7c9d5"
       (reference "U6") (unit 1) (value "ADM3057EBRWZ") (footprint "Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm")
@@ -1096,10 +1114,10 @@
       (reference "C78") (unit 1) (value "4,7 nF") (footprint "Capacitor_SMD:C_0603_1608Metric")
     )
     (path "/c40b3429-dd9e-5138-830f-69e69ba4d75d/09f98d0c-dad1-50e1-9276-773aaf2e0d45"
-      (reference "JP2") (unit 1) (value "Terminação 120 Ohm") (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+      (reference "JP2") (unit 1) (value "Terminação 120 Ohm (ponte de solda)") (footprint "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm")
     )
     (path "/c40b3429-dd9e-5138-830f-69e69ba4d75d/b14241f2-0c62-570e-89d5-ee6b0316a45d"
-      (reference "J5") (unit 1) (value "CAN FD 2") (footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal")
+      (reference "J5") (unit 1) (value "CAN FD 2 (CANH, CANL, GND isolada)") (footprint "Connector_JST:JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical")
     )
     (path "/0e204737-28b9-577f-a917-a945cb3573c5/b8f5ec2c-61a6-5f4a-ba15-db009a7f2802"
       (reference "U7") (unit 1) (value "ADM2582EBRWZ") (footprint "Package_SO:SOIC-20W_7.5x12.8mm_P1.27mm")
@@ -1171,10 +1189,10 @@
       (reference "R45") (unit 1) (value "120 1%") (footprint "Resistor_SMD:R_0603_1608Metric")
     )
     (path "/0e204737-28b9-577f-a917-a945cb3573c5/b6c5c422-4d7c-5f8e-8f85-65015f474b43"
-      (reference "JP3") (unit 1) (value "Terminação 120 Ohm") (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical")
+      (reference "JP3") (unit 1) (value "Terminação 120 Ohm (ponte de solda)") (footprint "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm")
     )
     (path "/0e204737-28b9-577f-a917-a945cb3573c5/1c909bd7-4674-5f86-943b-71226f4b7823"
-      (reference "J6") (unit 1) (value "RS485 (A, B, GND isolada)") (footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal")
+      (reference "J6") (unit 1) (value "RS485 (A, B, GND isolada)") (footprint "Connector_JST:JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical")
     )
     (path "/0e204737-28b9-577f-a917-a945cb3573c5/cdc40631-b4c9-50ef-b8a9-479f89d0d43f"
       (reference "U8") (unit 1) (value "MAX3227EEAE") (footprint "Package_SO:SSOP-16_5.3x6.2mm_P0.65mm")
@@ -1219,7 +1237,7 @@
       (reference "#PWR020") (unit 1) (value "GND") (footprint "")
     )
     (path "/0e204737-28b9-577f-a917-a945cb3573c5/9802eb25-9c80-5fbc-a921-f054440c8704"
-      (reference "J7") (unit 1) (value "RS232 (DE-9 fêmea, DCE)") (footprint "Connector_Dsub:DSUB-9_Female_Horizontal_P2.77x2.84mm_EdgePinOffset7.70mm_Housed_MountingHolesOffset9.12mm")
+      (reference "J7") (unit 1) (value "RS232 (TXD, RXD, GND; cabo para DE-9)") (footprint "Connector_JST:JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical")
     )
     (path "/0e204737-28b9-577f-a917-a945cb3573c5/61e7b57e-5ae3-5e77-a2d9-da99f2f455da"
       (reference "#PWR021") (unit 1) (value "GND") (footprint "")
@@ -1264,7 +1282,7 @@
       (reference "R64") (unit 1) (value "4,7k") (footprint "Resistor_SMD:R_0603_1608Metric")
     )
     (path "/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb/02d02032-4653-5e70-8ab0-2735b6cc4767"
-      (reference "JP4") (unit 1) (value "VPU: 3,3 V (1-2) ou 5 V (2-3)") (footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+      (reference "JP4") (unit 1) (value "VPU: 3,3 V (1-2, de origem) ou 5 V (cortar 1-2, soldar 2-3)") (footprint "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm")
     )
     (path "/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb/760af303-3f43-5f20-a677-6ab8a098b855"
       (reference "#PWR006") (unit 1) (value "+3V3") (footprint "")
@@ -1285,7 +1303,7 @@
       (reference "#PWR009") (unit 1) (value "GND") (footprint "")
     )
     (path "/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb/fe2dc90a-de90-5d67-b6ff-4d5a2ca0bc12"
-      (reference "J8") (unit 1) (value "I2C1 (VPU, SDA, SCL, GND)") (footprint "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical")
+      (reference "J8") (unit 1) (value "I2C1 (VPU, SDA, SCL, GND)") (footprint "Connector_JST:JST_PH_B4B-PH-SM4-TB_1x04-1MP_P2.00mm_Vertical")
     )
     (path "/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb/ba9e4ad6-b0e4-59ca-b9c6-7ae552c18b64"
       (reference "#PWR010") (unit 1) (value "GND") (footprint "")
@@ -1324,7 +1342,7 @@
       (reference "R74") (unit 1) (value "4,7k") (footprint "Resistor_SMD:R_0603_1608Metric")
     )
     (path "/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb/84af790d-ae28-5fbb-9fa0-5d364f8db9d0"
-      (reference "JP5") (unit 1) (value "VPU: 3,3 V (1-2) ou 5 V (2-3)") (footprint "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical")
+      (reference "JP5") (unit 1) (value "VPU: 3,3 V (1-2, de origem) ou 5 V (cortar 1-2, soldar 2-3)") (footprint "Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm")
     )
     (path "/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb/01cf1262-8451-58d4-bc90-8d1a66de5ae7"
       (reference "#PWR016") (unit 1) (value "+3V3") (footprint "")
@@ -1345,13 +1363,13 @@
       (reference "#PWR019") (unit 1) (value "GND") (footprint "")
     )
     (path "/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb/caee17f6-aac2-501e-8ae6-b66f03ed7362"
-      (reference "J9") (unit 1) (value "I2C2 (VPU, SDA, SCL, GND)") (footprint "Connector_JST:JST_PH_B4B-PH-K_1x04_P2.00mm_Vertical")
+      (reference "J9") (unit 1) (value "I2C2 (VPU, SDA, SCL, GND)") (footprint "Connector_JST:JST_PH_B4B-PH-SM4-TB_1x04-1MP_P2.00mm_Vertical")
     )
     (path "/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb/5832102f-5eeb-58be-8d03-5e49229c5058"
       (reference "#PWR020") (unit 1) (value "GND") (footprint "")
     )
     (path "/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb/8532ba86-fb1f-5586-b46d-9642473c9fb3"
-      (reference "J10") (unit 1) (value "GPS (3V3, GND, TX, RX, PPS)") (footprint "Connector_JST:JST_PH_B5B-PH-K_1x05_P2.00mm_Vertical")
+      (reference "J10") (unit 1) (value "GPS (3V3, GND, TX, RX, PPS)") (footprint "Connector_JST:JST_PH_B5B-PH-SM4-TB_1x05-1MP_P2.00mm_Vertical")
     )
     (path "/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb/1eb7f22d-e00c-5df8-86b5-ec1dbc255b49"
       (reference "#PWR021") (unit 1) (value "+3V3") (footprint "")
@@ -1555,7 +1573,7 @@
       (reference "TP8") (unit 1) (value "GND_PWM") (footprint "TestPoint:TestPoint_Pad_D1.5mm")
     )
     (path "/3a089eae-c5bf-5148-a884-7c224c62f440/d33cb43e-5705-5f5a-afdf-c23515025a91"
-      (reference "J11") (unit 1) (value "PWM isolado (PWM1-3, FALHA, VISO, GND_ISO)") (footprint "Connector_JST:JST_PH_B6B-PH-K_1x06_P2.00mm_Vertical")
+      (reference "J11") (unit 1) (value "PWM isolado (PWM1-3, FALHA, VISO, GND_ISO)") (footprint "Connector_JST:JST_PH_B6B-PH-SM4-TB_1x06-1MP_P2.00mm_Vertical")
     )
     (path "/3a089eae-c5bf-5148-a884-7c224c62f440/988ba31b-32d4-5959-bfdd-ba30e8bf4882"
       (reference "#FLG028") (unit 1) (value "PWR_FLAG") (footprint "")

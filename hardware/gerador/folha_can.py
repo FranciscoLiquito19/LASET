@@ -10,7 +10,7 @@ Terminação dividida (2 x 62 Ohm + 4,7 nF; 124 Ohm no total, dentro dos 100 a 1
 ficar no meio ou na ponta do barramento. NUP2105L protege CANH/CANL contra transitórios.
 """
 from hw import Folha
-from comum import R, C, FB, R0603, C0603, C1206, FB0603, SOT23, JP2, BORNE3, desacoplamento
+from comum import R, C, FB, R0603, C0603, C1206, FB0603, SOT23, JP2, JP2_SIM, jst_ph, conn_mp, desacoplamento
 
 
 def canal(f, n, y, base):
@@ -34,8 +34,9 @@ def canal(f, n, y, base):
     f.comp(f'R{39 + 2 * n}', R, '62 1%', 265, y - 15, {1: h, 2: f'/MID{n}'}, R0603)
     f.comp(f'R{40 + 2 * n}', R, '62 1%', 265, y + 5, {1: f'/MID{n}', 2: f'/TL{n}'}, R0603)
     f.comp(f'C{c + 8}', C, '4,7 nF', 280, y - 5, {1: f'/MID{n}', 2: g}, C0603)
-    f.comp(f'JP{n}', 'Jumper:Jumper_2_Open', 'Terminação 120 Ohm', 295, y + 10, {1: f'/TL{n}', 2: l}, JP2)
-    f.comp(f'J{3 + n}', 'Connector:Screw_Terminal_01x03', f'CAN FD {n}', 330, y, {1: h, 2: l, 3: g}, BORNE3)
+    f.comp(f'JP{n}', JP2_SIM, 'Terminação 120 Ohm (ponte de solda)', 295, y + 10, {1: f'/TL{n}', 2: l}, JP2)
+    f.comp(f'J{3 + n}', conn_mp(3), f'CAN FD {n} (CANH, CANL, GND isolada)', 330, y, {1: h, 2: l, 3: g},
+           jst_ph(3), nc=('MP',))
 
 
 def folha():
