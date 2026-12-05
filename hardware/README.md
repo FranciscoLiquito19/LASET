@@ -6,8 +6,8 @@ cada pino. Assim cada alteração fica revista em PR, como o relatório.
 
 ## Abrir o projeto (esquema e placa)
 
-1. Abrir `laset_gateway.kicad_pro` no KiCad (8 ou 9). Se perguntar se quer atualizar o
-   formato dos ficheiros, aceitar: o gerador escreve no formato do KiCad 6/7.
+1. Abrir `laset_gateway.kicad_pro` no KiCad (7 ou mais recente). Se perguntar se quer
+   atualizar o formato dos ficheiros, aceitar: o gerador escreve no formato do KiCad 7.
 2. No editor de esquemas, a folha raiz mostra uma caixa por folha. Duplo clique entra
    na folha.
 3. As ligações são feitas por **etiquetas** (texto junto a cada pino) e por símbolos de
@@ -42,197 +42,114 @@ componentes na interface é seguro só depois de congelarmos o gerador (fase de 
 
 ## Placa de circuito impresso (`laset_gateway.kicad_pcb`)
 
-> **A refazer (30/11/2026).** O docente pediu uma placa de **70 × 70 mm, com componentes SMD
-> nos dois lados** (a atual tem 100 × 100 mm, componentes só por cima e conectores em furo
-> passante). A auditoria da placa atual, que passa o DRC mas tem problemas no andar de
-> potência, no desacoplamento e nos pares Ethernet/CAN/RS485, está em
-> [`docs/auditoria_pcb.md`](../docs/auditoria_pcb.md). O plano da refação, com requisitos,
-> conectores SMD, fases e critérios de aceitação, está em
-> [`docs/prompt_pcb_70x70.md`](../docs/prompt_pcb_70x70.md). O que se segue descreve a placa
-> de 100 × 100 mm, que fica como referência até a nova estar pronta.
+Placa compacta de **70 × 70 mm** (era 100 × 100 mm; a 66 × 66 mm as peças cabem mas o encaminhamento não fecha), 4 camadas, **só peças SMD, nas duas
+faces** (branch `pcb-compacta`). A placa de 100 × 100 mm e o seu historial ficam no branch
+`antes-gemini`; a auditoria dessa placa está em [`docs/auditoria_pcb.md`](../docs/auditoria_pcb.md).
 
-Também é gerada por código, em dois passos, a partir do esquema:
+### Gerar e encaminhar
+
+Tudo é gerado por código a partir do esquema (precisa do `pcbnew` do KiCad 7 ou mais recente,
+de Java 17 e do [Freerouting](https://github.com/freerouting/freerouting) 1.9.0, que não está
+no repositório: indicar o `.jar` em `FREEROUTING`):
 
 ```sh
 cd hardware/gerador
-python3 pcb.py       # placa, disposição, planos e regras (refaz a placa de raiz)
-python3 fanout.py    # vias dos pinos de massa e alimentação para os planos
-python3 curtas.py    # rascunho: ligações de sinal curtas (F.Cu, ou B.Cu com duas vias)
-python3 encaminhar.py   # rascunho: encaminhador em grelha (A*) para o resto, com vias
+FREEROUTING=/caminho/freerouting-1.9.0.jar python3 rotear.py 25
 ```
 
-Ordem usada para a placa atual (refeita a 25 e 26/11 depois da revisão independente):
+O `rotear.py` corre, por ordem:
 
-```sh
-python3 pcb.py && python3 fanout.py      # 302 ligações por fazer
-python3 pf.py                            # encaminhamento por congestionamento negociado (~60 min): 80
-python3 encaminhar.py && FINO=1 python3 encaminhar.py               # 28 -> 21
-VIA=0.5 python3 interior.py              # F.Cu + In2 (sinais lentos) e F/B com HV: 21 -> 16
-python3 melhorar.py <base>               # pesquisa local (base = placa depois de fanout.py): 16 -> 12
-VIA=0.5 BASE=<base> python3 interior.py  # com arranque: 12 -> 11
-# fecho por coordenadas e arrancar_e_ordenar() (ver abaixo): 11 -> 0
-python3 serigrafia.py                    # referências sem sobreposição e nome dos conectores
-# 26/11, depois da revisão:
-python3 vias_pad.py && REDUZIR=1 python3 vias_pad.py   # vias fora dos pads: 90 -> 12
-python3 baixo.py C62:U5.4 C63:U5.4 C61:U5.3            # desacoplamento do U5 para B.Cu
-# VCAP do STM32 (C34, C35) para B.Cu, arrancando e voltando a encaminhar as redes à volta
-python3 limpar.py                        # retira pistas com uma ponta solta
-python3 pilha.py                         # pilha JLC04161H-7628 no ficheiro da placa
-python3 vista3d.py                       # texturas e componentes para hardware/3d/index.html
-```
+| Script | O que faz |
+|---|---|
+| `pcb.py` + `disposicao.py` | placa, regras, classes de redes, planos e disposição nas duas faces: as peças principais têm posição fixa (`disposicao.py`); as restantes vão para o sítio livre mais perto dos pinos a que ligam, na face que dá a ligação mais curta (uma via conta como 1,5 mm) |
+| `pilha.py` | empilhamento JLC04161H-7628 e acabamento ENIG no ficheiro da placa |
+| `portas.py` | pré-encaminhamento por A* (grelha de 0,05 mm, duas faces, vias fora dos pads) do que o Freerouting não sabe fazer: comando das portas dos MOSFET (sai do pino com 0,25 mm e passa a 0,4 mm), bootstrap, CSA/CSB com Kelvin no R10, VCC do LM5177, nó SW3 e os pares Ethernet do PHY ao RJ45 |
+| `fechar.py pre` | ligações curtas do LAN8742A (cristal, RBIAS, nINTSEL, VDDCR) e RMII até ao MCU, com o mesmo A*, antes do resto lhes fechar as saídas dos pinos |
+| `fechar.py leque` | uma via de saída para cada pino de sinal do STM32H743 (LQFP-144 em B.Cu), num anel de 2,35 mm à volta do pátio que a disposição deixa sem peças; o Freerouting liga depois a partir dessas vias |
+| `planos.py` | uma via por pad das redes de plano (GND, +3V3 e as quatro massas isoladas), mais vias nos pads de corrente alta; o Freerouting não liga pads SMD aos planos sozinho |
+| `ses.py` | exporta o DSN (sem a área de regra `lm5177`, que sairia como keepout), corre o Freerouting em modo de lote e lê o SES (o KiCad 7 só importa sessões a partir do editor) |
+| `potencia.py` | zonas de cobre em F.Cu para VIN, SW1, SW2, 5V_PRE e GND no andar de potência |
+| `fechar.py` | lê as ligações em falta do DRC e fecha-as com o A* (afastamento da classe de cada rede, 0,4 mm ao bordo, áreas sem cobre respeitadas; um pad sem via para o plano ganha uma pista até uma via dentro do plano) |
+| `serigrafia.py` | referências sem sobreposição nas duas faces e nome de cada conector |
+| `auditoria.py` | medidas contra os critérios da auditoria (ver abaixo) |
 
-As últimas 11 foram fechadas com pistas e vias postas por coordenadas (afastamento
-verificado à mão e depois pelo DRC) ou arrancando e voltando a encaminhar só as redes
-vizinhas:
+As pistas e vias de `portas.py`, `fechar.py pre`, `fechar.py leque` e `planos.py` ficam
+bloqueadas e o Freerouting mantém-nas. Com `PYTHONHASHSEED=0` (o `rotear.py` fixa-a) a disposição automática
+repete-se de execução para execução.
+Os scripts refazem a placa de raiz: só se correm enquanto não houver pistas desenhadas à mão.
+Depois disso, as alterações ao esquema passam para a placa com `Ferramentas > Atualizar PCB a
+partir do esquema` (F8).
 
-- LM5177: SW2 do pino ao C10 e à zona SW2 por B.Cu, à volta da diagonal do HO2; LA, EN e VIN
-  pelo `interior.py` com a área `lm5177` (ver abaixo).
-- LAN8742A: via de 0,5 mm do +3V3 do pino 30.25 em (79,1; 30,4), com o GND do C41 a partilhar
-  a via do C48; NRST, TX_EN e TXD0 descem em paralelo pelo corredor entre C44 e C42; TXP em
-  F.Cu entre RXN e TXN até baixo do R37 e depois por B.Cu entre as resistências de terminação
-  (a via do TXN desceu 0,35 mm para lhe dar passagem). R32 saiu do esquema: o REGOFF tem
-  pull-down interno e a flutuar o regulador de 1,2 V fica ligado (folha do LAN8742A, 3.7.3.2).
-- STM32: I2C1_SCL e GPS_TX com o vizinho (SDA, RX) arrancado e encaminhado depois.
-- ETH_REF_CLK: tem 33 Ω em série junto ao PHY (R94). Ao refazer a zona do VCAP (26/11)
-  saiu de In2: passa agora por F.Cu (37 mm) e B.Cu (3 mm), com 4 vias.
+### Disposição
 
-Área `lm5177`: área de regra sem restrições à volta do LM5177 e dos seus passivos (x 30 a
-50, y 26 a 42). Lá dentro a classe HV usa 0,15 mm em vez de 0,6 mm (`.kicad_dru`): sob
-máscara de solda, 0,13 mm chegam até 100 V (IPC-2221B, B4). O `interior.py` usa o mesmo
-afastamento na grelha.
+| | Face de cima (F.Cu) | Face de baixo (B.Cu) |
+|---|---|---|
+| Bordo de cima | J1 (Micro-Fit, entrada 5-60 V), furo H1, J9 (I2C), RJ45 SMD no canto direito (J3, abre para cima) | F1, D1, D2, C3 (cadeia de entrada) |
+| Andar de potência | LM5177 (U1), Q1 a Q4 à volta dele, bootstrap, condensadores de entrada e de saída, R13 | L1, R10, filtro de CSA/CSB |
+| Centro | LAN8742A (U4) logo abaixo dos pads do RJ45 e cristal Y2 ao lado de XI/XO, TPS62162 e L2 | STM32H743 (U3) com o desacoplamento, VCAP e cristal Y1 junto aos pinos |
+| Bordos laterais | J7 (RS232) e J10 (GPS) à esquerda, J8 (I2C) à direita | J2 (SWD), MAX3227, TCA9406 |
+| Bordo de baixo | J4, J5 (CAN FD), J6 (RS485), J11 (PWM) | isoladores U5, U6, U7, U14 sobre a faixa de isolamento; furo H2 na faixa, junto ao U14 |
 
-O `interior.py` usa a camada In2 (plano de 3,3 V) para sinais lentos: cada pista em In2
-recorta o plano. Não podem ir para In2 as classes HV e P5V (nós de comutação e potência), a
-classe ETH (pares) nem o REF_CLK, a não ser por exceção explícita. As vias de saída são de
-0,5/0,2 mm (anel de 0,15 mm) com pelo menos 0,8 mm entre centros. Estão em In2: GPS_TX
-(35 mm), GPS_RX (27 mm), CAN1_TX (27 mm), I2C_OE (19 mm), RS485_TX (7 mm) e RBIAS (4 mm),
-todos lentos (UART, CAN a 1 Mbit/s no máximo, níveis estáticos). Com a pilha JLC04161H-7628
-(`pilha.py`), In2 fica a 0,21 mm de B.Cu e a 1,07 mm de In1: a referência destas pistas é o
-plano de 3,3 V à volta e o cobre de B.Cu, não o plano de massa.
-
-Vias e pads (`vias_pad.py`, 26/11): uma via não tapada dentro de um pad, ou encostada a ele,
-puxa a solda para o furo e a junta fica fraca. Os encaminhadores deixaram 90 assim; 78 foram
-mudadas para o sítio livre mais perto (fora do pad, 0,1 mm de folga) com uma pista curta, 7
-delas com 0,5/0,2 mm para caber. Ficam 11 sem lugar, mesmo com pistas em L e 5 mm de busca
-(`EM_L=1 REDUZIR=1`): VCC do LM5177, os VISOOUT e o RS485 do lado isolado do U7, CANH1 no D4,
-VDDCR no C44, PWM_FALHA no R86 e o +3V3 do U6. Na encomenda, pedir vias cheias e tapadas
-("Epoxy Filled & Capped"), que resolve estas 11 sem mexer na placa. Uma via perto de um pad
-sem lhe tocar fica tapada pela máscara (é o normal no KiCad) e não conta. As vias dos pads
-térmicos (Q1 a Q4) ficam, como é normal.
-
-Desacoplamento em B.Cu (`baixo.py`, 26/11): os condensadores que estavam longe do pino
-passaram para a face de baixo, por baixo dele, com uma via de 0,6/0,3 mm ao pino e outra ao
-plano de massa: C34 e C35 (VCAP do STM32) de 8,3 e 7,2 mm para 1,5 e 1,0 mm; C61, C62 e C63
-(U5) de 6,7, 9,2 e 11,5 mm para 2,5, 1,5 e 1,0 mm. São as únicas 5 peças em B.Cu, o que
-obriga à montagem Standard da JLCPCB (duas faces).
-
-O `serigrafia.py` corre uma vez, no fim: põe cada referência (1,0 mm de altura e 0,15 mm de
-traço, o que a JLCPCB recomenda) no sítio livre mais perto da peça, sem tocar em pads,
-noutras linhas nem no bordo, e esconde as que não cabem (36 na placa atual, passivos em zonas
-apertadas). Acrescenta o nome de cada conector
-(VIN, ETH, SWD, RS232, I2C1, I2C2, GPS, CAN1, CAN2, RS485, PWM) e desloca o bloco de texto
-LASET se tocar em alguma peça. Recusa correr numa placa que já tenha os nomes.
-
-Visualização 3D: `python3 vista3d.py` gera as texturas das duas faces e a lista de
-componentes para `3d/index.html` (three.js; abre-se com `python3 -m http.server` na pasta
-`3d`). Os footprints têm os modelos 3D do KiCad (o do LM5177 usa o do TSSOP-38), por isso
-no KiCad basta `Ver > Visualizador 3D` (Alt+3); se o KiCad 9 não encontrar os modelos,
-`Ferramentas > Atualizar footprints a partir da biblioteca` corrige o caminho.
-
-Freerouting (testado em 25/11 na placa anterior, versão 1.9.0 sem janela e 2.1.0, Java 21): não fecha
-nenhuma das 16. Com as pistas atuais fixas só acrescenta cobre redundante; a refazer todo o
-encaminhamento de sinal (cobre de `pcb.py` e `fanout.py` fixo) volta às mesmas 16; com o
-afastamento da classe HV reduzido a 0,15 mm chega a 14, mas com 13 violações de 0,6 mm
-fora do LM5177, e depois de limpas ficam 19. O `encaminhar.py` com `JANELA=25` e o
-`melhorar.py` com `LIMITE=4000000` também não baixam das 16. O RXP nem tem caminho com
-só o cobre de base: as vias de fanout à volta do LAN8742A fecham a saída.
-
-Variáveis do `pf.py`: `ITERACOES`, `HIST` (custo de histórico por conflito) e `CRESCE`
-(fator de subida do custo de ocupação por iteração). Mover o STM32 2 mm para baixo e
-alargar os corredores do LM5177 foi experimentado e deu 19 ligações em falta, pior que a
-disposição atual.
-
-O `pf.py` (PathFinder) encaminha todas as ligações ao mesmo tempo: o cobre das outras
-redes não bloqueia, custa, e o custo das zonas disputadas sobe a cada iteração até as
-redes se afastarem. Foi o que mais reduziu as ligações em falta.
-
-O `encaminhar.py` demora 10 a 20 minutos. Encaminha primeiro as redes críticas (Ethernet,
-comando dos MOSFET, CAN), das mais longas para as mais curtas, e depois o resto. Procura cada ligação em falta numa grelha de
-0,1 mm nas duas camadas exteriores, com afastamentos pela classe de cada rede, sem
-passar pelas zonas de potência nem pela faixa de isolamento, e retira as rotas que o
-DRC do KiCad acusar. Variáveis opcionais: `JANELA` (mm à volta das pontas), `LIMITE`
-(nós por procura) e `RONDAS`.
-
-Precisam do módulo `pcbnew` (vem com o KiCad; no Windows correr com o Python do KiCad,
-"KiCad Command Prompt"). **Só se correm enquanto a placa não tiver pistas desenhadas à
-mão**: refazem o ficheiro. A partir do momento em que se começa a encaminhar no KiCad,
-as alterações ao esquema passam para a placa com `Ferramentas > Atualizar PCB a partir
-do esquema` (F8); os símbolos têm UUIDs fixos, por isso o F8 reconhece todas as peças.
+- **Andar de potência:** a posição dos MOSFET em relação ao LM5177 saiu de uma procura
+  exaustiva (grelha de 0,5 mm, 4 rotações por MOSFET): cada pista de porta sobe a direito do
+  pino até 3,7 mm acima da fila de potência e segue em linha reta até à porta, sem cruzar as
+  outras nem os corpos dos MOSFET; a faixa logo acima dos pinos fica livre para o bootstrap e
+  para as saídas de CSA/CSB, SW1/HB1, HB2/SW2 e ISNS. A bobine (L1) e a resistência de
+  medição (R10) estão por baixo dos MOSFET, ligadas por vias.
+- **Isolamento:** faixa de 6,8 mm sem cobre em todas as camadas (área `isolamento`) por
+  baixo dos isoladores; lados isolados separados entre si por 1,9 mm. Cada lado isolado tem a
+  sua massa em In1 **e** em In2, como referência para F.Cu e B.Cu.
+- **Ethernet:** os pares estão trocados no RJ45 (TX do PHY nos pinos RD do conector, RX nos
+  TD, polaridades mantidas). Com o HP Auto-MDIX do LAN8742A, ligado por omissão e que o
+  firmware não desliga, é o mesmo que um cabo cruzado e liga com qualquer cabo; os dois canais
+  do JXD6-0001NL e as terminações são iguais. Assim os quatro sinais saem do PHY pela mesma
+  ordem dos pads do conector, em F.Cu, sem cruzamentos nem vias.
+- **Planos:** In1 GND contínuo no lado lógico. In2 é misto: plano de +3,3 V com algumas
+  pistas de sinais lentos (GPIO, I2C, UART, PWM), porque só com F.Cu e B.Cu as filas de
+  pinos do LQFP-144 não saem. Potência (HV, P5V), Ethernet, RMII, CAN/RS485 e portas ficam
+  só nas faces (`use_layer` no DSN e no A* do `fechar.py`); nenhum nó de comutação passa em
+  In1 ou In2. O +5 V vai por pistas largas (classe P5V, 0,6 mm). As redes de plano (GND,
+  +3V3, massas isoladas) estão na classe `PLANO`, que o Freerouting ignora: ligam por vias.
+- **Conectores SMD:** Micro-Fit 3.0 vertical com patilhas soldadas (J1), JST PH vertical
+  BxB-PH-SM4-TB (J4 a J11; J7 de 3 vias com cabo adaptador para DE-9), barra SMD 1x6 de
+  2,54 mm na ordem do CN4 da NUCLEO (J2), RJ45 Pulse JXD6-0001NL com magnéticos e Auto-MDIX
+  (J3; os pinos de guia são furos sem cobre), pontes de solda JP1 a JP6.
 
 | Item | Valor |
 |---|---|
-| Dimensões | 100 × 100 mm (escalão mais barato da JLCPCB), furos M3 nos cantos |
-| Camadas | F.Cu sinal, In1 `GND`, In2 `PWR` (3,3 V, com zonas de 5 V), B.Cu sinal; 1,6 mm |
-| Regras mínimas | pista 0,15 mm, afastamento 0,15 mm, via 0,5/0,2 mm (as vias térmicas dos footprints são de 0,2 a 0,25 mm), cobre ao bordo 0,5 mm |
-| Classes | `HV` (VIN e nós de comutação): pista 1,5 mm, afastamento 0,6 mm (IPC-2221B, 60 V); `P5V`: 1,0 mm; `BUS` (CAN e RS485): 0,4 mm; `ETH`: 0,25 mm |
-| Regras próprias (`.kicad_dru`) | dentro do LM5177, dos MOSFET, dos díodos e do conector de entrada vale o passo do fabricante em vez dos 0,6 mm |
+| Dimensões | 70 × 70 mm, 4 camadas, 1,6 mm, JLC04161H-7628, ENIG |
+| Regras mínimas | pista 0,15 mm, afastamento 0,15 mm, via 0,5/0,25 mm, cobre ao bordo 0,4 mm |
+| Classes | `HV` (VIN, nós de comutação): 0,8 mm / 0,5 mm (IPC-2221B B2, 60 V, com máscara); `P5V`: 0,6 mm; `GATE`: 0,4 mm; `BUS` (CAN, RS485): 0,3 mm; `ETH`: 0,22 mm; `RMII`: 0,2 mm; `PLANO` (GND, +3V3, massas isoladas): 0,3 mm |
+| Regras próprias (`.kicad_dru`) | dentro do LM5177, dos MOSFET, dos díodos e do conector de entrada vale o passo do fabricante; vias proibidas em pads SMD (erro) |
 
-Disposição (Figura 5.2 do relatório):
+### Estado (5/12/2026, trabalho em curso)
 
-- Conectores nos bordos: entrada (J1) e RJ45 (J3) em cima, DE-9 (J7) à esquerda, I2C e
-  GPS (J8 a J10) à direita, CAN FD (J4, J5), RS485 (J6) e PWM (J11) em baixo.
-- Fonte em cima, à esquerda do RJ45. Desde 25/11 (revisão independente) o andar de potência
-  está espelhado para cada perna ficar do lado dos seus pinos no LM5177: a entrada (J1) está
-  em cima ao centro e a corrente corre da direita para a esquerda, J1 → F1 → D1 → D2 →
-  C1 a C3 e C108 → perna buck Q1/Q2 (à esquerda do LM5177, junto a HO1, LO1, HB1 e SW1) →
-  R10 → L1 → perna boost Q3/Q4 (à direita, junto a HO2, LO2, HB2 e SW2) → C11, C109, C110
-  → R13 → +5 V. Os bootstrap C8 e C10 e o VCC (C7) estão junto aos pinos. O TPS62162 (U2,
-  L2) subiu para a esquerda, alimentado pelo plano de 5 V em In2.
-- Desacoplamento: cada condensador fica junto ao circuito integrado a que pertence no
-  esquema (o mais próximo na folha), e é colocado logo a seguir a esse CI, antes dos outros
-  passivos.
-- Isolamento: faixa de 6,8 mm sem cobre (todas as camadas, área `isolamento`) por baixo
-  dos quatro isoladores, com o lado lógico em cima; os quatro lados isolados estão
-  separados por 2,5 mm e cada um tem a sua massa em In1.
-- Blindagem do RJ45: zona `CHASSIS` em In1 e In2 a 2 mm da massa; liga à massa só por
-  C50 (1 nF 2 kV) e R38 (1 MΩ).
-- As peças principais têm posição fixa (`ANCORAS` em `pcb.py`); os passivos são postos
-  automaticamente o mais perto possível do pino a que ligam (o desacoplamento junto ao
-  pino de alimentação do circuito integrado), sem sobreposição e no seu domínio.
+Placa de 70 × 70 mm com as peças todas colocadas e cerca de 95 % das ligações feitas
+(2910 pistas, 480 vias). **Ainda não é para encomendar:** faltam 23 ligações e o DRC tem 4
+afastamentos abaixo da regra. Os ficheiros de `fabrico/` (Gerbers e posições) ainda são da
+placa de 100 × 100 mm e só se geram de novo com o DRC limpo.
 
-Estado (26/11): 212 componentes colocados (5 em B.Cu), andar de potência espelhado e ligado por
-zonas em F.Cu, encaminhamento completo, serigrafia arrumada, DRC sem violações de cobre, de
-courtyard nem de serigrafia, pilha JLC04161H-7628 definida. Comprimentos no andar de potência:
-HO1 19 mm (era 52), LO1 17, HO2 22, LO2 19, HB1 6, HB2 10. Vias: 357 de 0,6/0,3 mm e 97 de
-0,5/0,2 mm; nenhum par de furos de redes diferentes a menos de 0,5 mm (regra da JLCPCB). Os
-pads expostos do LM5177 e do LAN8742A, o pino 3 do J2 e o pino 1 do JP6 ligam aos planos sem
-alívio térmico. Falta:
+| Critério (`auditoria.py`) | Resultado |
+|---|---|
+| Portas HO1/LO1/HO2/LO2 ≤ 10 mm, ≥ 0,4 mm, sem vias | 6,8 a 8,0 mm, 0,4 mm, 0 vias |
+| Bootstrap, VCC e VIN do LM5177 ≤ 3 mm | 1,96 a 2,58 mm |
+| Nós de comutação e VIN em In2 | 0 mm |
+| Par Ethernet TX / RX | 9,6/10,8 mm e 10,9/13,4 mm, 1 via por linha (pede ≤ 1 mm de diferença) |
+| REF_CLK ≤ 30 mm | 31,1 mm, 1 via |
+| CSA/CSB, diferença ≤ 2 mm | 9,2 / 16,8 mm |
+| Desacoplamento ≤ 4 mm (+1 mm na outra face) | 11 pinos entre 4,0 e 5,8 mm (VDD do STM32 e dois buffers) |
 
-1. Rever o encaminhamento, que foi todo feito por programa: comando das portas dos MOSFET e
-   o seu retorno, CSA/CSB, os pares Ethernet (TXP e TXN têm vias), REF_CLK (40 mm, 4 vias)
-   e as 8 vias que ainda tocam em pads (U7: 5, U5.19, U6.19, D4.1; a lista sai de
-   `LISTAR=1 python3 gerador/vias_pad.py`). O DRC avisa (regra "Via fora dos pads SMD")
-   e os encaminhadores já não põem vias novas em pads. Para as tirar é preciso afastar à
-   mão as peças à volta do U7 (C82 a C85, D6, R45).
-2. Na encomenda: pilha JLC04161H-7628, vias "Epoxy Filled & Capped" e montagem Standard
-   (duas faces; as 5 peças de baixo). O footprint do LM5177
-   confere com o desenho DCP0038 da TI (pads 1,475 × 0,3 mm a ±2,86 mm contra 1,5 × 0,3 a
-   ±2,9; pad exposto 2,9 × 4,7 mm igual); a pasta no pad exposto cobre 64 % e passa por cima
-   de 4 das 6 vias térmicas, que a TI pede cheias, tapadas ou com a pasta afastada.
-3. Correr o DRC no KiCad (`Inspecionar > Verificador de regras de desenho`) e gerar os
-   ficheiros de fabrico com `python3 -I gerador/fabrico.py`: escreve em `hardware/fabrico/`
-   o zip dos Gerbers e da furação para a JLCPCB e as posições para a montagem (CPL, origem
-   no canto inferior esquerdo); `python3 -I gerador/jlcpcb.py` escreve lá a lista de material
-   com os códigos LCSC (tabela em `bom/lcsc.csv`). Os ficheiros ficam no repositório e têm
-   de ser gerados de novo sempre que a placa muda. Os passos da encomenda estão em
-   `fabrico/ENCOMENDA.md`; os do primeiro arranque da placa, em `ARRANQUE.md`. Na montagem da JLCPCB, confirmar a
-   rotação de cada peça polarizada na pré-visualização: as bibliotecas do KiCad e da JLCPCB
-   nem sempre usam a mesma orientação de referência.
+Ligações em falta, por zona:
+- **Lado direito do STM32 e LAN8742A** (mais de metade): +3V3 do U4 e do C42, GND do U3.51,
+  Y2 e C44, NRST no U4.15, I2C2_SDA e GPS_TX no U3, VCAP entre os dois condensadores.
+- **LM5177 e TPS62162:** GND do U1.10, PG_5V (U1.7 a R9), VIN em C108 e R1, PG_3V3 no U2.
+- **Lados isolados:** CANH1 (U5 a D4), CANL2 (U6 a JP2), RS485_A (U7 a D6), +5V no U5.3.
+- R60 (GND) e GND do U3.107.
 
-### Ligações em falta
-
-Nenhuma: o DRC dá 0 ligações em falta e 0 violações de cobre. Os ficheiros de fabrico
-saem com `python3 -I gerador/fabrico.py`.
+Os scripts chegam a este ponto sozinhos (`rotear.py`) e param aqui: o que falta precisa de
+empurrar pistas já feitas (o router interativo do KiCad faz isso) ou de mudar peças de sítio.
+A 75 e a 80 mm ficam 18 e 16 ligações por fazer, nas mesmas zonas, por isso o tamanho fica
+nos 70 mm.
 
 ## Bibliotecas do projeto
 
@@ -271,7 +188,7 @@ já reflete isto.
 ## Folha 2: Microcontrolador (`mcu.kicad_sch`)
 
 STM32H743ZIT6, 11 × 100 nF + 4,7 µF no 3,3 V, VDDA filtrado por ferrite, 2 × 2,2 µF nos
-VCAP, cristal de 25 MHz, BOOT0 a GND com jumper (JP6) para entrar no bootloader, LED de
+VCAP, cristal de 25 MHz, BOOT0 a GND com ponte de solda (JP6) para entrar no bootloader, LED de
 estado e conector SWD de 6 pinos a 2,54 mm na mesma ordem do CN4 das NUCLEO (1 VDD,
 2 SWCLK, 3 GND, 4 SWDIO, 5 NRST, 6 SWO): programa-se com o ST-LINK de uma NUCLEO e um
 cabo direto.
@@ -292,26 +209,27 @@ Atribuição de pinos (confirmada nas funções alternativas do STM32H743):
 
 LAN8742A com cristal de 25 MHz a gerar os 50 MHz do RMII (REFCLKO, nINTSEL a GND),
 regulador interno ligado (REGOFF a GND), endereço 0 e autonegociação pelas resistências
-internas. Linhas com 49,9 Ω para 3,3 V; RJ45 HR911105A com magnéticos e derivações
-centrais a 3,3 V. Blindagem para GND por 1 nF 2 kV ∥ 1 MΩ. Reset partilhado com o MCU.
+internas. Linhas com 49,9 Ω para 3,3 V; RJ45 SMD Pulse JXD6-0001NL com magnéticos (Auto-MDIX) e derivações
+centrais a 3,3 V, com os pares TX e RX trocados no conector (Auto-MDIX, ver a disposição da
+placa). Blindagem para GND por 1 nF 2 kV ∥ 1 MΩ. Reset partilhado com o MCU.
 
 ## Folha 4: CAN FD (`can.kicad_sch`)
 
 Dois ADM3057E: VCC 5 V, VIO 3,3 V, RS a GND2 (alta velocidade, para os 8 Mbit/s), STBY e
 AUXIN a GND, SILENT ao MCU (escuta sem ACK). VISOOUT→VISOIN e GNDISO→GND2 por ferrite,
 como pede a folha de características. NUP2105L nas linhas, terminação dividida
-2 × 62 Ω + 4,7 nF ativada por jumper, borne de 3 vias (CANH, CANL, GND isolada).
+2 × 62 Ω + 4,7 nF ativada por ponte de solda, conector JST PH SMD de 3 vias (CANH, CANL, GND isolada).
 
 ## Folha 5: RS485 e RS232 (`serie.kicad_sch`)
 
 ADM2582E a 3,3 V em meio-duplex (A–Y, B–Z), DE ao USART6, ~RE a GND (lê o próprio eco),
-VISOOUT ligado a VISOIN, SM712, terminação de 120 Ω por jumper. MAX3227E sempre ligado
-(FORCEON e ~FORCEOFF a 3,3 V) e DE-9 fêmea como DCE (2 = para o PC, 3 = do PC, 5 = GND).
+VISOOUT ligado a VISOIN, SM712, terminação de 120 Ω por ponte de solda, JST PH SMD de 3 vias. MAX3227E sempre ligado
+(FORCEON e ~FORCEOFF a 3,3 V) e JST PH SMD de 3 vias (1 TXD, 2 RXD, 3 GND) com cabo adaptador para DE-9 fêmea como DCE (1 → 2 = para o PC, 2 → 3 = do PC, 3 → 5 = GND).
 
 ## Folha 6: I2C e GPS (`i2c_gps.kicad_sch`)
 
 Dois TCA9406 com VCCA = 3,3 V (MCU) e VCCB à tensão do sensor (VPU), escolhida por
-jumper entre 3,3 V e 5 V; a VPU também alimenta o sensor pelo conector. **Sensores
+ponte de solda entre 3,3 V e 5 V (1-2 de origem; para 5 V cortar 1-2 e soldar 2-3); a VPU também alimenta o sensor pelo conector. **Sensores
 suportados: 3,3 V e 5 V.** Os de 1,8 V ligam-se por um módulo com tradutor próprio. O
 TCA9406 aceita VCCA = VCCB (o PCA9306 anterior ficava fora do recomendado com sensores
 de 3,3 V). OE dos dois em PG0, com 10 kΩ a GND: os tradutores só ligam depois de o
@@ -322,7 +240,7 @@ PPS) com resistências em série e ESDA6V1-5SC6.
 ## Pontos de teste e mecânica
 
 TP1–TP4: VIN, 5 V, 3,3 V e GND. TP5–TP8: as três saídas PWM e a massa isolada. TP9: PPS.
-Quatro furos M3 (H1–H4).
+Dois furos M3 (H1 no canto de cima à esquerda, H2 na faixa de isolamento junto ao bordo direito).
 
 ## Folha 7: PWM isolado (`pwm.kicad_sch`)
 
@@ -342,14 +260,16 @@ estão marcados como tal.
 O que não está no esquema (NUCLEO-H753ZI, recetor GPS com PPS, fabrico da PCB, fichas e
 contactos JST, cabos para os ensaios) está em `bom/extras.csv` e entra no mesmo ficheiro.
 
-| Parte | Total (24/11/2026) |
+| Parte | Total (05/12/2026) |
 |---|---|
-| Componentes da placa (101,04 € consultados + 16,24 € estimados) | 117,28 € |
-| Fora do esquema (87,45 € consultados + 35,00 € estimados) | 122,45 € |
-| **Projeto completo** | **239,73 €** |
+| Componentes da placa (99,72 € consultados + 18,49 € estimados) | 118,21 € |
+| Fora do esquema (81,35 € consultados + 180,80 € estimados) | 262,15 € |
+| **Projeto completo** | **380,36 €** |
 
-O fabrico assume uma placa até 10 × 10 cm (5 unidades na JLCPCB); se o layout ficar
-maior, o preço sobe. O envio e os cabos são estimativas. O HR911105A só aparece na LCSC;
+A subida em relação à placa de 100 × 100 mm vem da montagem: com peças nas duas faces a
+JLCPCB só faz montagem Standard (preparação, dois stencils e taxas das peças Extended),
+estimada em 120 €; o fabrico de 5 placas de 70 × 70 mm com ENIG está estimado em 25 €. O
+envio e os cabos são estimativas. O JXD6-0001NL também está na LCSC (C5359047);
 os restantes foram vistos na DigiKey, na RS ou no capítulo de Projeto.
 
 ## Consumo por barramento

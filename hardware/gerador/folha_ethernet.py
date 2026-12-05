@@ -7,6 +7,11 @@ Configuração por pinos de arranque (folha de características da Microchip, DS
   MODE[2:0] = 111 e PHYAD0 = 0 pelas resistências internas -> autonegociação, endereço 0.
 As linhas TX/RX têm 49,9 Ohm para 3,3 V e as derivações centrais do transformador
 ligam a 3,3 V (o emissor do LAN8742A é em modo de corrente).
+Pares trocados no RJ45 (TX do PHY no RD do conector e RX no TD): com o HP Auto-MDIX do
+LAN8742A (ligado por omissão, o firmware não o desliga) é o mesmo que um cabo cruzado e a
+ligação faz-se com qualquer cabo. Os dois canais do JXD6-0001NL são iguais (1:1 com derivação
+central) e as terminações também, por isso a troca não muda nada eléctrico; na placa os
+quatro sinais saem do PHY pela mesma ordem dos pads do conector, sem cruzamentos nem vias.
 """
 from hw import Folha
 from comum import R, C, R0603, C0603, C0805, C1206, XTAL3225, desacoplamento
@@ -48,9 +53,10 @@ def folha():
 
     # RJ45 SMD com magnéticos integrados (Pulse JXD6-0001NL, 10/100, Auto-MDIX, 1:1): pinos
     # 4/5 TD+/TD-, 6/7 RD+/RD-, 3 e 8 derivações centrais (a 3,3 V: emissor em modo de corrente).
+    # Pares trocados (ver o início): RX do PHY em TD, TX em RD, polaridades mantidas.
     # LEDs (1, 2, 9, 10) sem ligação, como no HR911105A. Blindagem para o CHASSIS.
     f.comp('J3', 'Connector:RJ45_Pulse_JXD6-0001NL', 'JXD6-0001NL (SMD, magnéticos integrados)', 330, 150, {
-        'TD+': '/TXP', 'TD-': '/TXN', 'RD+': '/RXP', 'RD-': '/RXN', 'TCT': '+3V3', 'RCT': '+3V3', 'SH': '/CHASSIS'},
+        'TD+': '/RXP', 'TD-': '/RXN', 'RD+': '/TXP', 'RD-': '/TXN', 'TCT': '+3V3', 'RCT': '+3V3', 'SH': '/CHASSIS'},
         'Connector_RJ:RJ45_Pulse_JXD6-0001NL_Horizontal', nc=(1, 2, 9, 10))
     f.comp('C50', C, '1 nF 2 kV', 320, 200, {1: '/CHASSIS', 2: 'GND'}, C1206)
     f.comp('R38', R, '1M', 335, 200, {1: '/CHASSIS', 2: 'GND'}, 'Resistor_SMD:R_1206_3216Metric')

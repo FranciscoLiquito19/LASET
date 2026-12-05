@@ -28,7 +28,7 @@ SAIDA = os.path.join(HW, 'fabrico', 'laset_gateway_bom_jlcpcb.csv')
 
 DIRETOS = ['LM5177', 'TPS62162', 'STM32H743ZIT6', 'LAN8742A-CZ', 'ADM3057EBRWZ', 'ADM2582EBRWZ',
            'MAX3227EEAE', 'ADuM6401ARWZ', 'TCA9406DCUR', '74AHCT1G125', 'BSC070N10LS5', 'SRP1245A-180M',
-           'SMCJ60CA', 'MB510', 'NUP2105L', 'SM712', 'PRTR5V0U2X', 'ESDA6V1-5SC6', 'HR911105A', '25 MHz']
+           'SMCJ60CA', 'MB510', 'NUP2105L', 'SM712', 'PRTR5V0U2X', 'ESDA6V1-5SC6', 'JXD6-0001NL', '25 MHz']
 
 
 def chave(ref, valor, fp):
@@ -36,8 +36,8 @@ def chave(ref, valor, fp):
         if valor.startswith(d):
             return d
     letras = re.match(r'[A-Z]+', ref).group(0)
-    if letras == 'TP':
-        return None
+    if letras in ('TP', 'JP'):
+        return None          # pontos de teste e pontes de solda são só cobre
     if letras == 'F':
         return 'Fusível'
     if letras == 'FB':
@@ -63,15 +63,13 @@ def chave(ref, valor, fp):
         if '100 V' in valor:
             return f'C {num} 100V {tam}'.replace(' 0603', ' 0603').strip()
         return f'C {num} {tam}'
-    if letras in ('J', 'JP'):
-        if 'TerminalBlock' in fp:
-            return 'J borne ' + re.search(r'1x0(\d)', fp).group(1)
-        if 'JST_PH' in fp:
-            return 'J JST ' + re.search(r'1x0(\d)', fp).group(1)
-        if 'PinHeader' in fp:
-            return 'J barra ' + str(int(re.search(r'1x(\d\d)', fp).group(1)))
-        if 'DSUB' in fp:
-            return 'J DE-9'
+    if letras == 'J':
+        if 'Micro-Fit' in fp:
+            return 'J Micro-Fit SMD'
+        if 'JST_PH' in fp and 'SM4' in fp:
+            return 'J JST SMD ' + re.search(r'1x0(\d)', fp).group(1)
+        if 'PinHeader_1x06' in fp and 'SMD' in fp:
+            return 'J barra 6 SMD'
     raise KeyError(f'{ref} ({valor}, {fp}) sem regra em chave()')
 
 

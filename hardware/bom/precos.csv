@@ -17,7 +17,7 @@ NUP2105L;onsemi;NUP2105LT1G;0.34;DigiKey (EUR, 1 un., 23/11/2026);consultado
 SM712;Semtech;SM712.TCT;1.65;RS (EUR, 25 un., 23/11/2026);consultado
 PRTR5V0U2X;Nexperia;PRTR5V0U2X,215;0.71;DigiKey (EUR, 1 un., 23/11/2026);consultado
 ESDA6V1-5SC6;STMicroelectronics;ESDA6V1-5SC6;0.25;DigiKey (EUR, 1 un., 23/11/2026);consultado
-HR911105A;HanRun;HR911105A;1.15;LCSC (1,24 USD, 1 un., 23/11/2026, conversão aproximada);consultado
+JXD6-0001NL;Pulse;JXD6-0001NL (RJ45 SMD com magnéticos, Auto-MDIX);2.70;LCSC C5359047 (3,12 USD, 1 un., 04/12/2026, conversão aproximada);consultado
 25 MHz;CTS;425F22A025M0000 (C_L 10 pF);0.65;DigiKey (0,70 USD, 1 un., 23/11/2026, conversão aproximada);consultado
 SRN6045TA;Bourns;SRN6045TA-2R2M;0.40;—;estimativa
 Fusível 0451003.MRL;Littelfuse;0451003.MRL (3 A, 125 V DC);1.20;—;estimativa
@@ -34,13 +34,11 @@ CP 47 uF 100 V;Panasonic;EEE-FK2A470P;0.50;—;estimativa
 CP 100 uF polímero;Panasonic;série OS-CON 10 V;0.80;—;estimativa
 Ferrite 0603;Murata;BLM18AG601SN1D;0.05;—;estimativa
 LED 0603;Würth;150060VS75000;0.08;—;estimativa
-Borne 2 vias;Phoenix Contact;MKDS 1,5/2-5,08;0.60;—;estimativa
-Borne 3 vias;Phoenix Contact;MKDS 1,5/3-5,08;0.80;—;estimativa
-JST PH 4;JST;B4B-PH-K-S;0.20;—;estimativa
-JST PH 5;JST;B5B-PH-K-S;0.25;—;estimativa
-JST PH 6;JST;B6B-PH-K-S;0.30;—;estimativa
-Barra 1x02;genérico;2,54 mm;0.05;—;estimativa
-Barra 1x03;genérico;2,54 mm;0.05;—;estimativa
-Barra 1x06;genérico;2,54 mm;0.10;—;estimativa
-DE-9 fêmea;genérico;DE-9 fêmea 90° com fixação;1.50;—;estimativa
+Micro-Fit 2 vias SMD;Molex;0436500224 (vertical SMD, patilhas soldadas, 8,5 A);1.40;Octopart (1,42 USD, 04/12/2026, conversão aproximada);consultado
+JST PH SMD 3;JST;B3B-PH-SM4-TB(LF)(SN);0.20;LCSC C160353 (0,21 USD, 5 un., 04/12/2026);consultado
+JST PH SMD 4;JST;B4B-PH-SM4-TB(LF)(SN);0.20;LCSC C160354 (0,20 USD, 5 un., 04/12/2026);consultado
+JST PH SMD 5;JST;B5B-PH-SM4-TB(LF)(SN);0.28;LCSC C265085 (0,30 USD, 5 un., 04/12/2026);consultado
+JST PH SMD 6;JST;B6B-PH-SM4-TB(LF)(SN);0.25;LCSC C471518 (0,23 USD, 04/12/2026);consultado
+Barra 1x06 SMD;genérico;1x6 2,54 mm SMD;0.30;—;estimativa
+Ponte de solda;—;cobre na PCB;0.00;—;sem custo
 Ponto de teste;—;pad na PCB;0.00;—;sem custo

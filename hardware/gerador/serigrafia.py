@@ -1,4 +1,4 @@
-"""Arruma a serigrafia da placa: referências sem sobreposição e nome de cada conector.
+"""Arruma a serigrafia das duas faces: referências sem sobreposição e nome de cada conector.
 
 Uso:  python3 serigrafia.py      (no fim, depois do encaminhamento)
 
@@ -17,7 +17,7 @@ import pcbnew
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pcb import PCB, OX, OY, W, H  # noqa: E402
 
-ALTURA = 1.0          # mm (JLCPCB recomenda 1,0 mm de altura e 0,15 mm de traço)
+ALTURA = 0.8          # mm (placa densa; a JLCPCB aceita 0,8 mm com traço de 0,15 mm)
 ESPESSURA = 0.15
 FOLGA = 0.15          # mm entre a serigrafia e os pads
 MARGEM_BORDO = 0.6
@@ -38,6 +38,16 @@ def caixa(bb, m=0.0):
             pcbnew.ToMM(bb.GetRight()) + m, pcbnew.ToMM(bb.GetBottom()) + m)
 
 
+def face(f):
+    return 'B' if f.IsFlipped() else 'F'
+
+
+SILK = {'F': pcbnew.F_SilkS, 'B': pcbnew.B_SilkS}
+COBRE = {'F': pcbnew.F_Cu, 'B': pcbnew.B_Cu}
+MASCARA = {'F': pcbnew.F_Mask, 'B': pcbnew.B_Mask}
+CRTYD = {'F': pcbnew.F_CrtYd, 'B': pcbnew.B_CrtYd}
+
+
 class Ocupacao:
     def __init__(self):
         self.r = np.zeros((0, 4))
@@ -52,21 +62,25 @@ class Ocupacao:
         return not np.any((r[:, 0] < c[2]) & (r[:, 2] > c[0]) & (r[:, 1] < c[3]) & (r[:, 3] > c[1]))
 
 
-def obstaculos(b):
+def obstaculos(b, fc):
     o = Ocupacao()
     for f in b.GetFootprints():
         for p in f.Pads():
-            if p.IsOnLayer(pcbnew.F_Cu) or p.IsOnLayer(pcbnew.F_Mask):
+            if p.IsOnLayer(COBRE[fc]) or p.IsOnLayer(MASCARA[fc]):
                 o.add(caixa(p.GetBoundingBox(), FOLGA))
         for g in f.GraphicalItems():
-            if g.GetLayer() == pcbnew.F_SilkS and g.IsVisible() if hasattr(g, 'IsVisible') else g.GetLayer() == pcbnew.F_SilkS:
+            if g.GetLayer() == SILK[fc]:
                 o.add(caixa(g.GetBoundingBox(), 0.1))
+    # vias sem máscara não há (ficam tapadas), mas os furos atravessam
+    for t in b.GetTracks():
+        if t.Type() == pcbnew.PCB_VIA_T:
+            o.add(caixa(t.GetBoundingBox(), 0.1))
     return o
 
 
-def mover_logotipo(b, ocup):
+def mover_logotipo(b, ocup, fc):
     """Os textos da placa (nome e versão) andam em bloco até um sítio livre perto do original."""
-    ts = [d for d in b.GetDrawings() if d.GetLayer() == pcbnew.F_SilkS and isinstance(d, pcbnew.PCB_TEXT)]
+    ts = [d for d in b.GetDrawings() if d.GetLayer() == SILK[fc] and isinstance(d, pcbnew.PCB_TEXT)]
     if not ts:
         return
     cs = np.array([caixa(t.GetBoundingBox(), 0.1) for t in ts])
@@ -93,7 +107,8 @@ def dentro(c):
 
 def candidatos(f, larg, alt, grande):
     """Centros e ângulos possíveis: à volta do courtyard e, nas peças grandes, no meio."""
-    bb = f.GetCourtyard(pcbnew.F_CrtYd).BBox() if f.GetCourtyard(pcbnew.F_CrtYd).OutlineCount() else f.GetBoundingBox(False, False)
+    c = f.GetCourtyard(CRTYD[face(f)])
+    bb = c.BBox() if c.OutlineCount() else f.GetBoundingBox(False, False)
     x0, y0, x1, y1 = caixa(bb)
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     out = []
@@ -136,12 +151,13 @@ def colocar(texto, cands, ocup):
 def main():
     b = pcbnew.LoadBoard(PCB)
     # retirar nomes de conectores de uma passagem anterior
-    velhos = [d for d in b.GetDrawings() if d.GetLayer() == pcbnew.F_SilkS and isinstance(d, pcbnew.PCB_TEXT)
-              and d.GetText() in NOMES.values()]
-    if velhos:
-        sys.exit('a placa já tem os nomes dos conectores: correr sobre a placa sem serigrafia arrumada')
-    ocup = obstaculos(b)
-    mover_logotipo(b, ocup)
+    velhos = [d for d in b.GetDrawings() if d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS)
+              and isinstance(d, pcbnew.PCB_TEXT) and d.GetText() in NOMES.values()]
+    for d in velhos:
+        b.Remove(d)
+    ocupacao = {fc: obstaculos(b, fc) for fc in 'FB'}
+    for fc in 'FB':
+        mover_logotipo(b, ocupacao[fc], fc)
     fps = sorted(b.GetFootprints(), key=lambda f: (not f.GetReference().startswith(GRANDES),
                                                      -f.GetBoundingBox(False, False).GetArea()))
     for f in fps:
@@ -154,11 +170,12 @@ def main():
             continue
         t = pcbnew.PCB_TEXT(b)
         t.SetText(NOMES[ref])
-        t.SetLayer(pcbnew.F_SilkS)
+        t.SetLayer(SILK[face(f)])
+        t.SetMirrored(face(f) == 'B')
         t.SetTextSize(pcbnew.VECTOR2I(mm(1.0), mm(1.0)))
         t.SetTextThickness(mm(0.15))
         larg = pcbnew.ToMM(t.GetBoundingBox().GetWidth()) or len(NOMES[ref]) * 0.9
-        if colocar(t, candidatos(f, larg, 1.0, False), ocup):
+        if colocar(t, candidatos(f, larg, 1.0, False), ocupacao[face(f)]):
             b.Add(t)
         else:
             print(f'sem lugar para o nome de {ref}')
@@ -173,7 +190,7 @@ def main():
         r.SetKeepUpright(True)
         larg = pcbnew.ToMM(r.GetBoundingBox().GetWidth()) if r.GetTextAngleDegrees() % 180 == 0 \
             else pcbnew.ToMM(r.GetBoundingBox().GetHeight())
-        if not colocar(r, candidatos(f, larg, ALTURA, ref.startswith(GRANDES)), ocup):
+        if not colocar(r, candidatos(f, larg, ALTURA, ref.startswith(GRANDES)), ocupacao[face(f)]):
             r.SetVisible(False)
             escondidas.append(ref)
     pcbnew.SaveBoard(PCB, b)

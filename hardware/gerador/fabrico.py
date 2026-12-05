@@ -52,7 +52,7 @@ def main():
         w = csv.writer(fo)
         w.writerow(['Designator', 'Mid X', 'Mid Y', 'Layer', 'Rotation'])
         for row in csv.DictReader(fi):
-            if row['Ref'].startswith(('H', 'TP')):
+            if row['Ref'].startswith(('H', 'TP', 'JP')):          # furos, pontos de teste e pontes de solda
                 continue
             w.writerow([row['Ref'], row['PosX'] + 'mm', row['PosY'] + 'mm',
                         'Top' if row['Side'] == 'top' else 'Bottom', row['Rot']])

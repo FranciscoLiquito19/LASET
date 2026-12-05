@@ -29,7 +29,7 @@ PILHA = '''    (stackup
       (layer "B.Mask" (type "Bottom Solder Mask") (thickness 0.01))
       (layer "B.Paste" (type "Bottom Solder Paste"))
       (layer "B.SilkS" (type "Bottom Silk Screen"))
-      (copper_finish "HAL lead-free")
+      (copper_finish "ENIG")
       (dielectric_constraints no)
     )
 '''

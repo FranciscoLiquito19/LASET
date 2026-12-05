@@ -340,10 +340,10 @@ C48;1;+3V3
 C48;2;GND
 C49;1;+3V3
 C49;2;GND
-J3;4;/Ethernet/TXP
-J3;5;/Ethernet/TXN
-J3;6;/Ethernet/RXP
-J3;7;/Ethernet/RXN
+J3;4;/Ethernet/RXP
+J3;5;/Ethernet/RXN
+J3;6;/Ethernet/TXP
+J3;7;/Ethernet/TXN
 J3;3;+3V3
 J3;8;+3V3
 J3;SH;/Ethernet/CHASSIS

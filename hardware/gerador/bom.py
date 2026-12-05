@@ -24,7 +24,7 @@ EXTRAS = os.path.join(HW, 'bom', 'extras.csv')
 DIRETOS = ['STM32H743ZIT6', 'LAN8742A-CZ', 'ADM3057EBRWZ', 'ADM2582EBRWZ', 'MAX3227EEAE',
            'ADuM6401ARWZ', 'TCA9406DCUR', 'TPS62162', '74AHCT1G125', 'BSC070N10LS5',
            'SRP1245A-180M', 'SMCJ60CA', 'MB510', 'NUP2105L', 'SM712', 'PRTR5V0U2X',
-           'ESDA6V1-5SC6', 'HR911105A', '25 MHz']
+           'ESDA6V1-5SC6', 'JXD6-0001NL', '25 MHz']
 
 
 def chave(ref, valor, fp):
@@ -61,18 +61,15 @@ def chave(ref, valor, fp):
             return 'C 0805'
         grande = any(valor.startswith(v) for v in ('4,7 uF', '10 uF'))
         return 'C 0603 grande' if grande else 'C 0603 pequeno'
-    if ref.startswith('J') or ref.startswith('JP'):
-        if 'TerminalBlock' in fp:
-            return 'Borne 3 vias' if '1x03' in fp else 'Borne 2 vias'
+    if ref.startswith('JP'):
+        return 'Ponte de solda'
+    if ref.startswith('J'):
+        if 'Micro-Fit' in fp:
+            return 'Micro-Fit 2 vias SMD'
         if 'JST_PH' in fp:
-            return 'JST PH ' + fp.split('_1x0')[1][0]
-        if 'DSUB' in fp:
-            return 'DE-9 fêmea'
-        if 'RJ45' in fp:
-            return 'HR911105A'
-        for n in ('02', '03', '06'):
-            if f'1x{n}' in fp:
-                return f'Barra 1x{n}'
+            return 'JST PH SMD ' + fp.split('_1x0')[1][0]
+        if 'PinHeader_1x06' in fp and 'SMD' in fp:
+            return 'Barra 1x06 SMD'
     raise KeyError(f'{ref} ({valor}, {fp}) sem linha em precos.csv')
 
 

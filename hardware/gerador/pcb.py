@@ -39,13 +39,13 @@ PCB = os.path.join(HW, 'laset_gateway.kicad_pcb')
 PRO = os.path.join(HW, 'laset_gateway.kicad_pro')
 LIBS = os.environ.get('KICAD_FOOTPRINTS', '/usr/share/kicad/footprints')
 
-LADO = float(os.environ.get('L', 66.0))
+LADO = float(os.environ.get('L', 70.0))
 W = H = LADO
 OX, OY = 100.0, 50.0         # canto superior esquerdo na folha
 RES = 0.1                    # resolução da grelha de ocupação (mm)
 FOLGA = 0.15                 # folga mínima entre courtyards (mm)
 # Folga maior no lado lógico, para deixar canais às pistas entre os passivos
-FOLGA_LOGICO = float(os.environ.get('FOLGA', 0.3))
+FOLGA_LOGICO = float(os.environ.get('FOLGA', 0.5))   # 0,5 mm deixa canais para pistas entre as peças
 PEN_VIA = float(os.environ.get('PEN_VIA', 1.5))   # custo (mm) de mudar de face por uma via
 
 # Faixa de isolamento (lado lógico em cima, lados isolados em baixo). 6,8 mm sem cobre em
@@ -73,6 +73,7 @@ REDES_ISO = {
 MASSA_ISO = {'CAN1': '/CAN FD/GND_CAN1', 'CAN2': '/CAN FD/GND_CAN2', '485': '/RS485 e RS232/GND_485',
              'PWM': '/PWM isolado/GND_PWM'}
 ALIM = {'GND', '+3V3', '+5V', 'VIN'}
+PAD_SMD = pcbnew.PAD_ATTRIB_SMD
 
 
 def cx(d):
@@ -313,7 +314,9 @@ def criar_placa(comps, redes):
         b.Add(fp)
         for pad in fp.Pads():
             nome_rede = pino_rede.get((ref, pad.GetNumber()))
-            if nome_rede:
+            # pinos sem ligação ficam sem rede: os dois pads MP de um conector têm o mesmo
+            # número e a rede 'unconnected-(...)' comum fazia o DRC pedir uma pista entre eles
+            if nome_rede and not nome_rede.startswith('unconnected-'):
                 pad.SetNet(netinfo[nome_rede])
         # pads expostos de massa: ligação sólida ao plano, sem alívio térmico
         ep = {p.GetNumber() for p in fp.Pads() if p.GetNetname() == 'GND' and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD
@@ -362,6 +365,22 @@ def dispor(b, fps, comps, redes, anc):
     for x0, y0, x1, y1, fcs in RESERVA:
         g.marcar((x0, y0, x1, y1), fcs, folga=0)
     caixas = {r: (caixa(fps[r]), face(fps[r])) for r in anc}
+    # furos de uma âncora (pinos de guia do RJ45, furos de fixação) contra as outras, nas duas faces
+    for r1 in anc:
+        for x, y, rf in furos(fps[r1]):
+            for r2 in anc:
+                if r2 == r1:
+                    continue
+                for p in fps[r2].Pads():
+                    if p.GetAttribute() != PAD_SMD:
+                        continue
+                    bb = p.GetBoundingBox()
+                    x0, y0 = pcbnew.ToMM(bb.GetX()) - OX, pcbnew.ToMM(bb.GetY()) - OY
+                    x1, y1 = pcbnew.ToMM(bb.GetRight()) - OX, pcbnew.ToMM(bb.GetBottom()) - OY
+                    dx = max(x0 - x, 0, x - x1)
+                    dy = max(y0 - y, 0, y - y1)
+                    if (dx * dx + dy * dy) ** 0.5 < rf + 0.3 and r2 not in ('U1',):
+                        sys.exit(f'furo de {r1} em ({x:.1f}, {y:.1f}) junto ao pad {p.GetNumber()} de {r2}')
     lst = list(anc)
     for i, r1 in enumerate(lst):
         for r2 in lst[i + 1:]:
@@ -555,10 +574,15 @@ def projeto():
                 'microvia_diameter': 0.3, 'microvia_drill': 0.1, 'bus_width': 12, 'wire_width': 6, 'line_style': 0,
                 'pcb_color': 'rgba(0, 0, 0, 0.000)', 'schematic_color': 'rgba(0, 0, 0, 0.000)'}
     padroes = [('VIN', 'HV'), ('/Alimenta*/VIN_*', 'HV'), ('/Alimenta*/SW1', 'HV'), ('/Alimenta*/SW2', 'HV'),
-               ('/Alimenta*/LA', 'HV'), ('+5V', 'P5V'), ('/Alimenta*/5V_PRE', 'P5V'), ('/Alimenta*/SW3', 'P5V'),
+               ('/Alimenta*/LA', 'HV'), ('+5V', 'P5V'), ('/Alimenta*/SW3', 'P5V'),
                ('/Ethernet/T*', 'ETH'), ('/Ethernet/R?', 'ETH'), ('/Ethernet/RX?', 'ETH'),
                ('/CAN FD/CAN*', 'BUS'), ('/RS485*/RS485_*', 'BUS'),
-               ('/Alimenta*/HO?', 'GATE'), ('/Alimenta*/LO?', 'GATE'), ('/Alimenta*/HB?', 'GATE')]
+               ('/Alimenta*/HO?', 'GATE'), ('/Alimenta*/LO?', 'GATE'), ('/Alimenta*/HB?', 'GATE'),
+               # redes de plano: o Freerouting ignora-as (-inc PLANO); ligam por vias (planos.py)
+               ('GND', 'PLANO'), ('+3V3', 'PLANO'), ('/CAN FD/GND_CAN?', 'PLANO'),
+               ('/RS485*/GND_485', 'PLANO'), ('/PWM isolado/GND_PWM', 'PLANO'),
+               # RMII e relógio de 50 MHz: só nas faces (In2 é misto, ver ses.py)
+               ('ETH_*', 'RMII'), ('/Ethernet/REF_CLK_PHY', 'RMII')]
     d = json.load(open(PRO)) if os.path.exists(PRO) else {}
     d.setdefault('meta', {'filename': 'laset_gateway.kicad_pro', 'version': 1})
     d.setdefault('board', {})['design_settings'] = {
@@ -571,7 +595,8 @@ def projeto():
         'meta': {'version': 3},
         'classes': [classe('Default', 0.15, 0.15, 0.45, 0.25), classe('HV', 0.8, 0.5, 0.6, 0.3),
                     classe('P5V', 0.6, 0.2, 0.6, 0.3), classe('ETH', 0.22, 0.15, 0.45, 0.25),
-                    classe('BUS', 0.3, 0.2, 0.45, 0.25), classe('GATE', 0.4, 0.2, 0.45, 0.25)],
+                    classe('BUS', 0.3, 0.2, 0.45, 0.25), classe('GATE', 0.4, 0.15, 0.45, 0.25),
+                    classe('PLANO', 0.3, 0.15, 0.5, 0.25), classe('RMII', 0.2, 0.15, 0.45, 0.25)],
         'net_colors': None, 'netclass_assignments': None,
         'netclass_patterns': [{'pattern': p, 'netclass': c} for p, c in padroes]}
     json.dump(d, open(PRO, 'w'), indent=2, ensure_ascii=False)
@@ -587,11 +612,17 @@ DRU = '''(version 1)
 
 (rule "HV dentro dos componentes de potência"
   (constraint clearance (min 0.15mm))
-  (condition "A.NetClass == 'HV' && (A.intersectsCourtyard('U1') || A.intersectsCourtyard('Q1') || A.intersectsCourtyard('Q2') || A.intersectsCourtyard('Q3') || A.intersectsCourtyard('Q4') || A.intersectsCourtyard('D1') || A.intersectsCourtyard('D2') || A.intersectsCourtyard('F1') || A.intersectsCourtyard('J1') || A.intersectsCourtyard('C8') || A.intersectsCourtyard('C10') || A.intersectsCourtyard('C107') || A.intersectsCourtyard('C108') || A.intersectsCourtyard('C9') || A.intersectsCourtyard('R11') || A.intersectsCourtyard('R12') || A.intersectsCourtyard('R1') || A.intersectsCourtyard('R10'))"))
+  (condition "A.NetClass == 'HV' && (A.intersectsCourtyard('U1') || A.intersectsCourtyard('Q1') || A.intersectsCourtyard('Q2') || A.intersectsCourtyard('Q3') || A.intersectsCourtyard('Q4') || A.intersectsCourtyard('D1') || A.intersectsCourtyard('D2') || A.intersectsCourtyard('F1') || A.intersectsCourtyard('J1') || A.intersectsCourtyard('C8') || A.intersectsCourtyard('C10') || A.intersectsCourtyard('C107') || A.intersectsCourtyard('C108') || A.intersectsCourtyard('C9') || A.intersectsCourtyard('R11') || A.intersectsCourtyard('R12') || A.intersectsCourtyard('R1') || A.intersectsCourtyard('R10') || A.intersectsCourtyard('L1'))"))
 
 (rule "HV junto ao LM5177"
   (constraint clearance (min 0.15mm))
   (condition "A.NetClass == 'HV' && A.insideArea('lm5177')"))
+
+# Pinos de passo 0,5 mm do LM5177: à saída dos pinos (dentro do courtyard do U1) vale o
+# afastamento mínimo da placa, também para as pistas de porta (classe GATE, 0,2 mm fora)
+(rule "Saída dos pinos do LM5177"
+  (constraint clearance (min 0.15mm))
+  (condition "A.intersectsCourtyard('U1') && B.intersectsCourtyard('U1')"))
 
 (rule "Faixa de isolamento"
   (constraint clearance (min 0.2mm))

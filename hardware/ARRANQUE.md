@@ -16,14 +16,18 @@ saídas PWM, TP8 massa isolada do PWM, TP9 PPS do GPS.
 2. Com o multímetro em resistência, medir para a massa (TP4): TP1, TP2 e TP3. Nenhuma pode
    dar perto de 0 Ω. Ao princípio o valor sobe devagar (os condensadores estão a carregar),
    é normal.
-3. Soldar as peças que não vêm montadas: U14 (ADuM6401ARWZ) e J7 (DE-9). Se a montagem foi
-   só numa face, também C34, C35, C61, C62 e C63 por baixo.
-4. Jumpers: JP6 (BOOT0) aberto; JP1 a JP3 (terminações) abertos; JP4 e JP5 em 1-2 (3,3 V).
+3. Soldar as peças que não vêm montadas: U14 (ADuM6401ARWZ), J1 (Micro-Fit 0436500224) e,
+   se se quiser depurar, J2 (barra SMD 1x6). A placa tem peças nas duas faces: a montagem
+   tem de ser Standard (duas faces) na JLCPCB.
+4. Pontes de solda (JP1 a JP6, só cobre): JP6 (BOOT0) aberta; JP1 a JP3 (terminações)
+   abertas; JP4 e JP5 vêm fechadas em 1-2 por uma pista fina (3,3 V). Para 5 V num I2C,
+   cortar a pista 1-2 com um x-ato e pôr uma gota de solda em 2-3.
 
 ## 2. Alimentação
 
-1. Fonte a 12 V com o limite de corrente em 0,3 A, ligada a J1: pino 1 (quadrado) ao
-   positivo, pino 2 à massa. O díodo D2 protege contra a inversão, mas é melhor não testar.
+1. Fonte a 12 V com o limite de corrente em 0,3 A, ligada a J1 (ficha Micro-Fit 3.0 de 2
+   vias, 0436450200): pino 1 ao positivo, pino 2 à massa (ver a marca do pino 1 na
+   serigrafia). O díodo D2 protege contra a inversão, mas é melhor não testar.
 2. Ligar e ver a corrente. Com o STM32 ainda sem programa deve ficar bem abaixo do limite.
    Se a fonte entrar em limite de corrente, desligar logo e procurar o curto.
 3. Medir TP2: 5,0 V (±2 %). Medir TP3: 3,3 V (±3 %).
@@ -53,11 +57,11 @@ Na PCB não há consola; os ensaios seguintes fazem-se pela ferramenta do PC
 
 | Interface | Como testar | Resultado esperado |
 |---|---|---|
-| RS232 (J7) | `python3 laset_pc.py --porta COM5 versao` (1 Mbit/s) | resposta com a versão |
-| Ethernet (J3) | PC em 192.168.1.x; `ping 192.168.1.50`; `laset_pc.py --udp 192.168.1.50 versao` | LEDs do RJ45 acesos, ping e versão |
+| RS232 (J7) | cabo JST PH de 3 vias para DE-9 fêmea (1 → pino 2, 2 → pino 3, 3 → pino 5); `python3 laset_pc.py --porta COM5 versao` (1 Mbit/s) | resposta com a versão |
+| Ethernet (J3) | PC em 192.168.1.x; `ping 192.168.1.50`; `laset_pc.py --udp 192.168.1.50 versao` | ping e versão (os LEDs do RJ45 SMD não estão ligados) |
 | Configuração | `laset_pc.py --tcp 192.168.1.50 cfg-ler`, `cfg-gravar`, desligar e voltar a ligar | a configuração mantém-se |
-| CAN FD 1 e 2 (J4, J5) | fechar JP1 e JP2; ligar CANH, CANL e massa a um adaptador CAN FD ou a outra placa; `laset_pc.py ... can --canal 0 --id 0x123 --fd --brs 01 02 03` | trama vista do outro lado a 1/8 Mbit/s |
-| RS485 (J6) | fechar JP3; adaptador USB-RS485; regra de encaminhamento com `cfg-regra` | bytes nos dois sentidos |
+| CAN FD 1 e 2 (J4, J5) | soldar JP1 e JP2; ligar CANH, CANL e massa a um adaptador CAN FD ou a outra placa; `laset_pc.py ... can --canal 0 --id 0x123 --fd --brs 01 02 03` | trama vista do outro lado a 1/8 Mbit/s |
+| RS485 (J6) | soldar JP3; adaptador USB-RS485; regra de encaminhamento com `cfg-regra` | bytes nos dois sentidos |
 | I2C1, I2C2 (J8, J9) | sensor de 3,3 V (JP4/JP5 em 1-2); `laset_pc.py ... i2c-ler --canal 0 --end 0x48 --n 2 --reg 0x00` | leitura do registo |
 | PWM (J11) | `laset_pc.py ... pwm --canal 0 --us 1500`; osciloscópio em TP5, massa em TP8 | impulso de 1,5 ms a 50 Hz; sem comandos volta ao valor seguro |
 | GPS (J10) | recetor com PPS; ver o impulso em TP9 | 1 impulso por segundo |
