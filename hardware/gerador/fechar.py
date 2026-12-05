@@ -533,6 +533,10 @@ def repor(b, fora):
 
 def ronda(b, arrancar_max=0, guardar=None):
     pares = em_falta(b)
+    if os.environ.get('FECHAR_PRIMEIRO'):
+        # (desembaracar.py) primeiro a ligação para que se arrancou espaço
+        px, py = map(float, os.environ['FECHAR_PRIMEIRO'].split(','))
+        pares.sort(key=lambda pr: min(math.hypot(pr[0][0] - px, pr[0][1] - py), math.hypot(pr[1][0] - px, pr[1][1] - py)))
     if guardar:
         guardar(len(pares))            # estado antes de mexer, para poder voltar ao melhor
     if not pares:
@@ -544,6 +548,11 @@ def ronda(b, arrancar_max=0, guardar=None):
     # para a pista mais perto, mas a ligação certa é a descida ao plano)
     planos_rede = {}
     for (lid, cod), m in R.planos.items():
+        # só a maior parte ligada do plano: uma ilha de In2 cortada por pistas não serve
+        lab, n = ndimage.label(m)
+        if n > 1:
+            tam = ndimage.sum(np.ones_like(m), lab, index=range(1, n + 1))
+            m = lab == (int(np.argmax(tam)) + 1)
         planos_rede[cod] = planos_rede.get(cod, np.zeros_like(m)) | m
     pads_ao_plano = set()
     for (xa, ya, da), (xb, yb, db) in pares:
@@ -552,7 +561,7 @@ def ronda(b, arrancar_max=0, guardar=None):
         cod = nets[ra].GetNetCode()
         if cod in planos_rede:
             for x, y, dsc, lays in ((xa, ya, da, la), (xb, yb, db, lb)):
-                if dsc.startswith('Pad') and lays and (round(x, 2), round(y, 2)) not in pads_ao_plano:
+                if dsc.startswith(('Pad', 'Via', 'Track')) and lays and (round(x, 2), round(y, 2)) not in pads_ao_plano:
                     pads_ao_plano.add((round(x, 2), round(y, 2)))
                     w, w0 = larguras(ra)
                     plano = planos_rede[cod]
@@ -906,7 +915,8 @@ def main():
         b = pcbnew.LoadBoard(placa)
         pcbnew.ZONE_FILLER(b).Fill(b.Zones())
         print(f'fechar: volta ao melhor estado ({melhor} em falta)')
-    reforcar(b)
+    if os.environ.get('FECHAR_REFORCAR', '1') != '0':
+        reforcar(b)
     pcbnew.SaveBoard(placa, b)
     for ext in ('.kicad_pcb', '.kicad_pro', '.kicad_prl'):     # (o SaveBoard também escreve o projeto)
         f = melhor_ficheiro.replace('.kicad_pcb', ext)

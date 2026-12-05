@@ -125,7 +125,7 @@ partir do esquema` (F8).
 ### Estado (5/12/2026, trabalho em curso)
 
 Placa de 70 × 70 mm com as peças todas colocadas e cerca de 95 % das ligações feitas
-(2910 pistas, 480 vias). **Ainda não é para encomendar:** faltam 23 ligações e o DRC tem 4
+(2929 pistas, 483 vias). **Ainda não é para encomendar:** faltam 22 ligações e o DRC tem 4
 afastamentos abaixo da regra. Os ficheiros de `fabrico/` (Gerbers e posições) ainda são da
 placa de 100 × 100 mm e só se geram de novo com o DRC limpo.
 
@@ -146,7 +146,9 @@ Ligações em falta, por zona:
 - **Lados isolados:** CANH1 (U5 a D4), CANL2 (U6 a JP2), RS485_A (U7 a D6), +5V no U5.3.
 - R60 (GND) e GND do U3.107.
 
-Os scripts chegam a este ponto sozinhos (`rotear.py`) e param aqui: o que falta precisa de
+Os scripts chegam a este ponto sozinhos (`rotear.py`; `desembaracar.py` arranca e refaz à
+volta de cada ligação em falta e `mover.py` muda uma peça de sítio, para os acertos finais)
+e param aqui: o que falta precisa de
 empurrar pistas já feitas (o router interativo do KiCad faz isso) ou de mudar peças de sítio.
 A 75 e a 80 mm ficam 18 e 16 ligações por fazer, nas mesmas zonas, por isso o tamanho fica
 nos 70 mm.
