@@ -139,7 +139,8 @@ placa de 100 × 100 mm e só se geram de novo com o DRC limpo.
 | CSA/CSB, diferença ≤ 2 mm | 9,2 / 16,8 mm |
 | Desacoplamento ≤ 4 mm (+1 mm na outra face) | 11 pinos entre 4,0 e 5,8 mm (VDD do STM32 e dois buffers) |
 
-Ligações em falta, por zona:
+Ligações em falta, por zona (guia para as acabar à mão, com mapa e uma dica por ligação, em
+[`LIGACOES_EM_FALTA.md`](LIGACOES_EM_FALTA.md)):
 - **Lado direito do STM32 e LAN8742A** (mais de metade): +3V3 do U4 e do C42, GND do U3.51,
   Y2 e C44, NRST no U4.15, I2C2_SDA e GPS_TX no U3, VCAP entre os dois condensadores.
 - **LM5177 e TPS62162:** GND do U1.10, PG_5V (U1.7 a R9), VIN em C108 e R1, PG_3V3 no U2.
