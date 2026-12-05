@@ -135,13 +135,14 @@ const vistas = {
 function ver(id) {
   const k = Math.max(W, H) / 100;          // as distâncias foram afinadas para 100 mm
   const [x, y, z] = vistas[id];
-  cam.position.set(x * k, y * k, z); cam.up.set(0, 1, 0);
+  cam.position.set(x * k, y * k, z * k); cam.up.set(0, 1, 0);
   if (id !== 'v-ang') cam.up.set(0, 0, id === 'v-cima' ? -1 : -1);
   ctl.target.set(0, 0, 0); ctl.update();
   for (const k of Object.keys(vistas)) document.getElementById(k).setAttribute('aria-pressed', String(k === id));
 }
 for (const k of Object.keys(vistas)) document.getElementById(k).addEventListener('click', () => ver(k));
 const bp = document.getElementById('v-pecas');
+let marcado = null;                       // peça realçada (declarada antes de mostrarPecas usar)
 // com ou sem componentes; #sem-componentes no endereço abre logo a placa nua
 function mostrarPecas(sim) {
   pecas.visible = sim; bp.setAttribute('aria-pressed', String(sim));
@@ -156,7 +157,6 @@ addEventListener('hashchange', () => mostrarPecas(location.hash !== '#sem-compon
 mostrarPecas(location.hash !== '#sem-componentes');
 
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
-let marcado = null;
 const realce = new THREE.MeshStandardMaterial({color: 0xd6a740, emissive: 0x5a3d00, roughness: 0.4});
 function apontar(ev) {
   const r = cv.getBoundingClientRect();
