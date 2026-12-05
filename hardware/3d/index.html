@@ -42,12 +42,12 @@ button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#1
 <canvas id="cena" aria-label="Placa LASET em 3D"></canvas>
 <div id="carga">A carregar a placa…</div>
 <div class="topo">
-  <div><h1>LASET gateway em 3D</h1><div class="sub">100 × 100 mm, 4 camadas, 1,6 mm · arrastar para rodar, roda ou dois dedos para aproximar</div></div>
+  <div><h1>LASET gateway em 3D</h1><div class="sub"><span id="tam">70 × 70 mm</span>, 4 camadas, 1,6 mm, só SMD nas duas faces · encaminhamento em curso (faltam 22 ligações) · arrastar para rodar, roda ou dois dedos para aproximar</div></div>
   <div class="vistas" role="group" aria-label="Vista">
     <button id="v-ang" aria-pressed="true">Perspetiva</button>
     <button id="v-cima" aria-pressed="false">Face de cima</button>
     <button id="v-baixo" aria-pressed="false">Face de baixo</button>
-    <button id="v-pecas" aria-pressed="true">Componentes</button>
+    <button id="v-pecas" aria-pressed="true">Com componentes</button>
   </div>
 </div>
 <div class="info" id="info"><b>Toque ou passe o cursor sobre uma peça</b><div class="v">Referência, valor e encapsulamento aparecem aqui.</div></div>
@@ -79,20 +79,24 @@ const sol = new THREE.DirectionalLight(0xffffff, 0.75); sol.position.set(-60, 14
 const contra = new THREE.DirectionalLight(0xffffff, 0.35); contra.position.set(70, -120, -60); cena.add(contra);
 
 const T = 1.6, meio = T / 2;
+let W = 70, H = 70;                       // lido de parts.json (contorno da placa)
 const placa = new THREE.Group(); cena.add(placa);
 const carregar = new THREE.TextureLoader();
 function face(url, emBaixo) {
   const tx = carregar.load(url, () => ren.render(cena, cam));
   tx.encoding = THREE.sRGBEncoding; tx.anisotropy = ren.capabilities.getMaxAnisotropy();
-  const g = new THREE.PlaneGeometry(100, 100);
+  const g = new THREE.PlaneGeometry(W, H);
   if (emBaixo) { tx.flipY = false; g.rotateX(Math.PI / 2); } else g.rotateX(-Math.PI / 2);
   const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({map: tx, roughness: 0.55, metalness: 0.05}));
   m.position.y = emBaixo ? -meio - 0.01 : meio + 0.01;
   placa.add(m);
 }
-face('top.jpg', false); face('bottom.jpg', true);
-const nucleo = new THREE.Mesh(new THREE.BoxGeometry(100, T, 100), new THREE.MeshStandardMaterial({color: 0x8c7d4e, roughness: 0.8}));
-placa.add(nucleo);
+function construir() {
+  face('top.jpg', false); face('bottom.jpg', true);
+  const nucleo = new THREE.Mesh(new THREE.BoxGeometry(W, T, H), new THREE.MeshStandardMaterial({color: 0x8c7d4e, roughness: 0.8}));
+  placa.add(nucleo);
+  document.getElementById('tam').textContent = `${String(W).replace('.', ',')} × ${String(H).replace('.', ',')} mm`;
+}
 
 const pecas = new THREE.Group(); placa.add(pecas);
 const alvo = [];
@@ -106,7 +110,7 @@ function montar(lista) {
   const pinoH = new THREE.BoxGeometry(0.64, 8.5, 0.64);
   for (const p of lista) {
     const w = Math.max(0.4, p.x1 - p.x0), d = Math.max(0.4, p.y1 - p.y0);
-    const cx = (p.x0 + p.x1) / 2 - 50, cz = (p.y0 + p.y1) / 2 - 50;
+    const cx = (p.x0 + p.x1) / 2 - W / 2, cz = (p.y0 + p.y1) / 2 - H / 2;
     let m;
     if (p.k === 'cyl') {
       m = new THREE.Mesh(new THREE.CylinderGeometry(p.d / 2, p.d / 2, p.h, 32), material(p.c));
@@ -119,8 +123,8 @@ function montar(lista) {
     m.userData = p;
     pecas.add(m); alvo.push(m);
     for (const [x, y] of p.p) {
-      const s = new THREE.Mesh(pinoG, solda); s.position.set(x - 50, -meio - 0.7, y - 50); pecas.add(s);
-      if (p.k === 'hdr') { const h = new THREE.Mesh(pinoH, ouro); h.position.set(x - 50, meio + 4.25, y - 50); pecas.add(h); }
+      const s = new THREE.Mesh(pinoG, solda); s.position.set(x - W / 2, -meio - 0.7, y - H / 2); pecas.add(s);
+      if (p.k === 'hdr') { const h = new THREE.Mesh(pinoH, ouro); h.position.set(x - W / 2, meio + 4.25, y - H / 2); pecas.add(h); }
     }
   }
 }
@@ -129,15 +133,27 @@ const vistas = {
   'v-ang': [-95, 120, 150], 'v-cima': [0, 230, 0.01], 'v-baixo': [0, -230, 0.01]
 };
 function ver(id) {
+  const k = Math.max(W, H) / 100;          // as distâncias foram afinadas para 100 mm
   const [x, y, z] = vistas[id];
-  cam.position.set(x, y, z); cam.up.set(0, 1, 0);
+  cam.position.set(x * k, y * k, z); cam.up.set(0, 1, 0);
   if (id !== 'v-ang') cam.up.set(0, 0, id === 'v-cima' ? -1 : -1);
   ctl.target.set(0, 0, 0); ctl.update();
   for (const k of Object.keys(vistas)) document.getElementById(k).setAttribute('aria-pressed', String(k === id));
 }
 for (const k of Object.keys(vistas)) document.getElementById(k).addEventListener('click', () => ver(k));
 const bp = document.getElementById('v-pecas');
-bp.addEventListener('click', () => { pecas.visible = !pecas.visible; bp.setAttribute('aria-pressed', String(pecas.visible)); });
+// com ou sem componentes; #sem-componentes no endereço abre logo a placa nua
+function mostrarPecas(sim) {
+  pecas.visible = sim; bp.setAttribute('aria-pressed', String(sim));
+  bp.textContent = sim ? 'Com componentes' : 'Sem componentes';
+  if (marcado && !sim) { marcado.material = marcado.userData._mat; marcado = null; }
+}
+bp.addEventListener('click', () => {
+  mostrarPecas(!pecas.visible);
+  try { history.replaceState(null, '', pecas.visible ? location.pathname + location.search : '#sem-componentes'); } catch (e) {}
+});
+addEventListener('hashchange', () => mostrarPecas(location.hash !== '#sem-componentes'));
+mostrarPecas(location.hash !== '#sem-componentes');
 
 const ray = new THREE.Raycaster(), ptr = new THREE.Vector2();
 let marcado = null;
@@ -169,10 +185,14 @@ const ro = new ResizeObserver(medir); ro.observe(document.body);
 new MutationObserver(medir).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', medir);
 
-fetch('parts.json').then(r => r.json()).then(l => {
+fetch('parts.json').then(r => r.json()).then(d => {
+  const l = Array.isArray(d) ? d : d.partes;
+  if (!Array.isArray(d)) { W = d.w; H = d.h; }
+  construir();
   montar(l);
   document.getElementById('carga').remove();
 }).catch(() => { document.getElementById('carga').textContent = 'Não foi possível carregar a lista de componentes.'; });
+// (o fetch falha ao abrir o ficheiro diretamente: usar um servidor local, ver vista3d.py)
 
 medir(); ver('v-ang');
 const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;

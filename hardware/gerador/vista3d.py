@@ -16,10 +16,17 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 PCB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(AQUI, '..', 'laset_gateway.kicad_pcb')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(AQUI, '..', '3d')
 PX = 24  # px por mm
-W = H = 100.0; OX, OY = 100.0, 50.0
-N = int(W * PX)
+OX, OY = 100.0, 50.0
 
 b = pcbnew.LoadBoard(PCB)
+# tamanho da placa pelo contorno (Edge.Cuts)
+_xs, _ys = [], []
+for _d in b.GetDrawings():
+    if _d.GetLayer() == pcbnew.Edge_Cuts:
+        for _q in (_d.GetStart(), _d.GetEnd()):
+            _xs.append(pcbnew.ToMM(_q.x)); _ys.append(pcbnew.ToMM(_q.y))
+W, H = round(max(_xs) - min(_xs), 2), round(max(_ys) - min(_ys), 2)
+N = int(round(W * PX))
 _bb = b.ComputeBoundingBox(False)
 BBX, BBY = pcbnew.ToMM(_bb.GetX()), pcbnew.ToMM(_bb.GetY())
 def camada(layers):
@@ -35,7 +42,7 @@ def camada(layers):
     subprocess.run(['rsvg-convert', '-w', str(lw), '-h', str(lh), '-b', 'white', '-o', png, svg], check=True)
     full = np.asarray(Image.open(png).convert('L')) < 128
     x0 = int(round((OX - BBX) * PX)); y0 = int(round((OY - BBY) * PX))
-    a = np.zeros((N, N), bool)
+    a = np.zeros((N, N), bool)          # placa quadrada (W = H)
     sub = full[max(0, y0):y0 + N, max(0, x0):x0 + N]
     a[max(0, -y0):max(0, -y0) + sub.shape[0], max(0, -x0):max(0, -x0) + sub.shape[1]] = sub
     return a
@@ -71,6 +78,7 @@ def tipo(ref, fp, val):
     n = fp.lower()
     if ref.startswith('H'): return None
     if ref.startswith('TP'): return None
+    if 'solderjumper' in n: return None          # pontes de solda: só cobre
     if 'cp_elec' in n:
         dia = float(re.search(r'cp_elec_([\d.]+)x([\d.]+)', n).group(1)); alt = float(re.search(r'cp_elec_[\d.]+x([\d.]+)', n).group(1))
         return dict(k='cyl', h=alt, c='#c9ccd1', top='#2b2f36', d=dia)
@@ -79,6 +87,8 @@ def tipo(ref, fp, val):
         if 'rj45' in n: return dict(k='box', h=13.3, c='#b9bdc2')
         if 'dsub' in n: return dict(k='box', h=12.5, c='#a9adb3')
         if 'jst' in n: return dict(k='box', h=6.0, c='#efe8d6')
+        if 'micro-fit' in n or '43650' in n: return dict(k='box', h=9.9, c='#26282b')
+        if 'pinheader' in n and 'smd' in n: return dict(k='box', h=2.5, c='#202124')
         if 'pinheader' in n: return dict(k='hdr', h=2.5, c='#202124')
         return dict(k='box', h=3, c='#303236')
     if ref.startswith('L'): return dict(k='box', h=4.5 if '1245' in n else 4.5, c='#3a3d42')
@@ -121,7 +131,8 @@ for f in b.GetFootprints():
             q = p.GetPosition(); pinos.append([round(mm(q.x) - OX, 2), round(mm(q.y) - OY, 2)])
     partes.append(dict(r=ref, v=val, f=fp, x0=round(x0, 2), x1=round(x1, 2), y0=round(y0, 2), y1=round(y1, 2), p=pinos,
                        **({'b': 1} if baixo else {}), **tp))
-json.dump(partes, open(os.path.join(OUT, 'parts.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'w': W, 'h': H, 'partes': partes}, open(os.path.join(OUT, 'parts.json'), 'w'), ensure_ascii=False,
+          separators=(',', ':'))
 for f in ('tmp.svg', 'tmp.png'):
     if os.path.exists(os.path.join(OUT, f)):
         os.remove(os.path.join(OUT, f))
