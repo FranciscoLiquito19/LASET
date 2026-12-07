@@ -1,7 +1,7 @@
 """Verifica as ligações do esquema a partir da netlist do KiCad.
 
 Uso (depois de gerar.py):  python3 -I verificar.py
-Precisa do kicad-cli (KiCad 7 ou mais recente) no PATH.
+Precisa do kicad-cli do KiCad 10 no PATH (ou em KICAD_CLI).
 
 Assinala:
   - pinos cuja rede na netlist não é a pretendida no gerador (ligacoes.csv): apanha
@@ -26,15 +26,16 @@ LOCAIS_OK = {'VIN'}  # rede global usada só na folha de alimentação
 def main():
     with tempfile.TemporaryDirectory() as d:
         net = os.path.join(d, 'n.net')
-        subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '--format', 'kicadsexpr', '-o', net, SCH],
+        subprocess.run([os.environ.get('KICAD_CLI', 'kicad-cli'), 'sch', 'export', 'netlist', '--format', 'kicadsexpr', '-o', net, SCH],
                        check=True, capture_output=True)
         t = open(net, encoding='utf-8').read()
-    folha_de = dict(re.findall(r'\(comp \(ref "([^"]+)"\).*?\(sheetpath \(names "([^"]*)"', t, re.S))
+    folha_de = dict(re.findall(r'\(comp\s+\(ref\s+"([^"]+)"\).*?\(sheetpath\s+\(names\s+"([^"]*)"', t, re.S))
     erros = []
-    blocos = t.split('(net (code')[1:]
+    # a netlist do KiCad 10 vem num bloco por linha: as expressões aceitam qualquer espaço
+    blocos = re.split(r'\(net\s+\(code', t)[1:]
     for b in blocos:
-        nome = re.search(r'\(name "([^"]*)"\)', b).group(1)
-        refs = re.findall(r'\(node \(ref "([^"]+)"\)', b)
+        nome = re.search(r'\(name\s+"([^"]*)"\)', b).group(1)
+        refs = re.findall(r'\(node\s+\(ref\s+"([^"]+)"\)', b)
         if len(refs) < 2 and 'no_connect' not in b:
             erros.append(f'rede com um só pino: {nome} {refs}')
         global_ = not (nome.startswith('/') or nome.startswith('unconnected') or nome.startswith('Net-'))
@@ -42,8 +43,8 @@ def main():
             erros.append(f'sinal global numa só folha: {nome}')
     rede_de = {}
     for b in blocos:
-        nome = re.search(r'\(name "([^"]*)"\)', b).group(1)
-        for r, p in re.findall(r'\(node \(ref "([^"]+)"\) \(pin "([^"]+)"\)', b):
+        nome = re.search(r'\(name\s+"([^"]*)"\)', b).group(1)
+        for r, p in re.findall(r'\(node\s+\(ref\s+"([^"]+)"\)\s+\(pin\s+"([^"]+)"\)', b):
             rede_de[(r, p)] = nome
     lig = os.path.join(AQUI, 'ligacoes.csv')
     if os.path.exists(lig):

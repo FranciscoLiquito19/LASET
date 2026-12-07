@@ -11,17 +11,29 @@ import uuid
 
 from kiutils.items.common import Effects, Font, Justify, PageSettings, Position, Property, TitleBlock
 from kiutils.items.schitems import (Connection, GlobalLabel, HierarchicalSheet, HierarchicalSheetInstance,
-                                    LocalLabel, NoConnect, SchematicSymbol, SymbolInstance, Text)
+                                    HierarchicalSheetProjectInstance, HierarchicalSheetProjectPath, LocalLabel,
+                                    NoConnect, SchematicSymbol, SymbolProjectInstance, SymbolProjectPath, Text)
 from kiutils.schematic import Schematic
 from kiutils.symbol import SymbolLib
 
-KICAD_LIBS = '/usr/share/kicad/symbols'
+# Biblioteca de símbolos do KiCad 10 (no Windows: C:\Program Files\KiCad\10.0\share\kicad\symbols)
+KICAD_LIBS = os.environ.get('KICAD10_SYMBOL_DIR', '/usr/share/kicad/symbols')
 AQUI = os.path.dirname(os.path.abspath(__file__))
 LIB_PROJETO = os.path.join(AQUI, '..', 'lib', 'laset.kicad_sym')
 
 # Redes desenhadas com símbolo de alimentação; as restantes usam etiquetas.
 REDES_ALIMENTACAO = {'GND': 'GND', '+5V': '+5V', '+3V3': '+3V3'}
 STUB = 2.54
+# Formato do KiCad 7 (instâncias guardadas em cada folha); o gerar.py passa-o depois
+# para o formato do KiCad 10 com o kicad-cli.
+VERSAO = '20230121'
+# Grelha de ligação do KiCad (50 mil): os pinos das bibliotecas estão nela, por isso basta pôr
+# a origem de cada símbolo na grelha para o ERC não acusar pontas fora da grelha.
+GRELHA = 1.27
+
+
+def _g(v):
+    return round(round(v / GRELHA) * GRELHA, 4)
 
 _libs = {}
 
@@ -94,7 +106,7 @@ class Folha:
         self.ficheiro = ficheiro
         _contexto(ficheiro)
         self.sch = Schematic.create_new()
-        self.sch.version = '20211123'
+        self.sch.version = VERSAO
         self.sch.generator = 'eeschema'
         self.sch.uuid = _u('sch:' + ficheiro)
         self.sch.paper = PageSettings(paperSize='A3')
@@ -157,13 +169,14 @@ class Folha:
 
     def flag(self, rede, x, y):
         """PWR_FLAG: indica ao ERC que a rede é alimentada (ex.: saída de um conversor)."""
+        x, y = _g(x), _g(y)
         self.npwr += 1
         sym = simbolo('power:PWR_FLAG')
         self._instancia(sym, '#FLG%03d' % self.npwr, 'PWR_FLAG', x, y)
         self._ligar(rede, x, y, (0, 1))
 
     def _ligar(self, rede, x, y, d):
-        ex, ey = x + d[0] * STUB, y + d[1] * STUB
+        ex, ey = round(x + d[0] * STUB, 4), round(y + d[1] * STUB, 4)
         self.sch.graphicalItems.append(Connection(type='wire', points=[Position(x, y), Position(ex, ey)], uuid=_u()))
         if rede in REDES_ALIMENTACAO:
             self._pwr(rede, ex, ey, d)
@@ -184,6 +197,7 @@ class Folha:
         nc_resto=True marca como não ligados todos os pinos não listados
         (usado no microcontrolador, onde a maioria dos GPIO fica livre).
         """
+        x, y = _g(x), _g(y)
         sym = simbolo(lib_id)
         self._instancia(sym, ref, valor, x, y, footprint, extra=extra)
         ps = pinos(sym)
@@ -203,13 +217,13 @@ class Folha:
             if p.number in feitos:
                 continue
             if nc_resto or p.electricalType == 'no_connect' or p.number in [str(n) for n in nc] or p.name in nc:
-                px, py = x + p.position.X, y - p.position.Y
+                px, py = round(x + p.position.X, 4), round(y - p.position.Y, 4)
                 self.sch.noConnects.append(NoConnect(position=Position(px, py), uuid=_u()))
             else:
                 raise ValueError(f'{ref}: pino {p.number} ({p.name}) sem ligação')
 
     def _pino(self, p, x, y, rede):
-        px, py = x + p.position.X, y - p.position.Y
+        px, py = round(x + p.position.X, 4), round(y - p.position.Y, 4)
         a = int(p.position.angle or 0) % 360
         d = {0: (-1, 0), 180: (1, 0), 90: (0, 1), 270: (0, -1)}[a]
         self._ligar(rede, px, py, d)
@@ -223,7 +237,7 @@ def raiz(pasta, nome, folhas, titulo):
     """Cria o esquema raiz com uma caixa de folha por cada sub-folha."""
     _contexto(nome)
     r = Schematic.create_new()
-    r.version = '20211123'
+    r.version = VERSAO
     r.generator = 'eeschema'
     r.uuid = _u('sch:' + nome)
     r.paper = PageSettings(paperSize='A3')
@@ -236,11 +250,11 @@ def raiz(pasta, nome, folhas, titulo):
         hs.sheetName = Property(key='Sheet name', value=f.titulo, id=0, position=Position(x, y - 0.7, 0), effects=_fx(just='left'))
         hs.fileName = Property(key='Sheet file', value=f.ficheiro, id=1, position=Position(x, y + 40.7, 0), effects=_fx(just='left'))
         r.sheets.append(hs)
-        r.sheetInstances.append(HierarchicalSheetInstance(instancePath='/' + hs.uuid, page=str(i + 2)))
+        hs.instances = [HierarchicalSheetProjectInstance(name=nome, paths=[
+            HierarchicalSheetProjectPath(sheetInstancePath='/' + r.uuid, page=str(i + 2))])]
         for ref, s in f.refs:
-            r.symbolInstances.append(SymbolInstance(path='/' + hs.uuid + '/' + s.uuid, reference=ref, unit=1,
-                                                    value=[p.value for p in s.properties if p.key == 'Value'][0],
-                                                    footprint=[p.value for p in s.properties if p.key == 'Footprint'][0]))
+            s.instances = [SymbolProjectInstance(name=nome, paths=[
+                SymbolProjectPath(sheetInstancePath='/%s/%s' % (r.uuid, hs.uuid), reference=ref, unit=1)])]
         f.guardar(pasta)
     r.filePath = os.path.join(pasta, nome + '.kicad_sch')
     r.to_file()

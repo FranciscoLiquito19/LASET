@@ -19,13 +19,18 @@ from hw import Folha
 from comum import R, C, R0603, C0603, C1206, JP3, JP3_SIM, jst_ph, conn_mp
 
 
+# VSSOP-8 da biblioteca do KiCad 7, copiado para lib/laset.pretty: no KiCad 10 os pads ficaram
+# maiores e a placa está encaminhada sobre os antigos
+VSSOP8 = 'laset:VSSOP-8_2.3x2mm_P0.5mm'
+
+
 def i2c(f, n, y):
     vpu = f'/VPU{n}'
     sda, scl = f'/SDA{n}_EXT', f'/SCL{n}_EXT'
     r = 50 + 10 * n
     f.comp(f'U{8 + n}', 'Interface:TCA9406DC', 'TCA9406DCUR', 170, y, {
         'GND': 'GND', 'VCCA': '+3V3', 'SCL_A': f'I2C{n}_SCL', 'SDA_A': f'I2C{n}_SDA',
-        'SDA_B': sda, 'SCL_B': scl, 'VCCB': vpu, 'OE': 'I2C_OE'}, 'Package_SO:VSSOP-8_2.3x2mm_P0.5mm')
+        'SDA_B': sda, 'SCL_B': scl, 'VCCB': vpu, 'OE': 'I2C_OE'}, VSSOP8)
     f.comp(f'C{90 + 2 * n}', C, '100 nF', 230, y + 5, {1: vpu, 2: 'GND'}, C0603)
     f.comp(f'R{r + 1}', R, '2,2k', 110, y - 20, {1: '+3V3', 2: f'I2C{n}_SCL'}, R0603)
     f.comp(f'R{r + 2}', R, '2,2k', 120, y - 20, {1: '+3V3', 2: f'I2C{n}_SDA'}, R0603)
