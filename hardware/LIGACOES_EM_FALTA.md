@@ -1,8 +1,9 @@
 # Ligações em falta na placa de 70 × 70 mm
 
-Estado a 5/12/2026 (commit `cfcd440`, branch `pcb-compacta`): faltam **22 ligações** e há
-**4 afastamentos** abaixo da regra. O resto está encaminhado e verificado pelos scripts. Este
-guia é para acabar à mão no KiCad, com o router interativo.
+Estado a 7/12/2026 (branch `pcb-compacta`, já no formato do KiCad 10): faltam **22
+ligações**; os 4 afastamentos que havia (pista XO junto ao Y2) acabaram com o footprint do
+cristal do KiCad 10. O resto está encaminhado e verificado pelos scripts. Este guia é para
+acabar à mão no KiCad 10, com o router interativo.
 
 ![Mapa das ligações em falta](ligacoes_em_falta.png)
 
@@ -11,8 +12,9 @@ O mapa mostra cada ligação a magenta, com o número da tabela.
 ## Antes de começar
 
 - **Não correr `rotear.py` nem `pcb.py`:** refazem a placa de raiz e perdem-se as pistas.
-- Abrir `hardware/laset_gateway.kicad_pro` no KiCad 7 ou mais recente. Num KiCad 8 ou 9 o
-  ficheiro é convertido ao gravar (dizer-me a versão, por causa dos scripts de fabrico).
+- Abrir `hardware/laset_gateway.kicad_pro` no **KiCad 10** (os ficheiros já estão no formato
+  dele; o KiCad 9 e anteriores não os abrem). Não é preciso "Atualizar footprints a partir
+  da biblioteca": já foi feito, e o DRC não deve mostrar avisos de biblioteca.
 - `Inspecionar > Verificador de regras (DRC)` com "Testar ligações em falta": cada ligação
   aparece na lista e um clique leva lá.
 - `Encaminhar > Definições do router interativo`: modo **Empurrar** (Shove). Assim as
@@ -74,10 +76,10 @@ Coordenadas como o KiCad as mostra (mm). "Fácil": uma via ou uma pista curta. "
 Sugestão de ordem: primeiro as fáceis (10 a 15, 20, 7, 1, 2, 3, 5), depois as médias e por
 fim as longas (16, 18, 8).
 
-## Os 4 afastamentos
-
-A pista de `XO` (cristal do LAN8742A) passa a 0,137 a 0,149 mm do pad 2 do Y2, em
-(153,4 / 78,8); a regra é 0,15 mm. Arrastar essa pista (`D`) um pouco para longe do pad.
+Se o DRC mostrar uma 23.ª ligação, `CAN2_RX` entre dois restos de pista em B.Cu, em
+(144,6 / 89,5) e (131,1 / 91,8): no KiCad 10.0.6 usado nos scripts não aparece, mas
+apareceu num relatório de outro PC. Liga-se com uma pista de cerca de 14 mm (sinal lento:
+pode ir por In2, a camada `PWR`).
 
 ## No fim
 

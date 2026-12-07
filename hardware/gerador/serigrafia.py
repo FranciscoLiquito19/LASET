@@ -12,7 +12,8 @@ import os
 import sys
 
 import numpy as np
-import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbnew10 import pcbnew, caixa_vertices, retirar  # noqa: E402  (pcbnew do KiCad 10, ver pcbnew10.py)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from pcb import PCB, OX, OY, W, H  # noqa: E402
@@ -108,7 +109,7 @@ def dentro(c):
 def candidatos(f, larg, alt, grande):
     """Centros e ângulos possíveis: à volta do courtyard e, nas peças grandes, no meio."""
     c = f.GetCourtyard(CRTYD[face(f)])
-    bb = c.BBox() if c.OutlineCount() else f.GetBoundingBox(False, False)
+    bb = caixa_vertices(c) if c.OutlineCount() else f.GetBoundingBox(False, False)
     x0, y0, x1, y1 = caixa(bb)
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     out = []
@@ -154,7 +155,7 @@ def main():
     velhos = [d for d in b.GetDrawings() if d.GetLayer() in (pcbnew.F_SilkS, pcbnew.B_SilkS)
               and isinstance(d, pcbnew.PCB_TEXT) and d.GetText() in NOMES.values()]
     for d in velhos:
-        b.Remove(d)
+        retirar(b, d)
     ocupacao = {fc: obstaculos(b, fc) for fc in 'FB'}
     for fc in 'FB':
         mover_logotipo(b, ocupacao[fc], fc)

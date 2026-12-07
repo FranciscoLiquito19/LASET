@@ -13,7 +13,8 @@ import os
 import re
 import sys
 
-import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbnew10 import pcbnew, retirar  # noqa: E402  (pcbnew do KiCad 10, ver pcbnew10.py)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PCB = os.path.join(AQUI, '..', 'laset_gateway.kicad_pcb')
@@ -28,9 +29,9 @@ def exportar(dsn):
     # da moldura: depois disso o SWIG deixa de devolver a lista de zonas.)
     for z in list(b.Zones()):
         if z.GetIsRuleArea() and z.GetZoneName() == 'lm5177':
-            b.Remove(z)
+            retirar(b, z)
         elif not z.GetIsRuleArea() and z.GetNetname() == '+3V3' and z.IsOnLayer(pcbnew.In2_Cu):
-            b.Remove(z)
+            retirar(b, z)
     # o DSN não leva o afastamento de 0,4 mm ao contorno: uma moldura sem pistas nem vias de
     # 0,5 mm a toda a volta (só na cópia exportada)
     sys.path.insert(0, AQUI)
@@ -46,14 +47,15 @@ def exportar(dsn):
         z.SetLayerSet(ls)
         z.SetDoNotAllowTracks(True)
         z.SetDoNotAllowVias(True)
-        z.SetDoNotAllowCopperPour(False)
+        z.SetDoNotAllowZoneFills(False)
         z.SetDoNotAllowPads(False)
         z.SetDoNotAllowFootprints(False)
-        ps = pcbnew.SHAPE_POLY_SET()
+        # contorno escrito no polígono da própria zona: no KiCad 10 o SetOutline() fica com o
+        # ponteiro do SHAPE_POLY_SET, que o Python apagava na volta seguinte (segfault)
+        ps = z.Outline()
         ps.NewOutline()
         for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
             ps.Append(pcbnew.FromMM(P.OX + x), pcbnew.FromMM(P.OY + y))
-        z.SetOutline(ps)
         b.Add(z)
     b.SetLayerType(pcbnew.In2_Cu, pcbnew.LT_SIGNAL)
     if not pcbnew.ExportSpecctraDSN(b, dsn):

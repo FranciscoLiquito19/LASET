@@ -11,7 +11,8 @@ Os modelos 3D reais estão nos footprints: no KiCad, Ver > Visualizador 3D (Alt+
 import sys, os, json, subprocess, re, math
 import numpy as np
 from PIL import Image, ImageDraw
-import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbnew10 import pcbnew, caixa_vertices  # noqa: E402  (pcbnew do KiCad 10, ver pcbnew10.py)
 AQUI = os.path.dirname(os.path.abspath(__file__))
 PCB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(AQUI, '..', 'laset_gateway.kicad_pcb')
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(AQUI, '..', '3d')
@@ -27,8 +28,6 @@ for _d in b.GetDrawings():
             _xs.append(pcbnew.ToMM(_q.x)); _ys.append(pcbnew.ToMM(_q.y))
 W, H = round(max(_xs) - min(_xs), 2), round(max(_ys) - min(_ys), 2)
 N = int(round(W * PX))
-_bb = b.ComputeBoundingBox(False)
-BBX, BBY = pcbnew.ToMM(_bb.GetX()), pcbnew.ToMM(_bb.GetY())
 def camada(layers):
     svg = os.path.join(OUT, 'tmp.svg'); png = os.path.join(OUT, 'tmp.png')
     subprocess.run(['kicad-cli', 'pcb', 'export', 'svg', '--layers', layers + ',Edge.Cuts', '--black-and-white',
@@ -41,7 +40,17 @@ def camada(layers):
     lw, lh = int(round(vb[2] / esc * PX)), int(round(vb[3] / esc * PX))
     subprocess.run(['rsvg-convert', '-w', str(lw), '-h', str(lh), '-b', 'white', '-o', png, svg], check=True)
     full = np.asarray(Image.open(png).convert('L')) < 128
-    x0 = int(round((OX - BBX) * PX)); y0 = int(round((OY - BBY) * PX))
+    # canto da placa no desenho: o retângulo do Edge.Cuts (W x H). Não depende da origem que o
+    # kicad-cli escolhe para a página (no KiCad 7 era a caixa de tudo, no 10 é o contorno).
+    canto = None
+    for m in re.finditer(r'd="M ([-\d.]+),([-\d.]+)\s+([-\d.]+),([-\d.]+)\s+([-\d.]+),([-\d.]+)\s+([-\d.]+),([-\d.]+)\s*Z"', t):
+        v = [float(g) / esc for g in m.groups()]
+        xs_, ys_ = v[0::2], v[1::2]
+        if abs(max(xs_) - min(xs_) - W) < 0.01 and abs(max(ys_) - min(ys_) - H) < 0.01:
+            canto = (min(xs_) - vb[0] / esc, min(ys_) - vb[1] / esc)
+    if canto is None:
+        sys.exit('contorno da placa não encontrado no SVG do kicad-cli')
+    x0 = int(round(canto[0] * PX)); y0 = int(round(canto[1] * PX))
     a = np.zeros((N, N), bool)          # placa quadrada (W = H)
     sub = full[max(0, y0):y0 + N, max(0, x0):x0 + N]
     a[max(0, -y0):max(0, -y0) + sub.shape[0], max(0, -x0):max(0, -x0) + sub.shape[1]] = sub
@@ -118,11 +127,11 @@ for f in b.GetFootprints():
     baixo = f.IsFlipped()
     fab, crt = (pcbnew.B_Fab, pcbnew.B_CrtYd) if baixo else (pcbnew.F_Fab, pcbnew.F_CrtYd)
     for g in f.GraphicalItems():
-        if g.GetLayer() == fab and g.GetClass() != 'MTEXT' and not isinstance(g, pcbnew.FP_TEXT):
+        if g.GetLayer() == fab and g.GetClass() != 'MTEXT' and not isinstance(g, pcbnew.PCB_TEXT):
             bb = g.GetBoundingBox(); xs += [mm(bb.GetX()), mm(bb.GetRight())]; ys += [mm(bb.GetY()), mm(bb.GetBottom())]
     if not xs:
         f.BuildCourtyardCaches()
-        bb = f.GetCourtyard(crt).BBox(); m = 0.25
+        bb = caixa_vertices(f.GetCourtyard(crt)); m = 0.25
         xs = [mm(bb.GetX()) + m, mm(bb.GetRight()) - m]; ys = [mm(bb.GetY()) + m, mm(bb.GetBottom()) - m]
     x0, x1, y0, y1 = min(xs) - OX, max(xs) - OX, min(ys) - OY, max(ys) - OY
     pinos = []

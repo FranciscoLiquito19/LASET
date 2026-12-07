@@ -31,8 +31,9 @@ def correr(*args, env=None):
 
 def em_falta():
     out = correr('-c', '''
-import json, pcbnew, sys
+import json, sys
 sys.path.insert(0, '.')
+from pcbnew10 import pcbnew
 import fechar
 b = pcbnew.LoadBoard(fechar.P.PCB)
 print('JSON' + json.dumps([[a[:2], c[:2], a[2], c[2]] for a, c in fechar.em_falta(b)]))
@@ -43,8 +44,9 @@ print('JSON' + json.dumps([[a[:2], c[:2], a[2], c[2]] for a, c in fechar.em_falt
 
 def arrancar(pontos, raio):
     out = correr('-c', f'''
-import math, pcbnew, sys
+import math, sys
 sys.path.insert(0, '.')
+from pcbnew10 import pcbnew
 import pcb as P
 import fechar
 b = pcbnew.LoadBoard(P.PCB)

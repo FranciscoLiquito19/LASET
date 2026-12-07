@@ -17,7 +17,10 @@ A posição dos MOSFET em relação ao LM5177 saiu de uma procura exaustiva numa
 """
 import math
 
-import pcbnew
+import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbnew10 import pcbnew  # noqa: E402  (pcbnew do KiCad 10, ver pcbnew10.py)
 
 TEXTO = None
 

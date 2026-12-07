@@ -18,8 +18,10 @@ import math
 import os
 import re
 import sys
+import tempfile
 
-import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbnew10 import pcbnew, caixa_vertices, relatorio_drc  # noqa: E402  (pcbnew do KiCad 10, ver pcbnew10.py)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, AQUI)
@@ -34,8 +36,9 @@ def mm(v):
 
 def main():
     b = pcbnew.LoadBoard(sys.argv[1] if len(sys.argv) > 1 else P.PCB)
-    pcbnew.WriteDRCReport(b, '/tmp/drc_auditoria.rpt', pcbnew.EDA_UNITS_MILLIMETRES, True)
-    t = open('/tmp/drc_auditoria.rpt').read()
+    rpt = os.path.join(tempfile.gettempdir(), 'drc_auditoria.rpt')
+    relatorio_drc(b, rpt)
+    t = open(rpt, encoding='utf-8').read()
     drc = collections.Counter(re.findall(r'^\[([a-z_]+)\]', t, re.M))
     drc.pop('lib_footprint_issues', None)
     falta = int(re.search(r'Found (\d+) unconnected', t).group(1))
@@ -44,7 +47,7 @@ def main():
     comp = collections.defaultdict(lambda: collections.defaultdict(float))
     larg = collections.defaultdict(lambda: 99.0)
     vias = collections.Counter()
-    u1 = b.FindFootprintByReference('U1').GetCourtyard(pcbnew.F_CrtYd).BBox()
+    u1 = caixa_vertices(b.FindFootprintByReference('U1').GetCourtyard(pcbnew.F_CrtYd))
     u1.Inflate(pcbnew.FromMM(0.9))
     for tr in b.GetTracks():
         n = tr.GetNetname()

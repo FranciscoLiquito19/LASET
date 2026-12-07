@@ -15,7 +15,8 @@ import math
 import os
 import sys
 
-import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbnew10 import pcbnew  # noqa: E402  (pcbnew do KiCad 10, ver pcbnew10.py)
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.strtree import STRtree
 

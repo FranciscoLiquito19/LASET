@@ -1,6 +1,6 @@
 """Ficheiros de fabrico para a JLCPCB (Gerbers, furação e posições para montagem).
 
-Uso:  python3 -I fabrico.py      (precisa do kicad-cli, KiCad 7 ou mais recente)
+Uso:  python3 -I fabrico.py      (precisa do kicad-cli do KiCad 10)
 
 Escreve em hardware/fabrico/ (guardado no repositório; a pasta gerbers/ não):
   - laset_gateway_gerbers.zip: Gerbers das 4 camadas de cobre, máscaras, serigrafia,

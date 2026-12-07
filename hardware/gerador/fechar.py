@@ -24,9 +24,11 @@ import os
 import re
 import shutil
 import sys
+import tempfile
 
 import numpy as np
-import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbnew10 import pcbnew, retirar, relatorio_drc  # noqa: E402  (pcbnew do KiCad 10, ver pcbnew10.py)
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
@@ -44,7 +46,7 @@ AFAST_HV, MARGEM, EXTRA = 0.5, 0.04, 0.06
 BORDA = 0.4 + MARGEM          # afastamento ao contorno da placa (regras da placa)
 VIA_D, VIA_F = Q.VIA_D, Q.VIA_F
 PONTA = 1.0
-RPT = '/tmp/drc_fechar.rpt'
+RPT = os.path.join(tempfile.gettempdir(), 'drc_fechar.rpt')
 ULTIMO = None                 # máscaras da última procura (para depurar)
 
 # Pré-encaminhamento (fechar.py pre, antes de planos.py e do Freerouting): as ligações curtas do
@@ -115,8 +117,8 @@ def larguras(nome):
 
 # ---------------------------------------------------------------- relatório de DRC
 def em_falta(b):
-    pcbnew.WriteDRCReport(b, RPT, pcbnew.EDA_UNITS_MILLIMETRES, True)
-    t = open(RPT).read()
+    relatorio_drc(b, RPT)
+    t = open(RPT, encoding='utf-8').read()
     pares = []
     for m in re.finditer(r'^\[unconnected_items\][^\n]*\n[^\n]*\n\s+@\(([-\d.]+) mm, ([-\d.]+) mm\): ([^\n]*)\n'
                          r'\s+@\(([-\d.]+) mm, ([-\d.]+) mm\): ([^\n]*)', t, re.M):
@@ -169,7 +171,7 @@ class Mapa(Q.Raster):
         for t in b.GetTracks():
             if t.Type() == pcbnew.PCB_VIA_T:
                 a = (mm(t.GetStart().x) - P.OX, mm(t.GetStart().y) - P.OY)
-                self.marcar_linha(M2, a, a, mm(t.GetWidth()), t.GetNetCode())
+                self.marcar_linha(M2, a, a, mm(t.GetWidth(pcbnew.F_Cu)), t.GetNetCode())
             elif t.GetLayer() == pcbnew.In2_Cu:
                 a = (mm(t.GetStart().x) - P.OX, mm(t.GetStart().y) - P.OY)
                 c = (mm(t.GetEnd().x) - P.OX, mm(t.GetEnd().y) - P.OY)
@@ -501,9 +503,10 @@ def arrancar(b, pontos, raio, cod_proprio):
             if math.hypot(a[0] + u * vx - x, a[1] + u * vy - y) < raio:
                 # cópias dos valores: o objeto deixa de existir quando sai da placa
                 fora.append((t.Type() == pcbnew.PCB_VIA_T, (t.GetStart().x, t.GetStart().y),
-                             (t.GetEnd().x, t.GetEnd().y), t.GetWidth(),
+                             (t.GetEnd().x, t.GetEnd().y),
+                             t.GetWidth(pcbnew.F_Cu) if t.Type() == pcbnew.PCB_VIA_T else t.GetWidth(),
                              t.GetDrill() if t.Type() == pcbnew.PCB_VIA_T else 0, t.GetLayer(), t.GetNetname()))
-                b.Remove(t)
+                retirar(b, t)
                 break
     return fora
 

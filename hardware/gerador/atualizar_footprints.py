@@ -24,7 +24,8 @@ import subprocess
 import sys
 import tempfile
 
-import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbnew10 import pcbnew, retirar  # noqa: E402  (pcbnew do KiCad 10, ver pcbnew10.py)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 HW = os.path.normpath(os.path.join(AQUI, '..'))
@@ -118,7 +119,7 @@ def trocar(b, velho, lib_id):
     novo.SetOrientation(velho.GetOrientation())
     novo.SetPosition(velho.GetPosition())
     if assinatura(novo) != assinatura(velho):
-        b.Remove(novo)
+        retirar(b, novo)
         return None, 'pads diferentes'
     novo.SetPath(velho.GetPath())
     novo.SetSheetname(velho.GetSheetname())
@@ -145,7 +146,7 @@ def trocar(b, velho, lib_id):
         p.SetNet(q.GetNet())
         _passar(q, p, 'LocalZoneConnection', 'LocalClearance', 'LocalSolderMaskMargin', 'LocalSolderPasteMargin',
                 'LocalSolderPasteMarginRatio', 'LocalThermalSpokeWidthOverride', 'LocalThermalGapOverride')
-    b.Remove(velho)
+    retirar(b, velho)
     return novo, None
 
 

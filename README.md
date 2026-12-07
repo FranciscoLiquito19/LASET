@@ -58,7 +58,7 @@ O Anexo A inclui o esquema elétrico diretamente de `hardware/laset_gateway.pdf`
   critérios para a placa nova.
 - `firmware/`: firmware do STM32H7 com FreeRTOS (CMake); ver o [README do firmware](firmware/README.md).
 - `.github/workflows/ci.yml`: compila o relatório, verifica o esquema, corre o ERC e o DRC
-  do KiCad 9 (com paridade esquema/placa), compila o firmware e corre os testes em cada
+  do KiCad 10 (com paridade esquema/placa), compila o firmware e corre os testes em cada
   push e pull request.
 - `.vscode/settings.json`: configuração de compilação do LaTeX Workshop.
 

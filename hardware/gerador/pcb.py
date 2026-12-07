@@ -1,6 +1,6 @@
 """Gera a placa compacta (laset_gateway.kicad_pcb) a partir do esquema, com peças SMD nas duas faces.
 
-Uso:  python3 pcb.py          (precisa do módulo pcbnew do KiCad 7 ou mais recente)
+Uso:  python3 pcb.py          (precisa do módulo pcbnew do KiCad 10)
       L=64 python3 pcb.py     (lado da placa em mm; por omissão LADO abaixo)
 
 O que faz:
@@ -30,14 +30,15 @@ import sys
 import tempfile
 
 import numpy as np
-import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbnew10 import pcbnew, caixa_vertices  # noqa: E402  (pcbnew do KiCad 10, ver pcbnew10.py)
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 HW = os.path.normpath(os.path.join(AQUI, '..'))
 SCH = os.path.join(HW, 'laset_gateway.kicad_sch')
 PCB = os.path.join(HW, 'laset_gateway.kicad_pcb')
 PRO = os.path.join(HW, 'laset_gateway.kicad_pro')
-LIBS = os.environ.get('KICAD_FOOTPRINTS', '/usr/share/kicad/footprints')
+LIBS = os.environ.get('KICAD10_FOOTPRINT_DIR', os.environ.get('KICAD_FOOTPRINTS', '/usr/share/kicad/footprints'))
 
 LADO = float(os.environ.get('L', 70.0))
 W = H = LADO
@@ -117,22 +118,24 @@ ROTS = (0, 90, 180, 270)
 def netlist():
     with tempfile.TemporaryDirectory() as d:
         f = os.path.join(d, 'n.net')
-        subprocess.run(['kicad-cli', 'sch', 'export', 'netlist', '-o', f, SCH], check=True, capture_output=True)
+        subprocess.run([os.environ.get('KICAD_CLI', 'kicad-cli'), 'sch', 'export', 'netlist', '-o', f, SCH], check=True, capture_output=True)
         t = open(f, encoding='utf-8').read()
+    # netlist do KiCad 10: um bloco por linha, por isso as expressões aceitam qualquer espaço
     comps = {}
-    for b in t.split('(comp (ref ')[1:]:
+    for b in re.split(r'\(comp\s+\(ref\s+', t)[1:]:
         ref = re.match(r'"([^"]+)"', b).group(1)
+        sp = re.search(r'\(sheetpath\s+\(names\s+"([^"]*)"\)\s+\(tstamps\s+"([^"]*)"\)\s*\)\s*\(tstamps\s+"([^"]*)"\)', b)
         comps[ref] = {
-            'valor': re.search(r'\(value "([^"]*)"\)', b).group(1),
-            'fp': re.search(r'\(footprint "([^"]*)"\)', b).group(1),
-            'folha': re.search(r'\(sheetpath \(names "([^"]*)"\)', b).group(1),
-            'caminho': re.search(r'\(sheetpath \(names "[^"]*"\) \(tstamps "([^"]*)"\)', b).group(1)
-                       + re.search(r'\)\s*\(tstamps "([^"]*)"\)\s*\)', b).group(1),
+            'valor': re.search(r'\(value\s+"([^"]*)"\)', b).group(1),
+            'fp': re.search(r'\(footprint\s+"([^"]*)"\)', b).group(1),
+            'folha': sp.group(1),
+            'caminho': sp.group(2) + sp.group(3),
+            'ficheiro': (re.search(r'\(name\s+"Sheetfile"\)\s+\(value\s+"([^"]*)"\)', b) or [None, ''])[1],
         }
     redes = {}
-    for b in t.split('(net (code')[1:]:
-        nome = re.search(r'\(name "([^"]*)"\)', b).group(1)
-        redes[nome] = re.findall(r'\(node \(ref "([^"]+)"\) \(pin "([^"]+)"\)', b)
+    for b in re.split(r'\(net\s+\(code', t)[1:]:
+        nome = re.search(r'\(name\s+"([^"]*)"\)', b).group(1)
+        redes[nome] = re.findall(r'\(node\s+\(ref\s+"([^"]+)"\)\s+\(pin\s+"([^"]+)"\)', b)
     return comps, redes
 
 
@@ -143,8 +146,8 @@ def posicoes_esquema():
         if not nome.endswith('.kicad_sch') or nome == os.path.basename(SCH):
             continue
         t = open(os.path.join(HW, nome), encoding='utf-8').read()
-        for m in re.finditer(r'\(symbol \(lib_id "[^"]+"\) \(at ([-\d.]+) ([-\d.]+)[^)]*\).*?\(property "Reference" "([^"]+)"',
-                             t, re.S):
+        for m in re.finditer(r'\(symbol\s+\(lib_id\s+"[^"]+"\)\s+\(at\s+([-\d.]+)\s+([-\d.]+)[^)]*\)'
+                             r'.*?\(property\s+"Reference"\s+"([^"]+)"', t, re.S):
             out[m.group(3)] = (float(m.group(1)), float(m.group(2)))
     return out
 
@@ -171,7 +174,7 @@ def caixa(fp):
     fp.BuildCourtyardCaches()
     c = fp.GetCourtyard(pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd)
     if c.OutlineCount():
-        b = c.BBox()
+        b = caixa_vertices(c)
     else:
         b = fp.GetBoundingBox(False, False)
     return (pcbnew.ToMM(b.GetX()) - OX, pcbnew.ToMM(b.GetY()) - OY,
@@ -180,7 +183,7 @@ def caixa(fp):
 
 def por(fp, x, y, rot, f='F'):
     if (f == 'B') != fp.IsFlipped():
-        fp.Flip(fp.GetPosition(), True)
+        fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
     fp.SetOrientationDegrees(rot)
     fp.SetPosition(pt(x, y))
 
@@ -310,20 +313,23 @@ def criar_placa(comps, redes):
             r = fp.Reference()
             r.SetTextSize(pcbnew.VECTOR2I(mm(0.7), mm(0.7)))
             r.SetTextThickness(mm(0.1))
-        fp.SetProperty('Sheetname', c['folha'].strip('/'))
+        fp.SetSheetname(c['folha'].strip('/'))
+        fp.SetSheetfile(c['ficheiro'])
         b.Add(fp)
+        numeros = [pad.GetNumber() for pad in fp.Pads()]
         for pad in fp.Pads():
             nome_rede = pino_rede.get((ref, pad.GetNumber()))
-            # pinos sem ligação ficam sem rede: os dois pads MP de um conector têm o mesmo
-            # número e a rede 'unconnected-(...)' comum fazia o DRC pedir uma pista entre eles
-            if nome_rede and not nome_rede.startswith('unconnected-'):
+            # pinos sem ligação: rede 'unconnected-(...)' como no esquema, exceto quando o
+            # footprint tem vários pads com o mesmo número (patilhas MP de um conector), em
+            # que ficam sem rede para o DRC não pedir uma pista entre eles
+            if nome_rede and not (nome_rede.startswith('unconnected-') and numeros.count(pad.GetNumber()) > 1):
                 pad.SetNet(netinfo[nome_rede])
         # pads expostos de massa: ligação sólida ao plano, sem alívio térmico
         ep = {p.GetNumber() for p in fp.Pads() if p.GetNetname() == 'GND' and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD
               and min(pcbnew.ToMM(p.GetSize().x), pcbnew.ToMM(p.GetSize().y)) > 2.0}
         for pad in fp.Pads():
             if pad.GetNumber() in ep:
-                pad.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+                pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
         fps[ref] = fp
     return b, fps, netinfo
 
@@ -525,7 +531,7 @@ def area_regra(b, pts_, nome, proibir=True):
     z.SetLayerSet(ls)
     z.SetDoNotAllowTracks(proibir)
     z.SetDoNotAllowVias(proibir)
-    z.SetDoNotAllowCopperPour(proibir)
+    z.SetDoNotAllowZoneFills(proibir)
     z.SetDoNotAllowPads(False)
     z.SetDoNotAllowFootprints(False)
     poligono(z, pts_)
@@ -568,8 +574,8 @@ CHASSIS = None
 
 # ---------------------------------------------------------------- projeto
 def projeto():
-    def classe(nome, pista, afast, via, furo):
-        return {'name': nome, 'clearance': afast, 'track_width': pista, 'via_diameter': via, 'via_drill': furo,
+    def classe(nome, pista, afast, via, furo, prioridade):
+        return {'name': nome, 'priority': prioridade, 'tuning_profile': '', 'clearance': afast, 'track_width': pista, 'via_diameter': via, 'via_drill': furo,
                 'diff_pair_gap': 0.18, 'diff_pair_via_gap': 0.25, 'diff_pair_width': 0.22,
                 'microvia_diameter': 0.3, 'microvia_drill': 0.1, 'bus_width': 12, 'wire_width': 6, 'line_style': 0,
                 'pcb_color': 'rgba(0, 0, 0, 0.000)', 'schematic_color': 'rgba(0, 0, 0, 0.000)'}
@@ -591,12 +597,13 @@ def projeto():
                   'min_via_annular_width': 0.1, 'min_through_hole_diameter': 0.2, 'min_hole_to_hole': 0.25,
                   'min_hole_clearance': 0.25, 'min_copper_edge_clearance': 0.4, 'min_connection': 0.0,
                   'min_silk_clearance': 0.0, 'min_text_height': 0.6, 'min_text_thickness': 0.08}}
+    # formato do KiCad 10 (versão 5): cada classe tem prioridade; a Default fica em último
     d['net_settings'] = {
-        'meta': {'version': 3},
-        'classes': [classe('Default', 0.15, 0.15, 0.45, 0.25), classe('HV', 0.8, 0.5, 0.6, 0.3),
-                    classe('P5V', 0.6, 0.2, 0.6, 0.3), classe('ETH', 0.22, 0.15, 0.45, 0.25),
-                    classe('BUS', 0.3, 0.2, 0.45, 0.25), classe('GATE', 0.4, 0.15, 0.45, 0.25),
-                    classe('PLANO', 0.3, 0.15, 0.5, 0.25), classe('RMII', 0.2, 0.15, 0.45, 0.25)],
+        'meta': {'version': 5},
+        'classes': [classe('Default', 0.15, 0.15, 0.45, 0.25, 2147483647), classe('HV', 0.8, 0.5, 0.6, 0.3, 0),
+                    classe('P5V', 0.6, 0.2, 0.6, 0.3, 1), classe('ETH', 0.22, 0.15, 0.45, 0.25, 2),
+                    classe('BUS', 0.3, 0.2, 0.45, 0.25, 3), classe('GATE', 0.4, 0.15, 0.45, 0.25, 4),
+                    classe('PLANO', 0.3, 0.15, 0.5, 0.25, 5), classe('RMII', 0.2, 0.15, 0.45, 0.25, 6)],
         'net_colors': None, 'netclass_assignments': None,
         'netclass_patterns': [{'pattern': p, 'netclass': c} for p, c in padroes]}
     json.dump(d, open(PRO, 'w'), indent=2, ensure_ascii=False)
@@ -661,12 +668,22 @@ def main():
     zonas(b, netinfo)
     pcbnew.SaveBoard(PCB, b)
     projeto()
-    b = pcbnew.LoadBoard(PCB)
-    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-    pcbnew.SaveBoard(PCB, b)
+    # Encher as zonas noutro processo: no KiCad 10 o LoadBoard neste processo reaproveitava o
+    # projeto que o primeiro SaveBoard deixou em memória (só com a classe Default) e o SaveBoard
+    # seguinte apagava as classes e os padrões que o projeto() acabou de escrever.
+    subprocess.run([sys.executable, os.path.abspath(__file__), '--encher'], check=True)
     nb = sum(1 for f in b.GetFootprints() if f.IsFlipped())
     print(f'ok: {W:.1f} x {H:.1f} mm, {len(fps)} footprints ({nb} em B.Cu), {len(redes)} redes -> {os.path.relpath(PCB)}')
 
 
+def encher():
+    b = pcbnew.LoadBoard(PCB)
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    pcbnew.SaveBoard(PCB, b)
+
+
 if __name__ == '__main__':
-    main()
+    if sys.argv[1:] == ['--encher']:
+        encher()
+    else:
+        main()

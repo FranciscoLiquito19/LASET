@@ -1,6 +1,6 @@
 # Verificação automática em cada push e pull request:
 #  - compila o relatório (TeX Live completo) e guarda o PDF como artefacto;
-#  - verifica as ligações do esquema (hardware/gerador/verificar.py) e corre o ERC do KiCad 9;
+#  - verifica as ligações do esquema (hardware/gerador/verificar.py) e corre o ERC do KiCad 10;
 #  - compila o firmware para a NUCLEO e para a PCB e corre os testes no PC.
 # O ERC ainda não bloqueia o merge (continue-on-error): o relatório fica nos artefactos.
 # Quando o primeiro ERC estiver limpo, retirar o continue-on-error.
@@ -34,11 +34,16 @@ jobs:
 
   hardware:
     runs-on: ubuntu-24.04
+    # o kicad-cli 10 lê o .kicad_dru (nomes de regras com acentos) só com locale UTF-8; com
+    # o locale C ignora o ficheiro todo sem avisar e o DRC acusa 63 afastamentos HV a mais
+    env:
+      LANG: C.UTF-8
+      LC_ALL: C.UTF-8
     steps:
       - uses: actions/checkout@v4
-      - name: Instalar o KiCad 9
+      - name: Instalar o KiCad 10
         run: |
-          sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases
+          sudo add-apt-repository -y ppa:kicad/kicad-10.0-releases
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends kicad
       - name: Verificar ligações (netlist)

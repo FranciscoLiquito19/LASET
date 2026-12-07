@@ -5,11 +5,12 @@ Uso:  python3 mover.py REF x y rot [F|B]        (mm a partir do canto da placa, 
 As pistas não bloqueadas com uma ponta num pad da peça (e as vias soltas que ficarem) saem;
 depois corre-se o fechar.py para refazer as ligações. Serve para os últimos acertos à mão.
 """
+import os
 import sys
 
-import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbnew10 import pcbnew  # noqa: E402  (pcbnew do KiCad 10, ver pcbnew10.py)
 
-sys.path.insert(0, __import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 import pcb as P  # noqa: E402
 
 
@@ -36,7 +37,7 @@ def main():
     for t in fora:
         b.Delete(t)
     if face and (face == 'B') != fp.IsFlipped():
-        fp.Flip(fp.GetPosition(), True)
+        fp.Flip(fp.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
     fp.SetOrientationDegrees(rot)
     fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(P.OX + x), pcbnew.FromMM(P.OY + y)))
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())

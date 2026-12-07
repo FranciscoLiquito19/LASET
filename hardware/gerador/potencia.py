@@ -13,7 +13,8 @@ pads das outras redes, e a prioridade decide quem fica com o cobre onde as zonas
 import os
 import sys
 
-import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbnew10 import pcbnew, caixa_vertices, retirar  # noqa: E402  (pcbnew do KiCad 10, ver pcbnew10.py)
 from shapely.geometry import MultiPoint, box
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -38,10 +39,10 @@ def main():
     b = pcbnew.LoadBoard(P.PCB)
     for z in list(b.Zones()):
         if z.GetZoneName().startswith('potencia'):
-            b.Remove(z)
+            retirar(b, z)
     fps = {f.GetReference(): f for f in b.GetFootprints()}
     nets = b.GetNetsByName()
-    u1 = fps['U1'].GetCourtyard(pcbnew.F_CrtYd).BBox()
+    u1 = caixa_vertices(fps['U1'].GetCourtyard(pcbnew.F_CrtYd))
     zona_u1 = box(mm(u1.GetX()), mm(u1.GetY()), mm(u1.GetRight()), mm(u1.GetBottom())).buffer(0.2)
     for rede, (prio, refs) in NOS.items():
         pts = []

@@ -18,7 +18,8 @@ import os
 import sys
 
 import numpy as np
-import pcbnew
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from pcbnew10 import pcbnew  # noqa: E402  (pcbnew do KiCad 10, ver pcbnew10.py)
 from scipy import ndimage
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
@@ -183,7 +184,7 @@ class Raster:
         a = (mm(t.GetStart().x) - P.OX, mm(t.GetStart().y) - P.OY)
         if t.Type() == pcbnew.PCB_VIA_T:
             for lay in (F, B):
-                self.marcar_linha(lay, a, a, mm(t.GetWidth()), t.GetNetCode())
+                self.marcar_linha(lay, a, a, mm(t.GetWidth(pcbnew.F_Cu)), t.GetNetCode())
             i, j = self.ij(*a)
             self.vias[i, j] = True
             return

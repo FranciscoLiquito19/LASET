@@ -6,8 +6,9 @@ cada pino. Assim cada alteração fica revista em PR, como o relatório.
 
 ## Abrir o projeto (esquema e placa)
 
-1. Abrir `laset_gateway.kicad_pro` no KiCad (7 ou mais recente). Se perguntar se quer
-   atualizar o formato dos ficheiros, aceitar: o gerador escreve no formato do KiCad 7.
+1. Abrir `laset_gateway.kicad_pro` no **KiCad 10**. Os ficheiros (esquema, placa e
+   bibliotecas do projeto) estão no formato do KiCad 10: o KiCad 9 e anteriores não os abrem.
+   Ver [KiCad 10](#kicad-10) mais abaixo.
 2. No editor de esquemas, a folha raiz mostra uma caixa por folha. Duplo clique entra
    na folha.
 3. As ligações são feitas por **etiquetas** (texto junto a cada pino) e por símbolos de
@@ -22,8 +23,8 @@ cada pino. Assim cada alteração fica revista em PR, como o relatório.
 2. No KiCad: `Inspecionar > Verificador de regras elétricas > Executar ERC`. Os pinos sem
    ligação devem ser só os marcados com cruz (NC do LM5177, HO1_LL/HO2_LL, GPIO livres do
    MCU, LEDs do RJ45, sinais auxiliares dos transceivers). Qualquer outro erro deve ser
-   reportado. O ERC não corre na linha de comandos do KiCad 7; no 8 ou 9:
-   `kicad-cli sch erc laset_gateway.kicad_sch`.
+   reportado. Na linha de comandos: `kicad-cli sch erc laset_gateway.kicad_sch`. No KiCad
+   10.0.6 dá só o erro aceite dos dois VCAP do STM32H743 (ver [Ainda por fechar](#ainda-por-fechar)).
 
 ## Regenerar depois de mudar o código
 
@@ -33,6 +34,13 @@ python3 -I gerar.py
 python3 -I verificar.py
 kicad-cli sch export pdf -o ../laset_gateway.pdf ../laset_gateway.kicad_sch
 ```
+
+Precisa do `kicad-cli` do KiCad 10 no PATH (no Windows, abrir a "KiCad 10.0 Command Prompt")
+e do `kiutils` 1.4.8 (`pip install kiutils==1.4.8`). As bibliotecas do KiCad são lidas de
+`/usr/share/kicad/symbols` e `/usr/share/kicad/footprints`; noutro sítio (no Windows,
+`C:\Program Files\KiCad\10.0\share\kicad\...`) indicar `KICAD10_SYMBOL_DIR` e
+`KICAD10_FOOTPRINT_DIR`. O `gerar.py` escreve as folhas e no fim passa-as para o formato do
+KiCad 10 (`kicad10.py`, ver [KiCad 10](#kicad-10)).
 
 O Anexo A do relatório lê este PDF diretamente; basta recompilar o relatório.
 
@@ -48,7 +56,7 @@ faces** (branch `pcb-compacta`). A placa de 100 × 100 mm e o seu historial fica
 
 ### Gerar e encaminhar
 
-Tudo é gerado por código a partir do esquema (precisa do `pcbnew` do KiCad 7 ou mais recente,
+Tudo é gerado por código a partir do esquema (precisa do `pcbnew` do KiCad 10,
 de Java 17 e do [Freerouting](https://github.com/freerouting/freerouting) 1.9.0, que não está
 no repositório: indicar o `.jar` em `FREEROUTING`):
 
@@ -67,7 +75,7 @@ O `rotear.py` corre, por ordem:
 | `fechar.py pre` | ligações curtas do LAN8742A (cristal, RBIAS, nINTSEL, VDDCR) e RMII até ao MCU, com o mesmo A*, antes do resto lhes fechar as saídas dos pinos |
 | `fechar.py leque` | uma via de saída para cada pino de sinal do STM32H743 (LQFP-144 em B.Cu), num anel de 2,35 mm à volta do pátio que a disposição deixa sem peças; o Freerouting liga depois a partir dessas vias |
 | `planos.py` | uma via por pad das redes de plano (GND, +3V3 e as quatro massas isoladas), mais vias nos pads de corrente alta; o Freerouting não liga pads SMD aos planos sozinho |
-| `ses.py` | exporta o DSN (sem a área de regra `lm5177`, que sairia como keepout), corre o Freerouting em modo de lote e lê o SES (o KiCad 7 só importa sessões a partir do editor) |
+| `ses.py` | exporta o DSN (sem a área de regra `lm5177`, que sairia como keepout), corre o Freerouting em modo de lote e lê o SES com um leitor próprio (o KiCad 7 só importava sessões a partir do editor) |
 | `potencia.py` | zonas de cobre em F.Cu para VIN, SW1, SW2, 5V_PRE e GND no andar de potência |
 | `fechar.py` | lê as ligações em falta do DRC e fecha-as com o A* (afastamento da classe de cada rede, 0,4 mm ao bordo, áreas sem cobre respeitadas; um pad sem via para o plano ganha uma pista até uma via dentro do plano) |
 | `serigrafia.py` | referências sem sobreposição nas duas faces e nome de cada conector |
@@ -122,12 +130,15 @@ partir do esquema` (F8).
 | Classes | `HV` (VIN, nós de comutação): 0,8 mm / 0,5 mm (IPC-2221B B2, 60 V, com máscara); `P5V`: 0,6 mm; `GATE`: 0,4 mm; `BUS` (CAN, RS485): 0,3 mm; `ETH`: 0,22 mm; `RMII`: 0,2 mm; `PLANO` (GND, +3V3, massas isoladas): 0,3 mm |
 | Regras próprias (`.kicad_dru`) | dentro do LM5177, dos MOSFET, dos díodos e do conector de entrada vale o passo do fabricante; vias proibidas em pads SMD (erro) |
 
-### Estado (5/12/2026, trabalho em curso)
+### Estado (7/12/2026, trabalho em curso)
 
 Placa de 70 × 70 mm com as peças todas colocadas e cerca de 95 % das ligações feitas
-(2929 pistas, 483 vias). **Ainda não é para encomendar:** faltam 22 ligações e o DRC tem 4
-afastamentos abaixo da regra. Os ficheiros de `fabrico/` (Gerbers e posições) ainda são da
-placa de 100 × 100 mm e só se geram de novo com o DRC limpo.
+(2446 segmentos de pista, 483 vias). **Ainda não é para encomendar:** faltam 22 ligações.
+DRC no KiCad 10.0.6: 0 violações de isolamento (os 4 afastamentos da pista XO ao pad 2 do Y2
+acabaram com o footprint do cristal do KiCad 10, de pads arredondados), 0 avisos de
+biblioteca; ficam 13 vias e 8 pistas soltas, avisos que desaparecem ao acabar as ligações.
+Os ficheiros de `fabrico/` (Gerbers e posições) ainda são da placa de 100 × 100 mm e só se
+geram de novo com o DRC limpo.
 
 | Critério (`auditoria.py`) | Resultado |
 |---|---|
@@ -160,6 +171,43 @@ nos 70 mm.
 - `lib/laset.pretty`: footprint HTSSOP-38 do LM5177 com pad exposto de 2,90 × 4,70 mm
   (abertura do stencil do exemplo da TI) e vias térmicas. **Confirmar com o desenho DCP0038
   antes do fabrico.**
+- `lib/laset.pretty`: cópias dos footprints do KiCad 7 do TPS62162 (WSON-8 2 × 2 mm, U2) e
+  dos TCA9406 (VSSOP-8, U9 e U10). No KiCad 10 os pads destes dois footprints mudaram (VSSOP-8 de
+  0,8 para 1,25 mm de comprimento, WSON-8 de 0,5 para 0,6 mm, e no WSON também o pad exposto
+  e as vias térmicas) e a placa está encaminhada sobre os antigos. Os modelos 3D apontam para os do KiCad 10.
+
+## KiCad 10
+
+O projeto passou do KiCad 7 para o KiCad 10 (testado no 10.0.6) em 7/12/2026:
+
+- **Esquema:** o `kiutils` só escreve o formato do KiCad 7, por isso o `gerar.py` escreve as
+  folhas nesse formato (com as referências guardadas em cada folha) e o `kicad10.py` passa-as
+  para o formato do KiCad 10 com o `kicad-cli sch upgrade`. Os símbolos guardados no esquema
+  são o texto exato da biblioteca do KiCad 10 (o `kiutils` perdia o `(hide yes)` dos campos
+  e dos nomes dos pinos). Os símbolos estão na grelha de 1,27 mm (o ERC acusava 1191 pontas
+  fora da grelha). A netlist é igual à de antes, pino a pino.
+- **Placa:** `gerador/atualizar_footprints.py` faz o mesmo que "Atualizar footprints a partir
+  da biblioteca" e "Atualizar PCB a partir do esquema", mas só troca um footprint se os pads
+  de cobre ficarem iguais ao nanómetro. Trocou 187 footprints (26 já eram iguais); pistas,
+  vias, zonas e posições ficaram iguais. Os pinos sem ligação têm a rede
+  `unconnected-(...)` do esquema, exceto as patilhas MP dos conectores (dois pads com o mesmo
+  número), que ficam sem rede para o DRC não pedir uma pista entre elas: são os 18 avisos de
+  paridade que sobram.
+- **Scripts:** importam o `pcbnew` por `pcbnew10.py`, que trata o que mudou e fazia os
+  scripts ir abaixo: o iterador do SWIG 4.3 (`board.Tracks()` falhava com
+  "'SwigPyIterator' object has no attribute 'next'"), objetos tirados da placa que o Python
+  apagava cedo demais (`retirar()`), o `WriteDRCReport()` que fora do editor dá segfault
+  (`relatorio_drc()` corre o `kicad-cli pcb drc` numa cópia) e a caixa do courtyard (no
+  KiCad 10 a `BBox()` conta a espessura da linha). Outras mudanças tratadas nos scripts:
+  `SetLocalZoneConnection`, `SetDoNotAllowZoneFills`, `EDA_UNITS_MM`,
+  `Flip(..., FLIP_DIRECTION_LEFT_RIGHT)`, `PCB_VIA.GetWidth(camada)`, `SetSheetname`,
+  `SetOutline()` que fica com o polígono, classes de redes no formato 5 do `.kicad_pro`
+  (o `SaveBoard` reescreve o projeto), netlist com um bloco por linha, ficheiros com tabs,
+  SVG do `kicad-cli` com a origem no contorno da placa.
+- **Regerar a placa:** o `rotear.py` corre do zero até ao fim no KiCad 10.0.6 (testado com
+  3 passagens do Freerouting). A disposição já não sai exatamente igual à placa encaminhada
+  (os courtyards das bibliotecas mudaram e os símbolos mexeram até 0,64 mm). Com pistas
+  feitas à mão, a placa só se altera no editor.
 
 ## Folha 1: Alimentação (`alimentacao.kicad_sch`)
 
@@ -312,7 +360,7 @@ A 60 V são ≈ 0,12 A.
 - **D2 a tensões baixas:** no pior caso a 4,5 V passa ≈ 1,6 A e dissipa ≈ 1 W, o que num
   SMC aquece várias dezenas de graus. A 12 V ou mais fica abaixo de 0,3 W. Medir no
   ensaio de alimentação a 5 V (`ARRANQUE.md`).
-- **ERC completo:** corre na CI (KiCad 9) em cada PR; ver `.github/workflows/ci.yml`. Fica
+- **ERC completo:** corre na CI (KiCad 10) em cada PR; ver `.github/workflows/ci.yml`. Fica
   um erro aceite: os dois pinos VCAP do STM32H743 são saídas de alimentação ligadas entre
   si, como a ST pede para o LQFP144 (2 × 2,2 µF e os VCAP unidos); o KiCad acusa duas
   saídas de alimentação na mesma rede.
