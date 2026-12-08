@@ -15,11 +15,16 @@ O mapa mostra cada ligação a magenta, com o número da tabela.
 - Abrir `hardware/laset_gateway.kicad_pro` no **KiCad 10** (os ficheiros já estão no formato
   dele; o KiCad 9 e anteriores não os abrem). Não é preciso "Atualizar footprints a partir
   da biblioteca": já foi feito, e o DRC não deve mostrar avisos de biblioteca.
-- `Inspecionar > Verificador de regras (DRC)` com "Testar ligações em falta": cada ligação
-  aparece na lista e um clique leva lá.
-- `Encaminhar > Definições do router interativo`: modo **Empurrar** (Shove). Assim as
-  pistas vizinhas afastam-se sozinhas.
-- As larguras e vias vêm das classes de redes: deixar "Usar larguras da classe de rede".
+- `Inspecionar > Verificador de Regras de Desenho`, com "Preencher todas as zonas antes de
+  executar o DRC" ativo, e `Executar DRC`: cada ligação aparece no separador "Itens
+  desconectados" e um clique leva lá. A janela pode ficar aberta ao lado.
+- `Rotear > Configurações do Roteador Interativo...`: modo **Contornar** (não mexe em nada
+  do que já existe). Passar a **Empurrar** só nas ligações em que o guia o diz (ex. 19).
+- As larguras e vias vêm das classes de redes: na barra de cima deixar "Pista: use a
+  largura netclass" e "Via: use os tamanhos netclass".
+- Vista (painel `Aparência` à direita): em `Camadas` esconder a camada `GND` (In1, o plano
+  cheio de GND tapa tudo) e as Fab e Courtyard; em `Objetos`, `Zonas` com opacidade
+  perto de 25 %; em baixo, "Camadas inativas: Dim", para só a camada ativa ficar viva.
 
 ## Teclas
 
@@ -32,6 +37,9 @@ O mapa mostra cada ligação a magenta, com o número da tabela.
 | `D` | arrastar uma pista (empurra as outras) |
 | `PgUp` / `PgDn` | camada F.Cu / B.Cu (In2 é a camada `PWR`) |
 | `B` | voltar a encher as zonas |
+| `Esc` | acaba a pista (os troços já clicados ficam) |
+| `Ctrl+Z` | desfaz |
+| `Ctrl+F` | procura uma peça pela referência (ex. U3) |
 
 ## Regras a respeitar
 
@@ -59,7 +67,7 @@ Coordenadas como o KiCad as mostra (mm). "Fácil": uma via ou uma pista curta. "
 | 7 | CANL2 | 127,8 / 109,7 | JP2 pino 2 (F) e U6 pino 13 (B), 1,1 mm | Via junto ao pino 13 do U6. | Fácil |
 | 8 | VCAP | 153,7 / 88,2 | U3 pino 71 e a pista do pino 106, 19 mm | Os dois VCAP do STM32 estão unidos no esquema: pista de 0,3 mm em F.Cu ou B.Cu à volta do MCU. | Longa |
 | 9 | RS485_A | 139,4 / 111,2 | D6 pino 1 e U7 pino 13 (B), 5 mm | Classe BUS (0,3 mm, 0,2 mm de afastamento); empurrar o que estiver entre os dois. | Média |
-| 10 | GND | 122,6 / 76,4 | U1 pino 10 (F) | Via logo abaixo do pino 10 (a faixa por baixo da fila de pinos está livre). | Fácil |
+| 10 | GND | 122,6 / 76,4 | U1 pino 10 (F) | Pista curta em F.Cu do pino 10 a direito **para cima**, até ao pad exposto do U1 (GND, 0,7 mm). Por baixo do pino não cabe via: estão lá as pistas de VCC. Testado: 21 em falta, sem erros novos. | Fácil |
 | 11 | GND | 153,7 / 78,2 | U3 pino 51 (B) | Via junto ao pino; lado direito do MCU, apertado. | Média |
 | 12 | GND | 152,5 / 81,8 | Y2 pino 4 (F) | Via junto ao pad. | Fácil |
 | 13 | GND | 155,8 / 81,5 | C44 pino 2 (F) | Via junto ao pad. | Fácil |
@@ -85,7 +93,8 @@ pode ir por In2, a camada `PWR`).
 
 1. `B` para encher todas as zonas.
 2. DRC: 0 erros e 0 ligações em falta.
-3. `Editar > Limpar pistas e vias` só com "apagar vias soltas" e "apagar pistas sem ligação
-   numa ponta", para os restos do encaminhamento automático; voltar a correr o DRC.
+3. `Ferramentas > Limpar Pistas e Vias…` só com "Apagar pistas desconectadas numa
+   extremidade" e "Exclua as vias conectadas em apenas uma camada", para os restos do
+   encaminhamento automático; voltar a correr o DRC.
 4. Gravar, commit e push no `pcb-compacta`, e avisar: corro a auditoria e o kicad-happy e
    gero os Gerbers, as posições, a BOM da JLCPCB e o PDF da placa.
