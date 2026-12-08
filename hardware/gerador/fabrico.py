@@ -3,7 +3,7 @@
 Uso:  python3 -I fabrico.py      (precisa do kicad-cli do KiCad 10)
 
 Escreve em hardware/fabrico/ (guardado no repositório; a pasta gerbers/ não):
-  - laset_gateway_gerbers.zip: Gerbers das 4 camadas de cobre, máscaras, serigrafia,
+  - laset_gateway_gerbers.zip: Gerbers das 6 camadas de cobre, máscaras, serigrafia,
     pasta e contorno, mais a furação Excellon; é este o ficheiro que se envia à JLCPCB;
   - laset_gateway_posicoes.csv: posição e rotação de cada componente (CPL), no formato
     que a JLCPCB pede para a montagem.
@@ -20,7 +20,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 HW = os.path.normpath(os.path.join(AQUI, '..'))
 PCB = os.path.join(HW, 'laset_gateway.kicad_pcb')
 SAIDA = os.path.join(HW, 'fabrico')
-CAMADAS = ['F.Cu', 'In1.Cu', 'In2.Cu', 'B.Cu', 'F.Mask', 'B.Mask', 'F.Silkscreen', 'B.Silkscreen',
+CAMADAS = ['F.Cu', 'In1.Cu', 'In2.Cu', 'In3.Cu', 'In4.Cu', 'B.Cu', 'F.Mask', 'B.Mask', 'F.Silkscreen', 'B.Silkscreen',
            'F.Paste', 'B.Paste', 'Edge.Cuts']
 
 

@@ -28,8 +28,12 @@ build/*
 /apresentacao/build/
 ~$*
 hardware/*-backups/
-hardware/*.kicad_prl
+hardware/**/*.kicad_prl
+hardware/**/~*.lck
 hardware/gerador/__pycache__/
 firmware/build/
 firmware/testes/build/
 hardware/fabrico/gerbers/
+
+# Cópias automáticas do KiCad (Ficheiro > Histórico local)
+**/.history/

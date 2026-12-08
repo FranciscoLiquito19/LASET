@@ -1,5 +1,9 @@
 # Ligações em falta na placa de 70 × 70 mm
 
+> **Concluído a 8/12/2026.** Todas as ligações estão feitas na placa de 6 camadas, que é
+> agora a `hardware/laset_gateway.kicad_pcb`. Este guia fica como registo da placa de 4
+> camadas (guardada em [`placa_4camadas/`](placa_4camadas/)).
+
 Estado a 7/12/2026 (branch `pcb-compacta`, já no formato do KiCad 10): faltam **22
 ligações**; os 4 afastamentos que havia (pista XO junto ao Y2) acabaram com o footprint do
 cristal do KiCad 10. O resto está encaminhado e verificado pelos scripts. Este guia é para

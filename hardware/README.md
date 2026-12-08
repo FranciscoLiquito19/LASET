@@ -4,6 +4,23 @@ Projeto KiCad do gateway multiprotocolo. O esquema é **gerado por código** a p
 `gerador/`: cada folha é um ficheiro Python com os componentes, os valores e a rede de
 cada pino. Assim cada alteração fica revista em PR, como o relatório.
 
+## O que está nesta pasta
+
+| | |
+|---|---|
+| `laset_gateway.kicad_pro` | **o projeto: abrir este no KiCad 10** |
+| `laset_gateway.kicad_sch` + `alimentacao`, `can`, `ethernet`, `i2c_gps`, `mcu`, `pwm`, `serie` `.kicad_sch` | esquema (folha raiz e 7 folhas), gerado pelo `gerador/` |
+| `laset_gateway.kicad_pcb` | placa de 6 camadas, encaminhada, DRC limpo |
+| `laset_gateway.kicad_dru` | regras próprias do DRC |
+| `laset_gateway.pdf`, `laset_gateway_pcb.pdf` | esquema e placa em PDF (vão para o relatório) |
+| `fabrico/` | Gerbers, posições, BOM da JLCPCB e como encomendar |
+| `bom/` | lista de material |
+| `lib/` | símbolos e footprints próprios do projeto |
+| `3d/` | modelos 3D |
+| `gerador/` | scripts que geram o esquema, a placa e os ficheiros de fabrico |
+| `ARRANQUE.md` | primeiro arranque da placa montada |
+| `arquivo/` | coisas antigas, só para consulta: placa de 4 camadas e o guia das ligações em falta |
+
 ## Abrir o projeto (esquema e placa)
 
 1. Abrir `laset_gateway.kicad_pro` no **KiCad 10**. Os ficheiros (esquema, placa e
@@ -50,9 +67,16 @@ componentes na interface é seguro só depois de congelarmos o gerador (fase de 
 
 ## Placa de circuito impresso (`laset_gateway.kicad_pcb`)
 
-Placa compacta de **70 × 70 mm** (era 100 × 100 mm; a 66 × 66 mm as peças cabem mas o encaminhamento não fecha), 4 camadas, **só peças SMD, nas duas
+Placa compacta de **70 × 70 mm** (era 100 × 100 mm; a 66 × 66 mm as peças cabem mas o encaminhamento não fecha), **6 camadas**, **só peças SMD, nas duas
 faces** (branch `pcb-compacta`). A placa de 100 × 100 mm e o seu historial ficam no branch
 `antes-gemini`; a auditoria dessa placa está em [`docs/auditoria_pcb.md`](../docs/auditoria_pcb.md).
+
+A placa passou de 4 para 6 camadas a 8/12/2026: com 4 camadas ficavam 13 ligações por fazer
+que não cabiam sem mudar peças de sítio. As duas camadas novas (In3 e In4) levam só essas
+ligações; a disposição, as faces, In1 e In2 ficaram como estavam. A placa de 4 camadas
+(com 5 das ligações já feitas à mão) está guardada em [`arquivo/placa_4camadas/`](arquivo/placa_4camadas/).
+Os scripts do `gerador` continuam a gerar a placa de 4 camadas: **não os correr sobre
+esta placa**, refazem-na de raiz.
 
 ### Gerar e encaminhar
 
@@ -125,20 +149,27 @@ partir do esquema` (F8).
 
 | Item | Valor |
 |---|---|
-| Dimensões | 70 × 70 mm, 4 camadas, 1,6 mm, JLC04161H-7628, ENIG |
+| Dimensões | 70 × 70 mm, 6 camadas (F.Cu, In1 GND, In2 +3V3/sinais lentos, In3, In4, B.Cu), 1,6 mm, ENIG; pilha de 6 camadas da JLCPCB por escolher (ver `fabrico/ENCOMENDA.md`) |
 | Regras mínimas | pista 0,15 mm, afastamento 0,15 mm, via 0,5/0,25 mm, cobre ao bordo 0,4 mm |
 | Classes | `HV` (VIN, nós de comutação): 0,8 mm / 0,5 mm (IPC-2221B B2, 60 V, com máscara); `P5V`: 0,6 mm; `GATE`: 0,4 mm; `BUS` (CAN, RS485): 0,3 mm; `ETH`: 0,22 mm; `RMII`: 0,2 mm; `PLANO` (GND, +3V3, massas isoladas): 0,3 mm |
 | Regras próprias (`.kicad_dru`) | dentro do LM5177, dos MOSFET, dos díodos e do conector de entrada vale o passo do fabricante; vias proibidas em pads SMD (erro) |
 
-### Estado (7/12/2026, trabalho em curso)
+### Estado (8/12/2026)
 
-Placa de 70 × 70 mm com as peças todas colocadas e cerca de 95 % das ligações feitas
-(2446 segmentos de pista, 483 vias). **Ainda não é para encomendar:** faltam 22 ligações.
-DRC no KiCad 10.0.6: 0 violações de isolamento (os 4 afastamentos da pista XO ao pad 2 do Y2
-acabaram com o footprint do cristal do KiCad 10, de pads arredondados), 0 avisos de
-biblioteca; ficam 13 vias e 8 pistas soltas, avisos que desaparecem ao acabar as ligações.
-Os ficheiros de `fabrico/` (Gerbers e posições) ainda são da placa de 100 × 100 mm e só se
-geram de novo com o DRC limpo.
+Placa de 70 × 70 mm, 6 camadas, **todas as ligações feitas** (2703 segmentos de pista, 505
+vias). DRC no KiCad 10.0.8 com o `.kicad_dru` do projeto: **0 erros, 0 ligações por fazer**.
+Ficam 29 avisos, nenhum impede o fabrico: 7 pontas de pista soltas (PWM3, GPS_PPS, PG_5V,
+GPS_RX, CAN2_SILENT, I2C2_SCL, SWDIO; tirá-las desliga uma ligação, por isso ficam) e 22
+footprints que não são iguais à cópia da biblioteca (vieram do Cherry Blossom com os pads
+refeitos). A comparação com o esquema dá o mesmo que a placa de 4 camadas (os pads de
+fixação de J1, J4, J5 e J6 sem rede). Os ficheiros de `fabrico/` (Gerbers com as 6 camadas
+de cobre e posições) e o PDF da placa (`laset_gateway_pcb.pdf`) foram gerados de novo a
+partir desta placa.
+
+Antes de encomendar: escolher a pilha de 6 camadas e confirmar a impedância dos pares
+Ethernet (ver `fabrico/ENCOMENDA.md`).
+
+A tabela seguinte é da placa de 4 camadas (antes das ligações feitas à mão):
 
 | Critério (`auditoria.py`) | Resultado |
 |---|---|
@@ -150,20 +181,9 @@ geram de novo com o DRC limpo.
 | CSA/CSB, diferença ≤ 2 mm | 9,2 / 16,8 mm |
 | Desacoplamento ≤ 4 mm (+1 mm na outra face) | 11 pinos entre 4,0 e 5,8 mm (VDD do STM32 e dois buffers) |
 
-Ligações em falta, por zona (guia para as acabar à mão, com mapa e uma dica por ligação, em
-[`LIGACOES_EM_FALTA.md`](LIGACOES_EM_FALTA.md)):
-- **Lado direito do STM32 e LAN8742A** (mais de metade): +3V3 do U4 e do C42, GND do U3.51,
-  Y2 e C44, NRST no U4.15, I2C2_SDA e GPS_TX no U3, VCAP entre os dois condensadores.
-- **LM5177 e TPS62162:** GND do U1.10, PG_5V (U1.7 a R9), VIN em C108 e R1, PG_3V3 no U2.
-- **Lados isolados:** CANH1 (U5 a D4), CANL2 (U6 a JP2), RS485_A (U7 a D6), +5V no U5.3.
-- R60 (GND) e GND do U3.107.
-
-Os scripts chegam a este ponto sozinhos (`rotear.py`; `desembaracar.py` arranca e refaz à
-volta de cada ligação em falta e `mover.py` muda uma peça de sítio, para os acertos finais)
-e param aqui: o que falta precisa de
-empurrar pistas já feitas (o router interativo do KiCad faz isso) ou de mudar peças de sítio.
-A 75 e a 80 mm ficam 18 e 16 ligações por fazer, nas mesmas zonas, por isso o tamanho fica
-nos 70 mm.
+As 22 ligações que faltavam na placa de 4 camadas (guia antigo em
+[`arquivo/LIGACOES_EM_FALTA.md`](arquivo/LIGACOES_EM_FALTA.md)) estão todas feitas: 5 à mão na placa de 4
+camadas e as restantes em In3 e In4.
 
 ## Bibliotecas do projeto
 

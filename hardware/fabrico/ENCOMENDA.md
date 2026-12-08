@@ -11,15 +11,15 @@ Ficheiros desta pasta (gerados a partir do desenho; ver o fim):
 ## 1. Placa
 
 Em jlcpcb.com, "Order now", carregar `laset_gateway_gerbers.zip`. O site lê o tamanho
-(70 × 70 mm) e as 4 camadas. Escolher:
+(70 × 70 mm) e as 6 camadas. Escolher:
 
 | Opção | Valor | Porquê |
 |---|---|---|
-| Layers | 4 | |
+| Layers | 6 | ordem: F.Cu, In1 (GND), In2 (+3V3 e sinais lentos), In3, In4, B.Cu |
 | PCB Thickness | 1,6 mm | |
-| Specify Stackup | JLC04161H-7628 | é a pilha para que a placa foi desenhada |
+| Specify Stackup | **a escolher** (pilha de 6 camadas da JLCPCB) | a placa foi desenhada com a pilha de 4 camadas JLC04161H-7628; a espessura do pré-impregnado entre F.Cu e In1 muda na de 6 camadas, e com ela a impedância dos pares Ethernet (0,22 mm em F.Cu). Confirmar a largura no calculador de impedância da JLCPCB para a pilha escolhida antes de encomendar |
 | Surface Finish | ENIG | pads planos, melhor para o LQFP-144 e os QFN de passo 0,5 mm |
-| Via Covering | Epoxy Filled & Capped | as vias de sinal não tocam em pads (regra do DRC), mas as vias térmicas dos pads expostos (LM5177, LAN8742A, TPS62162) estão dentro do pad e a TI pede-as cheias e tapadas (tem custo extra em 4 camadas) |
+| Via Covering | Epoxy Filled & Capped | as vias de sinal não tocam em pads (regra do DRC), mas as vias térmicas dos pads expostos (LM5177, LAN8742A, TPS62162) estão dentro do pad e a TI pede-as cheias e tapadas (pode ter custo extra) |
 | Outer / Inner Copper | 1 oz / 0,5 oz | valores normais da pilha |
 | Quantidade | 5 (mínimo) | |
 
