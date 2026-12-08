@@ -67,7 +67,7 @@ Coordenadas como o KiCad as mostra (mm). "Fácil": uma via ou uma pista curta. "
 | 7 | CANL2 | 127,8 / 109,7 | JP2 pino 2 (F) e U6 pino 13 (B), 1,1 mm | Via junto ao pino 13 do U6. | Fácil |
 | 8 | VCAP | 153,7 / 88,2 | U3 pino 71 e a pista do pino 106, 19 mm | Os dois VCAP do STM32 estão unidos no esquema: pista de 0,3 mm em F.Cu ou B.Cu à volta do MCU. | Longa |
 | 9 | RS485_A | 139,4 / 111,2 | D6 pino 1 e U7 pino 13 (B), 5 mm | Classe BUS (0,3 mm, 0,2 mm de afastamento); empurrar o que estiver entre os dois. | Média |
-| 10 | GND | 122,6 / 76,4 | U1 pino 10 (F) | Via logo abaixo do pino 10 (a faixa por baixo da fila de pinos está livre). | Fácil |
+| 10 | GND | 122,6 / 76,4 | U1 pino 10 (F) | Pista curta em F.Cu do pino 10 a direito **para cima**, até ao pad exposto do U1 (GND, 0,7 mm). Por baixo do pino não cabe via: estão lá as pistas de VCC. Testado: 21 em falta, sem erros novos. | Fácil |
 | 11 | GND | 153,7 / 78,2 | U3 pino 51 (B) | Via junto ao pino; lado direito do MCU, apertado. | Média |
 | 12 | GND | 152,5 / 81,8 | Y2 pino 4 (F) | Via junto ao pad. | Fácil |
 | 13 | GND | 155,8 / 81,5 | C44 pino 2 (F) | Via junto ao pad. | Fácil |
