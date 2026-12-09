@@ -33,3 +33,9 @@ hardware/gerador/__pycache__/
 firmware/build/
 firmware/testes/build/
 hardware/fabrico/gerbers/
+
+# KiCad 10: histórico local, bloqueios e configuração; pasta temporária
+hardware/.history/
+hardware/~*.lck
+/KiCad/
+/_tmp_claude/

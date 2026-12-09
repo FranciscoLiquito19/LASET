@@ -4,6 +4,18 @@ Projeto KiCad do gateway multiprotocolo. O esquema é **gerado por código** a p
 `gerador/`: cada folha é um ficheiro Python com os componentes, os valores e a rede de
 cada pino. Assim cada alteração fica revista em PR, como o relatório.
 
+> **Esquema v2 (9 de dezembro de 2026): editado diretamente no KiCad 10.** O esquema
+> deixou de ser gerado pelos scripts de `gerador/`. A versão atual tem o STM32H563VIT6
+> (LQFP-100) em vez do STM32H743ZIT6, MOSFET BSC070N10LS5, RJ45 SMD Pulse JXD6-0001NL,
+> conectores JST-PH SMD, sem tradutores I2C (TCA9406) nem buffers do PWM (74AHCT1G125), cristal
+> de 32,768 kHz, SWD de 4 pinos e dois furos M3. **Não correr** `gerar.py`, `pcb.py` nem os
+> outros scripts do encaminhamento: escreviam por cima com a versão antiga e ficam só como
+> histórico. A placa (70 × 70 mm, SMD nos dois lados) vai ser feita à mão no KiCad 10 a partir
+> deste esquema, seguindo os critérios de `docs/prompt_pcb_70x70.md` (secção 8). O resto deste
+> README descreve a versão gerada por código (STM32H743) e vai ser atualizado com a placa nova.
+> Também por atualizar: o firmware (passa para a HAL do STM32H5; placa de desenvolvimento
+> NUCLEO-H563ZI) e o Capítulo 5 do relatório.
+
 ## Abrir o projeto (esquema e placa)
 
 1. Abrir `laset_gateway.kicad_pro` no KiCad (8 ou 9). Se perguntar se quer atualizar o
