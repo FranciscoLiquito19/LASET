@@ -930,7 +930,10 @@ def dispor(b, fps, comps, redes):
         ('C49', 33.50, 46.00, 0),
         ('C36', 33.00, 43.50, 0),
         ('TP4', 25.15, 41.55, 0),
-        ('R30', 50.80, 23.00, 90),
+        # R30 (RBIAS) mesmo ao lado do U4.24, a leste da pastilha térmica: o RBIAS fica com ~1 mm e uma via
+        ('R30', 47.50, 26.60, 270),
+        # C47 (carga do XO) junto ao Y2.3: liga por uma via à pista XO a leste do Y2 (sem a volta pelo norte do U4)
+        ('C47', 49.00, 31.10, 270),
     ):
         por_centro(fps[ref], cx, cy, rot, 'B')
 
@@ -1029,7 +1032,9 @@ def zonas(b, netinfo):
     zona(b, pcbnew.In1_Cu, netinfo['GND'], m, m, W - m, H - m, 0)
     zona(b, pcbnew.In2_Cu, netinfo['+3V3'], m, m, W - m, H - m, 0)
     # Zona +5V em In2: lado boost (depois de R13 em x>=35,5 para evitar fenda sob U1/HO2/LO2!) e isoladores
-    zona(b, pcbnew.In2_Cu, netinfo['+5V'], 35.5, 2.0, 42.5, 25.5, 1)
+    # (acaba em y = 24,6 e não 25,5: o pino U3.39 (VDD) só tem lugar para via em y ~ 25,2 e essa via
+    #  tem de cair no plano +3V3)
+    zona(b, pcbnew.In2_Cu, netinfo['+5V'], 35.5, 2.0, 42.5, 24.6, 1)
     zona(b, pcbnew.In2_Cu, netinfo['+5V'], 15.0, 46.5, BAR_V[0], BAR_H[0], 1)
 
     # Andar de potência em F.Cu (polígonos definidos na Fase 3)
@@ -1106,6 +1111,10 @@ DRU = '''(version 1)
 (rule "HV junto ao LM5177"
   (constraint clearance (min 0.15mm))
   (condition "(A.NetClass == 'HV' || B.NetClass == 'HV') && A.insideArea('lm5177')"))
+
+(rule "P5V junto ao LM5177"
+  (constraint clearance (min 0.15mm))
+  (condition "(A.NetClass == 'P5V' || B.NetClass == 'P5V') && A.insideArea('lm5177')"))
 
 (rule "P5V junto ao TPS62162"
   (constraint clearance (min 0.15mm))

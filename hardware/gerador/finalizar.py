@@ -45,6 +45,7 @@ PROIB_IN2 = {
     '/CAN FD/CANH1', '/CAN FD/CANL1', '/CAN FD/CANH2', '/CAN FD/CANL2',
     'CAN1_TX', 'CAN1_RX', 'CAN2_TX', 'CAN2_RX',
     '/RS485 e RS232/RS485_A', '/RS485 e RS232/RS485_B',
+    '/RS485 e RS232/C1N', '/RS485 e RS232/C1P', '/RS485 e RS232/C2N', '/RS485 e RS232/C2P',
 }
 
 
@@ -95,7 +96,7 @@ def _via_livre_hole(rt, nc, vx, vy, smd_boxes, d=0.45, drill=0.20, clear=0.16):
     return True
 
 
-def fanout_planos(b, rt, lock_new=False, max_r=4.40):
+def fanout_planos(b, rt, lock_new=False, max_r=4.40, only_nets=None, out_objs=None, quiet=False):
     """Coloca vias de fanout (0,45 / 0,20 mm, respeitando hole_clearance) para planos interiores."""
     termicos = set()
     for f in b.GetFootprints():
@@ -132,6 +133,8 @@ def fanout_planos(b, rt, lock_new=False, max_r=4.40):
             rede = p.GetNetname()
             if rede not in PLANOS_IN1 and rede not in PLANOS_IN2:
                 continue
+            if only_nets is not None and rede not in only_nets:
+                continue
             px, py = loc(p.GetPosition())
             li = L_B if (not p.IsOnLayer(pcbnew.F_Cu) and p.IsOnLayer(pcbnew.B_Cu)) else L_F
             # Só saltar se o pad já tiver via sobreposta (< 0,25 mm) ou pista ligada (< 0,20 mm)
@@ -155,8 +158,8 @@ def fanout_planos(b, rt, lock_new=False, max_r=4.40):
                         if not ok_p:
                             continue
                         if rt.route(net, (px, py), li, (vx, vy), li, width=w_f, clear=cl_f, max_vias=0,
-                                    allow_layers=(li,), margin=4.5, max_nodes=5000, locked=lock_new):
-                            rt.add_via(net, vx, vy, d=0.45, furo=0.20, locked=lock_new)
+                                    allow_layers=(li,), margin=4.5, max_nodes=5000, locked=lock_new, out_objs=out_objs):
+                            rt.add_via(net, vx, vy, d=0.45, furo=0.20, locked=lock_new, out_objs=out_objs)
                             vias_net[rede].append((vx, vy))
                             trk_pts[(rede, li)].extend([(px, py), (vx, vy)])
                             n_vias += 1
@@ -166,18 +169,21 @@ def fanout_planos(b, rt, lock_new=False, max_r=4.40):
                         break
                 if feito:
                     break
-    print(f'  fanout: {n_vias} novas vias para planos interiores')
+    if not quiet:
+        print(f'  fanout: {n_vias} novas vias para planos interiores')
     return n_vias
 
 
-def ligar_planos_vias(b, rt):
+def ligar_planos_vias(b, rt, only_nets=None, out_objs=None, quiet=False):
     """Liga pads SMD de planos ainda em falta a vias existentes da mesma rede na própria camada (0 vias)."""
     planos_nets = PLANOS_IN1 | PLANOS_IN2
     vias_by_net = collections.defaultdict(list)
     for t in b.GetTracks():
         if t.Type() == pcbnew.PCB_VIA_T:
-            vias_by_net[t.GetNetname()].append(loc(t.GetPosition()))
-    faltam = pares_em_falta(b)
+            nm_t = t.GetNetname()
+            if only_nets is None or nm_t in only_nets:
+                vias_by_net[nm_t].append(loc(t.GetPosition()))
+    faltam = pares_em_falta(b, only_nets=only_nets)
     feitos = 0
     vistos = set()
     for _, nm, net, p0, l0, p1, l1 in faltam:
@@ -197,10 +203,10 @@ def ligar_planos_vias(b, rt):
                 if math.hypot(vx - pt[0], vy - pt[1]) < 0.25:
                     break
                 if rt.route(net, pt, ll, (vx, vy), ll, width=wn, clear=cln, max_vias=0,
-                            allow_layers=(ll,), margin=14.0, max_nodes=50000):
+                            allow_layers=(ll,), margin=14.0, max_nodes=50000, out_objs=out_objs):
                     feitos += 1
                     break
-    if feitos:
+    if feitos and not quiet:
         print(f'  planos->vias existentes: {feitos} ligações (0 vias)')
     return feitos
 
@@ -258,7 +264,7 @@ def fugas_cis(b, rt):
     return n_fug
 
 
-def pares_em_falta(b):
+def pares_em_falta(b, only_nets=None):
     """Calcula ligações em falta (pares de terminais de componentes desconexos) por rede."""
     # Usar Union-Find sobre os nós (pads, extremos de pistas, vias) de cada rede
     nets = {n.GetNetname(): n for n in b.GetNetsByName().values()}
@@ -267,7 +273,7 @@ def pares_em_falta(b):
     for f in b.GetFootprints():
         for p in f.Pads():
             n = p.GetNetname()
-            if not n:
+            if not n or (only_nets is not None and n not in only_nets):
                 continue
             px, py = loc(p.GetPosition())
             if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
@@ -282,7 +288,7 @@ def pares_em_falta(b):
     cam_map = {pcbnew.F_Cu: L_F, pcbnew.B_Cu: L_B, pcbnew.In2_Cu: L_IN2}
     for t in b.GetTracks():
         n = t.GetNetname()
-        if not n:
+        if not n or (only_nets is not None and n not in only_nets):
             continue
         if t.Type() == pcbnew.PCB_VIA_T:
             vias_net[n].append(loc(t.GetPosition()))
@@ -697,11 +703,15 @@ def configurar_ref_guard(b, rt, r_cells=4):
 
 
 def _make_in2_protect_fn(b, todas_bcu=False):
-    """Constrói função de proteção de fronteiras de planos e netclasses aplicada à grelha."""
+    """Constrói função de proteção de fronteiras dos planos In1_Cu (GND) e netclasses aplicada à grelha.
+
+    Nota: as fronteiras das ilhas +5V em In2_Cu NÃO são bloqueadas em In2_Cu porque pistas em In2_Cu
+    têm plano de referência contínuo em In1_Cu (GND sólido), mantendo 0 mm de perda de referência.
+    """
     def _apply(grid):
         from router import NX, NY, STEP
         _inflar_netclasses(b, grid)
-        # Proteger bordas de corte dos planos In1_Cu e ilhas +5V em In2_Cu (rad=2 em _build_obs soma +0,2 mm)
+        # Proteger bordas de corte dos planos In1_Cu (barreiras de isolamento e fosso CHASSIS)
         y_h0 = max(0, int((BAR_H[0] - 0.6) / STEP))
         y_h1 = min(NY, int((BAR_H[1] + 0.6) / STEP))
         grid[L_IN2, y_h0:y_h1, :][grid[L_IN2, y_h0:y_h1, :] == -1] = -2
@@ -713,10 +723,6 @@ def _make_in2_protect_fn(b, todas_bcu=False):
         x_v1 = min(NX, int((BAR_V[1] + 0.6) / STEP))
         grid[L_IN2, y_v0:, x_v0:x_v1][grid[L_IN2, y_v0:, x_v0:x_v1] == -1] = -2
         grid[L_IN2, :188, 497:][grid[L_IN2, :188, 497:] == -1] = -2
-        # Fronteiras das duas ilhas +5V em In2
-        for x0, y0, x1, y1 in ((15.0, 46.5, 51.7, 51.8), (35.5, 2.0, 42.5, 25.5)):
-            for bx0, by0, bx1, by1 in ((x0, y0, x1, y0), (x0, y1, x1, y1), (x0, y0, x0, y1), (x1, y0, x1, y1)):
-                _pintar_seg_bloq(grid, L_IN2, bx0, by0, bx1, by1, 2)
 
     return _apply
 
@@ -775,10 +781,12 @@ def _limpar_rodada(b, max_pass=4, label='DRC limpeza'):
         print(f'  {label} {v + 1}: removidos {rem} itens')
 
 
-def _ciclo_ripup(b, n_iters=6, tag='Rip-Up', usar_in2=False, todas_bcu=False, tempo_max=30.0):
+def _ciclo_ripup(b, n_iters=14, tag='Rip-Up', usar_in2=False, todas_bcu=False, tempo_max=45.0):
+    """Transactional Micro-Ripup monotónico: guarda vítimas, re-encaminha em memória e faz rollback se não melhorar."""
     planos_nets = PLANOS_IN1 | PLANOS_IN2
+    tabu = set()
+    stagnant = 0
     for it in range(1, n_iters + 1):
-        t0 = time.monotonic()
         b = pcbnew.LoadBoard(PCB)
         rt = Router(b, exact_tracks=True)
         faltam = pares_em_falta(b)
@@ -787,6 +795,8 @@ def _ciclo_ripup(b, n_iters=6, tag='Rip-Up', usar_in2=False, todas_bcu=False, te
         if any(nome in planos_nets for _, nome, *_ in faltam):
             _inflar_netclasses(b, rt.grid)
             n_f = fanout_planos(b, rt, lock_new=False)
+            if n_f > 0:
+                pcbnew.ZONE_FILLER(b).Fill(b.Zones())
             n_pv = ligar_planos_vias(b, rt)
             if n_f + n_pv > 0:
                 faltam = pares_em_falta(b)
@@ -796,74 +806,133 @@ def _ciclo_ripup(b, n_iters=6, tag='Rip-Up', usar_in2=False, todas_bcu=False, te
         _inflar_netclasses(b, rt.grid)
         in2_fn = proteger_in2(b, rt, todas_bcu=todas_bcu)
         configurar_ref_guard(b, rt, r_cells=4)
+
         def prot_fn(g, _b=b, _fn=in2_fn):
             _inflar_netclasses(_b, g)
             _fn(g)
+
         print(f'=== {tag} {it}: {len(faltam)} ligações em falta ===')
         resumo_faltam(faltam)
-        feitos = 0
-        removidos = 0
+        clean_ok = 0
+        strict_ok = 0
+        swap_ok = 0
+        rollbacks = 0
         ainda = []
-        # 1. Passagem só limpa para re-encaminhar primeiro eventuais redes libertadas
+
+        # 1. Passagem limpa com orçamento elevado de nós (A* 1D rápido)
         for item in faltam:
             d, nome, net, p0, l0, p1, l1 = item
             wn, cln = _params_rede(nome, 0.15, 0.15)
             camadas = (L_F, L_B, L_IN2) if (usar_in2 and not proibido_in2(nome)) else (L_F, L_B)
-            mrg = 55.0 if d >= 20.0 else min(42.0, max(18.0, d + 14.0))
-            mn = 90000 if d >= 20.0 else 50000
-            ex_in2 = 4.0 if d >= 11.0 else 8.0
+            mrg = 65.0 if d >= 18.0 else min(45.0, max(20.0, d + 16.0))
+            mn = 280000 if d >= 18.0 else 120000
+            ex_in2 = 3.0 if d >= 11.0 else 8.0
             ok = rt.route(net, p0, l0, p1, l1, width=wn, clear=cln, via_d=0.45, via_drill=0.20,
-                          max_vias=8, allow_layers=camadas, margin=mrg, max_nodes=mn, w_h=1.60,
+                          max_vias=8, allow_layers=camadas, margin=mrg, max_nodes=mn, w_h=1.45,
                           in2_extra=ex_in2)
             if ok:
-                feitos += 1
+                clean_ok += 1
             else:
                 ainda.append(item)
-        # 2. Rip-Up por cadeia conexa completa: alterna sinais longos primeiro e planos/curtos
+
+        if not ainda:
+            print(f'  {tag}: fechadas todas ({clean_ok} limpas)!')
+            _limpar_rodada(b, max_pass=4, label=f'DRC {tag}')
+            if not pares_em_falta(pcbnew.LoadBoard(PCB)):
+                return True
+            continue
+
+        # 2. Micro-Ripup transacional (max_nets=2 -> 3, rollback instantâneo se não diminuir ligações em falta)
+        counts_by_net = collections.Counter(x[1] for x in ainda)
         if it % 2 == 1:
             ainda.sort(key=lambda x: (x[1] in planos_nets, -x[0]))
         else:
             ainda.sort(key=lambda x: (x[1] not in planos_nets, x[0]))
+
+        allow_swap = stagnant >= 1
+        max_nets_try = 2 if (stagnant == 0 and it <= 4) else (3 if stagnant < 2 else 4)
+        max_items_try = 80 if max_nets_try == 2 else (130 if max_nets_try == 3 else 180)
         t_rip = time.monotonic()
+
         for d, nome, net, p0, l0, p1, l1 in ainda:
             if time.monotonic() - t_rip > tempo_max:
                 break
+            if counts_by_net.get(nome, 0) <= 0:
+                continue
             wn, cln = _params_rede(nome, 0.15, 0.15)
             camadas = (L_F, L_B, L_IN2) if (usar_in2 and not proibido_in2(nome)) else (L_F, L_B)
-            mrg = 55.0 if d >= 20.0 else min(42.0, max(18.0, d + 14.0))
-            mn_r = 90000 if d >= 20.0 else 60000
-            ex_in2 = 4.0 if d >= 11.0 else 8.0
-            ok, nrem = rt.route_ripup(net, p0, l0, p1, l1, width=wn, clear=cln, via_d=0.45, via_drill=0.20,
-                                      max_vias=8, allow_layers=camadas, margin=mrg, max_nodes=mn_r, w_h=1.80,
-                                      protect_fn=prot_fn, in2_extra=ex_in2)
-            if ok:
-                feitos += 1
-                if nrem > 0:
-                    removidos += nrem
-                    in2_fn = _make_in2_protect_fn(b, todas_bcu=todas_bcu)
-                    rt.refresh_unlocked(extra_fn=lambda g, _b=b, _fn=in2_fn: (_inflar_netclasses(_b, g), _fn(g)))
-                    configurar_ref_guard(b, rt, r_cells=4)
-        # 3. Re-encaminhamento rápido em memória das redes acabadas de libertar antes do DRC
-        if removidos > 0:
-            n_f_post = fanout_planos(b, rt, lock_new=False)
-            if n_f_post > 0:
-                pcbnew.ZONE_FILLER(b).Fill(b.Zones())
-            n_pv_post = ligar_planos_vias(b, rt)
-            rer = pares_em_falta(b)
-            for d, nome, net, p0, l0, p1, l1 in rer:
-                wn, cln = _params_rede(nome, 0.15, 0.15)
-                camadas = (L_F, L_B, L_IN2) if (usar_in2 and not proibido_in2(nome)) else (L_F, L_B)
-                mrg = 55.0 if d >= 20.0 else min(42.0, max(18.0, d + 14.0))
-                ex_in2 = 4.0 if d >= 11.0 else 8.0
-                if rt.route(net, p0, l0, p1, l1, width=wn, clear=cln, via_d=0.45, via_drill=0.20,
-                            max_vias=8, allow_layers=camadas, margin=mrg, max_nodes=50000, w_h=1.65,
-                            in2_extra=ex_in2):
-                    feitos += 1
-        print(f'  {tag} encaminhadas {feitos} / {len(faltam)} (removidos {removidos})')
+            mrg = 65.0 if d >= 18.0 else min(45.0, max(20.0, d + 16.0))
+            mn_r = 260000 if d >= 18.0 else 120000
+            ex_in2 = 3.0 if d >= 11.0 else 8.0
+
+            ok, added_objs, victim_snap, victim_nets = rt.route_ripup(
+                net, p0, l0, p1, l1, width=wn, clear=cln, via_d=0.45, via_drill=0.20,
+                max_vias=8, allow_layers=camadas, margin=mrg, max_nodes=mn_r, w_h=1.55,
+                protect_fn=prot_fn, in2_extra=ex_in2,
+                max_nets=max_nets_try, max_items=max_items_try, ripup_pen=75.0, return_info=True,
+            )
+            if not ok:
+                continue
+            if not victim_snap:
+                strict_ok += 1
+                counts_by_net[nome] = max(0, counts_by_net[nome] - 1)
+                continue
+
+            affected = {nome} | victim_nets
+            before_cnt = sum(counts_by_net.get(nm_, 0) for nm_ in affected)
+            rt.refresh_unlocked(extra_fn=prot_fn)
+            configurar_ref_guard(b, rt, r_cells=4)
+
+            rerouted_objs = []
+            vic_planos = victim_nets & planos_nets
+            if vic_planos:
+                fanout_planos(b, rt, lock_new=False, only_nets=vic_planos, out_objs=rerouted_objs, quiet=True)
+                ligar_planos_vias(b, rt, only_nets=vic_planos, out_objs=rerouted_objs, quiet=True)
+            vic_faltam = pares_em_falta(b, only_nets=victim_nets)
+            for vd, vnome, vnet, vp0, vl0, vp1, vl1 in vic_faltam:
+                vw, vcl = _params_rede(vnome, 0.15, 0.15)
+                vcams = (L_F, L_B, L_IN2) if (usar_in2 and not proibido_in2(vnome)) else (L_F, L_B)
+                vmrg = 60.0 if vd >= 18.0 else min(42.0, max(18.0, vd + 14.0))
+                vmn = 160000 if vd >= 18.0 else 80000
+                vex = 3.0 if vd >= 11.0 else 8.0
+                rt.route(vnet, vp0, vl0, vp1, vl1, width=vw, clear=vcl, via_d=0.45, via_drill=0.20,
+                         max_vias=8, allow_layers=vcams, margin=vmrg, max_nodes=vmn, w_h=1.55,
+                         in2_extra=vex, out_objs=rerouted_objs)
+
+            after_pairs = pares_em_falta(b, only_nets=affected)
+            after_cnt = len(after_pairs)
+            if after_cnt < before_cnt:
+                strict_ok += 1
+                for nm_ in affected:
+                    counts_by_net[nm_] = 0
+                for _, nm_, *_ in after_pairs:
+                    counts_by_net[nm_] += 1
+            elif allow_swap and swap_ok < 4 and after_cnt == before_cnt and nome not in tabu:
+                swap_ok += 1
+                tabu.add(nome)
+                for nm_ in affected:
+                    counts_by_net[nm_] = 0
+                for _, nm_, *_ in after_pairs:
+                    counts_by_net[nm_] += 1
+            else:
+                rt.delete_objs(added_objs + rerouted_objs)
+                rt.restore_items(victim_snap)
+                rt.refresh_unlocked(extra_fn=prot_fn)
+                configurar_ref_guard(b, rt, r_cells=4)
+                rollbacks += 1
+
+        print(f'  {tag} it={it}: limpas={clean_ok}, estritas={strict_ok}, swaps={swap_ok}, rollbacks={rollbacks} (max_nets={max_nets_try})')
         _limpar_rodada(b, max_pass=4, label=f'DRC {tag}')
-        if feitos == 0:
-            break
-    return False
+        if clean_ok + strict_ok > 0:
+            stagnant = 0
+            tabu.clear()
+        elif swap_ok > 0:
+            stagnant = max(1, stagnant)
+        else:
+            stagnant += 1
+            if stagnant >= 4:
+                break
+    return not pares_em_falta(pcbnew.LoadBoard(PCB))
 
 
 def unir_pads_adjacentes(b, rt):
@@ -913,12 +982,12 @@ def main():
             break
         print(f'limpeza inicial {v + 1}: removidos {n} itens com violação')
 
-    # 2. Ligação direta de pads adjacentes + fanout local apertado (<= 1,10 mm, desbloqueado!) -> limpeza DRC
+    # 2. Ligação direta de pads adjacentes + fanout local (<= 1,65 mm, desbloqueado!) -> limpeza DRC
     b = pcbnew.LoadBoard(PCB)
     rt = Router(b, exact_tracks=True)
     unir_pads_adjacentes(b, rt)
     _inflar_netclasses(b, rt.grid)
-    fanout_planos(b, rt, lock_new=False, max_r=1.10)
+    fanout_planos(b, rt, lock_new=False, max_r=1.65)
     _limpar_rodada(b, max_pass=12, label='DRC fanout')
 
     # 3. Ronda 1 em 2 camadas (curtos primeiro): fecha ~80% dos sinais sem bloquear pads B.Cu com ref_guard
@@ -936,11 +1005,11 @@ def main():
         feitos = 0
         for d, nome, net, p0, l0, p1, l1 in sinais:
             wn, cln = _params_rede(nome, 0.15, 0.15)
-            mrg1 = 55.0 if d >= 20.0 else min(38.0, max(16.0, d + 12.0))
-            mn1 = 120000 if d >= 20.0 else 45000
+            mrg1 = 62.0 if d >= 18.0 else min(42.0, max(18.0, d + 14.0))
+            mn1 = 240000 if d >= 18.0 else 90000
             ok = rt.route(net, p0, l0, p1, l1, width=wn, clear=cln, via_d=0.45, via_drill=0.20,
                           max_vias=8, allow_layers=(L_F, L_B),
-                          margin=mrg1, max_nodes=mn1, w_h=1.60)
+                          margin=mrg1, max_nodes=mn1, w_h=1.45)
             if ok:
                 feitos += 1
         print(f'  Ronda 1 sinais encaminhados {feitos} / {len(sinais)}')
@@ -966,11 +1035,11 @@ def main():
         for d, nome, net, p0, l0, p1, l1 in faltam:
             wn, cln = _params_rede(nome, 0.15, 0.15)
             camadas = (L_F, L_B, L_IN2) if not proibido_in2(nome) else (L_F, L_B)
-            mrg2 = 55.0 if d >= 20.0 else 42.0
-            mn2 = 120000 if d >= 20.0 else 50000
+            mrg2 = 65.0 if d >= 18.0 else 45.0
+            mn2 = 280000 if d >= 18.0 else 120000
             ex_in2 = 3.0 if d >= 11.0 else 8.0
             ok = rt.route(net, p0, l0, p1, l1, width=wn, clear=cln, via_d=0.45, via_drill=0.20,
-                          max_vias=8, allow_layers=camadas, margin=mrg2, max_nodes=mn2, w_h=1.60,
+                          max_vias=8, allow_layers=camadas, margin=mrg2, max_nodes=mn2, w_h=1.45,
                           in2_extra=ex_in2)
             if ok:
                 feitos += 1
@@ -979,8 +1048,8 @@ def main():
     elif n_f2 + n_pv2 > 0:
         _limpar_rodada(b, max_pass=4, label='DRC fanout R2')
 
-    # 5. Rip-Up-and-Reroute em 3 camadas com guarda mútua B.Cu <-> In2 (hard só bloqueadas!)
-    _ciclo_ripup(b, n_iters=14, tag='Rip-Up 3C', usar_in2=True, todas_bcu=True, tempo_max=28.0)
+    # 5. Transactional Micro-Ripup em 3 camadas com guarda mútua B.Cu <-> In2 (descida estrita)
+    _ciclo_ripup(b, n_iters=18, tag='Rip-Up 3C', usar_in2=True, todas_bcu=True, tempo_max=45.0)
 
     # 6. Costura de massa + reparação final + limpeza DRC completa até 0
     b = pcbnew.LoadBoard(PCB)

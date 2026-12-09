@@ -240,7 +240,7 @@ class Router:
             y_a, y_b = max(0, iy - r_cells), min(NY, iy + r_cells + 1)
             arr[li, y_a:y_b, x_a:x_b] = True
 
-    def add_track(self, net, li, largura, pts, locked=False):
+    def add_track(self, net, li, largura, pts, locked=False, out_objs=None):
         nc = net.GetNetCode()
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             if math.hypot(x1 - x0, y1 - y0) < 1e-4:
@@ -254,6 +254,8 @@ class Router:
             if locked and hasattr(t, 'SetLocked'):
                 t.SetLocked(True)
             self.b.Add(t)
+            if out_objs is not None:
+                out_objs.append(t)
             rad_p = largura / 2.0 + (0.12 if nc in self.bus_ncs else 0.0)
             self._paint_seg(li, x0, y0, x1, y1, rad_p, nc)
             if self.ref_guard is not None:
@@ -262,7 +264,7 @@ class Router:
                 elif li == L_B and nc not in self.no_ref_ncs:
                     self.paint_ref_seg(self.ref_guard, L_IN2, x0, y0, x1, y1, self.ref_r)
 
-    def add_via(self, net, x, y, d=0.5, furo=0.25, locked=False):
+    def add_via(self, net, x, y, d=0.5, furo=0.25, locked=False, out_objs=None):
         nc = net.GetNetCode()
         v = pcbnew.PCB_VIA(self.b)
         v.SetPosition(P(x, y))
@@ -274,6 +276,8 @@ class Router:
         if locked and hasattr(v, 'SetLocked'):
             v.SetLocked(True)
         self.b.Add(v)
+        if out_objs is not None:
+            out_objs.append(v)
         r = d / 2.0
         for li in (0, 1, 2):
             self._paint_rect(li, x - r, y - r, x + r, y + r, nc)
@@ -403,56 +407,230 @@ class Router:
         bh, bw = obs.shape[1], obs.shape[2]
         l0, lsx, lsy = start
         l1, lex, ley = goal
+        if not (0 <= lsx < bw and 0 <= lsy < bh and 0 <= lex < bw and 0 <= ley < bh):
+            return None
+        stride = bh * bw
+        stride2 = stride * 2
+        bw_m1 = bw - 1
+        bh_m1 = bh - 1
+        obs_b = np.ascontiguousarray(obs, dtype=np.uint8).tobytes()
+        via_b = np.ascontiguousarray(via_ok, dtype=np.uint8).tobytes()
+        has_soft = soft_obs is not None
+        sobs_b = np.ascontiguousarray(soft_obs, dtype=np.uint8).tobytes() if has_soft else None
+        svia_b = np.ascontiguousarray(soft_via, dtype=np.uint8).tobytes() if soft_via is not None else None
+
         via_cost = 18.0
-        pq = [(w_h * math.hypot(lex - lsx, ley - lsy), 0.0, 0, l0, lsx, lsy)]
-        best = {(l0, lsx, lsy): 0.0}
-        prev = {}
+        start_idx = l0 * stride + lsy * bw + lsx
+        goal_idx = l1 * stride + ley * bw + lex
+        dx0 = abs(lex - lsx)
+        dy0 = abs(ley - lsy)
+        h0 = (dx0 + 0.4142 * dy0 if dx0 >= dy0 else dy0 + 0.4142 * dx0) + (via_cost if l0 != l1 else 0.0)
+
+        INF = 1e18
+        best = [INF] * (3 * stride)
+        prev = [-1] * (3 * stride)
+        best[start_idx] = 0.0
+        pq = [(w_h * h0, 0.0, 0, start_idx)]
+
+        dirs_fast = (
+            (1, 1, 0, 1.0), (-1, -1, 0, 1.0), (bw, 0, 1, 1.0), (-bw, 0, -1, 1.0),
+            (bw + 1, 1, 1, 1.4142), (-bw + 1, 1, -1, 1.4142),
+            (bw - 1, -1, 1, 1.4142), (-bw - 1, -1, -1, 1.4142),
+        )
+        can_switch = len(allow_layers) > 1 and max_vias > 0
+        other_layers = tuple(
+            tuple((oli, oli * stride, via_cost if oli != l1 else 0.0, in2_extra if oli == L_IN2 else 0.0)
+                  for oli in allow_layers if oli != li)
+            for li in range(3)
+        )
+        layer_vh = (via_cost if 0 != l1 else 0.0, via_cost if 1 != l1 else 0.0, via_cost if 2 != l1 else 0.0)
+
+        heappop = heapq.heappop
+        heappush = heapq.heappush
         nodes = 0
-        found = None
-        while pq and nodes < max_nodes:
-            _, g, nv, li, x, y = heapq.heappop(pq)
-            if x == lex and y == ley and li == l1:
-                found = (li, x, y)
-                break
-            if g > best.get((li, x, y), 1e18) + 1e-6:
-                continue
-            nodes += 1
-            in_soft = (soft_obs is not None) and bool(soft_obs[li, y, x])
-            for dx, dy, dc in DIRS:
-                nx_, ny_ = x + dx, y + dy
-                if 0 <= nx_ < bw and 0 <= ny_ < bh and not obs[li, ny_, nx_]:
-                    if soft_obs is not None and soft_obs[li, ny_, nx_]:
-                        pen = 4.0 if in_soft else ripup_pen
-                    else:
-                        pen = 0.0
-                    ng = g + dc + pen
-                    st = (li, nx_, ny_)
-                    if ng < best.get(st, 1e18):
-                        best[st] = ng
-                        prev[st] = (li, x, y)
-                        h = math.hypot(lex - nx_, ley - ny_) + (via_cost if li != l1 else 0.0)
-                        heapq.heappush(pq, (ng + w_h * h, ng, nv, li, nx_, ny_))
-            if nv < max_vias and len(allow_layers) > 1 and via_ok[y, x]:
-                v_pen = ripup_pen if (soft_via is not None and soft_via[y, x]) else 0.0
-                for oli in allow_layers:
-                    if oli != li and not obs[oli, y, x]:
-                        extra = in2_extra if oli == L_IN2 else 0.0
-                        ng = g + via_cost + extra + v_pen
-                        st = (oli, x, y)
-                        if ng < best.get(st, 1e18):
-                            best[st] = ng
-                            prev[st] = (li, x, y)
-                            h = math.hypot(lex - x, ley - y) + (via_cost if oli != l1 else 0.0)
-                            heapq.heappush(pq, (ng + w_h * h, ng, nv + 1, oli, x, y))
-        if found is None:
+        found = -1
+
+        if not has_soft:
+            while pq and nodes < max_nodes:
+                _, g, nv, idx = heappop(pq)
+                if idx == goal_idx:
+                    found = idx
+                    break
+                if g > best[idx] + 1e-6:
+                    continue
+                nodes += 1
+                if idx < stride:
+                    li, rem = 0, idx
+                elif idx < stride2:
+                    li, rem = 1, idx - stride
+                else:
+                    li, rem = 2, idx - stride2
+                y, x = divmod(rem, bw)
+                vh = layer_vh[li]
+                if 0 < x < bw_m1 and 0 < y < bh_m1:
+                    for didx, dx, dy, dc in dirs_fast:
+                        nidx = idx + didx
+                        if not obs_b[nidx]:
+                            ng = g + dc
+                            if ng < best[nidx]:
+                                best[nidx] = ng
+                                prev[nidx] = idx
+                                adx = lex - (x + dx)
+                                if adx < 0:
+                                    adx = -adx
+                                ady = ley - (y + dy)
+                                if ady < 0:
+                                    ady = -ady
+                                h = (adx + 0.4142 * ady if adx >= ady else ady + 0.4142 * adx) + vh
+                                heappush(pq, (ng + w_h * h, ng, nv, nidx))
+                else:
+                    for didx, dx, dy, dc in dirs_fast:
+                        nx_ = x + dx
+                        ny_ = y + dy
+                        if 0 <= nx_ < bw and 0 <= ny_ < bh:
+                            nidx = idx + didx
+                            if not obs_b[nidx]:
+                                ng = g + dc
+                                if ng < best[nidx]:
+                                    best[nidx] = ng
+                                    prev[nidx] = idx
+                                    adx = lex - nx_
+                                    if adx < 0:
+                                        adx = -adx
+                                    ady = ley - ny_
+                                    if ady < 0:
+                                        ady = -ady
+                                    h = (adx + 0.4142 * ady if adx >= ady else ady + 0.4142 * adx) + vh
+                                    heappush(pq, (ng + w_h * h, ng, nv, nidx))
+                if can_switch and nv < max_vias and via_b[rem]:
+                    adx = lex - x
+                    if adx < 0:
+                        adx = -adx
+                    ady = ley - y
+                    if ady < 0:
+                        ady = -ady
+                    d_oct = adx + 0.4142 * ady if adx >= ady else ady + 0.4142 * adx
+                    nv1 = nv + 1
+                    for _, o_base, o_vh, o_ex in other_layers[li]:
+                        nidx = o_base + rem
+                        if not obs_b[nidx]:
+                            ng = g + via_cost + o_ex
+                            if ng < best[nidx]:
+                                best[nidx] = ng
+                                prev[nidx] = idx
+                                heappush(pq, (ng + w_h * (d_oct + o_vh), ng, nv1, nidx))
+        else:
+            while pq and nodes < max_nodes:
+                _, g, nv, idx = heappop(pq)
+                if idx == goal_idx:
+                    found = idx
+                    break
+                if g > best[idx] + 1e-6:
+                    continue
+                nodes += 1
+                if idx < stride:
+                    li, rem = 0, idx
+                elif idx < stride2:
+                    li, rem = 1, idx - stride
+                else:
+                    li, rem = 2, idx - stride2
+                y, x = divmod(rem, bw)
+                vh = layer_vh[li]
+                s_pen = 4.0 if sobs_b[idx] else ripup_pen
+                if 0 < x < bw_m1 and 0 < y < bh_m1:
+                    for didx, dx, dy, dc in dirs_fast:
+                        nidx = idx + didx
+                        if not obs_b[nidx]:
+                            ng = g + dc + (s_pen if sobs_b[nidx] else 0.0)
+                            if ng < best[nidx]:
+                                best[nidx] = ng
+                                prev[nidx] = idx
+                                adx = lex - (x + dx)
+                                if adx < 0:
+                                    adx = -adx
+                                ady = ley - (y + dy)
+                                if ady < 0:
+                                    ady = -ady
+                                h = (adx + 0.4142 * ady if adx >= ady else ady + 0.4142 * adx) + vh
+                                heappush(pq, (ng + w_h * h, ng, nv, nidx))
+                else:
+                    for didx, dx, dy, dc in dirs_fast:
+                        nx_ = x + dx
+                        ny_ = y + dy
+                        if 0 <= nx_ < bw and 0 <= ny_ < bh:
+                            nidx = idx + didx
+                            if not obs_b[nidx]:
+                                ng = g + dc + (s_pen if sobs_b[nidx] else 0.0)
+                                if ng < best[nidx]:
+                                    best[nidx] = ng
+                                    prev[nidx] = idx
+                                    adx = lex - nx_
+                                    if adx < 0:
+                                        adx = -adx
+                                    ady = ley - ny_
+                                    if ady < 0:
+                                        ady = -ady
+                                    h = (adx + 0.4142 * ady if adx >= ady else ady + 0.4142 * adx) + vh
+                                    heappush(pq, (ng + w_h * h, ng, nv, nidx))
+                if can_switch and nv < max_vias and via_b[rem]:
+                    v_pen = ripup_pen if (svia_b is not None and svia_b[rem]) else 0.0
+                    adx = lex - x
+                    if adx < 0:
+                        adx = -adx
+                    ady = ley - y
+                    if ady < 0:
+                        ady = -ady
+                    d_oct = adx + 0.4142 * ady if adx >= ady else ady + 0.4142 * adx
+                    nv1 = nv + 1
+                    for _, o_base, o_vh, o_ex in other_layers[li]:
+                        nidx = o_base + rem
+                        if not obs_b[nidx]:
+                            ng = g + via_cost + o_ex + v_pen
+                            if ng < best[nidx]:
+                                best[nidx] = ng
+                                prev[nidx] = idx
+                                heappush(pq, (ng + w_h * (d_oct + o_vh), ng, nv1, nidx))
+
+        if found == -1:
             return None
         path = []
         cur = found
-        while cur is not None:
-            path.append(cur)
-            cur = prev.get(cur)
+        while cur != -1:
+            if cur < stride:
+                cli, crem = 0, cur
+            elif cur < stride2:
+                cli, crem = 1, cur - stride
+            else:
+                cli, crem = 2, cur - stride2
+            cy, cx = divmod(crem, bw)
+            path.append((cli, cx, cy))
+            cur = prev[cur]
         path.reverse()
         return path
+
+    def _has_self_ref_conflict(self, segs, vias):
+        """Deteta se o próprio caminho corre em B.Cu sobre um troço seu em In2_Cu (corte de referência)."""
+        b_segs = [(a, b) for li, pts in segs if li == L_B for a, b in zip(pts, pts[1:])]
+        i_segs = [(a, b) for li, pts in segs if li == L_IN2 for a, b in zip(pts, pts[1:])]
+        if not b_segs or not i_segs:
+            return False
+        r_lim = self.ref_r * STEP
+        bad_len = 0.0
+        for a, b in b_segs:
+            L = math.hypot(b[0] - a[0], b[1] - a[1])
+            n = max(1, int(math.ceil(L / 0.25)))
+            dl = L / n
+            for k in range(n):
+                u = (k + 0.5) / n
+                px = a[0] + (b[0] - a[0]) * u
+                py = a[1] + (b[1] - a[1]) * u
+                if any(math.hypot(px - vx, py - vy) <= 0.48 for vx, vy in vias):
+                    continue
+                if any(self._dist_pt_seg(px, py, c[0], c[1], d[0], d[1]) <= r_lim for c, d in i_segs):
+                    bad_len += dl
+                    if bad_len > 0.30:
+                        return True
+        return False
 
     @staticmethod
     def _simplify_pts(pts):
@@ -496,7 +674,7 @@ class Router:
 
     def route(self, net, p0, l0, p1, l1, width=0.2, clear=0.18, via_d=0.5, via_drill=0.25,
               max_vias=4, allow_layers=(0, 1), margin=8.0, max_nodes=80000, locked=False, w_h=1.0,
-              in2_extra=15.0):
+              in2_extra=15.0, out_objs=None):
         """Encaminha entre p0=(x0,y0) em camada l0 e p1=(x1,y1) em camada l1. Devolve True se conseguiu."""
         nc = net.GetNetCode()
         sx, sy = to_g(*p0)
@@ -526,13 +704,59 @@ class Router:
         if path is None:
             return False
         segs, vias = self._extract_segs_vias(path, p0, p1, ox, oy)
+        if (self.ref_guard is not None and nc not in self.no_ref_ncs
+                and L_IN2 in allow_layers and self._has_self_ref_conflict(segs, vias)):
+            # Evitar que o sinal corte o próprio plano de referência em In2 sob o seu troço em B.Cu
+            al2 = tuple(L for L in allow_layers if L != L_IN2)
+            path2 = self._astar_core(
+                obs, via_ok, (l0, sx - ox, sy - oy), (l1, ex - ox, ey - oy),
+                al2, max_vias, max_nodes, w_h, in2_extra=in2_extra,
+            ) if al2 else None
+            if path2 is None:
+                return False
+            segs, vias = self._extract_segs_vias(path2, p0, p1, ox, oy)
         # Intercalar troços e vias na mesma ordem de camada
         for idx_s, (seg_l, pts) in enumerate(segs):
-            self.add_track(net, seg_l, width, pts, locked=locked)
+            self.add_track(net, seg_l, width, pts, locked=locked, out_objs=out_objs)
             if idx_s < len(vias):
                 vx, vy = vias[idx_s]
-                self.add_via(net, vx, vy, via_d, via_drill, locked=locked)
+                self.add_via(net, vx, vy, via_d, via_drill, locked=locked, out_objs=out_objs)
         return True
+
+    @staticmethod
+    def snapshot_items(items):
+        """Captura a geometria pura de pistas/vias para eventual rollback seguro."""
+        snap = []
+        for it in items:
+            net = it.GetNet()
+            if it.Type() == pcbnew.PCB_VIA_T:
+                vx, vy = loc(it.GetPosition())
+                d = pcbnew.ToMM(it.GetWidth(pcbnew.F_Cu))
+                dr = pcbnew.ToMM(it.GetDrillValue())
+                snap.append(('via', net, vx, vy, d, dr))
+            else:
+                L = it.GetLayer()
+                if L in LAYERS:
+                    li = LAYERS.index(L)
+                    s0, e0 = loc(it.GetStart()), loc(it.GetEnd())
+                    w = pcbnew.ToMM(it.GetWidth())
+                    snap.append(('trk', net, li, w, s0, e0))
+        return snap
+
+    def restore_items(self, snap):
+        """Reinsere pistas/vias desbloqueadas capturadas por snapshot_items."""
+        for rec in snap:
+            if rec[0] == 'via':
+                _, net, vx, vy, d, dr = rec
+                self.add_via(net, vx, vy, d=d, furo=dr, locked=False)
+            else:
+                _, net, li, w, s0, e0 = rec
+                self.add_track(net, li, w, [s0, e0], locked=False)
+
+    def delete_objs(self, objs):
+        """Remove uma lista de objetos PCB_TRACK/PCB_VIA criados numa tentativa revertida."""
+        for obj in objs:
+            self.b.Delete(obj)
 
     @staticmethod
     def _dist_pt_seg(px, py, ax, ay, bx, by):
@@ -561,8 +785,9 @@ class Router:
         )
 
     def route_ripup(self, net, p0, l0, p1, l1, width=0.15, clear=0.15, via_d=0.45, via_drill=0.20,
-                    max_vias=8, allow_layers=(0, 1, 2), margin=45.0, max_nodes=180000, w_h=1.25,
-                    protect_fn=None, in2_extra=15.0):
+                    max_vias=8, allow_layers=(0, 1, 2), margin=45.0, max_nodes=250000, w_h=1.25,
+                    protect_fn=None, in2_extra=15.0, max_nets=6, max_items=220, ripup_pen=60.0,
+                    return_info=False):
         """Encaminha permitindo remover pistas/vias desbloqueadas no caminho (rip-up-and-reroute)."""
         if self._hard_cache is None or getattr(self, '_hard_prot', None) is not protect_fn:
             hg, hvb = self._scan_board(locked_only=True, fill_smd=False)
@@ -593,20 +818,32 @@ class Router:
         path = self._astar_core(
             hard_obs, via_ok_hard, (l0, sx - ox, sy - oy), (l1, ex - ox, ey - oy),
             allow_layers, max_vias, max_nodes, w_h,
-            soft_obs=soft_obs, soft_via=soft_via, ripup_pen=30.0, in2_extra=in2_extra,
+            soft_obs=soft_obs, soft_via=soft_via, ripup_pen=ripup_pen, in2_extra=in2_extra,
         )
         if path is None and math.hypot(ex - sx, ey - sy) >= 120:
             rev = self._astar_core(
                 hard_obs, via_ok_hard, (l1, ex - ox, ey - oy), (l0, sx - ox, sy - oy),
                 allow_layers, max_vias, max_nodes, w_h,
-                soft_obs=soft_obs, soft_via=soft_via, ripup_pen=30.0, in2_extra=in2_extra,
+                soft_obs=soft_obs, soft_via=soft_via, ripup_pen=ripup_pen, in2_extra=in2_extra,
             )
             if rev is not None:
                 rev.reverse()
                 path = rev
+        fail_ret = (False, [], [], set()) if return_info else (False, 0)
         if path is None:
-            return False, 0
+            return fail_ret
         segs, vias = self._extract_segs_vias(path, p0, p1, ox, oy)
+        if (self.ref_guard is not None and nc not in self.no_ref_ncs
+                and L_IN2 in allow_layers and self._has_self_ref_conflict(segs, vias)):
+            al2 = tuple(L for L in allow_layers if L != L_IN2)
+            path2 = self._astar_core(
+                hard_obs, via_ok_hard, (l0, sx - ox, sy - oy), (l1, ex - ox, ey - oy),
+                al2, max_vias, max_nodes, w_h,
+                soft_obs=soft_obs, soft_via=soft_via, ripup_pen=ripup_pen, in2_extra=in2_extra,
+            ) if al2 else None
+            if path2 is None:
+                return fail_ret
+            segs, vias = self._extract_segs_vias(path2, p0, p1, ox, oy)
         # Identificar troços/vias desbloqueados que colidem e expandir para toda a cadeia conexa desbloqueada
         flat_segs = []
         for seg_l, pts in segs:
@@ -680,16 +917,22 @@ class Router:
                     comp.add(j)
                     fila.append(j)
 
-        if len({pts_item[i][0] for i in comp}) > 6 or len(comp) > 220:
-            return False, 0
+        if len({pts_item[i][0] for i in comp}) > max_nets or len(comp) > max_items:
+            return fail_ret
 
-        for idx in comp:
-            self.b.Delete(unlocked[idx])
+        victim_objs = [unlocked[idx] for idx in comp]
+        victim_nets = {obj.GetNetname() for obj in victim_objs}
+        victim_snap = self.snapshot_items(victim_objs) if return_info else []
+        for obj in victim_objs:
+            self.b.Delete(obj)
+        added_objs = []
         for idx_s, (seg_l, pts) in enumerate(segs):
-            self.add_track(net, seg_l, width, pts, locked=False)
+            self.add_track(net, seg_l, width, pts, locked=False, out_objs=added_objs)
             if idx_s < len(vias):
                 vx, vy = vias[idx_s]
-                self.add_via(net, vx, vy, via_d, via_drill, locked=False)
+                self.add_via(net, vx, vy, via_d, via_drill, locked=False, out_objs=added_objs)
+        if return_info:
+            return True, added_objs, victim_snap, victim_nets
         return True, len(comp)
 
     def _commit_simplified(self, net, li, width, pts, locked=False):
