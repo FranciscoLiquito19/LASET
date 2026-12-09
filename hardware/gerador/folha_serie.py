@@ -2,12 +2,12 @@
 
 RS485, ADM2582E (Analog Devices):
   VCC a 3,3 V (aceita 3,0 a 5,5 V). Meio-duplex: A liga a Y e B liga a Z.
-  DE ao USART6_DE do MCU (o periférico controla o emissor); ~RE a GND, o recetor fica
+  DE ao USART2_DE do MCU (PD4) (o periférico controla o emissor); ~RE a GND, o recetor fica
   sempre ativo; o firmware para a receção enquanto emite e deita fora o eco.
   VISOOUT liga diretamente a VISOIN (obrigatório). GND2 dos pinos 11 e 14 liga aos
   restantes GND2 por uma ferrite.
   Terminação de 120 Ohm por jumper; SM712 dimensionado para -7 a 12 V.
-RS232, MAX3227E: um emissor e um recetor (TX/RX do USART2). FORCEON e ~FORCEOFF a
+RS232, MAX3227E: um emissor e um recetor (TX/RX do USART6). FORCEON e ~FORCEOFF a
 3,3 V mantêm o conversor sempre ligado. DE-9 fêmea a fazer de DCE: pino 2 = dados
 para o PC, pino 3 = dados do PC, pino 5 = massa (cabo direto para o PC).
 """
@@ -18,6 +18,8 @@ from comum import R, C, FB, R0603, C0603, C1206, FB0603, SOT23, JP2, JP2_SIM, js
 def folha():
     f = Folha('RS485 e RS232', 'serie.kicad_sch', notas=[
         'RS485 isolado (ADM2582E, 16 Mbit/s, até 256 nós) e RS232 (MAX3227E, 1 Mbit/s).',
+        'RS485 em meio-duplex (2 fios): a saída do emissor (Y, Z) liga à entrada do recetor (A, B) no próprio',
+        'ADM2582E, como na figura de ligação em meio-duplex da folha de características. Por isso RS485_A está em A e Y.',
     ])
     g, gi = '/GND_485', '/GNDISO_485'
     f.comp('U7', 'Interface_UART:ADM2582E', 'ADM2582EBRWZ', 170, 80, {

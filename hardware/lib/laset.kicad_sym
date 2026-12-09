@@ -385,7 +385,7 @@
 		(in_pos_files yes)
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U"
-			(at 0 29.21 0)
+			(at 0 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -395,7 +395,7 @@
 			)
 		)
 		(property "Value" "LM5177"
-			(at 0 7.62 0)
+			(at 0 -26.67 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -440,7 +440,7 @@
 		(symbol "LM5177_0_1"
 			(rectangle
 				(start -12.7 25.4)
-				(end 12.7 12.7)
+				(end 12.7 -20.32)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -740,7 +740,7 @@
 				)
 			)
 			(pin power_in line
-				(at -2.54 10.16 90)
+				(at -2.54 -22.86 90)
 				(length 2.54)
 				(name "AGND"
 					(effects
@@ -974,7 +974,7 @@
 				)
 			)
 			(pin power_in line
-				(at 0 10.16 90)
+				(at 0 -22.86 90)
 				(length 2.54)
 				(name "PGND"
 					(effects
@@ -1136,7 +1136,7 @@
 				)
 			)
 			(pin passive line
-				(at 2.54 10.16 90)
+				(at 2.54 -22.86 90)
 				(length 2.54)
 				(name "EP"
 					(effects

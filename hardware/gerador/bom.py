@@ -21,10 +21,10 @@ PRECOS = os.path.join(HW, 'bom', 'precos.csv')
 SAIDA = os.path.join(HW, 'bom', 'bom.csv')
 EXTRAS = os.path.join(HW, 'bom', 'extras.csv')
 
-DIRETOS = ['STM32H743ZIT6', 'LAN8742A-CZ', 'ADM3057EBRWZ', 'ADM2582EBRWZ', 'MAX3227EEAE',
-           'ADuM6401ARWZ', 'TCA9406DCUR', 'TPS62162', '74AHCT1G125', 'BSC070N10LS5',
+DIRETOS = ['STM32H563VIT6', 'LAN8742A-CZ', 'ADM3057EBRWZ', 'ADM2582EBRWZ', 'MAX3227EEAE',
+           'ADuM6401ARWZ', 'TPS62162', 'BSC070N10LS5',
            'SRP1245A-180M', 'SMCJ60CA', 'MB510', 'NUP2105L', 'SM712', 'PRTR5V0U2X',
-           'ESDA6V1-5SC6', 'JXD6-0001NL', '25 MHz']
+           'ESDA6V1-5SC6', 'JXD6-0001NL', '25 MHz', '32,768 kHz', 'AO3401A']
 
 
 def chave(ref, valor, fp):
@@ -68,8 +68,8 @@ def chave(ref, valor, fp):
             return 'Micro-Fit 2 vias SMD'
         if 'JST_PH' in fp:
             return 'JST PH SMD ' + fp.split('_1x0')[1][0]
-        if 'PinHeader_1x06' in fp and 'SMD' in fp:
-            return 'Barra 1x06 SMD'
+        if 'PinHeader_1x04' in fp and 'SMD' in fp:
+            return 'Barra 1x04 SMD'
     raise KeyError(f'{ref} ({valor}, {fp}) sem linha em precos.csv')
 
 

@@ -41,7 +41,7 @@ cada pino. Assim cada alteração fica revista em PR, como o relatório.
    ligação devem ser só os marcados com cruz (NC do LM5177, HO1_LL/HO2_LL, GPIO livres do
    MCU, LEDs do RJ45, sinais auxiliares dos transceivers). Qualquer outro erro deve ser
    reportado. Na linha de comandos: `kicad-cli sch erc laset_gateway.kicad_sch`. No KiCad
-   10.0.6 dá só o erro aceite dos dois VCAP do STM32H743 (ver [Ainda por fechar](#ainda-por-fechar)).
+   10.0.8 dá só o erro aceite dos dois VCAP do STM32H563 (ver [Ainda por fechar](#ainda-por-fechar)).
 
 ## Regenerar depois de mudar o código
 
@@ -154,7 +154,16 @@ partir do esquema` (F8).
 | Classes | `HV` (VIN, nós de comutação): 0,8 mm / 0,5 mm (IPC-2221B B2, 60 V, com máscara); `P5V`: 0,6 mm; `GATE`: 0,4 mm; `BUS` (CAN, RS485): 0,3 mm; `ETH`: 0,22 mm; `RMII`: 0,2 mm; `PLANO` (GND, +3V3, massas isoladas): 0,3 mm |
 | Regras próprias (`.kicad_dru`) | dentro do LM5177, dos MOSFET, dos díodos e do conector de entrada vale o passo do fabricante; vias proibidas em pads SMD (erro) |
 
-### Estado (8/12/2026)
+### Estado (9/12/2026): placa por refazer
+
+O esquema mudou a 9/12/2026 com a revisão do docente (STM32H563 em LQFP-100, I2C a 3,3 V
+com 3 fichas e alimentação comutada, PWM a 3,3 V, cristal de 32,768 kHz, reset próprio do
+PHY, SWD de 4 pinos, conector de GPIO). **A placa abaixo é a anterior a estas alterações e
+já não corresponde ao esquema**: tem de ser refeita. O docente também pediu um desenho
+mais limpo, por isso a próxima placa deve ser colocada e encaminhada à mão no KiCad, sem os
+scripts de encaminhamento automático.
+
+### Estado anterior (8/12/2026)
 
 Placa de 70 × 70 mm, 6 camadas, **todas as ligações feitas** (2703 segmentos de pista, 505
 vias). DRC no KiCad 10.0.8 com o `.kicad_dru` do projeto: **0 erros, 0 ligações por fazer**.
@@ -258,23 +267,31 @@ já reflete isto.
 
 ## Folha 2: Microcontrolador (`mcu.kicad_sch`)
 
-STM32H743ZIT6, 11 × 100 nF + 4,7 µF no 3,3 V, VDDA filtrado por ferrite, 2 × 2,2 µF nos
-VCAP, cristal de 25 MHz, BOOT0 a GND com ponte de solda (JP6) para entrar no bootloader, LED de
-estado e conector SWD de 6 pinos a 2,54 mm na mesma ordem do CN4 das NUCLEO (1 VDD,
-2 SWCLK, 3 GND, 4 SWDIO, 5 NRST, 6 SWO): programa-se com o ST-LINK de uma NUCLEO e um
-cabo direto.
-Atribuição de pinos (confirmada nas funções alternativas do STM32H743):
+**STM32H563VIT6 (LQFP-100)**, no lugar do STM32H743ZIT6 (LQFP-144), a pedido do docente
+(9/12/2026): o H7 era desempenho a mais e pinos a mais. O STM32H563 é o mais pequeno da ST
+com Ethernet e dois CAN FD (os F4/F7 só têm CAN clássico e os G4 não têm Ethernet).
+
+Alimentação segundo a nota de aplicação AN5711 da ST (figura 6, esquema com LDO, e a nota
+da pág. 11): 5 × 100 nF (um por VDD) + 4,7 µF, 2,2 µF em cada um dos dois VCAP, VDDA e VREF+
+filtrados por ferrite com 1 µF + 100 nF cada, VBAT ligado a VDD com 100 nF, VDDUSB a 3,3 V
+com 100 nF + 1 µF. Cristal de 25 MHz (HSE) e **cristal de 32,768 kHz (LSE, para o RTC)**,
+BOOT0 a GND com ponte de solda (JP6) para entrar no bootloader, LED de estado.
+**SWD com 4 pinos** (1 SWCLK, 2 GND, 3 SWDIO, 4 NRST), sem 3,3 V nem SWO. **Conector
+J13 com 6 GPIO livres** (mais 3,3 V e GND) para triggers de entrada ou outras funções.
+
+Atribuição de pinos (funções alternativas do símbolo do KiCad 10 para o STM32H563VITx):
 
 | Função | Pinos |
 |---|---|
-| Ethernet RMII (igual à NUCLEO-H743ZI) | PA1 REF_CLK, PA2 MDIO, PC1 MDC, PA7 CRS_DV, PC4/PC5 RXD0/1, PG11 TX_EN, PG13 TXD0, PB13 TXD1 |
-| FDCAN1 / FDCAN2 | PD0/PD1 e PB5/PB6; SILENT dos transceivers em PG2/PG3 |
-| RS232 (USART2) | PD5 TX, PD6 RX |
-| RS485 (USART6) | PC6 TX, PC7 RX, PG8 RTS/DE (emissor controlado pelo periférico) |
+| Ethernet RMII | PA1 REF_CLK, PA2 MDIO, PC1 MDC, PA7 CRS_DV, PC4/PC5 RXD0/1, PA5 TX_EN, PC10 TXD0, PB15 TXD1; reset do PHY em PD7 |
+| FDCAN1 / FDCAN2 | PD0/PD1 e PB5/PB6; SILENT dos transceivers em PE3/PE4 |
+| RS485 (USART2) | PD5 TX, PD6 RX, PD4 DE (emissor controlado pelo periférico) |
+| RS232 (USART6) | PC6 TX, PC7 RX |
 | GPS (UART7) | PE8 TX, PE7 RX; PPS em PA0 = TIM2_CH1 (32 bits) |
-| I2C1 / I2C2 | PB8/PB9 e PB10/PB11 (SCL/SDA) |
+| I2C1 / I2C2 | PB8/PB9 e PB10/PB12 (SCL/SDA); alimentação dos sensores em PE5 / PE6 |
 | PWM (TIM1) | PE9, PE11, PE13; falha em PE15 = TIM1_BKIN |
-| Estado | PB0 LED, PF2 PG_5V, PF3 PG_3V3, PG0 OE dos tradutores I2C |
+| GPIO livres (J13) | PD12 a PD15 (TIM4_CH1 a CH4), PC8 e PC9 (TIM8_CH3 e CH4) |
+| Estado | PB0 LED, PE10 PG_5V, PE12 PG_3V3 |
 
 ## Folha 3: Ethernet (`ethernet.kicad_sch`)
 
@@ -282,7 +299,8 @@ LAN8742A com cristal de 25 MHz a gerar os 50 MHz do RMII (REFCLKO, nINTSEL a GND
 regulador interno ligado (REGOFF a GND), endereço 0 e autonegociação pelas resistências
 internas. Linhas com 49,9 Ω para 3,3 V; RJ45 SMD Pulse JXD6-0001NL com magnéticos (Auto-MDIX) e derivações
 centrais a 3,3 V, com os pares TX e RX trocados no conector (Auto-MDIX, ver a disposição da
-placa). Blindagem para GND por 1 nF 2 kV ∥ 1 MΩ. Reset partilhado com o MCU.
+placa). Blindagem para GND por 1 nF 2 kV ∥ 1 MΩ. **Reset (nRST) próprio**, num GPIO do MCU
+(PD7) com 10 kΩ a 3,3 V, independente do NRST do MCU.
 
 ## Folha 4: CAN FD (`can.kicad_sch`)
 
@@ -293,20 +311,22 @@ como pede a folha de características. NUP2105L nas linhas, terminação dividid
 
 ## Folha 5: RS485 e RS232 (`serie.kicad_sch`)
 
-ADM2582E a 3,3 V em meio-duplex (A–Y, B–Z), DE ao USART6, ~RE a GND (lê o próprio eco),
+ADM2582E a 3,3 V em meio-duplex (A–Y, B–Z: a saída do emissor liga à entrada do recetor no
+próprio integrado, por isso RS485_A aparece nos pinos 13 e 18), DE ao USART2, ~RE a GND (lê o próprio eco),
 VISOOUT ligado a VISOIN, SM712, terminação de 120 Ω por ponte de solda, JST PH SMD de 3 vias. MAX3227E sempre ligado
 (FORCEON e ~FORCEOFF a 3,3 V) e JST PH SMD de 3 vias (1 TXD, 2 RXD, 3 GND) com cabo adaptador para DE-9 fêmea como DCE (1 → 2 = para o PC, 2 → 3 = do PC, 3 → 5 = GND).
 
 ## Folha 6: I2C e GPS (`i2c_gps.kicad_sch`)
 
-Dois TCA9406 com VCCA = 3,3 V (MCU) e VCCB à tensão do sensor (VPU), escolhida por
-ponte de solda entre 3,3 V e 5 V (1-2 de origem; para 5 V cortar 1-2 e soldar 2-3); a VPU também alimenta o sensor pelo conector. **Sensores
-suportados: 3,3 V e 5 V.** Os de 1,8 V ligam-se por um módulo com tradutor próprio. O
-TCA9406 aceita VCCA = VCCB (o PCA9306 anterior ficava fora do recomendado com sensores
-de 3,3 V). OE dos dois em PG0, com 10 kΩ a GND: os tradutores só ligam depois de o
-firmware arrancar. Pull-ups de 2,2 kΩ do lado do MCU e 4,7 kΩ do lado do sensor, em
-paralelo com os 10 kΩ internos. PRTR5V0U2X em cada conector I2C. Conector GPS JST-PH de 5 vias (3V3, GND, TX, RX,
-PPS) com resistências em série e ESDA6V1-5SC6.
+Dois barramentos I2C **a 3,3 V, direto do MCU** (sem tradutores de nível, a pedido do
+docente). **Três fichas JST-PH de 4 vias** (3V3, SDA, SCL, GND): J8 no I2C1, J9 e J12 no
+I2C2. Os 3,3 V de cada barramento passam por um **MOSFET de canal P (AO3401A)** em
+interruptor do lado alto, comandado pelo MCU (PE5 e PE6): porta com 10 kΩ para a fonte
+(sensores desligados enquanto o pino do MCU está em alta impedância) e 1 kΩ em série do
+MCU; com o pino a 0, V_GS = −3,0 V. Pull-ups de 2,2 kΩ para os 3,3 V comutados, para não
+alimentar um sensor desligado pelas linhas. PRTR5V0U2X em cada barramento. Conector GPS
+JST-PH de 5 vias (3V3, GND, TX, RX, PPS) para um módulo com mensagens NMEA pela UART e PPS,
+com resistências em série e ESDA6V1-5SC6.
 
 ## Pontos de teste e mecânica
 
@@ -315,10 +335,12 @@ Dois furos M3 (H1 no canto de cima à esquerda, H2 na faixa de isolamento junto 
 
 ## Folha 7: PWM isolado (`pwm.kicad_sch`)
 
-Três 74AHCT1G125 a 5 V passam os PWM de 3,3 V para 5 V (o ADuM6401 a 5 V não reconhece
-3,3 V como nível alto). ADuM6401 com VDD1 = VDDL = 5 V e VSEL a VISO (5 V isolados).
-Saídas com 47 Ω, entrada de falha com pull-up para VISO, que volta ao MCU por um divisor
-10k/20k até ao TIM1_BKIN. ESDA6V1-5SC6 no lado isolado e conector JST-PH de 6 vias.
+**PWM a 3,3 V** (pedido do docente). ADuM6401 com VDD1 = VDDL = 3,3 V e VSEL a GNDISO
+(VISO = 3,3 V; modo 3,3 V → 3,3 V da tabela de níveis de potência da folha de
+características, 132 mW). O MCU liga diretamente às entradas do isolador (já não há
+buffers de 5 V) e a falha volta diretamente ao TIM1_BKIN. Pull-downs de 10 kΩ nos PWM,
+saídas com 47 Ω, entrada de falha com pull-up para VISO, ESDA6V1-5SC6 no lado isolado e
+conector JST-PH de 6 vias.
 
 ## Lista de material
 
@@ -328,14 +350,14 @@ Os preços estão em `bom/precos.csv`: os dos circuitos integrados e semiconduto
 consultados (fonte e data em cada linha); os dos passivos e conectores são estimativas e
 estão marcados como tal.
 
-O que não está no esquema (NUCLEO-H753ZI, recetor GPS com PPS, fabrico da PCB, fichas e
+O que não está no esquema (NUCLEO-H563ZI, recetor GPS com PPS, fabrico da PCB, fichas e
 contactos JST, cabos para os ensaios) está em `bom/extras.csv` e entra no mesmo ficheiro.
 
-| Parte | Total (05/12/2026) |
+| Parte | Total (09/12/2026) |
 |---|---|
-| Componentes da placa (99,72 € consultados + 18,49 € estimados) | 118,21 € |
-| Fora do esquema (81,35 € consultados + 180,80 € estimados) | 262,15 € |
-| **Projeto completo** | **380,36 €** |
+| Componentes da placa (92,77 € consultados + 18,53 € estimados) | 111,30 € |
+| Fora do esquema (75,66 € consultados + 180,80 € estimados) | 256,46 € |
+| **Projeto completo** | **367,76 €** |
 
 A subida em relação à placa de 100 × 100 mm vem da montagem: com peças nas duas faces a
 JLCPCB só faz montagem Standard (preparação, dois stencils e taxas das peças Extended),
@@ -350,15 +372,16 @@ validar a corrente de 2 A usada na compensação do LM5177 e o limite de 1 A do 
 
 | Barramento | Carga | Corrente |
 |---|---|---|
-| 3,3 V | STM32H743 a 480 MHz (275 µA/MHz sem periféricos, + periféricos; estimativa) | 300 mA |
+| 3,3 V | STM32H563 a 250 MHz com periféricos (estimativa) | 150 mA |
 | 3,3 V | ADM2582E a 16 Mbit/s com 54 Ω (máx.) | 230 mA |
-| 3,3 V | LAN8742A, MAX3227E, TCA9406, LED (estimativa) | 80 mA |
+| 3,3 V | LAN8742A, MAX3227E, LED (estimativa) | 70 mA |
+| 3,3 V | ADuM6401 a 3,3 V → 3,3 V com VISO à carga máxima (estimativa) | 150 mA |
+| 3,3 V | Sensores I2C, três fichas (estimativa) | 100 mA |
 | 3,3 V | Módulo GPS (estimativa) | 50 mA |
-| **3,3 V** | **Total (TPS62162: 1 A)** | **≈ 0,66 A** |
+| **3,3 V** | **Total (TPS62162: 1 A)** | **≈ 0,75 A** |
 | 5 V | 2 × ADM3057E, dominante em falha (máx. 260 mA cada) | 520 mA |
-| 5 V | ADuM6401 com VISO à carga máxima (máx.) | 290 mA |
-| 5 V | 3,3 V através do TPS62162 (2,2 W / 90 %) | ≈ 490 mA |
-| **5 V** | **Total (pior caso)** | **≈ 1,3 A** |
+| 5 V | 3,3 V através do TPS62162 (2,5 W / 90 %) | ≈ 550 mA |
+| **5 V** | **Total (pior caso)** | **≈ 1,1 A** |
 
 Pior caso na entrada: ≈ 1,6 A a 4,5 V (fusível de 3 A, Schottky de 5 A, ≈ 1 W no D2).
 A 60 V são ≈ 0,12 A.
@@ -381,7 +404,7 @@ A 60 V são ≈ 0,12 A.
   SMC aquece várias dezenas de graus. A 12 V ou mais fica abaixo de 0,3 W. Medir no
   ensaio de alimentação a 5 V (`ARRANQUE.md`).
 - **ERC completo:** corre na CI (KiCad 10) em cada PR; ver `.github/workflows/ci.yml`. Fica
-  um erro aceite: os dois pinos VCAP do STM32H743 são saídas de alimentação ligadas entre
+  um erro aceite: os dois pinos VCAP do STM32H563 são saídas de alimentação ligadas entre
   si, como a ST pede para o LQFP144 (2 × 2,2 µF e os VCAP unidos); o KiCad acusa duas
   saídas de alimentação na mesma rede.
 - **Placa nova de 70 × 70 mm, SMD nos dois lados** (pedido do docente): refazer a disposição e

@@ -26,9 +26,9 @@ SCH = os.path.join(HW, 'laset_gateway.kicad_sch')
 TABELA = os.path.join(HW, 'bom', 'lcsc.csv')
 SAIDA = os.path.join(HW, 'fabrico', 'laset_gateway_bom_jlcpcb.csv')
 
-DIRETOS = ['LM5177', 'TPS62162', 'STM32H743ZIT6', 'LAN8742A-CZ', 'ADM3057EBRWZ', 'ADM2582EBRWZ',
-           'MAX3227EEAE', 'ADuM6401ARWZ', 'TCA9406DCUR', '74AHCT1G125', 'BSC070N10LS5', 'SRP1245A-180M',
-           'SMCJ60CA', 'MB510', 'NUP2105L', 'SM712', 'PRTR5V0U2X', 'ESDA6V1-5SC6', 'JXD6-0001NL', '25 MHz']
+DIRETOS = ['LM5177', 'TPS62162', 'STM32H563VIT6', 'LAN8742A-CZ', 'ADM3057EBRWZ', 'ADM2582EBRWZ',
+           'MAX3227EEAE', 'ADuM6401ARWZ', 'BSC070N10LS5', 'SRP1245A-180M',
+           'SMCJ60CA', 'MB510', 'NUP2105L', 'SM712', 'PRTR5V0U2X', 'ESDA6V1-5SC6', 'JXD6-0001NL', '25 MHz', '32,768 kHz', 'AO3401A']
 
 
 def chave(ref, valor, fp):
@@ -68,8 +68,8 @@ def chave(ref, valor, fp):
             return 'J Micro-Fit SMD'
         if 'JST_PH' in fp and 'SM4' in fp:
             return 'J JST SMD ' + re.search(r'1x0(\d)', fp).group(1)
-        if 'PinHeader_1x06' in fp and 'SMD' in fp:
-            return 'J barra 6 SMD'
+        if 'PinHeader_1x04' in fp and 'SMD' in fp:
+            return 'J barra 4 SMD'
     raise KeyError(f'{ref} ({valor}, {fp}) sem regra em chave()')
 
 

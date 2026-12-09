@@ -33,7 +33,7 @@ def conn_mp(n):
 R, C, CP, FB = 'Device:R', 'Device:C', 'Device:C_Polarized', 'Device:FerriteBead'
 
 
-def desacoplamento(f, refs, valores, rede, gnd, x, y, passo=10, fp=C0603):
+def desacoplamento(f, refs, valores, rede, gnd, x, y, passo=12, fp=C0603):
     """Fila de condensadores de desacoplamento entre rede e gnd."""
     for i, (ref, v) in enumerate(zip(refs, valores)):
         f.comp(ref, C, v, x + i * passo, y, {1: rede, 2: gnd}, C1206 if 'uF' in v and float(v.split()[0].replace(',', '.')) >= 10 else fp)

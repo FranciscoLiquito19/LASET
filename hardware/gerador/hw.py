@@ -12,7 +12,7 @@ import uuid
 from kiutils.items.common import Effects, Font, Justify, PageSettings, Position, Property, TitleBlock
 from kiutils.items.schitems import (Connection, GlobalLabel, HierarchicalSheet, HierarchicalSheetInstance,
                                     HierarchicalSheetProjectInstance, HierarchicalSheetProjectPath, LocalLabel,
-                                    NoConnect, SchematicSymbol, SymbolProjectInstance, SymbolProjectPath, Text)
+                                    Junction, NoConnect, SchematicSymbol, SymbolProjectInstance, SymbolProjectPath, Text)
 from kiutils.schematic import Schematic
 from kiutils.symbol import SymbolLib
 
@@ -71,6 +71,55 @@ def pinos(sym):
     for u in sym.units:
         if u.unitId in (0, 1, None):
             out.extend(u.pins)
+    return out
+
+
+def _caixa(sym):
+    """Retângulo do corpo do símbolo (coordenadas da biblioteca, y para cima), ou None."""
+    caixas = []
+    for u in sym.units:
+        for g in u.graphicItems:
+            if type(g).__name__ == 'SyRect':
+                caixas.append((min(g.start.X, g.end.X), min(g.start.Y, g.end.Y),
+                               max(g.start.X, g.end.X), max(g.start.Y, g.end.Y)))
+    if not caixas:
+        return None
+    return (min(c[0] for c in caixas), min(c[1] for c in caixas),
+            max(c[2] for c in caixas), max(c[3] for c in caixas))
+
+
+def _campos(sym, rot=0):
+    """Posição (dx, dy no esquema) e alinhamento da referência e do valor.
+
+    Usa as posições que a biblioteca dá a cada símbolo (fora do corpo, como o KiCad faz ao
+    colocar um símbolo à mão). Se a biblioteca as puser dentro do corpo (símbolos próprios),
+    a referência passa para cima do corpo e o valor para baixo, para não taparem os pinos.
+    """
+    base = {p.key: p for p in sym.properties}
+    cx = _caixa(sym)
+    ps = pinos(sym)
+    out = []
+    for chave, lado in (('Reference', 1), ('Value', -1)):
+        p = base.get(chave)
+        if p is None or rot:
+            out.append((0, -3 * lado, None))
+            continue
+        px, py = p.position.X, p.position.Y
+        j = p.effects.justify.horizontally if p.effects and p.effects.justify else None
+        if int(p.position.angle or 0) % 180 == 90:
+            # texto vertical na biblioteca (resistências, ferrites): fica horizontal, encostado
+            # ao lado do corpo onde a biblioteca o põe
+            j = 'left' if px > 0 else 'right' if px < 0 else None
+        if cx and cx[0] < px < cx[2] and cx[1] < py < cx[3]:
+            # dentro do corpo: por cima (referência) ou por baixo (valor), para lá dos pinos
+            extremo = [q.position.Y for q in ps if cx[0] <= q.position.X <= cx[2]]
+            if lado > 0:
+                topo = max([cx[3]] + [e + 7.62 for e in extremo if e > cx[3]])
+                px, py, j = 0, topo + 1.27, None
+            else:
+                fundo = min([cx[1]] + [e - 7.62 for e in extremo if e < cx[1]])
+                px, py, j = 0, fundo - 2.54, None
+        out.append((round(px, 4), round(-py, 4), j))
     return out
 
 
@@ -144,9 +193,10 @@ class Folha:
         base = {p.key: p.value for p in sym.properties}
         fp = footprint or base.get('Footprint', '')
         hide_ref = ref.startswith('#')
+        (rx, ry, rj), (vx, vy, vj) = _campos(sym, rot)
         s.properties = [
-            Property(key='Reference', value=ref, id=0, position=Position(x, y - 3, 0), effects=_fx(hide=hide_ref)),
-            Property(key='Value', value=valor, id=1, position=Position(x, y + 3, 0), effects=_fx()),
+            Property(key='Reference', value=ref, id=0, position=Position(x + rx, y + ry, 0), effects=_fx(hide=hide_ref, just=rj)),
+            Property(key='Value', value=valor, id=1, position=Position(x + vx, y + vy, 0), effects=_fx(just=vj)),
             Property(key='Footprint', value=fp, id=2, position=Position(x, y, 0), effects=_fx(hide=True)),
             Property(key='Datasheet', value=base.get('Datasheet', ''), id=3, position=Position(x, y, 0), effects=_fx(hide=True)),
         ]
@@ -205,14 +255,16 @@ class Folha:
         for p in ps:
             por_nome.setdefault(p.name, []).append(p)
         feitos = set()
+        pedidos = []
         for chave, rede in ligacoes.items():
             alvo = [p for p in ps if p.number == str(chave)] or por_nome.get(str(chave), [])
             if not alvo:
                 raise KeyError(f'{ref}: pino {chave} não existe em {lib_id}')
             for p in alvo:
-                self._pino(p, x, y, rede)
+                pedidos.append((p, rede))
                 self.ligacoes.append((ref, p.number, rede))
                 feitos.add(p.number)
+        self._desenhar(pedidos, ps, x, y)
         for p in ps:
             if p.number in feitos:
                 continue
@@ -222,11 +274,81 @@ class Folha:
             else:
                 raise ValueError(f'{ref}: pino {p.number} ({p.name}) sem ligação')
 
-    def _pino(self, p, x, y, rede):
+    @staticmethod
+    def _ponta(p, x, y):
         px, py = round(x + p.position.X, 4), round(y - p.position.Y, 4)
         a = int(p.position.angle or 0) % 360
-        d = {0: (-1, 0), 180: (1, 0), 90: (0, 1), 270: (0, -1)}[a]
+        return px, py, {0: (-1, 0), 180: (1, 0), 90: (0, 1), 270: (0, -1)}[a]
+
+    def _pino(self, p, x, y, rede):
+        px, py, d = self._ponta(p, x, y)
         self._ligar(rede, px, py, d)
+
+    def _desenhar(self, pedidos, ps, x, y):
+        """Liga os pinos pedidos. Pinos vizinhos no mesmo lado e na mesma alimentação ficam
+        juntos por um fio com um só símbolo (em vez de um símbolo encavalitado por pino); um
+        pino de alimentação sozinho num lado do símbolo leva uma etiqueta horizontal."""
+        ligados = {}
+        for p, rede in pedidos:
+            ligados[(self._ponta(p, x, y))] = rede
+        # pontas de todos os pinos com ligação, por lado (direção) e linha
+        feitos = set()
+        for p, rede in pedidos:
+            px, py, d = self._ponta(p, x, y)
+            if (px, py, d) in feitos:
+                continue
+            if rede not in REDES_ALIMENTACAO:
+                self._ligar(rede, px, py, d)
+                feitos.add((px, py, d))
+                continue
+            # pinos do mesmo lado: mesma direção e mesma coordenada perpendicular
+            ao_longo = 1 if d[0] else 0  # horizontal -> varia y; vertical -> varia x
+            fixo = px if d[0] else py
+            lado = sorted((k for k in ligados if k[2] == d and (k[0] if d[0] else k[1]) == fixo),
+                          key=lambda k: k[ao_longo])
+            # sequência contígua de pinos desta rede (sem outro pino ligado pelo meio)
+            i = lado.index((px, py, d))
+            a = b = i
+            while a > 0 and ligados[lado[a - 1]] == rede:
+                a -= 1
+            while b < len(lado) - 1 and ligados[lado[b + 1]] == rede:
+                b += 1
+            grupo = lado[a:b + 1]
+            if len(grupo) == 1:
+                if d[0]:
+                    # lado esquerdo/direito: etiqueta horizontal com o nome da alimentação
+                    ex = round(px + d[0] * STUB, 4)
+                    self.sch.graphicalItems.append(Connection(type='wire', points=[Position(px, py), Position(ex, py)], uuid=_u()))
+                    ang = 0 if d[0] > 0 else 180
+                    self.sch.globalLabels.append(GlobalLabel(text=rede, shape='passive', position=Position(ex, py, ang),
+                                                             effects=_fx(just='left' if ang == 0 else 'right'), uuid=_u()))
+                else:
+                    self._ligar(rede, px, py, d)
+                feitos.add((px, py, d))
+                continue
+            pontas = []
+            for gx, gy, _ in grupo:
+                ex, ey = round(gx + d[0] * STUB, 4), round(gy + d[1] * STUB, 4)
+                self.sch.graphicalItems.append(Connection(type='wire', points=[Position(gx, gy), Position(ex, ey)], uuid=_u()))
+                pontas.append((ex, ey))
+                feitos.add((gx, gy, d))
+            for (ax, ay), (bx, by) in zip(pontas, pontas[1:]):
+                self.sch.graphicalItems.append(Connection(type='wire', points=[Position(ax, ay), Position(bx, by)], uuid=_u()))
+            for jx, jy in pontas[1:-1]:
+                self.sch.junctions.append(Junction(position=Position(jx, jy), uuid=_u()))
+            # um só símbolo, na ponta do meio, para fora do componente
+            mx, my = pontas[len(pontas) // 2]
+            if d[0]:
+                # lado esquerdo/direito: etiqueta horizontal, para não tapar os pinos vizinhos
+                ex = round(mx + d[0] * STUB, 4)
+                self.sch.graphicalItems.append(Connection(type='wire', points=[Position(mx, my), Position(ex, my)], uuid=_u()))
+                ang = 0 if d[0] > 0 else 180
+                self.sch.globalLabels.append(GlobalLabel(text=rede, shape='passive', position=Position(ex, my, ang),
+                                                         effects=_fx(just='left' if ang == 0 else 'right'), uuid=_u()))
+                if len(pontas) == 2:
+                    self.sch.junctions.append(Junction(position=Position(mx, my), uuid=_u()))
+            else:
+                self._pwr(rede, mx, my, d)
 
     def guardar(self, pasta):
         self.sch.filePath = os.path.join(pasta, self.ficheiro)

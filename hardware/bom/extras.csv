@@ -1,5 +1,5 @@
 item;qtd;fabricante;referencia;preco_eur;fonte;tipo
-Placa de avaliação para o firmware;1;STMicroelectronics;NUCLEO-H753ZI;34.68;DigiKey (EUR, 1 un., 23/11/2026);consultado
+Placa de avaliação para o firmware;1;STMicroelectronics;NUCLEO-H563ZI (mesmo MCU da placa);28.99;RS Irlanda (EUR, 1 un., sem IVA, 09/12/2026);consultado
 Recetor GPS com saída PPS;1;Adafruit;746 (Ultimate GPS, PA1616S);39.37;RS (EUR, 1 un., 23/11/2026);consultado
 Fabrico da PCB (4 camadas, 70x70 mm, 5 un., ENIG);1;JLCPCB;FR4 1,6 mm, JLC04161H-7628, ENIG;25.00;—;estimativa
 Montagem da PCB (PCBA Standard nas duas faces, 2 un.: preparação, stencils, taxas de peças Extended);1;JLCPCB;—;120.00;—;estimativa

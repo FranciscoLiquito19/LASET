@@ -1,44 +1,35 @@
-"""Folha 7: três saídas PWM isoladas (ADuM6401), RF15 e DP12.
+"""Folha 7: três saídas PWM isoladas a 3,3 V (ADuM6401), RF15 e DP12.
 
 ADuM6401 (Analog Devices): três canais no sentido MCU -> carga e um de retorno.
-  VDD1 e VDDL ligados à mesma fonte (5 V), como exige a folha de características.
-  VSEL a VISO -> VISO = 5 V. 10 uF + 100 nF em cada lado (10 a 33 uF recomendados).
-  Sem alimentação do lado primário, as saídas isoladas ficam no nível baixo.
-Como o ADuM6401 está a 5 V e o MCU a 3,3 V, cada PWM passa por um 74AHCT1G125
-alimentado a 5 V (entradas TTL, V_IH = 2 V), que entrega 5 V ao isolador.
-O canal de retorno (falha) sai a 5 V e chega a PE15 (TIM1_BKIN) por um divisor 10k/20k.
+  VDD1 e VDDL ligados à mesma fonte (3,3 V), como exige a folha de características.
+  VSEL a GNDISO -> VISO = 3,3 V (modo 3,3 V -> 3,3 V da tabela de níveis de potência,
+  132 mW). As saídas PWM ficam a 3,3 V, como pedido pelo docente.
+  10 uF + 100 nF em cada lado. Sem alimentação do lado primário, as saídas isoladas
+  ficam no nível baixo.
+Com o isolador a 3,3 V, o MCU liga diretamente às entradas (já não há buffers de 5 V) e o
+canal de retorno (falha) chega a PE15 (TIM1_BKIN) diretamente.
 """
 from hw import Folha
-from comum import R, C, R0603, C0603, C1206, SOT23_5, jst_ph, conn_mp, desacoplamento
+from comum import R, C, R0603, C0603, C1206, jst_ph, conn_mp, desacoplamento
 
 
 def folha():
     f = Folha('PWM isolado', 'pwm.kicad_sch', notas=[
-        'Três PWM isolados a 5 kV (RF15). Saídas a nível baixo até existir configuração válida (firmware) e sem alimentação primária (isolador).',
-        'VISO no conector serve só para lógica/opto da carga: o ADuM6401 dá ~400 mW a 5 V, partilhados com o lado isolado.',
+        'Três PWM isolados a 5 kV, a 3,3 V (RF15). Saídas a nível baixo até existir configuração válida (firmware) e sem alimentação primária (isolador).',
+        'VISO (3,3 V) no conector serve só para lógica/opto da carga: o ADuM6401 dá 132 mW em 3,3 V -> 3,3 V, partilhados com o lado isolado.',
     ])
-    for k in range(3):
-        y = 50 + 30 * k
-        f.comp(f'U{11 + k}', '74xGxx:74AHCT1G125', '74AHCT1G125', 80, y, {
-            1: 'GND', 2: f'PWM{k + 1}', 3: 'GND', 4: f'/PWM{k + 1}_5V', 5: '+5V'}, SOT23_5)
-        f.comp(f'C{100 + k}', C, '100 nF', 40, y, {1: '+5V', 2: 'GND'}, C0603)
-
-    # Pull-downs: durante o reset os pinos do MCU estão em alta impedância e as entradas
-    # CMOS dos buffers ficariam a flutuar; assim as saídas isoladas ficam a 0.
+    # Pull-downs: durante o reset os pinos do MCU estão em alta impedância; assim as saídas
+    # isoladas ficam a 0 até o firmware configurar o temporizador.
     for k in range(3):
         f.comp(f'R{91 + k}', R, '10k', 40 + 12 * k, 240, {1: f'PWM{k + 1}', 2: 'GND'}, R0603)
     gi, viso = '/GND_PWM', '/VISO_PWM'
     f.comp('U14', 'laset:ADuM6401', 'ADuM6401ARWZ', 190, 120, {
-        'VDD1': '+5V', 'VDDL': '+5V', 'GND1': 'GND',
-        'VIA': '/PWM1_5V', 'VIB': '/PWM2_5V', 'VIC': '/PWM3_5V', 'VOD': '/FALHA_5V',
-        'VISO': viso, 'VSEL': viso, 'GNDISO': gi,
+        'VDD1': '+3V3', 'VDDL': '+3V3', 'GND1': 'GND',
+        'VIA': 'PWM1', 'VIB': 'PWM2', 'VIC': 'PWM3', 'VOD': 'PWM_FALHA',
+        'VISO': viso, 'VSEL': gi, 'GNDISO': gi,
         'VOA': '/PWM1_ISO', 'VOB': '/PWM2_ISO', 'VOC': '/PWM3_ISO', 'VID': '/FALHA_ISO'})
-    desacoplamento(f, ['C103', 'C104'], ['10 uF', '100 nF'], '+5V', 'GND', 130, 170)
+    desacoplamento(f, ['C103', 'C104'], ['10 uF', '100 nF'], '+3V3', 'GND', 130, 170)
     desacoplamento(f, ['C105', 'C106'], ['10 uF', '100 nF'], viso, gi, 240, 170)
-
-    # Retorno de falha: 5 V -> 3,3 V para o MCU
-    f.comp('R85', R, '10k', 120, 210, {1: '/FALHA_5V', 2: 'PWM_FALHA'}, R0603)
-    f.comp('R86', R, '20k', 135, 210, {1: 'PWM_FALHA', 2: 'GND'}, R0603)
 
     # Lado isolado
     for k in range(3):

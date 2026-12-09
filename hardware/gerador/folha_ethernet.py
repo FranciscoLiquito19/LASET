@@ -20,14 +20,14 @@ from comum import R, C, R0603, C0603, C0805, C1206, XTAL3225, desacoplamento
 def folha():
     f = Folha('Ethernet', 'ethernet.kicad_sch', notas=[
         'LAN8742A em RMII com REFCLKO: o PHY fornece os 50 MHz ao MCU. Ethernet apenas para o PC (RF05).',
-        'Partilha o NRST do MCU (como na NUCLEO-H743ZI).',
+        'Reset (nRST) próprio, comandado pelo MCU (PD7), independente do NRST do MCU. 10k a 3,3 V: o PHY arranca sozinho.',
     ])
     f.comp('U4', 'Interface_Ethernet:LAN8742A', 'LAN8742A-CZ', 170, 150, {
         1: '+3V3', 19: '+3V3', 9: '+3V3', 6: '/VDDCR', 25: 'GND',
         5: '/XI', 4: '/XO', 24: '/RBIAS',
         2: '/NINTSEL',
         7: 'ETH_RXD1', 8: 'ETH_RXD0', 11: 'ETH_CRS_DV', 12: 'ETH_MDIO', 13: 'ETH_MDC',
-        14: '/REF_CLK_PHY', 15: 'NRST', 16: 'ETH_TX_EN', 17: 'ETH_TXD0', 18: 'ETH_TXD1',
+        14: '/REF_CLK_PHY', 15: 'ETH_NRST', 16: 'ETH_TX_EN', 17: 'ETH_TXD0', 18: 'ETH_TXD1',
         21: '/TXP', 20: '/TXN', 23: '/RXP', 22: '/RXN'}, nc=(10, 3))
 
     desacoplamento(f, ['C40', 'C41', 'C42', 'C43'], ['100 nF', '100 nF', '100 nF', '4,7 uF'], '+3V3', 'GND', 40, 50)
@@ -38,6 +38,9 @@ def folha():
     # REGOFF sem resistência: o pino tem pull-down interno (IS (PD), tabela 2.2) e a flutuar
     # o regulador interno de 1,2 V fica ligado (secção 3.7.3.2), que é o que se quer
     f.comp('R33', R, '1,5k', 76, 110, {1: '+3V3', 2: 'ETH_MDIO'}, R0603)
+    # nRST do PHY num GPIO do MCU (PD7); o pull-up mantém o PHY a funcionar com o pino do MCU
+    # em alta impedância (durante o reset do MCU e antes de o firmware o configurar)
+    f.comp('R32', R, '10k', 88, 110, {1: '+3V3', 2: 'ETH_NRST'}, R0603)
     # série no relógio de 50 MHz, junto ao PHY (amortece reflexões)
     f.comp('R94', R, '33', 110, 250, {1: '/REF_CLK_PHY', 2: 'ETH_REF_CLK'}, R0603)
 
