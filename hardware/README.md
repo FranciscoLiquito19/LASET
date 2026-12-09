@@ -13,7 +13,7 @@ cada pino. Assim cada alteração fica revista em PR, como o relatório.
 | `laset_gateway.kicad_pcb` | placa de 6 camadas, encaminhada, DRC limpo |
 | `laset_gateway.kicad_dru` | regras próprias do DRC |
 | `laset_gateway.pdf`, `laset_gateway_pcb.pdf` | esquema e placa em PDF (vão para o relatório) |
-| `fabrico/` | Gerbers, posições, BOM da JLCPCB e como encomendar |
+| `fabrico/` | Gerbers e posições das peças, para o fabrico e a montagem da placa |
 | `bom/` | lista de material |
 | `lib/` | símbolos e footprints próprios do projeto |
 | `3d/` | modelos 3D |
@@ -149,7 +149,7 @@ partir do esquema` (F8).
 
 | Item | Valor |
 |---|---|
-| Dimensões | 70 × 70 mm, 6 camadas (F.Cu, In1 GND, In2 +3V3/sinais lentos, In3, In4, B.Cu), 1,6 mm, ENIG; pilha de 6 camadas da JLCPCB por escolher (ver `fabrico/ENCOMENDA.md`) |
+| Dimensões | 70 × 70 mm, 6 camadas (F.Cu, In1 GND, In2 +3V3/sinais lentos, In3, In4, B.Cu), 1,6 mm, ENIG; pilha de camadas por escolher com o fabricante |
 | Regras mínimas | pista 0,15 mm, afastamento 0,15 mm, via 0,5/0,25 mm, cobre ao bordo 0,4 mm |
 | Classes | `HV` (VIN, nós de comutação): 0,8 mm / 0,5 mm (IPC-2221B B2, 60 V, com máscara); `P5V`: 0,6 mm; `GATE`: 0,4 mm; `BUS` (CAN, RS485): 0,3 mm; `ETH`: 0,22 mm; `RMII`: 0,2 mm; `PLANO` (GND, +3V3, massas isoladas): 0,3 mm |
 | Regras próprias (`.kicad_dru`) | dentro do LM5177, dos MOSFET, dos díodos e do conector de entrada vale o passo do fabricante; vias proibidas em pads SMD (erro) |
@@ -175,8 +175,8 @@ fixação de J1, J4, J5 e J6 sem rede). Os ficheiros de `fabrico/` (Gerbers com 
 de cobre e posições) e o PDF da placa (`laset_gateway_pcb.pdf`) foram gerados de novo a
 partir desta placa.
 
-Antes de encomendar: escolher a pilha de 6 camadas e confirmar a impedância dos pares
-Ethernet (ver `fabrico/ENCOMENDA.md`).
+Antes de encomendar: escolher a pilha de 6 camadas com o fabricante e confirmar a
+impedância dos pares Ethernet (pistas de 0,22 mm em F.Cu).
 
 A tabela seguinte é da placa de 4 camadas (antes das ligações feitas à mão):
 
@@ -356,14 +356,12 @@ contactos JST, cabos para os ensaios) está em `bom/extras.csv` e entra no mesmo
 | Parte | Total (09/12/2026) |
 |---|---|
 | Componentes da placa (92,77 € consultados + 18,53 € estimados) | 111,30 € |
-| Fora do esquema (75,66 € consultados + 180,80 € estimados) | 256,46 € |
-| **Projeto completo** | **367,76 €** |
+| Fora do esquema: NUCLEO, GPS, fichas e cabos (75,86 € consultados + 15,80 € estimados) | 91,66 € |
+| **Material do projeto** | **202,96 €** |
 
-A subida em relação à placa de 100 × 100 mm vem da montagem: com peças nas duas faces a
-JLCPCB só faz montagem Standard (preparação, dois stencils e taxas das peças Extended),
-estimada em 120 €; o fabrico de 5 placas de 70 × 70 mm com ENIG está estimado em 25 €. O
-envio e os cabos são estimativas. O JXD6-0001NL também está na LCSC (C5359047);
-os restantes foram vistos na DigiKey, na RS ou no capítulo de Projeto.
+O fabrico e a montagem da placa não estão nesta lista: quem os faz fica por definir com o
+docente, depois de a placa nova estar desenhada. Os preços foram vistos na LCSC, na DigiKey,
+na RS ou no capítulo de Projeto (fonte e data em cada linha).
 
 ## Consumo por barramento
 

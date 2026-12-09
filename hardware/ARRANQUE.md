@@ -16,12 +16,10 @@ saídas PWM, TP8 massa isolada do PWM, TP9 PPS do GPS.
 2. Com o multímetro em resistência, medir para a massa (TP4): TP1, TP2 e TP3. Nenhuma pode
    dar perto de 0 Ω. Ao princípio o valor sobe devagar (os condensadores estão a carregar),
    é normal.
-3. Soldar as peças que não vêm montadas: U14 (ADuM6401ARWZ), J1 (Micro-Fit 0436500224) e,
-   se se quiser depurar, J2 (barra SMD 1x6). A placa tem peças nas duas faces: a montagem
-   tem de ser Standard (duas faces) na JLCPCB.
-4. Pontes de solda (JP1 a JP6, só cobre): JP6 (BOOT0) aberta; JP1 a JP3 (terminações)
-   abertas; JP4 e JP5 vêm fechadas em 1-2 por uma pista fina (3,3 V). Para 5 V num I2C,
-   cortar a pista 1-2 com um x-ato e pôr uma gota de solda em 2-3.
+3. Confirmar que todas as peças estão montadas; J2 (barra SMD 1x4 do SWD) só é precisa
+   para depurar.
+4. Pontes de solda (JP1 a JP3 e JP6, só cobre): JP6 (BOOT0) aberta; JP1 a JP3
+   (terminações) abertas.
 
 ## 2. Alimentação
 
@@ -62,7 +60,7 @@ Na PCB não há consola; os ensaios seguintes fazem-se pela ferramenta do PC
 | Configuração | `laset_pc.py --tcp 192.168.1.50 cfg-ler`, `cfg-gravar`, desligar e voltar a ligar | a configuração mantém-se |
 | CAN FD 1 e 2 (J4, J5) | soldar JP1 e JP2; ligar CANH, CANL e massa a um adaptador CAN FD ou a outra placa; `laset_pc.py ... can --canal 0 --id 0x123 --fd --brs 01 02 03` | trama vista do outro lado a 1/8 Mbit/s |
 | RS485 (J6) | soldar JP3; adaptador USB-RS485; regra de encaminhamento com `cfg-regra` | bytes nos dois sentidos |
-| I2C1, I2C2 (J8, J9) | sensor de 3,3 V (JP4/JP5 em 1-2); `laset_pc.py ... i2c-ler --canal 0 --end 0x48 --n 2 --reg 0x00` | leitura do registo |
+| I2C1, I2C2 (J8; J9, J12) | sensor de 3,3 V, com a alimentação do barramento ligada (PE5/PE6 a 0); `laset_pc.py ... i2c-ler --canal 0 --end 0x48 --n 2 --reg 0x00` | leitura do registo |
 | PWM (J11) | `laset_pc.py ... pwm --canal 0 --us 1500`; osciloscópio em TP5, massa em TP8 | impulso de 1,5 ms a 50 Hz; sem comandos volta ao valor seguro |
 | GPS (J10) | recetor com PPS; ver o impulso em TP9 | 1 impulso por segundo |
 

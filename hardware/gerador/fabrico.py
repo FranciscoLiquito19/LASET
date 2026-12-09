@@ -1,12 +1,12 @@
-"""Ficheiros de fabrico para a JLCPCB (Gerbers, furação e posições para montagem).
+"""Ficheiros de fabrico da placa (Gerbers, furação e posições para montagem).
 
 Uso:  python3 -I fabrico.py      (precisa do kicad-cli do KiCad 10)
 
 Escreve em hardware/fabrico/ (guardado no repositório; a pasta gerbers/ não):
   - laset_gateway_gerbers.zip: Gerbers das 6 camadas de cobre, máscaras, serigrafia,
-    pasta e contorno, mais a furação Excellon; é este o ficheiro que se envia à JLCPCB;
+    pasta e contorno, mais a furação Excellon; é este o ficheiro que se envia ao fabricante da placa;
   - laset_gateway_posicoes.csv: posição e rotação de cada componente (CPL), no formato
-    que a JLCPCB pede para a montagem.
+    habitual das montadoras.
 
 Só faz sentido depois de a placa estar encaminhada e com o DRC limpo no KiCad.
 """
