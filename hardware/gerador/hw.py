@@ -110,6 +110,13 @@ def _campos(sym, rot=0):
             # texto vertical na biblioteca (resistências, ferrites): fica horizontal, encostado
             # ao lado do corpo onde a biblioteca o põe
             j = 'left' if px > 0 else 'right' if px < 0 else None
+        if lado < 0 and out and out[0][2] in ('left', 'right') and cx and cx[0] < px < cx[2] and cx[1] < py < cx[3]:
+            # valor dentro do corpo e referência ao lado (resistências verticais): valor por baixo
+            # da referência, do mesmo lado, para não cair nas etiquetas dos pinos
+            rx, ry, rj = out[0]
+            out[0] = (rx, round(ry - 1.27, 4), rj)
+            out.append((rx, round(ry + 1.27, 4), rj))
+            continue
         if cx and cx[0] < px < cx[2] and cx[1] < py < cx[3]:
             # dentro do corpo: por cima (referência) ou por baixo (valor), para lá dos pinos
             extremo = [q.position.Y for q in ps if cx[0] <= q.position.X <= cx[2]]
@@ -120,6 +127,31 @@ def _campos(sym, rot=0):
                 fundo = min([cx[1]] + [e - 7.62 for e in extremo if e < cx[1]])
                 px, py, j = 0, fundo - 2.54, None
         out.append((round(px, 4), round(-py, 4), j))
+    if cx:
+        # texto por cima/por baixo do corpo, entre os pinos desse lado: se cair em cima de um
+        # pino, encosta-o ao canto do corpo do lado oposto
+        for i, (fx, fy, fj) in enumerate(out):
+            ly = -fy
+            lado_p = [q for q in ps if (ly > cx[3] and q.position.Y > cx[3] and ly < q.position.Y + 1.3)
+                      or (ly < cx[1] and q.position.Y < cx[1] and ly > q.position.Y - 1.3)]
+            if not lado_p:
+                continue
+            txt = 1.0 * (6 if i == 0 else 14)
+            def bate(x0, x1):
+                return any(x0 - 1.5 < q.position.X < x1 + 1.5 for q in lado_p)
+            span = {'left': (fx, fx + txt), 'right': (fx - txt, fx)}.get(fj, (fx - txt / 2, fx + txt / 2))
+            if not bate(*span):
+                continue
+            for nx, nj, sp in ((cx[2], 'right', (cx[2] - txt, cx[2])), (cx[0], 'left', (cx[0], cx[0] + txt)),
+                               (cx[2] + 0.5, 'left', (cx[2] + 0.5, cx[2] + 0.5 + txt)),
+                               (cx[0] - 0.5, 'right', (cx[0] - 0.5 - txt, cx[0] - 0.5))):
+                if not bate(*sp):
+                    out[i] = (round(nx, 4), fy, nj)
+                    break
+    (rx, ry, rj), (vx, vy, vj) = out
+    if abs(rx - vx) < 1 and rj == vj and abs(ry - vy) < 2.54:
+        # referência e valor quase em cima um do outro (pontos de teste): afasta a referência
+        out[0] = (rx, round(vy - 2.54 if ry <= vy else vy + 2.54, 4), rj)
     return out
 
 
@@ -322,6 +354,13 @@ class Folha:
                     ang = 0 if d[0] > 0 else 180
                     self.sch.globalLabels.append(GlobalLabel(text=rede, shape='passive', position=Position(ex, py, ang),
                                                              effects=_fx(just='left' if ang == 0 else 'right'), uuid=_u()))
+                elif any(ligados[k] != rede and 0 < abs(k[0] - px) <= 5.08 for k in lado):
+                    # outro sinal no pino ao lado: o símbolo taparia a etiqueta vizinha; etiqueta vertical
+                    ey = round(py + d[1] * STUB, 4)
+                    self.sch.graphicalItems.append(Connection(type='wire', points=[Position(px, py), Position(px, ey)], uuid=_u()))
+                    ang = 90 if d[1] < 0 else 270
+                    self.sch.globalLabels.append(GlobalLabel(text=rede, shape='passive', position=Position(px, ey, ang),
+                                                             effects=_fx(just='left' if ang == 90 else 'right'), uuid=_u()))
                 else:
                     self._ligar(rede, px, py, d)
                 feitos.add((px, py, d))

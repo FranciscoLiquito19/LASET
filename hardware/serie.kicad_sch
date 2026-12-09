@@ -3642,7 +3642,7 @@
 	)
 	(wire
 		(pts
-			(xy 394.97 54.61) (xy 394.97 57.15)
+			(xy 394.97 39.37) (xy 394.97 41.91)
 		)
 		(stroke
 			(width 0)
@@ -4252,7 +4252,7 @@
 	)
 	(wire
 		(pts
-			(xy 394.97 39.37) (xy 394.97 41.91)
+			(xy 374.65 39.37) (xy 374.65 41.91)
 		)
 		(stroke
 			(width 0)
@@ -4631,7 +4631,7 @@
 		(uuid "8b3c62a7-195d-5ff5-9381-01aa6c0f7d6d")
 	)
 	(label "GND_485"
-		(at 394.97 57.15 270)
+		(at 394.97 41.91 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4761,7 +4761,7 @@
 		(uuid "c83c8acf-6d20-5b60-9e50-8cdac5f97e16")
 	)
 	(label "GNDISO_485"
-		(at 394.97 41.91 270)
+		(at 374.65 41.91 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5370,7 +5370,7 @@
 			)
 		)
 		(property "Value" "RS485 (A, B, GND isolada)"
-			(at 331.47 85.09 0)
+			(at 331.97 85.09 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5827,7 +5827,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 394.97 54.61 0)
+		(at 394.97 39.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5837,7 +5837,7 @@
 		(dnp no)
 		(uuid "5acee3f5-3bcc-5179-b84b-7daa92f7dee4")
 		(property "Reference" "#FLG013"
-			(at 394.97 52.705 0)
+			(at 394.97 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5848,7 +5848,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 394.97 50.8 0)
+			(at 394.97 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5858,7 +5858,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 394.97 54.61 0)
+			(at 394.97 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5869,7 +5869,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 394.97 54.61 0)
+			(at 394.97 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5880,7 +5880,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 394.97 54.61 0)
+			(at 394.97 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5993,7 +5993,7 @@
 		(dnp no)
 		(uuid "5d4472f7-18c6-5656-a76e-840e47fac472")
 		(property "Reference" "D6"
-			(at 245.11 60.325 0)
+			(at 245.11 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6292,7 +6292,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 394.97 39.37 0)
+		(at 374.65 39.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6302,7 +6302,7 @@
 		(dnp no)
 		(uuid "74d9162f-bdb6-5938-abf3-6374d7c7e11c")
 		(property "Reference" "#FLG012"
-			(at 394.97 37.465 0)
+			(at 374.65 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6313,7 +6313,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 394.97 35.56 0)
+			(at 374.65 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6323,7 +6323,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 394.97 39.37 0)
+			(at 374.65 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6334,7 +6334,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 394.97 39.37 0)
+			(at 374.65 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6345,7 +6345,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 394.97 39.37 0)
+			(at 374.65 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6378,7 +6378,7 @@
 		(dnp no)
 		(uuid "7cfcd40e-11d3-53df-b1c6-7eb52f2cbe9e")
 		(property "Reference" "R95"
-			(at 41.402 250.19 0)
+			(at 41.402 248.92 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6389,13 +6389,14 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 39.37 264.16 0)
+			(at 41.402 251.46 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -6859,7 +6860,7 @@
 			)
 		)
 		(property "Value" "RS232 (TXD, RXD, GND; cabo para DE-9)"
-			(at 321.31 209.55 0)
+			(at 321.81 209.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6934,7 +6935,7 @@
 		(dnp no)
 		(uuid "a3d6075a-1f8f-5fe7-a01c-358d3af3f44d")
 		(property "Reference" "R45"
-			(at 267.462 64.77 0)
+			(at 267.462 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6945,13 +6946,14 @@
 			)
 		)
 		(property "Value" "120 1%"
-			(at 265.43 78.74 0)
+			(at 267.462 66.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"

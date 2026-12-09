@@ -48,21 +48,21 @@ def folha():
 
     # Entrada e proteção
     # Micro-Fit 3.0 SMD (0436500224): 8,5 A por contacto, 600 V; as patilhas (MP) só fixam
-    f.comp('J1', conn_mp(2), 'Entrada 5-60 V (Micro-Fit 3.0)', 25, 60, {1: '/VIN_RAW', 2: 'GND'},
+    f.comp('J1', conn_mp(2), 'Entrada 5-60 V (Micro-Fit 3.0)', 20, 60, {1: '/VIN_RAW', 2: 'GND'},
            MICROFIT2, nc=('MP',))
-    f.comp('F1', 'Device:Fuse', '3 A 125 V DC (0451003.MRL)', 45, 60, {1: '/VIN_RAW', 2: '/VIN_F'},
+    f.comp('F1', 'Device:Fuse', '3 A 125 V DC (0451003.MRL)', 62, 60, {1: '/VIN_RAW', 2: '/VIN_F'},
            'Fuse:Fuse_Littelfuse-NANO2-451_453')
-    f.comp('D1', 'Device:D_TVS', 'SMCJ60CA (V_BR 66,7 V)', 60, 75, {1: '/VIN_F', 2: 'GND'}, 'Diode_SMD:D_SMC')
-    f.comp('D2', 'Device:D_Schottky', 'MB510 (100 V, 5 A, SMC)', 75, 60, {2: '/VIN_F', 1: 'VIN'}, 'Diode_SMD:D_SMC')
-    f.comp('C1', C, '4,7 uF 100 V', 95, 75, {1: 'VIN', 2: 'GND'}, C1210)
-    f.comp('C2', C, '4,7 uF 100 V', 105, 75, {1: 'VIN', 2: 'GND'}, C1210)
-    f.comp('C3', 'Device:C_Polarized', '47 uF 100 V', 115, 75, {1: 'VIN', 2: 'GND'}, 'Capacitor_SMD:CP_Elec_8x10')
-    f.flag('VIN', 95, 50)
-    f.flag('GND', 105, 50)
+    f.comp('D1', 'Device:D_TVS', 'SMCJ60CA (V_BR 66,7 V)', 82, 75, {1: '/VIN_F', 2: 'GND'}, 'Diode_SMD:D_SMC')
+    f.comp('D2', 'Device:D_Schottky', 'MB510 (100 V, 5 A, SMC)', 100, 60, {2: '/VIN_F', 1: 'VIN'}, 'Diode_SMD:D_SMC')
+    f.comp('C1', C, '4,7 uF 100 V', 118, 75, {1: 'VIN', 2: 'GND'}, C1210)
+    f.comp('C2', C, '4,7 uF 100 V', 134, 75, {1: 'VIN', 2: 'GND'}, C1210)
+    f.comp('C3', 'Device:C_Polarized', '47 uF 100 V', 168, 75, {1: 'VIN', 2: 'GND'}, 'Capacitor_SMD:CP_Elec_8x10')
+    f.flag('VIN', 114, 50)
+    f.flag('GND', 138, 50)
 
     # UVLO
     f.comp('R1', R, '41,2k', 30, 100, {1: 'VIN', 2: '/EN'}, R0603)
-    f.comp('R2', R, '20,5k', 30, 120, {1: '/EN', 2: 'GND'}, R0603)
+    f.comp('R2', R, '20,5k', 30, 130, {1: '/EN', 2: 'GND'}, R0603)
 
     # Controlador
     f.comp('U1', 'laset:LM5177', 'LM5177', 170, 140, {
@@ -72,18 +72,18 @@ def folha():
         'LO1': '/LO1', 'CSA': '/CSA', 'CSB': '/CSB', 'HB2': '/HB2', 'HO2': '/HO2', 'SW2': '/SW2',
         'LO2': '/LO2', 'VOUT': '+5V', 'ISNSP': '/5V_PRE', 'ISNSN': '+5V', 'AGND': 'GND', 'PGND': 'GND',
         'EP': 'GND'}, nc=('HO1_LL', 'HO2_LL'))
-    f.comp('R3', R, '13,3k (CFG)', 110, 110, {1: '/CFG', 2: 'GND'}, R0603)
-    f.comp('R4', R, '90,9k (SLOPE)', 120, 110, {1: '/SLOPE', 2: 'GND'}, R0603)
+    f.comp('R3', R, '13,3k (CFG)', 98, 110, {1: '/CFG', 2: 'GND'}, R0603)
+    f.comp('R4', R, '90,9k (SLOPE)', 114, 110, {1: '/SLOPE', 2: 'GND'}, R0603)
     f.comp('R5', R, '75k (400 kHz)', 130, 110, {1: '/RT', 2: 'GND'}, R0603)
-    f.comp('C4', C, '18 nF (SS)', 110, 140, {1: '/SS', 2: 'GND'}, C0603)
-    f.comp('R6', R, '2,0k', 120, 140, {1: '/COMP', 2: '/CZ'}, R0603)
-    f.comp('C5', C, '56 nF', 120, 160, {1: '/CZ', 2: 'GND'}, C0603)
+    f.comp('C4', C, '18 nF (SS)', 98, 140, {1: '/SS', 2: 'GND'}, C0603)
+    f.comp('R6', R, '2,0k', 114, 140, {1: '/COMP', 2: '/CZ'}, R0603)
+    f.comp('C5', C, '56 nF', 114, 166, {1: '/CZ', 2: 'GND'}, C0603)
     f.comp('C6', C, '2,2 nF', 130, 140, {1: '/COMP', 2: 'GND'}, C0603)
-    f.comp('R7', R, '40,2k', 110, 180, {1: '+5V', 2: '/FB'}, R0603)
-    f.comp('R8', R, '10k', 110, 200, {1: '/FB', 2: 'GND'}, R0603)
-    f.comp('C7', C, '47 uF 10 V X5R (VCC)', 130, 185, {1: '/VCC', 2: 'GND'}, C1206)
-    f.comp('C107', C, '100 nF 100 V (VIN do LM5177)', 190, 250, {1: 'VIN', 2: 'GND'}, C0603)
-    f.comp('R9', R, '10k', 140, 205, {1: '+3V3', 2: 'PG_5V'}, R0603)
+    f.comp('R7', R, '40,2k', 98, 190, {1: '+5V', 2: '/FB'}, R0603)
+    f.comp('R8', R, '10k', 98, 210, {1: '/FB', 2: 'GND'}, R0603)
+    f.comp('C7', C, '47 uF 10 V X5R (VCC)', 130, 195, {1: '/VCC', 2: 'GND'}, C1206)
+    f.comp('C107', C, '100 nF 100 V (VIN do LM5177)', 140, 272, {1: 'VIN', 2: 'GND'}, C0603)
+    f.comp('R9', R, '10k', 175, 205, {1: '+3V3', 2: 'PG_5V'}, R0603)
 
     # Andar de potência
     f.comp('C8', C, '100 nF 25 V', 225, 85, {1: '/HB1', 2: '/SW1'}, C0603)
@@ -94,19 +94,19 @@ def folha():
     f.comp('R12', R, '10', 285, 130, {1: '/LA', 2: '/CSB'}, R0603)
     f.comp('C9', C, '180 pF', 280, 150, {1: '/CSA', 2: '/CSB'}, C0603)
     f.comp('L1', 'Device:L', 'SRP1245A-180M (18 uH, Isat 11 A)', 305, 100, {1: '/LA', 2: '/SW2'}, 'Inductor_SMD:L_Bourns_SRP1245A')
-    f.comp('C108', C, '100 nF 100 V (alta freq.)', 205, 250, {1: 'VIN', 2: 'GND'}, C0603)
+    f.comp('C108', C, '100 nF 100 V (alta freq.)', 175, 272, {1: 'VIN', 2: 'GND'}, C0603)
     f.comp('C10', C, '100 nF 25 V', 320, 70, {1: '/HB2', 2: '/SW2'}, C0603)
     f.comp('Q3', MOSFET, 'BSC070N10LS5 (boost alto)', 335, 85, {'D': '/5V_PRE', 'G': '/HO2', 'S': '/SW2'})
     f.comp('Q4', MOSFET, 'BSC070N10LS5 (boost baixo)', 335, 115, {'D': '/SW2', 'G': '/LO2', 'S': 'GND'})
-    f.comp('R13', R, '10 mOhm (R_ISNS)', 360, 85, {1: '/5V_PRE', 2: '+5V'}, 'Resistor_SMD:R_2512_6332Metric')
-    for i, x in enumerate((345, 355, 365)):
-        f.comp(f'C{11 + i}', C, '22 uF 10 V', x, 130, {1: '/5V_PRE' if i == 0 else '+5V', 2: 'GND'}, C1206)
-    for i, x in enumerate((220, 235)):
-        f.comp(f'C{109 + i}', C, '22 uF 10 V', x, 250, {1: '/5V_PRE', 2: 'GND'}, C1206)
+    f.comp('R13', R, '10 mOhm (R_ISNS)', 375, 85, {1: '/5V_PRE', 2: '+5V'}, 'Resistor_SMD:R_2512_6332Metric')
+    for i, x in enumerate((347, 362, 377)):
+        f.comp(f'C{11 + i}', C, '22 uF 10 V', x, 140, {1: '/5V_PRE' if i == 0 else '+5V', 2: 'GND'}, C1206)
+    for i, x in enumerate((210, 228)):
+        f.comp(f'C{109 + i}', C, '22 uF 10 V', x, 272, {1: '/5V_PRE', 2: 'GND'}, C1206)
     # 100 nF de alta frequência na saída do boost, junto a Q3/Q4 (laço de comutação curto)
-    f.comp('C111', C, '100 nF 25 V', 250, 250, {1: '/5V_PRE', 2: 'GND'}, C0603)
-    f.comp('C14', 'Device:C_Polarized', '100 uF 10 V polímero', 380, 130, {1: '+5V', 2: 'GND'}, 'Capacitor_SMD:CP_Elec_6.3x7.7')
-    f.flag('+5V', 380, 70)
+    f.comp('C111', C, '100 nF 25 V', 246, 272, {1: '/5V_PRE', 2: 'GND'}, C0603)
+    f.comp('C14', 'Device:C_Polarized', '100 uF 10 V polímero', 392, 140, {1: '+5V', 2: 'GND'}, 'Capacitor_SMD:CP_Elec_6.3x7.7')
+    f.flag('+5V', 395, 70)
 
     # 3,3 V
     f.comp('U2', 'Regulator_Switching:TPS62162DSG', 'TPS62162', 300, 220, {

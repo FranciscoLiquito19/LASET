@@ -52,6 +52,6 @@ def folha():
     f.comp('J7', conn_mp(3), 'RS232 (TXD, RXD, GND; cabo para DE-9)', 320, 205, {
         1: '/RS232_TXD', 2: '/RS232_RXD', 3: 'GND'}, jst_ph(3), nc=('MP',))
     # PWR_FLAG: redes alimentadas por ferrite, resistência ou regulador interno (ERC)
-    f.flag('/GNDISO_485', 395, 40)
-    f.flag('/GND_485', 395, 55)
+    f.flag('/GNDISO_485', 375, 40)
+    f.flag('/GND_485', 395, 40)
     return f

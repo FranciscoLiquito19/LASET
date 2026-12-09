@@ -2473,7 +2473,7 @@
 		(uuid "a075e6d9-fabf-53cf-9eb3-f717917dbdd7")
 	)
 	(no_connect
-		(at 204.47 255.27)
+		(at 204.47 266.7)
 		(uuid "0e0d0e23-a3cd-5a62-b2c7-85a5b34f1cc3")
 	)
 	(no_connect
@@ -2489,7 +2489,7 @@
 		(uuid "45fb922f-8961-51da-9fca-1696dd4d5afb")
 	)
 	(no_connect
-		(at 201.93 255.27)
+		(at 201.93 266.7)
 		(uuid "75d33e01-98dc-5516-99a7-c4d4d96714f7")
 	)
 	(no_connect
@@ -2518,7 +2518,7 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 265.43) (xy 199.39 267.97)
+			(xy 199.39 276.86) (xy 199.39 279.4)
 		)
 		(stroke
 			(width 0)
@@ -2648,7 +2648,7 @@
 	)
 	(wire
 		(pts
-			(xy 196.85 255.27) (xy 196.85 252.73)
+			(xy 196.85 266.7) (xy 196.85 264.16)
 		)
 		(stroke
 			(width 0)
@@ -2678,7 +2678,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 255.27) (xy 194.31 252.73)
+			(xy 194.31 266.7) (xy 194.31 264.16)
 		)
 		(stroke
 			(width 0)
@@ -2758,7 +2758,7 @@
 	)
 	(wire
 		(pts
-			(xy 394.97 39.37) (xy 394.97 41.91)
+			(xy 379.73 39.37) (xy 379.73 41.91)
 		)
 		(stroke
 			(width 0)
@@ -2858,7 +2858,7 @@
 	)
 	(wire
 		(pts
-			(xy 394.97 54.61) (xy 394.97 57.15)
+			(xy 394.97 39.37) (xy 394.97 41.91)
 		)
 		(stroke
 			(width 0)
@@ -3118,7 +3118,7 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 255.27) (xy 199.39 252.73)
+			(xy 199.39 266.7) (xy 199.39 264.16)
 		)
 		(stroke
 			(width 0)
@@ -3197,7 +3197,7 @@
 		(uuid "fde781ba-5d80-5f8e-8e14-27f43234095a")
 	)
 	(label "GPS_PPS_IN"
-		(at 199.39 252.73 90)
+		(at 199.39 264.16 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3367,7 +3367,7 @@
 		(uuid "c9de7a0f-44f5-5bff-8e06-61fb5673b18d")
 	)
 	(label "GPS_TXD"
-		(at 194.31 252.73 90)
+		(at 194.31 264.16 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3397,7 +3397,7 @@
 		(uuid "d80d5209-aba8-5da3-8ea2-e118c9b9f652")
 	)
 	(label "GPS_RXD"
-		(at 196.85 252.73 90)
+		(at 196.85 264.16 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3477,7 +3477,7 @@
 		(uuid "eefe3d2d-7957-5b28-98b7-d00740fe052b")
 	)
 	(label "I2C2_3V3"
-		(at 394.97 57.15 270)
+		(at 394.97 41.91 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3507,7 +3507,7 @@
 		(uuid "f8a33088-fb6c-5cc5-bef0-dcc39a489041")
 	)
 	(label "I2C1_3V3"
-		(at 394.97 41.91 270)
+		(at 379.73 41.91 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4466,23 +4466,25 @@
 		(dnp no)
 		(uuid "2210c511-c7b3-5833-a351-0758ba505748")
 		(property "Reference" "D8"
-			(at 263.144 120.904 0)
+			(at 267.97 120.904 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "PRTR5V0U2X"
-			(at 268.478 138.938 0)
+			(at 268.47 138.938 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-143"
@@ -4550,23 +4552,25 @@
 		(dnp no)
 		(uuid "2a0d5a9e-4400-5678-a2aa-eedbed63db50")
 		(property "Reference" "D7"
-			(at 263.144 51.054 0)
+			(at 267.97 51.054 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "PRTR5V0U2X"
-			(at 268.478 69.088 0)
+			(at 268.47 69.088 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-143"
@@ -4710,7 +4714,7 @@
 		(dnp no)
 		(uuid "31fa2c42-1c68-5182-8c6c-03346538def3")
 		(property "Reference" "R82"
-			(at 252.222 229.87 0)
+			(at 252.222 228.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4721,13 +4725,14 @@
 			)
 		)
 		(property "Value" "100"
-			(at 250.19 243.84 0)
+			(at 252.222 231.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -4789,7 +4794,7 @@
 		(dnp no)
 		(uuid "39a09bb1-f6a8-531a-90f8-bd2811951714")
 		(property "Reference" "R62"
-			(at 229.362 54.61 0)
+			(at 229.362 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4800,13 +4805,14 @@
 			)
 		)
 		(property "Value" "2,2k"
-			(at 227.33 68.58 0)
+			(at 229.362 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -4868,7 +4874,7 @@
 		(dnp no)
 		(uuid "3dbeef3d-407d-50a4-97a5-1dc9a0cead58")
 		(property "Reference" "R64"
-			(at 112.522 69.85 0)
+			(at 112.522 68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4879,13 +4885,14 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 110.49 83.82 0)
+			(at 112.522 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -5023,7 +5030,7 @@
 		(dnp no)
 		(uuid "3efdb50f-42a1-511b-ab3a-b2c7e1aeb12c")
 		(property "Reference" "Q5"
-			(at 154.94 67.945 0)
+			(at 154.94 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5096,7 +5103,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 394.97 54.61 0)
+		(at 394.97 39.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5106,7 +5113,7 @@
 		(dnp no)
 		(uuid "3f239841-a401-5f0d-9ce9-b9d91f1b7703")
 		(property "Reference" "#FLG012"
-			(at 394.97 52.705 0)
+			(at 394.97 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5117,7 +5124,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 394.97 50.8 0)
+			(at 394.97 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5127,7 +5134,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 394.97 54.61 0)
+			(at 394.97 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5138,7 +5145,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 394.97 54.61 0)
+			(at 394.97 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5149,7 +5156,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 394.97 54.61 0)
+			(at 394.97 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5182,7 +5189,7 @@
 		(dnp no)
 		(uuid "4ae19c54-4d32-5da1-bbe1-48e8b9a28129")
 		(property "Reference" "R71"
-			(at 216.662 124.46 0)
+			(at 216.662 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5193,13 +5200,14 @@
 			)
 		)
 		(property "Value" "2,2k"
-			(at 214.63 138.43 0)
+			(at 216.662 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -5251,7 +5259,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 199.39 267.97 0)
+		(at 199.39 279.4 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5261,7 +5269,7 @@
 		(dnp no)
 		(uuid "5b16bd02-8efc-53dd-a648-842a329f4aba")
 		(property "Reference" "#PWR013"
-			(at 199.39 274.32 0)
+			(at 199.39 285.75 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5272,7 +5280,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 199.39 271.78 0)
+			(at 199.39 283.21 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5282,7 +5290,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 199.39 267.97 0)
+			(at 199.39 279.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5293,7 +5301,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 199.39 267.97 0)
+			(at 199.39 279.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5304,7 +5312,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 199.39 267.97 0)
+			(at 199.39 279.4 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5417,7 +5425,7 @@
 		(dnp no)
 		(uuid "765dcdf4-b99f-5c2d-9c74-1389b656c9a2")
 		(property "Reference" "Q6"
-			(at 154.94 137.795 0)
+			(at 154.94 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5490,7 +5498,7 @@
 	)
 	(symbol
 		(lib_id "Power_Protection:ESDA6V1-5SC6")
-		(at 199.39 260.35 0)
+		(at 199.39 271.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -5500,7 +5508,7 @@
 		(dnp no)
 		(uuid "7c9bee77-4ff3-57f8-b105-994056e3ba28")
 		(property "Reference" "D9"
-			(at 194.31 264.16 0)
+			(at 194.31 275.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5511,7 +5519,7 @@
 			)
 		)
 		(property "Value" "ESDA6V1-5SC6"
-			(at 201.93 264.16 0)
+			(at 201.93 275.59 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5522,7 +5530,7 @@
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
-			(at 199.39 260.35 0)
+			(at 199.39 271.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5533,7 +5541,7 @@
 			)
 		)
 		(property "Datasheet" "www.st.com/resource/en/datasheet/esda6v1-5sc6.pdf"
-			(at 199.39 260.35 0)
+			(at 199.39 271.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5544,7 +5552,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 199.39 260.35 0)
+			(at 199.39 271.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5592,7 +5600,7 @@
 		(dnp no)
 		(uuid "80132fb6-f125-5f70-891d-84632d8347d7")
 		(property "Reference" "R81"
-			(at 226.822 229.87 0)
+			(at 226.822 228.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5603,13 +5611,14 @@
 			)
 		)
 		(property "Value" "33"
-			(at 224.79 243.84 0)
+			(at 226.822 231.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -5681,7 +5690,7 @@
 			)
 		)
 		(property "Value" "GPS (3V3, GND, TX, RX, PPS)"
-			(at 336.55 237.49 0)
+			(at 337.05 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5918,7 +5927,7 @@
 		(dnp no)
 		(uuid "9ff75c88-ab84-52b8-8bd7-445875b545b7")
 		(property "Reference" "R72"
-			(at 229.362 124.46 0)
+			(at 229.362 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -5929,13 +5938,14 @@
 			)
 		)
 		(property "Value" "2,2k"
-			(at 227.33 138.43 0)
+			(at 229.362 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -6235,7 +6245,7 @@
 			)
 		)
 		(property "Value" "I2C2 (3V3, SDA, SCL, GND)"
-			(at 336.55 162.56 0)
+			(at 337.05 162.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6313,7 +6323,7 @@
 		(dnp no)
 		(uuid "b97d3a88-cf5e-515a-b5fa-c0a143d67be8")
 		(property "Reference" "R61"
-			(at 216.662 54.61 0)
+			(at 216.662 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6324,13 +6334,14 @@
 			)
 		)
 		(property "Value" "2,2k"
-			(at 214.63 68.58 0)
+			(at 216.662 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -6538,7 +6549,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 394.97 39.37 0)
+		(at 379.73 39.37 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6548,7 +6559,7 @@
 		(dnp no)
 		(uuid "c2f4703e-2897-55ff-97f9-3ad1af8f39a1")
 		(property "Reference" "#FLG006"
-			(at 394.97 37.465 0)
+			(at 379.73 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6559,7 +6570,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 394.97 35.56 0)
+			(at 379.73 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6569,7 +6580,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 394.97 39.37 0)
+			(at 379.73 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6580,7 +6591,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 394.97 39.37 0)
+			(at 379.73 39.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6591,7 +6602,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 394.97 39.37 0)
+			(at 379.73 39.37 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6634,7 +6645,7 @@
 			)
 		)
 		(property "Value" "I2C2 (3V3, SDA, SCL, GND)"
-			(at 336.55 137.16 0)
+			(at 337.05 137.16 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6788,7 +6799,7 @@
 		(dnp no)
 		(uuid "d7be8696-00cf-5599-9bb8-1c3422b37b9a")
 		(property "Reference" "R73"
-			(at 126.492 124.46 0)
+			(at 126.492 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6799,13 +6810,14 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 124.46 138.43 0)
+			(at 126.492 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -6867,7 +6879,7 @@
 		(dnp no)
 		(uuid "ebc26fac-bb23-5c5b-b0bd-2fad527a7d49")
 		(property "Reference" "R80"
-			(at 201.422 229.87 0)
+			(at 201.422 228.6 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6878,13 +6890,14 @@
 			)
 		)
 		(property "Value" "33"
-			(at 199.39 243.84 0)
+			(at 201.422 231.14 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -6946,7 +6959,7 @@
 		(dnp no)
 		(uuid "f4abcc64-8f72-583d-9607-427b95ba4737")
 		(property "Reference" "TP9"
-			(at 250.19 253.492 0)
+			(at 250.19 252.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7107,7 +7120,7 @@
 			)
 		)
 		(property "Value" "I2C1 (3V3, SDA, SCL, GND)"
-			(at 336.55 67.31 0)
+			(at 337.05 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7185,7 +7198,7 @@
 		(dnp no)
 		(uuid "fe8add48-a848-5e87-b98c-0c30d97dfec9")
 		(property "Reference" "R63"
-			(at 126.492 54.61 0)
+			(at 126.492 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7196,13 +7209,14 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 124.46 68.58 0)
+			(at 126.492 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -7264,7 +7278,7 @@
 		(dnp no)
 		(uuid "ff0d1036-7238-5a7e-9c03-96c081a6f748")
 		(property "Reference" "R74"
-			(at 112.522 139.7 0)
+			(at 112.522 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7275,13 +7289,14 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 110.49 153.67 0)
+			(at 112.522 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"

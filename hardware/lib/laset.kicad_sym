@@ -395,7 +395,7 @@
 			)
 		)
 		(property "Value" "LM5177"
-			(at 0 -26.67 0)
+			(at 0 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

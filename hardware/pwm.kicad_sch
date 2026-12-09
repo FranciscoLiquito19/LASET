@@ -1976,7 +1976,7 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 99.06) (xy 270.51 101.6)
+			(xy 250.19 123.19) (xy 250.19 125.73)
 		)
 		(stroke
 			(width 0)
@@ -1986,7 +1986,7 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 123.19) (xy 270.51 120.65)
+			(xy 278.13 115.57) (xy 278.13 113.03)
 		)
 		(stroke
 			(width 0)
@@ -2036,7 +2036,7 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 130.81) (xy 270.51 133.35)
+			(xy 278.13 123.19) (xy 278.13 125.73)
 		)
 		(stroke
 			(width 0)
@@ -2136,7 +2136,7 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 114.3) (xy 270.51 116.84)
+			(xy 264.16 123.19) (xy 264.16 125.73)
 		)
 		(stroke
 			(width 0)
@@ -2256,7 +2256,7 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 146.05) (xy 270.51 143.51)
+			(xy 292.1 115.57) (xy 292.1 113.03)
 		)
 		(stroke
 			(width 0)
@@ -2376,7 +2376,7 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 153.67) (xy 270.51 156.21)
+			(xy 292.1 123.19) (xy 292.1 125.73)
 		)
 		(stroke
 			(width 0)
@@ -2436,7 +2436,7 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 91.44) (xy 270.51 88.9)
+			(xy 250.19 115.57) (xy 250.19 113.03)
 		)
 		(stroke
 			(width 0)
@@ -2456,7 +2456,7 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 106.68) (xy 270.51 104.14)
+			(xy 264.16 115.57) (xy 264.16 113.03)
 		)
 		(stroke
 			(width 0)
@@ -2535,7 +2535,7 @@
 		(uuid "19045151-591f-5a3d-8462-b883deb4ef15")
 	)
 	(label "PWM2_OUT"
-		(at 270.51 116.84 270)
+		(at 264.16 125.73 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2545,7 +2545,7 @@
 		(uuid "23120c2f-530e-5392-b04f-9d376dc29a39")
 	)
 	(label "PWM1_OUT"
-		(at 270.51 101.6 270)
+		(at 250.19 125.73 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2605,7 +2605,7 @@
 		(uuid "4bbe147c-a46e-5ac3-8fc2-1a6f206aca39")
 	)
 	(label "PWM1_ISO"
-		(at 270.51 88.9 90)
+		(at 250.19 113.03 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2635,7 +2635,7 @@
 		(uuid "6948587e-2301-5cb6-943d-01a3256ee64d")
 	)
 	(label "FALHA_ISO"
-		(at 270.51 156.21 270)
+		(at 292.1 125.73 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2655,7 +2655,7 @@
 		(uuid "70f92872-0294-5dac-9037-5194e2e8168f")
 	)
 	(label "PWM3_ISO"
-		(at 270.51 120.65 90)
+		(at 278.13 113.03 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2685,7 +2685,7 @@
 		(uuid "7a71a1d2-2831-50db-925b-e8427a1e67e4")
 	)
 	(label "PWM3_OUT"
-		(at 270.51 133.35 270)
+		(at 278.13 125.73 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2845,7 +2845,7 @@
 		(uuid "d6c341f7-f7a6-5a63-b68e-771cef7c3c3c")
 	)
 	(label "VISO_PWM"
-		(at 270.51 143.51 90)
+		(at 292.1 113.03 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2875,7 +2875,7 @@
 		(uuid "f7c5bf01-d260-566f-b47f-637fc8a1bb39")
 	)
 	(label "PWM2_ISO"
-		(at 270.51 104.14 90)
+		(at 264.16 113.03 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3094,7 +3094,7 @@
 		(dnp no)
 		(uuid "00d7516e-1e88-52a7-8f2e-e5d9e3dcb744")
 		(property "Reference" "TP5"
-			(at 299.72 68.072 0)
+			(at 299.72 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3319,7 +3319,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 270.51 110.49 0)
+		(at 264.16 119.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3329,7 +3329,7 @@
 		(dnp no)
 		(uuid "0dc22781-9520-5799-8de3-178118e89c86")
 		(property "Reference" "R88"
-			(at 272.542 110.49 0)
+			(at 266.192 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3340,17 +3340,18 @@
 			)
 		)
 		(property "Value" "47"
-			(at 270.51 124.46 0)
+			(at 266.192 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 270.51 110.49 0)
+			(at 264.16 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3361,7 +3362,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 270.51 110.49 0)
+			(at 264.16 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3372,7 +3373,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 270.51 110.49 0)
+			(at 264.16 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3398,7 +3399,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 270.51 149.86 0)
+		(at 292.1 119.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3408,7 +3409,7 @@
 		(dnp no)
 		(uuid "0ea37050-cf18-58ab-bbbb-254cee37a437")
 		(property "Reference" "R90"
-			(at 272.542 149.86 0)
+			(at 294.132 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3419,17 +3420,18 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 270.51 163.83 0)
+			(at 294.132 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 270.51 149.86 0)
+			(at 292.1 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3440,7 +3442,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 270.51 149.86 0)
+			(at 292.1 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3451,7 +3453,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 270.51 149.86 0)
+			(at 292.1 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3607,7 +3609,7 @@
 		(dnp no)
 		(uuid "292c93a4-32a5-519b-95e4-c25ee3a7750a")
 		(property "Reference" "TP7"
-			(at 320.04 68.072 0)
+			(at 320.04 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3682,7 +3684,7 @@
 		(dnp no)
 		(uuid "3ccb479f-7bb7-546f-9121-7fea72114bf5")
 		(property "Reference" "TP6"
-			(at 309.88 68.072 0)
+			(at 309.88 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3989,7 +3991,7 @@
 		(dnp no)
 		(uuid "6d1d4718-8e20-51b4-ba86-69b9bb6f8efd")
 		(property "Reference" "R93"
-			(at 65.532 240.03 0)
+			(at 65.532 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4000,13 +4002,14 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 63.5 254 0)
+			(at 65.532 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -4068,7 +4071,7 @@
 		(dnp no)
 		(uuid "76827175-0860-5bad-9cb9-c2c27d9e3004")
 		(property "Reference" "TP8"
-			(at 330.2 68.072 0)
+			(at 330.2 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4295,7 +4298,7 @@
 		(dnp no)
 		(uuid "9e7d717c-7b12-590a-a818-134568e2e6ef")
 		(property "Reference" "#FLG008"
-			(at 394.97 37.465 0)
+			(at 394.97 38.1 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4615,7 +4618,7 @@
 		(dnp no)
 		(uuid "b8246c57-42d4-5e62-b310-372d3bade4c1")
 		(property "Reference" "R92"
-			(at 54.102 240.03 0)
+			(at 54.102 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4626,13 +4629,14 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 52.07 254 0)
+			(at 54.102 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -4684,7 +4688,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 270.51 95.25 0)
+		(at 250.19 119.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4694,7 +4698,7 @@
 		(dnp no)
 		(uuid "c9b82a00-7185-5c70-982e-dfafc72a6a9f")
 		(property "Reference" "R87"
-			(at 272.542 95.25 0)
+			(at 252.222 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4705,17 +4709,18 @@
 			)
 		)
 		(property "Value" "47"
-			(at 270.51 109.22 0)
+			(at 252.222 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 270.51 95.25 0)
+			(at 250.19 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4726,7 +4731,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 270.51 95.25 0)
+			(at 250.19 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4737,7 +4742,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 270.51 95.25 0)
+			(at 250.19 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4763,7 +4768,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 270.51 127 0)
+		(at 278.13 119.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4773,7 +4778,7 @@
 		(dnp no)
 		(uuid "d1bd704a-0ab3-51ca-850b-9c03e5417065")
 		(property "Reference" "R89"
-			(at 272.542 127 0)
+			(at 280.162 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4784,17 +4789,18 @@
 			)
 		)
 		(property "Value" "47"
-			(at 270.51 140.97 0)
+			(at 280.162 120.65 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 270.51 127 0)
+			(at 278.13 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4805,7 +4811,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 270.51 127 0)
+			(at 278.13 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4816,7 +4822,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 270.51 127 0)
+			(at 278.13 119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4862,7 +4868,7 @@
 			)
 		)
 		(property "Value" "PWM isolado (PWM1-3, FALHA, VISO, GND_ISO)"
-			(at 336.55 129.54 0)
+			(at 337.05 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4946,7 +4952,7 @@
 		(dnp no)
 		(uuid "e7f69ff9-3e7a-505a-9923-0f8d73fc3d43")
 		(property "Reference" "R91"
-			(at 41.402 240.03 0)
+			(at 41.402 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4957,13 +4963,14 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 39.37 254 0)
+			(at 41.402 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"

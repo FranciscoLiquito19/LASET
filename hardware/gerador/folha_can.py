@@ -27,12 +27,12 @@ def canal(f, n, y, base):
     desacoplamento(f, [f'C{c + 4}', f'C{c + 5}'], ['10 uF', '220 nF'], f'/VISOOUT{n}', gi, 40, y + 10)
     desacoplamento(f, [f'C{c + 6}', f'C{c + 7}'], ['100 nF', '10 nF'], f'/VISO_CAN{n}', g, 70, y + 10)
     f.comp(f'FB{2 * n}', FB, '600 Ohm @ 100 MHz', 100, y - 10, {1: f'/VISOOUT{n}', 2: f'/VISO_CAN{n}'}, FB0603)
-    f.comp(f'FB{2 * n + 1}', FB, '600 Ohm @ 100 MHz', 100, y + 15, {1: gi, 2: g}, FB0603)
+    f.comp(f'FB{2 * n + 1}', FB, '600 Ohm @ 100 MHz', 115, y + 15, {1: gi, 2: g}, FB0603)
 
     # Proteção e terminação
     f.comp(f'D{3 + n}', 'Power_Protection:NUP2105L', 'NUP2105L', 245, y - 15, {1: h, 2: l, 3: g}, SOT23)
     f.comp(f'R{39 + 2 * n}', R, '62 1%', 265, y - 15, {1: h, 2: f'/MID{n}'}, R0603)
-    f.comp(f'R{40 + 2 * n}', R, '62 1%', 265, y + 5, {1: f'/MID{n}', 2: f'/TL{n}'}, R0603)
+    f.comp(f'R{40 + 2 * n}', R, '62 1%', 265, y + 15, {1: f'/MID{n}', 2: f'/TL{n}'}, R0603)
     f.comp(f'C{c + 8}', C, '4,7 nF', 280, y - 5, {1: f'/MID{n}', 2: g}, C0603)
     f.comp(f'JP{n}', JP2_SIM, 'Terminação 120 Ohm (ponte de solda)', 295, y + 10, {1: f'/TL{n}', 2: l}, JP2)
     f.comp(f'J{3 + n}', conn_mp(3), f'CAN FD {n} (CANH, CANL, GND isolada)', 330, y, {1: h, 2: l, 3: g},

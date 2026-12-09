@@ -35,7 +35,7 @@ def i2c(f, n, y, fichas):
         f.comp(j, conn_mp(4), f'I2C{n} (3V3, SDA, SCL, GND)', 335, y - 10 + 25 * i, {
             1: vs, 2: sda, 3: scl, 4: 'GND'}, jst_ph(4), nc=('MP',))
     # PWR_FLAG: os 3,3 V comutados saem do dreno do MOSFET (pino passivo)
-    f.flag(vs, 395, 25 + 15 * n)
+    f.flag(vs, 365 + 15 * n, 40)
 
 
 def folha():
@@ -51,7 +51,7 @@ def folha():
     f.comp('R80', R, '33', 200, 230, {1: '/GPS_TXD', 2: 'GPS_RX'}, R0603)
     f.comp('R81', R, '33', 225, 230, {1: 'GPS_TX', 2: '/GPS_RXD'}, R0603)
     f.comp('R82', R, '100', 250, 230, {1: '/GPS_PPS_IN', 2: 'GPS_PPS'}, R0603)
-    f.comp('D9', 'Power_Protection:ESDA6V1-5SC6', 'ESDA6V1-5SC6', 200, 260, {
+    f.comp('D9', 'Power_Protection:ESDA6V1-5SC6', 'ESDA6V1-5SC6', 200, 272, {
         'IO1': '/GPS_TXD', 'GND': 'GND', 'IO2': '/GPS_RXD', 'IO3': '/GPS_PPS_IN'}, nc=('IO4', 'IO5'))
     f.comp('TP9', 'Connector:TestPoint', 'PPS', 250, 260, {1: 'GPS_PPS'}, 'TestPoint:TestPoint_Pad_D1.5mm')
     f.comp('C96', C, '10 uF', 290, 245, {1: '+3V3', 2: 'GND'}, C1206)
