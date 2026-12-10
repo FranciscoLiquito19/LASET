@@ -1573,7 +1573,6 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(embedded_fonts no)
 			(property "Reference" "U"
 				(at -7.62 11.43 0)
 				(show_name no)
@@ -1829,6 +1828,7 @@
 					)
 				)
 			)
+			(embedded_fonts no)
 		)
 		(symbol "Transistor_FET:BSC160N10NS3G"
 			(pin_names
@@ -1840,7 +1840,6 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(embedded_fonts no)
 			(property "Reference" "Q"
 				(at 5.08 1.905 0)
 				(show_name no)
@@ -2182,6 +2181,7 @@
 					)
 				)
 			)
+			(embedded_fonts no)
 		)
 		(symbol "laset:LM5177"
 			(exclude_from_sim no)

@@ -62,7 +62,7 @@ R4;1;90,9k (SLOPE);R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativ
 R5;1;75k (400 kHz);R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
 R6;1;2,0k;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
 R7;1;40,2k;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
-R8, R9, R14, R20, R31, R32, R63, R73, R90, R91, R92, R93, R95;13;10k;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,26;estimativa;—
+R8, R9, R14, R20, R31, R32, R63, R65, R66, R73, R90, R91, R92, R93, R95;15;10k;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,30;estimativa;—
 R10;1;10 mOhm 1 W (R_CS);R_2512_6332Metric;Vishay;WSL2512R0100FEA (10 mOhm 1 W);0,60;0,60;estimativa;—
 R11, R12;2;10;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,04;estimativa;—
 R13;1;10 mOhm (R_ISNS);R_2512_6332Metric;Vishay;WSL2512R0100FEA (10 mOhm 1 W);0,60;0,60;estimativa;—
@@ -98,8 +98,8 @@ Y1, Y2;2;25 MHz (C_L 10 pF);Crystal_SMD_3225-4Pin_3.2x2.5mm;CTS;425F22A025M0000 
 Y3;1;32,768 kHz (C_L 7 pF);Crystal_SMD_3215-2Pin_3.2x1.5mm;NDK;NX3215SA-32.768KHZ-EXS00A-MU00746 (C_L 7 pF);0,30;0,30;estimativa;—
 
 ;;Placa: total consultado;;;;;92,77
-;;Placa: total estimativa;;;;;18,53
-;;Placa: total;;;;;111,30
+;;Placa: total estimativa;;;;;18,57
+;;Placa: total;;;;;111,34
 
 Fora do esquema;Qtd;Item;;Fabricante;Referência do fabricante;Preço unit. (€);Subtotal (€);Tipo de preço;Fonte
 ;1;Placa de avaliação para o firmware;;STMicroelectronics;NUCLEO-H563ZI (mesmo MCU da placa);28,99;28,99;consultado;RS Irlanda (EUR, 1 un., sem IVA, 09/12/2026)
@@ -110,4 +110,4 @@ Fora do esquema;Qtd;Item;;Fabricante;Referência do fabricante;Preço unit. (€
 ;1;Cabos para ensaios (Ethernet, adaptador JST PH/DE-9, par entrançado, alimentação);;—;—;15,00;15,00;estimativa;—
 ;;Fora do esquema: total;;;;;91,66
 
-;;Projeto (placa + fora do esquema);;;;;202,96
+;;Projeto (placa + fora do esquema);;;;;203,00

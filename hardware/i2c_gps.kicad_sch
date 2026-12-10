@@ -1775,7 +1775,6 @@
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
-			(embedded_fonts no)
 			(property "Reference" "Q"
 				(at 5.08 1.905 0)
 				(show_name no)
@@ -2079,6 +2078,7 @@
 					)
 				)
 			)
+			(embedded_fonts no)
 		)
 		(symbol "power:+3V3"
 			(power global)
@@ -2938,6 +2938,16 @@
 	)
 	(wire
 		(pts
+			(xy 170.18 62.23) (xy 170.18 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a16a6e11-05ea-4219-8935-7461f56426d9")
+	)
+	(wire
+		(pts
 			(xy 152.4 64.77) (xy 152.4 62.23)
 		)
 		(stroke
@@ -3138,6 +3148,16 @@
 	)
 	(wire
 		(pts
+			(xy 170.18 132.08) (xy 170.18 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e38f81d7-e4cb-4187-b0c0-282c98ce4d2e")
+	)
+	(wire
+		(pts
 			(xy 330.2 229.87) (xy 327.66 229.87)
 		)
 		(stroke
@@ -3316,6 +3336,16 @@
 		)
 		(uuid "9ed70799-e8ae-5f31-9dcb-f569d84c9a78")
 	)
+	(label "I2C2_3V3"
+		(at 170.18 132.08 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9fc179f7-36d2-458b-941a-deb8bf951167")
+	)
 	(label "GPS_PPS_IN"
 		(at 327.66 234.95 180)
 		(effects
@@ -3375,6 +3405,16 @@
 			(justify left)
 		)
 		(uuid "caea5fdd-87b9-5a6c-84d9-642f369f64fb")
+	)
+	(label "I2C1_3V3"
+		(at 170.18 62.23 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d020d731-2632-44e9-9449-75f4ccbc10ac")
 	)
 	(label "I2C1_3V3"
 		(at 327.66 57.15 180)
@@ -4449,6 +4489,86 @@
 			(project "laset_gateway"
 				(path "/acbebbab-b0d6-517f-9001-4e71757022f0/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb"
 					(reference "#PWR093")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 170.18 139.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1d979bf9-d08a-4441-a180-ccf1012a3d9d")
+		(property "Reference" "R66"
+			(at 172.212 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 172.212 140.97 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 170.18 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 170.18 139.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e42aa6d3-8b24-415d-b44e-a0d683097613")
+		)
+		(pin "2"
+			(uuid "9bbdfb6f-c728-45d9-97cb-6ef41edda0e3")
+		)
+		(instances
+			(project "laset_gateway"
+				(path "/acbebbab-b0d6-517f-9001-4e71757022f0/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb"
+					(reference "R66")
 					(unit 1)
 				)
 			)
@@ -5917,6 +6037,86 @@
 	)
 	(symbol
 		(lib_id "Device:R")
+		(at 170.18 69.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "989c115e-92d8-465c-a4d6-a9c673071ba6")
+		(property "Reference" "R65"
+			(at 172.212 68.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 172.212 71.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 170.18 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 170.18 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6def34d2-5550-46b1-969a-1abbbdfda6ec")
+		)
+		(pin "2"
+			(uuid "0c4bfd5c-666b-4dda-9da8-9b5281bc170e")
+		)
+		(instances
+			(project "laset_gateway"
+				(path "/acbebbab-b0d6-517f-9001-4e71757022f0/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb"
+					(reference "R65")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
 		(at 227.33 124.46 0)
 		(unit 1)
 		(body_style 1)
@@ -6306,6 +6506,84 @@
 			(project "laset_gateway"
 				(path "/acbebbab-b0d6-517f-9001-4e71757022f0/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb"
 					(reference "J12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 170.18 73.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b265e564-6668-41f2-b767-dad9734a8ecc")
+		(property "Reference" "#PWR0156"
+			(at 170.18 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 170.18 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.18 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 170.18 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aebb2b89-6c60-4757-86f6-db3212f4665b")
+		)
+		(instances
+			(project "laset_gateway"
+				(path "/acbebbab-b0d6-517f-9001-4e71757022f0/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb"
+					(reference "#PWR0156")
 					(unit 1)
 				)
 			)
@@ -7017,6 +7295,84 @@
 			(project "laset_gateway"
 				(path "/acbebbab-b0d6-517f-9001-4e71757022f0/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb"
 					(reference "TP9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 170.18 143.51 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f95e451c-9db9-498a-be0d-de55e6c355af")
+		(property "Reference" "#PWR0157"
+			(at 170.18 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 170.18 148.59 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 170.18 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 170.18 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 170.18 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "002fd599-c12a-444c-8c71-b27ea485726d")
+		)
+		(instances
+			(project "laset_gateway"
+				(path "/acbebbab-b0d6-517f-9001-4e71757022f0/be3201b2-c28d-56c8-acfe-bcc92c5ae3cb"
+					(reference "#PWR0157")
 					(unit 1)
 				)
 			)

@@ -886,13 +886,46 @@
       {
         "filename": "laset_gateway.kicad_sch",
         "name": "laset_gateway",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "acbebbab-b0d6-517f-9001-4e71757022f0"
       }
     ],
-    "used_designators": "",
+    "used_designators": "#PWR156-157,R65-66",
     "variants": []
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "acbebbab-b0d6-517f-9001-4e71757022f0",
+      "laset_gateway"
+    ],
+    [
+      "e1fa7857-44d4-574c-a274-4200b1f5ed64",
+      "Alimentação"
+    ],
+    [
+      "9d04728e-1d5e-5e53-991f-d1799d6d64d0",
+      "Microcontrolador"
+    ],
+    [
+      "21ae1676-f6cb-5b92-b211-0c231034d1e1",
+      "Ethernet"
+    ],
+    [
+      "c40b3429-dd9e-5138-830f-69e69ba4d75d",
+      "CAN FD"
+    ],
+    [
+      "0e204737-28b9-577f-a917-a945cb3573c5",
+      "RS485 e RS232"
+    ],
+    [
+      "be3201b2-c28d-56c8-acfe-bcc92c5ae3cb",
+      "I2C e GPS"
+    ],
+    [
+      "3a089eae-c5bf-5148-a884-7c224c62f440",
+      "PWM isolado"
+    ]
+  ],
   "text_variables": {},
   "tuning_profiles": {
     "meta": {
