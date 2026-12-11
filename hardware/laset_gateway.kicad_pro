@@ -142,21 +142,21 @@
       "rules": {
         "max_error": 0.005,
         "min_clearance": 0.15,
-        "min_connection": 0.0,
-        "min_copper_edge_clearance": 0.4,
+        "min_connection": 0.15,
+        "min_copper_edge_clearance": 0.5,
         "min_groove_width": 0.0,
         "min_hole_clearance": 0.25,
-        "min_hole_to_hole": 0.25,
+        "min_hole_to_hole": 0.5,
         "min_microvia_diameter": 0.2,
         "min_microvia_drill": 0.1,
         "min_resolved_spokes": 2,
-        "min_silk_clearance": 0.0,
-        "min_text_height": 0.6,
-        "min_text_thickness": 0.08,
+        "min_silk_clearance": 0.15,
+        "min_text_height": 1.0,
+        "min_text_thickness": 0.15,
         "min_through_hole_diameter": 0.2,
         "min_track_width": 0.15,
-        "min_via_annular_width": 0.1,
-        "min_via_diameter": 0.45,
+        "min_via_annular_width": 0.15,
+        "min_via_diameter": 0.6,
         "solder_mask_to_copper_clearance": 0.0,
         "use_height_for_length_calcs": true
       },
@@ -207,7 +207,14 @@
           "td_width_to_size_filter_ratio": 0.9
         }
       ],
-      "track_widths": [],
+      "track_widths": [
+        0.0,
+        0.2,
+        0.3,
+        0.5,
+        1.0,
+        1.5
+      ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
           "corner_radius_percentage": 80,
@@ -234,7 +241,20 @@
           "spacing": 0.6
         }
       },
-      "via_dimensions": [],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.6,
+          "drill": 0.3
+        },
+        {
+          "diameter": 0.8,
+          "drill": 0.4
+        }
+      ],
       "zones_allow_external_fillets": false
     },
     "ipc2581": {
@@ -511,83 +531,83 @@
         "pcb_color": "rgba(0, 0, 0, 0.000)",
         "priority": 2147483647,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.15,
+        "track_width": 0.2,
         "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Alim",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": -1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
+        "tuning_profile": "",
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
         "bus_width": 12,
         "clearance": 0.2,
-        "diff_pair_gap": 0.18,
+        "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.22,
+        "diff_pair_width": 0.2,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "BUS",
+        "name": "Bus",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
+        "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.3,
         "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.15,
-        "diff_pair_gap": 0.18,
+        "clearance": 0.2,
+        "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.22,
+        "diff_pair_width": 0.2,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "ETH",
+        "name": "Drivers",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.22,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.25,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.15,
-        "diff_pair_gap": 0.18,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.22,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "GATE",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
+        "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.4,
         "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
         "wire_width": 6
       },
       {
         "bus_width": 12,
-        "clearance": 0.5,
-        "diff_pair_gap": 0.18,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.22,
+        "diff_pair_width": 0.2,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "HV",
+        "name": "Ethernet",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 3,
+        "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.8,
+        "track_width": 0.2,
         "tuning_profile": "",
         "via_diameter": 0.6,
         "via_drill": 0.3,
@@ -596,154 +616,114 @@
       {
         "bus_width": 12,
         "clearance": 0.2,
-        "diff_pair_gap": 0.18,
+        "diff_pair_gap": 0.25,
         "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.22,
+        "diff_pair_width": 0.2,
         "line_style": 0,
         "microvia_diameter": 0.3,
         "microvia_drill": 0.1,
-        "name": "P5V",
+        "name": "Potencia",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 4,
+        "priority": -1,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.6,
+        "track_width": 1.0,
         "tuning_profile": "",
-        "via_diameter": 0.6,
-        "via_drill": 0.3,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.15,
-        "diff_pair_gap": 0.18,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.22,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "PLANO",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 5,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.3,
-        "tuning_profile": "",
-        "via_diameter": 0.5,
-        "via_drill": 0.25,
-        "wire_width": 6
-      },
-      {
-        "bus_width": 12,
-        "clearance": 0.15,
-        "diff_pair_gap": 0.18,
-        "diff_pair_via_gap": 0.25,
-        "diff_pair_width": 0.22,
-        "line_style": 0,
-        "microvia_diameter": 0.3,
-        "microvia_drill": 0.1,
-        "name": "RMII",
-        "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 6,
-        "schematic_color": "rgba(0, 0, 0, 0.000)",
-        "track_width": 0.2,
-        "tuning_profile": "",
-        "via_diameter": 0.45,
-        "via_drill": 0.25,
+        "via_diameter": 0.8,
+        "via_drill": 0.4,
         "wire_width": 6
       }
     ],
     "meta": {
       "version": 5
     },
-    "net_colors": {},
+    "net_colors": {
+      "+5V": "rgb(116, 255, 89)"
+    },
     "netclass_assignments": {},
     "netclass_patterns": [
       {
-        "netclass": "HV",
+        "netclass": "Potencia",
         "pattern": "VIN"
       },
       {
-        "netclass": "HV",
-        "pattern": "/Alimenta*/VIN_*"
+        "netclass": "Potencia",
+        "pattern": "*VIN_*"
       },
       {
-        "netclass": "HV",
-        "pattern": "/Alimenta*/SW1"
+        "netclass": "Potencia",
+        "pattern": "*/SW1"
       },
       {
-        "netclass": "HV",
-        "pattern": "/Alimenta*/SW2"
+        "netclass": "Potencia",
+        "pattern": "*/SW2"
       },
       {
-        "netclass": "HV",
-        "pattern": "/Alimenta*/LA"
+        "netclass": "Potencia",
+        "pattern": "*/SW3"
       },
       {
-        "netclass": "P5V",
+        "netclass": "Potencia",
+        "pattern": "*/LA"
+      },
+      {
+        "netclass": "Potencia",
+        "pattern": "*/5V_PRE"
+      },
+      {
+        "netclass": "Potencia",
         "pattern": "+5V"
       },
       {
-        "netclass": "P5V",
-        "pattern": "/Alimenta*/SW3"
-      },
-      {
-        "netclass": "ETH",
-        "pattern": "/Ethernet/T*"
-      },
-      {
-        "netclass": "ETH",
-        "pattern": "/Ethernet/R?"
-      },
-      {
-        "netclass": "ETH",
-        "pattern": "/Ethernet/RX?"
-      },
-      {
-        "netclass": "BUS",
-        "pattern": "/CAN FD/CAN*"
-      },
-      {
-        "netclass": "BUS",
-        "pattern": "/RS485*/RS485_*"
-      },
-      {
-        "netclass": "GATE",
-        "pattern": "/Alimenta*/HO?"
-      },
-      {
-        "netclass": "GATE",
-        "pattern": "/Alimenta*/LO?"
-      },
-      {
-        "netclass": "GATE",
-        "pattern": "/Alimenta*/HB?"
-      },
-      {
-        "netclass": "PLANO",
-        "pattern": "GND"
-      },
-      {
-        "netclass": "PLANO",
+        "netclass": "Alim",
         "pattern": "+3V3"
       },
       {
-        "netclass": "PLANO",
-        "pattern": "/CAN FD/GND_CAN?"
+        "netclass": "Alim",
+        "pattern": "*/VCC"
       },
       {
-        "netclass": "PLANO",
-        "pattern": "/RS485*/GND_485"
+        "netclass": "Drivers",
+        "pattern": "*/HO?"
       },
       {
-        "netclass": "PLANO",
-        "pattern": "/PWM isolado/GND_PWM"
+        "netclass": "Drivers",
+        "pattern": "*/LO?"
       },
       {
-        "netclass": "RMII",
-        "pattern": "ETH_*"
+        "netclass": "Drivers",
+        "pattern": "*/HB?"
       },
       {
-        "netclass": "RMII",
-        "pattern": "/Ethernet/REF_CLK_PHY"
+        "netclass": "Bus",
+        "pattern": "*/CANH?"
+      },
+      {
+        "netclass": "Bus",
+        "pattern": "*/CANL?"
+      },
+      {
+        "netclass": "Bus",
+        "pattern": "*/RS485_A"
+      },
+      {
+        "netclass": "Bus",
+        "pattern": "*/RS485_B"
+      },
+      {
+        "netclass": "Ethernet",
+        "pattern": "*/TXP"
+      },
+      {
+        "netclass": "Ethernet",
+        "pattern": "*/TXN"
+      },
+      {
+        "netclass": "Ethernet",
+        "pattern": "*/RXP"
+      },
+      {
+        "netclass": "Ethernet",
+        "pattern": "*/RXN"
       }
     ]
   },
