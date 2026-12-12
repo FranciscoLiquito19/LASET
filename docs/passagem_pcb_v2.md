@@ -99,3 +99,12 @@ do U7.
   Começa por correr o `drc_resumo.py` na placa para ver o estado real.»
 - **Executor:** «Lê `docs/prompt_vias_planos.md` e a secção 4 e 5 de `docs/passagem_pcb_v2.md`.
   És o executor. Segue com a opção 2 e depois a fase B; mostra antes de aplicar.»
+
+  Depois, a primeira tarefa (resposta pendente ao executor, ainda não enviada a 12/12/2026):
+
+  > Opção 2, com uma condição: na fase B, o FB, o COMP e o SS são colocados primeiro, e o C80,
+  > o C22 e o C33 adaptam-se a eles. O C80 continua junto ao pino de alimentação do U7. O +5V
+  > do R7 pode ligar à via de +5V em (140,5; 123,3): aceito.
+  > Aplica agora o CFG, o SLOPE e o RT, com as vias de GND (cópia de segurança, KiCad fechado)
+  > e mostra-me o drc_resumo.py com essas 3 redes a 0. Depois prepara a fase B e mostra-a
+  > antes de aplicar.
