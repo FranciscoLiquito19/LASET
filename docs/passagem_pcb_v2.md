@@ -44,6 +44,7 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8).
 | `verificar_disposicao.py` | Distâncias dos condensadores de desacoplamento e courtyards. |
 | `vias_planos.py`, `planos_vias/*.json` | Executor: vias de massa e alimentação por etapas. |
 | `fase_a.py`, `colocar_b.py` | Executor: fase A. Em modo `prova`, repõe as vias de prova numa cópia. |
+| `rotear.py`, `u1_ligar.py` | Executor: roteador em grelha (A*) para ligações curtas; `u1_ligar.py entrada saida` fecha os pinos 13–19 do U1 (correr dentro de `hardware/ferramentas/`, porque lê o `colocar_b.py`). |
 | `pistas.py` | Etapas com coordenadas explícitas (pistas de porta, bloco HB1/SW1/CSA/CSB). |
 | `dispor.py` | Tabelas das posições (FIXAS). **Não correr sobre a placa**; só se atualizam as tabelas. |
 
