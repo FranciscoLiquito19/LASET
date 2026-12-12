@@ -11,6 +11,7 @@ Uso (python do KiCad):
 
 Aviso "SEM LUGAR" ou "perdeu muito": a etapa está a ocupar espaço de que um sinal vai precisar.
 É aproximado (pads como retângulos, sem verificar o caminho das pistas): serve para alertar.
+Se o pino já tem uma via da mesma rede a <= 2 mm do centro do pad, diz "já tem via" (sem aviso).
 """
 import math
 import sys
@@ -18,6 +19,7 @@ import sys
 import pcbnew
 
 RAIO, FOLGA, ALCANCE, PASSO = 0.3, 0.2, 3.0, 0.1
+JA_TEM = 2.0          # via da mesma rede a <= 2 mm do centro do pad: a ligação já tem a sua via
 CAMADAS = (pcbnew.F_Cu, pcbnew.B_Cu)
 
 
@@ -81,9 +83,13 @@ def analisar(caminho, refs):
                      if fp.GetReference() != ref for q in fp.Pads()
                      if q.GetNetname() == n and q.IsOnLayer(oposto) and not q.IsOnLayer(lado_ci)
                      and zona.Contains(q.GetPosition())]
+            x, y = p.GetPosition().x / 1e6, p.GetPosition().y / 1e6
+            chave = f'{ref}.{p.GetNumber()} {n.split("/")[-1]}'
+            if any(t == 'c' and m == n and math.hypot(d[0] - x, d[1] - y) <= JA_TEM for t, d, m in obst):
+                res[chave] = ('via', 0, ','.join(perto))
+                continue
             if not perto:
                 continue
-            x, y = p.GetPosition().x / 1e6, p.GetPosition().y / 1e6
             dx, dy = cx - x, cy - y
             if abs(dx) > abs(dy):
                 ix, iy = x + math.copysign(0.75, dx), y
@@ -100,7 +106,7 @@ def analisar(caminho, refs):
                     if livre(vx, vy, n, obst):
                         conta += 1
                         melhor = d if melhor is None else min(melhor, d)
-            res[f'{ref}.{p.GetNumber()} {n.split("/")[-1]} -> {",".join(perto)}'] = (melhor, conta)
+            res[chave] = (melhor, conta, ','.join(perto))
     return res
 
 
@@ -108,16 +114,21 @@ def main(antes, depois, refs):
     a, d = analisar(antes, refs), analisar(depois, refs)
     problemas = 0
     for k in a:
-        (ma, ca), (md, cd) = a[k], d.get(k, (None, 0))
-        f = lambda m: '-' if m is None else f'{m:.1f} mm'
+        ma, ca, pa = a[k]
+        if ma == 'via' and not pa:
+            continue                      # pino sem peça do outro lado que já tinha via: nada a ver
+        md, cd, pd = d.get(k, (None, 0, ''))
+        f = lambda m: '-' if m is None else ('já tem via' if m == 'via' else f'{m:.1f} mm')
         aviso = ''
-        if md is None:
+        if md == 'via':
+            pass
+        elif md is None:
             aviso = '  <-- SEM LUGAR'
-        elif cd < ca * 0.4 or (ma is not None and md - ma > 1.0):
+        elif cd < ca * 0.4 or (ma not in (None, 'via') and md - ma > 1.0):
             aviso = '  <-- perdeu muito'
         problemas += bool(aviso)
-        print(f'{k:48s} antes: via a {f(ma):7s} ({ca:4d} lugares) | '
-              f'depois: via a {f(md):7s} ({cd:4d} lugares){aviso}')
+        print(f'{k + " -> " + pa:48s} antes: via a {f(ma):10s} ({ca:4d} lugares) | '
+              f'depois: via a {f(md):10s} ({cd:4d} lugares){aviso}')
     print('ligações com aviso:', problemas)
 
 
