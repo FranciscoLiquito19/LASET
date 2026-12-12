@@ -208,6 +208,8 @@ def main():
     p = sub.add_parser('pwm'); p.add_argument('--canal', type=int, default=0); p.add_argument('--us', type=int, required=True)
     i = sub.add_parser('i2c-ler'); i.add_argument('--canal', type=int, default=0); i.add_argument('--end', type=lambda x: int(x, 0))
     i.add_argument('--n', type=int, default=1); i.add_argument('--reg', type=lambda x: int(x, 0))
+    i = sub.add_parser('i2c-alim', help='liga/desliga a alimentação do sensor I2C (sem estado: só lê)')
+    i.add_argument('--canal', type=int, default=0); i.add_argument('estado', nargs='?', choices=['ligar', 'desligar'])
     sub.add_parser('cfg-ler')
     r = sub.add_parser('cfg-ler-regra'); r.add_argument('i', type=int)
     r = sub.add_parser('cfg-regra', help='acrescenta uma regra de encaminhamento')
@@ -247,6 +249,9 @@ def main():
         lig.enviar(bruto(DADOS, IF['pwm'], a.canal, 0, struct.pack('<H', a.us)))
     elif a.cmd == 'i2c-ler':
         lig.enviar(bruto(PEDIDO, IF['i2c'], a.canal, a.end, bytes([a.n]) + (bytes([a.reg]) if a.reg is not None else b'')))
+    elif a.cmd == 'i2c-alim':
+        d = b'' if a.estado is None else bytes([a.estado == 'ligar'])
+        lig.enviar(bruto(CONFIG, IF['i2c'], a.canal, 0, d))
     elif a.cmd == 'cfg-ler':
         cfg([CFG['ler']])
     elif a.cmd == 'cfg-ler-regra':

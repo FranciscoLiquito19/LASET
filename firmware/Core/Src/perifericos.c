@@ -20,8 +20,12 @@ static void gpio_iniciar(void)
     g.Mode = GPIO_MODE_OUTPUT_PP; g.Pull = GPIO_NOPULL; g.Speed = GPIO_SPEED_FREQ_LOW;
     g.Pin = LED_PINO;                 HAL_GPIO_Init(LED_PORTA, &g);
     g.Pin = CAN1_SILENT_PINO | CAN2_SILENT_PINO; HAL_GPIO_Init(GPIOG, &g);
-    HAL_GPIO_WritePin(I2C_OE_PORTA, I2C_OE_PINO, GPIO_PIN_RESET);
-    g.Pin = I2C_OE_PINO;              HAL_GPIO_Init(I2C_OE_PORTA, &g);
+    /* sensores I2C desligados (alto) até i2c_bus_iniciar(): o nível é escrito antes de o
+     * pino passar a saída, para não haver um impulso a 0 */
+    HAL_GPIO_WritePin(I2C1_PWR_PORTA, I2C1_PWR_PINO, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(I2C2_PWR_PORTA, I2C2_PWR_PINO, GPIO_PIN_SET);
+    g.Pin = I2C1_PWR_PINO;            HAL_GPIO_Init(I2C1_PWR_PORTA, &g);
+    g.Pin = I2C2_PWR_PINO;            HAL_GPIO_Init(I2C2_PWR_PORTA, &g);
 
     g.Mode = GPIO_MODE_INPUT; g.Pull = GPIO_PULLUP;      /* na PCB há pull-up externo */
     g.Pin = PG_5V_PINO | PG_3V3_PINO; HAL_GPIO_Init(PG_PORTA, &g);
@@ -159,23 +163,6 @@ static void uarts_iniciar(void)
     if (HAL_UART_Init(&huart3) != HAL_OK) Error_Handler();
 }
 
-/* I2C em Standard mode (RF01), núcleo a 120 MHz: PRESC 11 (100 ns), SCLL 5 us, SCLH 4 us,
- * SDADEL 200 ns, SCLDEL 500 ns -> ~100 kHz. */
-static void i2c_iniciar(I2C_HandleTypeDef *h, I2C_TypeDef *inst)
-{
-    h->Instance = inst;
-    h->Init.Timing = 0xB0422731;
-    h->Init.OwnAddress1 = 0;
-    h->Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
-    h->Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
-    h->Init.OwnAddress2 = 0;
-    h->Init.OwnAddress2Masks = I2C_OA2_NOMASK;
-    h->Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
-    h->Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
-    if (HAL_I2C_Init(h) != HAL_OK) Error_Handler();
-    HAL_I2CEx_ConfigAnalogFilter(h, I2C_ANALOGFILTER_ENABLE);
-}
-
 void perifericos_iniciar(void)
 {
     gpio_iniciar();
@@ -187,8 +174,6 @@ void perifericos_iniciar(void)
     tim1_iniciar();
     tim2_iniciar();
     uarts_iniciar();
-    i2c_iniciar(&hi2c1, I2C1);
-    i2c_iniciar(&hi2c2, I2C2);
-    /* liga os tradutores I2C: nesta altura o 3,3 V e o 5 V já estão estáveis */
-    HAL_GPIO_WritePin(I2C_OE_PORTA, I2C_OE_PINO, GPIO_PIN_SET);
+    /* liga os dois sensores I2C: nesta altura o 3,3 V já está estável */
+    i2c_bus_iniciar();
 }

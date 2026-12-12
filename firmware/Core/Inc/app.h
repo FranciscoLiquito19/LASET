@@ -60,6 +60,7 @@ void config_iniciar(void);
 void config_pedir_gravacao(void);
 
 /* i2c_bus.c */
-int  i2c_executar(uint8_t canal, const mensagem_t *m);
+int  i2c_executar(uint8_t canal, const mensagem_t *m);   /* também liga/desliga o sensor (MSG_CONFIG) */
+int  i2c_ligado(uint8_t canal);
 
 #endif

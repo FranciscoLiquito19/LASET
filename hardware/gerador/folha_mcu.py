@@ -42,7 +42,8 @@ PINOS = {
     # GPS
     'PE8': 'GPS_TX', 'PE7': 'GPS_RX', 'PA0': 'GPS_PPS',
     # I2C
-    'PB8': 'I2C1_SCL', 'PB9': 'I2C1_SDA', 'PB10': 'I2C2_SCL', 'PB11': 'I2C2_SDA', 'PG0': 'I2C_OE',
+    'PB8': 'I2C1_SCL', 'PB9': 'I2C1_SDA', 'PB10': 'I2C2_SCL', 'PB11': 'I2C2_SDA',
+    'PE5': 'I2C1_PWR', 'PE6': 'I2C2_PWR',   # esquema v2: alimentação dos sensores (Q5, Q6)
     # PWM
     'PE9': 'PWM1', 'PE11': 'PWM2', 'PE13': 'PWM3', 'PE15': 'PWM_FALHA',
     # depuração e estado
