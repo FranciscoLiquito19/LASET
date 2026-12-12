@@ -54,7 +54,18 @@ FIXAS = {
     'D1': ('B', 104.9, 124.0, 90),
     'D2': ('B', 113.6, 124.5, 0),
     'J2': ('B', 105.2, 145.5, 0),             # SWD por baixo do J9 (sinais lentos)
-    'D3': ('F', 141.5, 125.0, 0),             # LED de estado: em cima, para se ver
+    # LED de estado: em cima, junto à borda de baixo, para se ver (saiu da faixa U1-U3, fase A 11/12/2026)
+    'D3': ('F', 160.50, 167.50, 0), 'R21': ('F', 160.49, 165.60, 0),
+    # fase A (11/12/2026): passivos de controlo do LM5177 fora de baixo do U3, em 0402 (R3-R8, C4-C6).
+    # R6/C5 em cima (COMP); os outros em baixo, junto à via de cada pino (13-19 do U1)
+    'R6': ('F', 137.40, 124.57, 0), 'C5': ('F', 139.40, 124.57, 0),
+    'C6': ('B', 135.85, 123.30, 180), 'R8': ('B', 137.00, 124.50, 180), 'R7': ('B', 137.00, 125.60, 0),
+    'R3': ('B', 132.25, 124.30, 180), 'R4': ('B', 130.30, 125.50, 180), 'R5': ('B', 133.90, 126.60, 180),
+    'C4': ('B', 132.30, 125.50, 180),
+    # terminações de 49,9 ohm à direita do U4 (RX em cima, TX em baixo) e C41 junto ao pino 9 do U4
+    'R36': ('B', 151.85, 122.95, -90), 'R37': ('B', 153.45, 122.55, -90),
+    'R34': ('B', 155.05, 123.10, 90), 'R35': ('B', 154.20, 125.45, 0),
+    'C41': ('B', 144.91, 123.75, 0),
 }
 
 # Regiões dos lados isolados (as peças do domínio ficam dentro; as outras a >= 2,5 mm)

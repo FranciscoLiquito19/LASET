@@ -151,6 +151,15 @@ Para cada pad por ligar de uma rede de massa/alimentação:
    - Não alinhes muitas vias seguidas a formar um "muro" que corte um plano ou um caminho de
      sinais. Deixa sempre canais livres de ≥ 0,6 mm.
    - Se só houver uma posição possível e ela tapa um caminho futuro, **não ponhas**: lista o pad.
+   - **Vias dos sinais primeiro.** Quando um pino de sinal de um CI liga a um componente do lado
+     oposto, perto do CI (cristais, VCAP, VDDA, resistências por baixo do MCU ou do PHY), essa
+     ligação vai precisar de uma via junto ao pino. **Reserva esse lugar antes** de pores as
+     vias de massa (um círculo de ~1 mm de raio no melhor ponto, a ≤ 1 mm da ponta do pino,
+     tratado como obstáculo). Prioridade máxima: relógios (ETH_REF_CLK), cristais (OSC_IN,
+     OSC32_IN/OUT) e VCAP.
+   - **Verificação obrigatória** antes de aplicar cada etapa com CI:
+     `python lugares_vias.py <placa antes> <cópia depois> <REF do CI> ...` tem de dar
+     "ligações com aviso: 0" (ou só avisos explicados e aceites pelo Francisco).
 5. **Uma via por pad** (salvo potência, ver secção 5). Pads da mesma rede encostados (por
    exemplo dois condensadores lado a lado) podem partilhar uma via se ficar tudo a menos de
    1 mm.
