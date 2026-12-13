@@ -5023,6 +5023,26 @@
 		(uuid "f171e566-55b6-52a8-a168-665af17593cd")
 	)
 	(no_connect
+		(at 179.07 149.86)
+		(uuid "ed1718d1-e43d-489e-b345-ae83a889ce8b")
+	)
+	(no_connect
+		(at 179.07 144.78)
+		(uuid "ccd110b2-ca8e-4071-8304-6bfbbd01b010")
+	)
+	(no_connect
+		(at 179.07 139.7)
+		(uuid "582f0462-add0-4f06-98a9-1d718b28cee2")
+	)
+	(no_connect
+		(at 179.07 134.62)
+		(uuid "3cb0c634-588d-4163-9e85-f00fd04329e3")
+	)
+	(no_connect
+		(at 179.07 121.92)
+		(uuid "ee30abc9-8773-4751-9ece-868849e96a8e")
+	)
+	(no_connect
 		(at 240.03 205.74)
 		(uuid "06a7aaa7-d5f8-5856-ad65-aae10a0218ae")
 	)
@@ -5045,10 +5065,6 @@
 	(no_connect
 		(at 240.03 127)
 		(uuid "261eb644-9bc5-5ca1-926a-04b5b2f83143")
-	)
-	(no_connect
-		(at 240.03 149.86)
-		(uuid "3cc4d082-28bd-5a92-9b4a-137dcb53ce6f")
 	)
 	(no_connect
 		(at 240.03 165.1)
@@ -5079,10 +5095,6 @@
 		(uuid "85f96738-0c6c-5845-858c-cd24869ceaad")
 	)
 	(no_connect
-		(at 240.03 142.24)
-		(uuid "8ce887bc-9160-52a2-94cf-6c9b7f6025b9")
-	)
-	(no_connect
 		(at 179.07 175.26)
 		(uuid "90935401-f112-51f0-ad4c-36fba1326d89")
 	)
@@ -5099,20 +5111,12 @@
 		(uuid "9bc392b5-6e7b-5b4d-9983-7210157148f1")
 	)
 	(no_connect
-		(at 240.03 203.2)
-		(uuid "b47c7071-1c8a-525f-831f-b77882e8ee12")
-	)
-	(no_connect
 		(at 240.03 137.16)
 		(uuid "b7f62761-b58a-528d-adeb-5187467d8ea1")
 	)
 	(no_connect
 		(at 240.03 104.14)
 		(uuid "bbc98643-cd3b-5a55-9df9-680631fd9f75")
-	)
-	(no_connect
-		(at 240.03 111.76)
-		(uuid "c2929f65-fc77-5ad6-890d-6a71efacc9d9")
 	)
 	(no_connect
 		(at 179.07 114.3)
@@ -5146,9 +5150,55 @@
 		(at 240.03 119.38)
 		(uuid "e8389fb3-b001-5843-b8de-944929cedbfc")
 	)
-	(no_connect
-		(at 240.03 109.22)
-		(uuid "eac1ebe1-c2d5-509c-ba03-13db746620fe")
+	(wire
+		(pts
+			(xy 240.03 111.76) (xy 242.57 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69f0f4a2-a9f6-432f-a0a3-80468777728d")
+	)
+	(wire
+		(pts
+			(xy 240.03 109.22) (xy 242.57 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c4bafcf4-d748-46bc-b9ec-196f7e296715")
+	)
+	(wire
+		(pts
+			(xy 240.03 142.24) (xy 242.57 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7eff550e-5b46-4a23-9c51-8fdce26f3001")
+	)
+	(wire
+		(pts
+			(xy 240.03 203.2) (xy 242.57 203.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "481100d3-d028-4477-8dfd-23dadd1403ec")
+	)
+	(wire
+		(pts
+			(xy 240.03 149.86) (xy 242.57 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14e6286c-5302-495b-b11b-5c610abd78a6")
 	)
 	(wire
 		(pts
@@ -5682,16 +5732,6 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 134.62) (xy 176.53 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6a1f5f14-7289-545f-a193-097d2f6274e9")
-	)
-	(wire
-		(pts
 			(xy 351.79 149.86) (xy 349.25 149.86)
 		)
 		(stroke
@@ -5849,16 +5889,6 @@
 			(type default)
 		)
 		(uuid "8e508317-a556-54bd-8bd0-657995e11571")
-	)
-	(wire
-		(pts
-			(xy 179.07 121.92) (xy 176.53 121.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8eac81db-422a-5440-89a2-50f6390c91e7")
 	)
 	(wire
 		(pts
@@ -6119,16 +6149,6 @@
 			(type default)
 		)
 		(uuid "b7fee9af-1809-507e-b56c-a686bee2fd7b")
-	)
-	(wire
-		(pts
-			(xy 179.07 149.86) (xy 176.53 149.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b97ddec1-c1ef-53ba-acb9-f33376ca230e")
 	)
 	(wire
 		(pts
@@ -6432,16 +6452,6 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 144.78) (xy 176.53 144.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ef1a8066-bad2-5e3c-815e-7ac4f2a41639")
-	)
-	(wire
-		(pts
 			(xy 49.53 45.72) (xy 49.53 43.18)
 		)
 		(stroke
@@ -6459,16 +6469,6 @@
 			(type default)
 		)
 		(uuid "f126a843-566f-5dcb-863f-e312f8b197ac")
-	)
-	(wire
-		(pts
-			(xy 179.07 139.7) (xy 176.53 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1aae099-c6e4-5b7b-921b-568f6f17484e")
 	)
 	(wire
 		(pts
@@ -7040,18 +7040,106 @@
 		)
 		(uuid "f9edf167-e4b7-5cfb-9781-dfe428cffe26")
 	)
-	(global_label "CAN2_SILENT"
+	(global_label "I2C2_PWR"
 		(shape bidirectional)
-		(at 176.53 121.92 180)
+		(at 242.57 111.76 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right)
+			(justify left)
 		)
-		(uuid "00951de5-6c21-5bfb-b376-a0319a0b541e")
+		(uuid "fd64fd1c-98c0-4f0e-b1e6-f94b25b32de3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 176.53 121.92 0)
+			(at 242.57 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "I2C1_PWR"
+		(shape bidirectional)
+		(at 242.57 109.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "acd82685-84f7-4e8b-b1e7-5bb053408b3e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 242.57 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CAN2_SILENT"
+		(shape bidirectional)
+		(at 242.57 142.24 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "794829e7-400e-4e19-b2eb-c04152b8882a")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 242.57 142.24 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "CAN1_SILENT"
+		(shape bidirectional)
+		(at 242.57 203.2 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "bb5456ca-cd85-4795-87eb-5416dd776ab3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 242.57 203.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "PWM3"
+		(shape bidirectional)
+		(at 242.57 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1838a43e-7ed9-4f08-9aef-0c3473aece77")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 242.57 149.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7084,29 +7172,7 @@
 			)
 		)
 	)
-	(global_label "PWM3"
-		(shape bidirectional)
-		(at 176.53 144.78 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "12569a0c-413a-537a-882f-f57d35d554ba")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 176.53 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "I2C2_PWR"
+	(global_label "PWM1"
 		(shape bidirectional)
 		(at 176.53 127 180)
 		(effects
@@ -7162,28 +7228,6 @@
 		(uuid "1dd0388a-05c6-572a-88f0-41cc5d9b689b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 176.53 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "PWM2"
-		(shape bidirectional)
-		(at 176.53 139.7 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "22f1a12e-d68c-50b2-8b06-e4cffb3cf3a3")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 176.53 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7370,7 +7414,7 @@
 			)
 		)
 	)
-	(global_label "CAN1_SILENT"
+	(global_label "PWM_FALHA"
 		(shape bidirectional)
 		(at 176.53 119.38 180)
 		(effects
@@ -7436,28 +7480,6 @@
 			)
 		)
 	)
-	(global_label "PWM_FALHA"
-		(shape bidirectional)
-		(at 176.53 149.86 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "5b38b6a6-2822-5e60-8ede-f8cb21744e4b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 176.53 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "I2C2_SCL"
 		(shape bidirectional)
 		(at 242.57 157.48 0)
@@ -7470,28 +7492,6 @@
 		(uuid "5d054f3f-bb75-56d3-852c-279300a6bfe7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 242.57 157.48 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "PWM1"
-		(shape bidirectional)
-		(at 176.53 134.62 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "822856bc-5f46-589c-a383-98bf39ea4892")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 176.53 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7744,7 +7744,7 @@
 			)
 		)
 	)
-	(global_label "I2C1_PWR"
+	(global_label "PWM2"
 		(shape bidirectional)
 		(at 176.53 124.46 180)
 		(effects
