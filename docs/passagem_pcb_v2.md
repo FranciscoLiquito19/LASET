@@ -98,8 +98,12 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
 |---|---|---|---|
 | Antes da troca das PWM | 53 | 45 | — |
 | Atual | 40 | 38 (3 corridas) | 12: ETH ×4, RS485 ×4, CAN1_RX, RS232_TX, CAN2_SILENT, I2C1_SDA |
-| Variante 1 (U6 −2 mm) | 23–27 | (a confirmar) | |
+| Variante 1 (U6 −2 mm) | 23–27 | 33 (incompleta) | não analisados: a corrida não gravou as pistas |
 | Variante 1 + H1 (GPIO na fila de cima) | 8 | 32 | 10: ETH ×5, RS485 ×3, OSC_IN, GPIO4 |
+
+A corrida da variante 1 sozinha foi interrompida na passagem 29 de 30; 33 é o melhor valor até aí.
+Fica quase igual à variante 1 + H1 (32), o que aponta para que o ganho venha da variante 1 e não
+da troca dos GPIO. Depois de a aplicar, repetir com `freerouting_teste.sh` para ver os sinais.
 
 Variantes rejeitadas: H2 (GPIO junto ao SW1) e H3 (GPIO intercalados com a Ethernet, 33).
 
