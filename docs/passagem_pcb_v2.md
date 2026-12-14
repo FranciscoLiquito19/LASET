@@ -12,7 +12,7 @@
 - **Verifica antes de afirmar.** Valida sempre numa cópia (DRC com as zonas cheias) antes de
   gravar na placa.
 - **Medir antes de decidir (desde 13/12/2026).** Qualquer mudança de disposição ou de pinos é
-  primeiro simulada numa cópia com `auditoria.py` (1–2 min). Se for grande, também com
+  primeiro simulada numa cópia com `auditoria.py` (5 corridas, ver a secção 2). Se for grande, também com
   `freerouting_teste.sh` (30–40 min). Só se propõe ao Francisco com uma tabela de números.
   Isto acabou com o avança-e-recua dos dias anteriores.
 - **Dois chats, dois papéis** (decisão do Francisco, 11/12/2026):
@@ -35,7 +35,8 @@
     `git -c user.name="Francisco Liquito" -c user.email="<email dele>" commit ...`, **sem**
     linhas de coautoria de IA.
   - pcbnew: `board.Delete(item)` (o `Remove` dá segfault). Vias:
-    `PCB_VIA.GetWidth(pcbnew.F_Cu)`. O DRC numa cópia precisa do `.kicad_pro` ao lado.
+    `PCB_VIA.GetWidth(pcbnew.F_Cu)`. O DRC numa cópia precisa do `.kicad_pro` e do `.kicad_dru` ao
+    lado, com o mesmo nome da placa.
   - O firmware fica para depois (port para o H563). Stocks e preços ficam para o fim.
 
 ## 2. Ferramentas (em `hardware/ferramentas/`, com o Python do KiCad)
@@ -45,11 +46,12 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
 
 | Script | Para quê |
 |---|---|
-| `drc_resumo.py placa [REDES…]` | DRC com as zonas cheias, numa cópia. Mostra os erros graves e as ligações por fazer por rede. Usar só o fim do nome da rede: `SW1`, não `/Alimentação/SW1`. |
-| **`auditoria.py placa [prefixo]`** | **Auditoria global de encaminhamento** (45–95 s). Encaminha todas as ligações em grelha de 0,3 mm com congestão negociada e diz onde há sobrecarga: `prefixo.txt` (zonas sobrecarregadas, com redes e peças por perto; pinos de plano sem caminho) e `prefixo.png`. Número-chave: **células em conflito** (menos é melhor). `ITER=20` no ambiente dá mais iterações. Ruído ±5–10: só conta uma diferença grande. **Exagera os ganhos**: confirmar com o Freerouting antes de mexer no esquema. |
+| `drc_resumo.py placa [REDES…]` | DRC com as zonas cheias, numa cópia, com o `.kicad_pro` e o `.kicad_dru`. Mostra os erros graves, os avisos (vias em cima de pads SMD) e as ligações por fazer por rede. Usar só o fim do nome da rede: `SW1`, não `/Alimentação/SW1`. |
+| **`auditoria.py placa [prefixo]`** | **Auditoria global de encaminhamento** (45–95 s). Encaminha todas as ligações em grelha de 0,3 mm com congestão negociada e diz onde há sobrecarga: `prefixo.txt` (zonas sobrecarregadas, com redes e peças por perto; pinos de plano sem caminho) e `prefixo.png`. Mede as **células em conflito** (menos é melhor), mas a mesma placa varia entre cerca de 35 e 66: **uma corrida só não prova nada**. Fazer 5 corridas por placa e comparar a mediana e, sobretudo, os conflitos na zona em causa. `ITER=20` no ambiente dá mais iterações. **Exagera os ganhos**: confirmar com o Freerouting antes de mexer no esquema. |
 | **`freerouting_teste.sh placa pasta [passagens]`** | (Git Bash) Freerouting numa cópia: DSN remendado → encaminhamento → importa → DRC → **o que fica por ligar, por rede**. 30–40 min. Precisa do `freerouting-cli` v2.6.0 (ver o cabeçalho do script). Comparar placas pelo nº na paragem e pelos **sinais** que falham (potência e planos falham sempre). |
 | `folgas_u3.py placa` | Mede o canal U3/U6 e a coluna U3/U7 (folgas e lugares de via). |
-| `variante1_u6.py entrada saida` | Aplica a variante 1 (secção 4). |
+| `variante1_u6.py entrada saida` | **Já aplicado** (variante 1, secção 4): desce o U6, os passivos, a barreira CAN2 e o bordo do plano GND. Não correr outra vez. |
+| `variante1_3v3.py entrada saida` | **Já aplicado**, a seguir ao anterior: vias e pistas +3V3 do U6 e os dois recortes na região +5V da In2. |
 | `trocar_pinos_pwm.py` | Já aplicado (troca das PWM no esquema). Fica como registo. |
 | `lugares_vias.py antes depois U3 [U4…]` | Diz se uma alteração tirou lugar às vias dos sinais junto aos pinos de um CI. Um pino com via da mesma rede a ≤ 2 mm conta como «já tem via». |
 | `verificar_disposicao.py` | Distâncias dos condensadores de desacoplamento e courtyards. |
@@ -64,7 +66,8 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
 
 - 70 × 70 mm, 4 camadas: F.Cu, In1 = GND, In2 = +3V3 com uma região de +5V, B.Cu.
 - MCU U3 = STM32H563VIT6 (LQFP100).
-- DRC: **0 erros graves, 453 ligações por fazer.** 207 peças, 179 pistas.
+- DRC: **0 erros graves, 1 aviso (via CSA sobre o R11.2), 451 ligações por fazer.** 207 peças,
+  143 pistas e 43 vias.
 - **Feito:**
   - disposição, planos, andar de potência;
   - pistas de porta HO1, HO2, LO1 e LO2, e bloco HB1/SW1/CSA/CSB;
@@ -86,6 +89,20 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
 
     Pinos livres: 3, 40, 42, 44, 46. Antes estavam em TIM1 (PE9/11/13/15), na fila de cima do
     U3, e as PWM tinham de atravessar o U3 até ao U14. Agora saem do canto junto ao U14.
+  - **variante 1** (13/12, com OK do avaliador), com três correções ao plano inicial:
+    - U6, C70 a C77, FB4 e FB5 descem 2 mm. O C71 e o C72 faltavam na lista; ficam a 2,4 e 1,0 mm
+      dos pinos do U6. O canal U3/U6 passa de 0,85 para 2,85 mm e já cabe lá uma via.
+    - O plano GND da In1 desce com o U6, até à barreira (y 148,4). Sem isso, os pinos GND do U6 e
+      o C70.2 ficavam sem massa por baixo, e o DRC não avisa.
+    - +3V3 do U6 (solução «B2»): dois recortes na região +5V da In2 e duas vias, em
+      (135,2; 145,85) para o U6.4 e o C72.1 e em (129,2; 145,85) para o C73.1.
+    - Posições atuais: barreira CAN2 (126,3; 148,4)–(139,7; 155,7) e domínio CAN2
+      (126,0; 155,8)–(139,0; 169,7).
+- **Pendentes pequenos:**
+  - C27.1 (+3V3) está sobre a região +5V da In2: não liga com uma via ali mesmo. Resolver com as
+    vias do U3.
+  - Via CSA em (128,85; 118,45) em cima do pad R11.2: é o AVISO do `drc_resumo.py`. Resolver na
+    etapa das ligações Kelvin do R10.
 - **Não aplicado:** a opção 2 do U1 (CFG/SLOPE/RT), a fase B e as vias do interior do U3. O
   estudo do executor mostrou que as 11 vias da fila de cima cabem dentro do U3; está em
   `desenho_u3.py`, mas não foi aplicado.
@@ -94,26 +111,52 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
 
 **Auditoria** (células em conflito) e **Freerouting** (estratégia normal, mesmo cobre fixo):
 
-| Placa | Auditoria | Freerouting (por ligar) | Sinais que falham no Freerouting |
+| Placa | Auditoria (1 corrida) | Freerouting (por ligar) | Sinais que falham no Freerouting |
 |---|---|---|---|
 | Antes da troca das PWM | 53 | 45 | — |
-| Atual | 40 | 38 (3 corridas) | 12: ETH ×4, RS485 ×4, CAN1_RX, RS232_TX, CAN2_SILENT, I2C1_SDA |
-| Variante 1 (U6 −2 mm) | 23–27 | 33 (incompleta) | não analisados: a corrida não gravou as pistas |
+| Antes da variante 1 | 40 | 38 (3 corridas) | 12: ETH ×4, RS485 ×4, CAN1_RX, RS232_TX, CAN2_SILENT, I2C1_SDA |
+| Variante 1 (primeira versão) | 23–27 | 33 (incompleta) | não analisados: a corrida não gravou as pistas |
+| Variante 1 aplicada (com C71/C72, GND e +3V3) | ver abaixo | 34 | 10: ETH ×4, RS485 ×4, REF_CLK_PHY, OSC_IN |
 | Variante 1 + H1 (GPIO na fila de cima) | 8 | 32 | 10: ETH ×5, RS485 ×3, OSC_IN, GPIO4 |
 
 A corrida da variante 1 sozinha foi interrompida na passagem 29 de 30; 33 é o melhor valor até aí.
 Fica quase igual à variante 1 + H1 (32), o que aponta para que o ganho venha da variante 1 e não
-da troca dos GPIO. Depois de a aplicar, repetir com `freerouting_teste.sh` para ver os sinais.
+da troca dos GPIO.
+
+**Os valores da auditoria nesta tabela são de uma só corrida e não servem para comparar placas.**
+Medida depois com 5 corridas por placa (células em conflito):
+
+| Placa | 5 corridas | Mediana | Soma no canal U3/U6 |
+|---|---|---|---|
+| Antes da variante 1 | 35, 37, 37, 51, 66 | 37 | 42 |
+| Variante 1, sem o +3V3 | 29, 29, 31, 48, 57 | 31 | 0 |
+| Variante 1 com o +3V3 (B2) | 24, 28, 33, 41, 49 | 33 | 1 (fora da zona mexida) |
+
+As medianas estão dentro do ruído; o que prova o ganho é a soma no canal. Estas corridas foram
+feitas antes de se baixar o plano GND da In1, que não muda o espaço nas camadas de fora.
+
+**Freerouting na placa com a variante 1 aplicada** (1 corrida, 14/12/2026, cerca de 60 min; saída em
+`hardware/_copias/freerouting_variante1/`): a estratégia normal parou em 34 ligações por fazer
+(antes da variante 1: 38; a mesma placa varia ±3). A melhor das 7 estratégias (`no-fanout`) parou em
+28, e o DRC da placa importada conta 31:
+
+- **10 de sinais:** ETH_MDC, ETH_MDIO, ETH_TX_EN, ETH_TXD0, REF_CLK_PHY (R94.1 → U4.14), RS485_DE ×2,
+  RS485_TX, RS485_RX e OSC_IN.
+- **21 de potência e planos:** +3V3 ×5, +5V ×4, VCC ×4, VIN ×2, LA ×2, SW2, SW3, 5V_PRE e SLOPE.
+
+CAN2_SILENT, CAN1_RX, RS232_TX e I2C1_SDA falhavam antes e agora passam. OSC_IN e REF_CLK_PHY não
+falhavam antes. É a base para a etapa da Ethernet e do RS485. As pistas do Freerouting têm 22 erros
+de DRC (sobretudo furos demasiado próximos): não se importam sem rever.
 
 Variantes rejeitadas: H2 (GPIO junto ao SW1) e H3 (GPIO intercalados com a Ethernet, 33).
 
 **Decisões (Francisco, 13/12/2026):**
-1. **Variante 1: aplicar.** Desce o U6, C70, C73–C77, FB4 e FB5 2 mm. Também desloca as pistas
+1. **Variante 1: aplicada a 13/12.** Desce o U6, C70–C77, FB4 e FB5 2 mm. Também desloca as pistas
    GND_CAN2 de cima e a área «auto:isolamento 2», baixa o topo de «auto:In1/In2 GND_CAN2» de
    153,8 para 155,8 e estende a região +5V da In2 com (124,9; 146,3)–(140,5; 148,3). Alarga o
-   canal U3/U6 (0,85 mm hoje), onde falha o CAN2_SILENT. Só disposição: o esquema não muda.
-   Na cópia, o DRC deu 0 erros graves e 453 ligações por fazer.
-2. **H1 (mudar os GPIO de pino): não.** Na placa atual nenhum GPIO falha. A diferença no
+   canal U3/U6 (era de 0,85 mm), onde falhava o CAN2_SILENT. Só disposição: o esquema não muda.
+   As correções feitas ao aplicar estão na secção 3.
+2. **H1 (mudar os GPIO de pino): não.** Na placa antes da variante 1 nenhum GPIO falhava. A diferença no
    Freerouting é de 12 para 10 sinais, dentro do ruído. Não compensa mexer outra vez no esquema.
 3. **O difícil vai primeiro e à mão:**
    - o canto da Ethernet do U3: ETH_MDC, ETH_MDIO, ETH_TX_EN, ETH_TXD0, ETH_NRST;
@@ -130,16 +173,14 @@ aceitável.
 
 ## 5. A seguir
 
-1. **Executor: aplicar a variante 1**, primeiro numa cópia: DRC, auditoria abaixo de 40 e
-   imagem U3/U6. Com o OK do avaliador, passar para a placa real. Atualizar a barreira CAN2 e a
-   região +5V da In2 em `docs/prompt_vias_planos.md`, lendo os valores da placa.
+1. ~~Aplicar a variante 1.~~ Feito a 13/12/2026 (secção 3).
 2. **Executor: plano para os sinais difíceis** (Ethernet e RS485, secção 4, ponto 3), proposto
-   antes de aplicar. Depois de cada passo, correr `auditoria.py`; só se avança se os conflitos não
-   subirem.
-3. Vias do U3 (as 11 vias do interior já estudadas, mais as de alimentação), U1 (FB/COMP/SS,
+   antes de aplicar. Depois de cada passo, correr `auditoria.py` 5 vezes; só se avança se a mediana
+   e os conflitos na zona em causa não subirem.
+3. Vias do U3 (as 11 vias do interior já estudadas, mais as de alimentação e o C27.1), U1 (FB/COMP/SS,
    CFG/SLOPE/RT), etapas 3–7 do `prompt_vias_planos.md`.
 4. Restantes sinais: Freerouting como ajuda (importar o SES só numa cópia e rever) ou à mão.
-5. Ligações Kelvin do R10, resto do LM5177. Serigrafia, Gerbers, stocks e preços (mudar os
+5. Ligações Kelvin do R10 (e a via CSA em cima do R11.2), resto do LM5177. Serigrafia, Gerbers, stocks e preços (mudar os
    códigos LCSC das 0402).
 
 **Pendentes de documentação:**
@@ -161,8 +202,8 @@ TX 15,59 / 16,63 mm, RX 12,03 / 13,53 mm, RXP com 3 vias e RXN com 1.
    `.exe`.
 4. `git pull` no ramo `feedback-stor-v2`. A pasta `hardware/_copias/` não está no git: faz uma
    cópia de segurança nova antes de gravar.
-5. Teste rápido: `python drc_resumo.py ../laset_gateway.kicad_pcb` deve dar 0 erros graves e 453
-   ligações por fazer (ou menos, se a variante 1 já estiver aplicada).
+5. Teste rápido: `python drc_resumo.py ../laset_gateway.kicad_pcb` deve dar 0 erros graves, 1 aviso e
+   451 ligações por fazer (ou menos, se já houver etapas novas).
 
 ## 7. Como começar num chat novo
 
@@ -172,6 +213,6 @@ TX 15,59 / 16,63 mm, RX 12,03 / 13,53 mm, RXP com 3 vias e RXN com 1.
   > ponto da secção 5 estamos e o que mando ao executor.
 - **Executor:**
   > Lê `docs/prompt_vias_planos.md` e as secções 1–5 de `docs/passagem_pcb_v2.md`. És o
-  > executor. Faz o ponto 1 da secção 5 (variante 1) numa cópia, com `variante1_u6.py`, e
-  > mostra-me o DRC, a auditoria e a imagem U3/U6 antes de passar para a placa real. Não
+  > executor. Faz o primeiro ponto por fazer da secção 5 numa cópia e mostra-me o DRC, a
+  > auditoria (5 corridas) e uma imagem antes de passar para a placa real. Não
   > reabras as decisões da secção 4. Sem commits.

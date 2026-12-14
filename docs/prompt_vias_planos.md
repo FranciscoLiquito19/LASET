@@ -44,8 +44,10 @@ resultado antes de passar à seguinte.
 - KiCad 10.0.8 em `C:\Program Files\KiCad\10.0\bin`. Usa o `python.exe` de lá (tem `pcbnew`) e
   o `kicad-cli.exe`. Não há outro Python com `pcbnew`.
 - Scripts já existentes em `hardware/ferramentas/`:
-  - `drc_resumo.py`: DRC numa cópia, com as regras do projeto e as zonas cheias; diz quantos
-    erros **graves** há e quantas ligações faltam por rede. **Usa-o depois de cada etapa.**
+  - `drc_resumo.py`: DRC numa cópia, com as regras do projeto (`.kicad_pro` e `.kicad_dru`) e as
+    zonas cheias; diz quantos erros **graves** há e quantas ligações faltam por rede. **Usa-o
+    depois de cada etapa.** As vias em cima de pads SMD aparecem à parte, como AVISO: não ponhas
+    nenhuma nova.
   - `pistas.py`: pistas, vias e zonas por coordenadas explícitas, por etapa (tabela `ETAPAS`).
     Não o uses para as vias de massa (apaga todas as pistas da rede antes de pôr as novas, o que
     apagaria o trabalho anterior da mesma rede). Faz um script novo,
@@ -62,8 +64,8 @@ resultado antes de passar à seguinte.
   - O `ZONE_FILLER` em script não dá resultados fiáveis. Depois de gravar, enche as zonas com
     `kicad-cli pcb drc --refill-zones --save-board <placa>` (o `drc_resumo.py` faz o DRC numa
     cópia; para a placa real usa este comando no fim de cada etapa).
-  - O DRC tem de correr com o `laset_gateway.kicad_pro` ao lado da placa; numa cópia sem ele usa
-    regras por omissão e dá erros falsos. O `drc_resumo.py` já trata disto.
+  - O DRC tem de correr com o `.kicad_pro` e o `.kicad_dru` ao lado da placa e com o mesmo nome;
+    numa cópia sem eles usa regras por omissão e dá erros falsos. O `drc_resumo.py` já trata disto.
 - **Não corras** os scripts de `hardware/gerador/`: geram o esquema antigo (H743) e estragam o
   atual (STM32H563, editado à mão no KiCad).
 
@@ -73,14 +75,18 @@ resultado antes de passar à seguinte.
   - **F.Cu** (cima): componentes e sinais.
   - **In1, chamada "GND"**: plano de massa contínuo em toda a parte comum da placa.
   - **In2, chamada "PWR"**: plano +3V3 na parte comum, com uma região +5V (prioridade maior) em
-    `(109.6,113.8)-(144.3,124.8)`, `(109.6,124.8)-(124.9,146.3)` e `(124.9,143.9)-(140.5,146.3)`.
+    `(109.6,113.8)-(144.3,124.8)`, `(109.6,124.8)-(124.9,146.3)` e `(124.9,143.9)-(140.5,148.3)`.
+    Esta última parte tem dois recortes, de y 143.9 a 146.55, por onde o plano +3V3 desce até às
+    vias do U6: x `128.45-129.95` (via do C73.1) e x `134.45-135.95` (via do U6.4 e do C72.1).
+    Por baixo dos recortes ficam 1,74 mm de +5V: **não ponhas aí vias de outras redes**, que
+    estrangulam a alimentação do U6.
   - **B.Cu** (baixo): componentes e sinais.
 - Domínios isolados (retângulos x1,y1,x2,y2): CAN1 `(109.6,153.8,123.4,169.7)`,
-  CAN2 `(126.0,153.8,139.0,169.7)`, 485 `(153.3,126.3,169.7,140.2)`, PWM
+  CAN2 `(126.0,155.8,139.0,169.7)`, 485 `(153.3,126.3,169.7,140.2)`, PWM
   `(153.3,142.7,169.7,158.2)`. Dentro deles, a In1 **e** a In2 são ilhas da massa do domínio
   (GND_CAN1, GND_CAN2, GND_485, GND_PWM). Entre cada domínio e o resto há uma **barreira**
   (área proibida em todas as camadas): `(109.8,146.4,123.2,153.7)`,
-  `(126.3,146.4,139.7,153.7)`, `(145.9,126.3,153.2,139.7)`, `(145.9,142.5,153.2,153.5)`.
+  `(126.3,148.4,139.7,155.7)`, `(145.9,126.3,153.2,139.7)`, `(145.9,142.5,153.2,153.5)`.
   **Nada** atravessa as barreiras e nenhuma via de um domínio pode ficar do outro lado.
 - Regras (já no projeto): distância mínima 0,15 mm (0,2 nas classes Potencia, Drivers e Bus),
   pista mínima 0,15, via mínima 0,6/0,3 mm, distância furo a furo 0,5, cobre ao bordo 0,5.
@@ -92,15 +98,16 @@ resultado antes de passar à seguinte.
   em x 133 e corre junto ao bordo de cima em y 101), e o bloco dos pinos 35–38 do U1 (HB1, SW1,
   CSA, CSB, com 4 vias entre a fila de pinos e o pad central). Não apagues nem movas nenhuma
   pista ou via existente.
+- +3V3 do U6, também feito (variante 1, 13/12/2026): vias em (135,2; 145,85) e (129,2; 145,85).
 
-## 5. Situação de partida (medida a 11/12/2026, pode ter mudado um pouco)
+## 5. Situação de partida (medida a 11/12/2026; linhas +3V3 e +5V medidas a 13/12/2026, depois da variante 1)
 
 | Rede | Por ligar | Notas |
 |---|---|---|
 | GND | 140 | 141 pads estão sobre o plano In1. Os "pads" GND sem plano listados pelo KiCad são os furos térmicos do U1, U4 e U2, que já ligam ao plano por si |
 | GND_CAN1 / GND_CAN2 / GND_485 / GND_PWM | 8 / 8 / 6 / 7 | todos os pads estão sobre a ilha da rede (In1 e In2) |
-| +3V3 | 65 | 52 pads sobre o plano +3V3 da In2. **14 não estão**: U5.4, U6.4, C62.1, C63.1, C73.1, C27.1, R14.1, U2.6 (perto das barreiras, onde o plano recua) e C80.1, R9.1, C16.1, TP3.1, L2.2, C43.1 (dentro da região +5V da In2) |
-| +5V | 14 | 15 pads sobre a região +5V; **C71.1 e R7.1 não estão** |
+| +3V3 | 63 | 66 pads. U6.4, C72.1 e C73.1 já estão ligados ao plano (variante 1). **14 não estão sobre o plano**: U5.4, C62.1, C63.1, R14.1, U2.6, C27.1, C80.1, R9.1, C16.1, TP3.1, L2.2, C43.1, C41.1 (dentro da região +5V da In2 ou encostados a ela) e R35.2 (no recorte do plano junto à Ethernet) |
+| +5V | 14 | 16 pads sobre a região +5V; **só o R7.1 não está** (o C71.1 ficou sobre ela com a variante 1) |
 | GNDISO_*, VISO_*, VISOOUT* (CAN1, CAN2, 485, PWM) | ≈ 35 | **não têm plano**: são ligações locais com pistas (ferrites e condensadores do conversor isolado). Ficam para o fim e só se forem curtas e óbvias; senão, para o Francisco |
 
 Os pads que não estão sobre o plano da sua rede **não** se resolvem com uma via ali mesmo. Ou se

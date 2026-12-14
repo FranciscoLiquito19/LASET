@@ -1,9 +1,10 @@
-"""Variante 1: desce o U6, os seus passivos e o topo do domínio CAN2 2 mm (y+).
+"""Variante 1 (1b): desce 2 mm (y+) o U6, os seus passivos (C70 a C77, FB4 e FB5), o topo do
+domínio CAN2 e o bordo do plano GND da In1 por cima da barreira.
 Uso: python variante1_u6.py <placa_entrada> <placa_saida>   (KiCad fechado; cópia de segurança antes)"""
 import sys, pcbnew
 D = 2.0
 b = pcbnew.LoadBoard(sys.argv[1]); fm = pcbnew.FromMM; mm = pcbnew.ToMM
-for r in ('U6', 'C70', 'C73', 'C74', 'C75', 'C76', 'C77', 'FB4', 'FB5'):
+for r in ('U6', 'C70', 'C71', 'C72', 'C73', 'C74', 'C75', 'C76', 'C77', 'FB4', 'FB5'):
     b.FindFootprintByReference(r).Move(pcbnew.VECTOR2I(0, fm(D)))
 for t in b.GetTracks():
     if t.GetNetname().endswith('GND_CAN2') and 125.5 < mm(t.GetStart().x) < 140.5 and 154 < mm(t.GetStart().y) < 158:
@@ -21,6 +22,8 @@ for z in b.Zones():
         mudar(z, lambda P: [(x, y + D) for x, y in P])
     elif n in ('auto:In1 GND_CAN2', 'auto:In2 GND_CAN2'):
         mudar(z, lambda P: [(x, y + D if abs(y - 153.8) < 0.01 else y) for x, y in P])
+    elif n == 'auto:In1 GND':      # o plano GND acompanha o U6 até à barreira (senão os pinos GND ficam sem massa)
+        mudar(z, lambda P: [(x, y + D) if (round(x, 3), round(y, 3)) in ((126.3, 146.4), (139.7, 146.4)) else (x, y) for x, y in P])
     elif n == 'auto:In2 +5V':
         def f(P):
             Q = []
