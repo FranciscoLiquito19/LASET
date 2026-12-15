@@ -1,6 +1,6 @@
 # Passagem de contexto: PCB v2 (para continuar noutro PC ou noutro chat)
 
-Última atualização: 13/12/2026. Ramo `feedback-stor-v2`.
+Última atualização: 15/12/2026. Ramo `feedback-stor-v2`.
 
 ## 1. Como trabalhamos
 
@@ -49,6 +49,8 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
 | `drc_resumo.py placa [REDES…]` | DRC com as zonas cheias, numa cópia, com o `.kicad_pro` e o `.kicad_dru`. Mostra os erros graves, os avisos (vias em cima de pads SMD) e as ligações por fazer por rede. Usar só o fim do nome da rede: `SW1`, não `/Alimentação/SW1`. |
 | **`auditoria.py placa [prefixo]`** | **Auditoria global de encaminhamento** (45–95 s). Encaminha todas as ligações em grelha de 0,3 mm com congestão negociada e diz onde há sobrecarga: `prefixo.txt` (zonas sobrecarregadas, com redes e peças por perto; pinos de plano sem caminho) e `prefixo.png`. Mede as **células em conflito** (menos é melhor), mas a mesma placa varia entre cerca de 35 e 66: **uma corrida só não prova nada**. Fazer 5 corridas por placa e comparar a mediana e, sobretudo, os conflitos na zona em causa. `ITER=20` no ambiente dá mais iterações. **Exagera os ganhos**: confirmar com o Freerouting antes de mexer no esquema. |
 | **`freerouting_teste.sh placa pasta [passagens]`** | (Git Bash) Freerouting numa cópia: DSN remendado → encaminhamento → importa → DRC → **o que fica por ligar, por rede**. 30–40 min. Precisa do `freerouting-cli` v2.6.0 (ver o cabeçalho do script). Comparar placas pelo nº na paragem e pelos **sinais** que falham (potência e planos falham sempre). |
+| **`largura_5v.py placa [outra…]`** | Largura útil do caminho +5V na In2, da saída do U1 às cargas. A linha «coluna esquerda» tem de dar ≥ 1,5 mm (regra 5b, secção 3). **O DRC não avisa disto**: correr depois de cada etapa. Só leitura. |
+| `medir_u7.py placa` | Comprimento das ligações do C81 e do C80 aos pinos 8 e 9 do U7, de centro a centro, e distância destas peças ao cobre isolado. Só leitura. |
 | `folgas_u3.py placa` | Mede o canal U3/U6 e a coluna U3/U7 (folgas e lugares de via). |
 | `variante1_u6.py entrada saida` | **Já aplicado** (variante 1, secção 4): desce o U6, os passivos, a barreira CAN2 e o bordo do plano GND. Não correr outra vez. |
 | `variante1_3v3.py entrada saida` | **Já aplicado**, a seguir ao anterior: vias e pistas +3V3 do U6 e os dois recortes na região +5V da In2. |
@@ -66,8 +68,8 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
 
 - 70 × 70 mm, 4 camadas: F.Cu, In1 = GND, In2 = +3V3 com uma região de +5V, B.Cu.
 - MCU U3 = STM32H563VIT6 (LQFP100).
-- DRC: **0 erros graves, 1 aviso (via CSA sobre o R11.2), 451 ligações por fazer.** 207 peças,
-  143 pistas e 43 vias.
+- DRC: **0 erros graves, 1 aviso (via CSA sobre o R11.2), 319 ligações por fazer.** 207 peças,
+  849 pistas e 140 vias. Corredor +5V («coluna esquerda» do `largura_5v.py`): 2,42 mm.
 - **Feito:**
   - disposição, planos, andar de potência;
   - pistas de porta HO1, HO2, LO1 e LO2, e bloco HB1/SW1/CSA/CSB;
@@ -98,14 +100,65 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
       (135,2; 145,85) para o U6.4 e o C72.1 e em (129,2; 145,85) para o C73.1.
     - Posições atuais: barreira CAN2 (126,3; 148,4)–(139,7; 155,7) e domínio CAN2
       (126,0; 155,8)–(139,0; 169,7).
+  - **bloco Ethernet + RS485** (15/12, com OK do avaliador):
+    - 13 sinais: ETH_TXD0, ETH_TXD1, ETH_TX_EN, ETH_MDC, ETH_MDIO, ETH_REF_CLK, REF_CLK_PHY,
+      ETH_NRST, RS485_DE, RS485_TX, RS485_RX, OSC_IN e OSC_OUT;
+    - ligações curtas do U1: FB, COMP, CZ, SS, RT, SLOPE e CFG;
+    - VDDA, VCAP, NRST e OSC32;
+    - vias GND e +3V3 do U3, do U4, do U7 e dos seus condensadores, incluindo o C27.1;
+    - J3.3 (+3V3), com um pequeno desvio da pista RXP.
+    - Condensadores do U7: o C81 (100 nF) e o C80 (10 uF) passaram para a faixa entre o U7 e o U14.
+      O datasheet do ADM2582E pede ≤ 10 mm aos pinos 8 e 9; o C81 ficou a 12,3 mm (antes 18,9) e o
+      C80 a 19,4 mm, de centro a centro. Foi aceite assim: **não é preciso mover o Y1**.
+    - Peças movidas (centro em mm; F = cima, B = baixo):
+
+      | Peça | Antes | Agora |
+      |---|---|---|
+      | C20 | B (139,675; 135,225) 90° | B (139,05; 135,465) 90° |
+      | C21 | B (139,925; 131,975) 90° | B (139,425; 132,225) 90° |
+      | C29 | B (142,45; 131,0) 0° | B (142,45; 131,1) 0° |
+      | C30 | B (142,45; 129,25) 0° | B (142,45; 129,35) 0° |
+      | C33 | B (142,95; 127,5) 0° | B (142,95; 127,45) 0° |
+      | C36 | B (144,925; 132,725) 90° | B (144,675; 132,725) 90° |
+      | C37 | B (142,45; 133,5) 0° | B (143,875; 139,975) −90° |
+      | C38 | B (143,875; 139,975) −90° | B (137,54; 135,5) −90° |
+      | C80 | B (140,375; 125,055) 180° | B (148,0; 140,7) 0° |
+      | C81 | B (146,375; 140,675) 0° | **F** (146,25; 140,45) 0° |
+      | FB1 | B (137,387; 131,25) 0° | B (137,188; 131,25) 0° |
+      | R33 | B (137,1; 133,0) 0° | B (136,82; 133,0) 0° |
+      | R64 | B (137,675; 136,675) 90° | **F** (123,3; 136,3) 180° |
+      | R74 | B (141,675; 146,075) −90° | **F** (123,3; 138,1) 180° |
+      | Y1 | B (142,775; 136,35) 0° | B (142,775; 136,35) 180° |
+
+    - A placa anterior está em `hardware/_copias/antes_bloco_eth/`. A cópia
+      `bloco_eth/avaliador/prova_u7_b_placa_toda.kicad_pcb` só prova que a placa inteira fecha
+      (0 por ligar): **nunca vai para a placa real**.
+- **Regras que ficam a valer nas etapas seguintes:**
+  - **1.** Sinais Ethernet rápidos a ≥ 0,5 mm (objetivo 0,8) dos pads e pistas FB, COMP, CZ, SS, RT,
+    SLOPE e CFG do U1, na mesma camada. O pior caso hoje é o ETH_TXD0, a 0,61 mm do R7.2.
+  - **2.** Nenhum dos 13 sinais do bloco na zona do U1: x 115–140,2 e y 105–124,6.
+  - **3.** Em B.Cu, nada por baixo do Y1, (140,65; 134,57)–(144,9; 138,12), nem do Y3,
+    (140,5; 138,47)–(142,85; 142,53), exceto as redes do próprio cristal, GND e +3V3.
+  - **4.** OSC_IN e OSC_OUT ≤ 10 mm (hoje 7,7 e 6,7).
+  - **5.** Sem vias de outras redes nos recortes +3V3 da In2 nem na tira +5V de baixo (coordenadas na
+    secção 4 do `prompt_vias_planos.md`).
+  - **5b.** Corredor +5V da saída do U1 até à coluna da esquerda ≥ 1,5 mm, medido com
+    `largura_5v.py`. O DRC não avisa disto. Na cópia da placa inteira desce para 0,38 mm por causa
+    das vias do resto da placa, por isso **mede-se depois de cada etapa**.
+  - **6.** Vias fora dos pads SMD e a > 2 mm dos pinos do U1, exceto as redes do próprio U1.
+  - **7.** Potência com a largura da classe, ou 0,5 mm em troços curtos. Exceção aceite: pistas +3V3
+    finas junto aos pinos do U3, do U4 e do U7.
 - **Pendentes pequenos:**
-  - C27.1 (+3V3) está sobre a região +5V da In2: não liga com uma via ali mesmo. Resolver com as
-    vias do U3.
+  - Etapa do U1: VCC, HB2, LA e o +3V3 do U2.6 com a largura certa. Na cópia da placa inteira
+    ficaram finas demais.
+  - **Professor:** juntar 100 nF + 10 nF entre os pinos 2 e 1 do U7, como pede o datasheet. Muda o
+    esquema, por isso espera pelo OK dele. Até lá, o lugar antigo do C80 em B.Cu (x 138,0–142,8;
+    y 124,0–126,1) fica **reservado**: não pôr lá peças, pistas nem vias novas. Já lá passam, do
+    bloco aprovado, o ETH_TXD0 (duas vias e pista) e uma via do FB.
   - Via CSA em (128,85; 118,45) em cima do pad R11.2: é o AVISO do `drc_resumo.py`. Resolver na
     etapa das ligações Kelvin do R10.
-- **Não aplicado:** a opção 2 do U1 (CFG/SLOPE/RT), a fase B e as vias do interior do U3. O
-  estudo do executor mostrou que as 11 vias da fila de cima cabem dentro do U3; está em
-  `desenho_u3.py`, mas não foi aplicado.
+- **Não aplicado:** a fase B e o desenho do interior do U3 em `desenho_u3.py`. O bloco resolveu de
+  outra forma as ligações curtas do U1 e as vias de alimentação do U3; o estudo fica só como registo.
 
 ## 4. Auditoria de 13/12/2026 (porque se decidiu o que se decidiu)
 
@@ -174,11 +227,13 @@ aceitável.
 ## 5. A seguir
 
 1. ~~Aplicar a variante 1.~~ Feito a 13/12/2026 (secção 3).
-2. **Executor: plano para os sinais difíceis** (Ethernet e RS485, secção 4, ponto 3), proposto
-   antes de aplicar. Depois de cada passo, correr `auditoria.py` 5 vezes; só se avança se a mediana
-   e os conflitos na zona em causa não subirem.
-3. Vias do U3 (as 11 vias do interior já estudadas, mais as de alimentação e o C27.1), U1 (FB/COMP/SS,
-   CFG/SLOPE/RT), etapas 3–7 do `prompt_vias_planos.md`.
+2. ~~Plano para os sinais difíceis (Ethernet e RS485, secção 4, ponto 3).~~ Feito e aplicado a
+   15/12/2026 (secção 3).
+3. Etapas 3–7 do `prompt_vias_planos.md`, só no que falta: o bloco já fez as vias GND e +3V3 do U3,
+   do U4, do U7 e dos seus condensadores, e as ligações curtas do U1. Por fazer nos planos: GND 84,
+   +3V3 29 e +5V 13. Cumprir as regras da secção 3 e, depois de cada etapa, correr `drc_resumo.py` e
+   `largura_5v.py`. Continua a valer: correr `auditoria.py` 5 vezes depois de cada passo e só avançar
+   se a mediana e os conflitos na zona em causa não subirem.
 4. Restantes sinais: Freerouting como ajuda (importar o SES só numa cópia e rever) ou à mão.
 5. Ligações Kelvin do R10 (e a via CSA em cima do R11.2), resto do LM5177. Serigrafia, Gerbers, stocks e preços (mudar os
    códigos LCSC das 0402).
@@ -190,7 +245,7 @@ aceitável.
 - confirmar os pinos no CubeMX.
 
 Também falta o executor medir os comprimentos e as vias dos pares Ethernet, só leitura:
-TX 15,59 / 16,63 mm, RX 12,03 / 13,53 mm, RXP com 3 vias e RXN com 1.
+TX 15,59 / 16,63 mm, RX 11,87 / 13,53 mm (o RXP mudou com o desvio do J3.3), RXP com 3 vias e RXN com 1.
 
 ## 6. Montar o ambiente noutro PC
 
@@ -203,7 +258,8 @@ TX 15,59 / 16,63 mm, RX 12,03 / 13,53 mm, RXP com 3 vias e RXN com 1.
 4. `git pull` no ramo `feedback-stor-v2`. A pasta `hardware/_copias/` não está no git: faz uma
    cópia de segurança nova antes de gravar.
 5. Teste rápido: `python drc_resumo.py ../laset_gateway.kicad_pcb` deve dar 0 erros graves, 1 aviso e
-   451 ligações por fazer (ou menos, se já houver etapas novas).
+   319 ligações por fazer (ou menos, se já houver etapas novas). Se der 451, essa cópia do git ainda
+   não tem o bloco Ethernet + RS485.
 
 ## 7. Como começar num chat novo
 
