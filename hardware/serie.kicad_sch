@@ -6256,7 +6256,7 @@
 			)
 		)
 		(property "Value" "1,5k @ 100 MHz (BLM18HE152SN1D)"
-			(at 104.14 110.49 0)
+			(at 60.325 112.395 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
