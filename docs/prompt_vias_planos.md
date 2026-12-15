@@ -100,15 +100,15 @@ resultado antes de passar à seguinte.
   pista ou via existente.
 - +3V3 do U6, também feito (variante 1, 13/12/2026): vias em (135,2; 145,85) e (129,2; 145,85).
 
-## 5. Situação de partida (medida a 11/12/2026; linhas +3V3 e +5V medidas a 13/12/2026, depois da variante 1)
+## 5. Situação de partida (medida a 15/12/2026, depois do bloco Ethernet + RS485)
 
 | Rede | Por ligar | Notas |
 |---|---|---|
-| GND | 140 | 141 pads estão sobre o plano In1. Os "pads" GND sem plano listados pelo KiCad são os furos térmicos do U1, U4 e U2, que já ligam ao plano por si |
-| GND_CAN1 / GND_CAN2 / GND_485 / GND_PWM | 8 / 8 / 6 / 7 | todos os pads estão sobre a ilha da rede (In1 e In2) |
-| +3V3 | 63 | 66 pads. U6.4, C72.1 e C73.1 já estão ligados ao plano (variante 1). **14 não estão sobre o plano**: U5.4, C62.1, C63.1, R14.1, U2.6, C27.1, C80.1, R9.1, C16.1, TP3.1, L2.2, C43.1, C41.1 (dentro da região +5V da In2 ou encostados a ela) e R35.2 (no recorte do plano junto à Ethernet) |
-| +5V | 14 | 16 pads sobre a região +5V; **só o R7.1 não está** (o C71.1 ficou sobre ela com a variante 1) |
-| GNDISO_*, VISO_*, VISOOUT* (CAN1, CAN2, 485, PWM) | ≈ 35 | **não têm plano**: são ligações locais com pistas (ferrites e condensadores do conversor isolado). Ficam para o fim e só se forem curtas e óbvias; senão, para o Francisco |
+| GND | 84 | todos os pads por ligar estão sobre o plano In1. Os "pads" GND sem plano listados pelo KiCad são os furos térmicos do U1 e do U2, que já ligam ao plano por si |
+| GND_CAN1 / GND_CAN2 / GND_485 / GND_PWM | 2 / 2 / 3 / 1 | todos os pads estão sobre a ilha da rede (In1 e In2) |
+| +3V3 | 29 | 29 pads. U3, U4, U7, os seus condensadores e o J3.3 já estão ligados (bloco de 15/12), tal como U6.4, C72.1 e C73.1 (variante 1). **10 não estão sobre o plano**: U5.4, C62.1, C63.1, R14.1, U2.6, R9.1, C16.1, TP3.1, L2.2 (dentro da região +5V da In2 ou encostados a ela) e R35.2 (no recorte do plano junto à Ethernet) |
+| +5V | 13 | 14 pads, todos sobre a região +5V. O R7.1 já está ligado (bloco de 15/12) |
+| GNDISO_*, VISO_*, VISOOUT* (CAN1, CAN2, 485, PWM) | 33 | **não têm plano**: são ligações locais com pistas (ferrites e condensadores do conversor isolado). Ficam para o fim e só se forem curtas e óbvias; senão, para o Francisco |
 
 Os pads que não estão sobre o plano da sua rede **não** se resolvem com uma via ali mesmo. Ou se
 liga com uma pista curta até um ponto onde o plano existe (verifica que o ponto da via está
@@ -116,8 +116,8 @@ mesmo dentro do cobre cheio dessa rede, na camada certa), ou fica na lista para 
 
 **Zona reservada do andar de potência** (U1 = LM5177 e os MOSFET): retângulo
 `(115.0, 100.0)-(152.0, 127.0)`. Aqui ainda faltam ligações delicadas (VIN do pino 3 com C107/R1,
-VCC/C7, HB2/C10, retorno do SW2 no pino 25, EN, CFG, SLOPE, RT, SS, COMP, FB). Dentro deste
-retângulo:
+VCC/C7, HB2/C10, retorno do SW2 no pino 25, EN). CFG, SLOPE, RT, SS, COMP, CZ e FB já estão feitas
+(bloco de 15/12). Dentro deste retângulo:
 - **Não ponhas vias a menos de 2 mm dos pinos do U1** (U1 centrado em (133,119.5); pinos em
   y 116,64 e 122,36, x de 128,5 a 137,5). O GND do U1 (pad central 39) já liga pelos furos
   térmicos.

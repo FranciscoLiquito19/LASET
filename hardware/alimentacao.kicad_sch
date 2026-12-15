@@ -5078,16 +5078,6 @@
 		)
 		(uuid "0198594d-2f9a-5d10-a564-7e2ba69e2066")
 	)
-	(label "5V_PRE"
-		(at 187.96 149.86 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "09a2e2c1-4182-547d-890c-f882b24779d8")
-	)
 	(label "HO1"
 		(at 242.57 85.09 180)
 		(effects
@@ -5748,6 +5738,28 @@
 		)
 		(uuid "fc062e02-267b-516b-8ce7-4d62afd376f9")
 	)
+	(global_label "GND"
+		(shape passive)
+		(at 187.96 149.86 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "98f8a492-b657-52e3-ae93-f366b71ce41f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 187.96 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
 	(global_label "VIN"
 		(shape bidirectional)
 		(at 175.26 265.43 90)
@@ -5880,7 +5892,7 @@
 			)
 		)
 	)
-	(global_label "+5V"
+	(global_label "GND"
 		(shape passive)
 		(at 187.96 152.4 0)
 		(effects
