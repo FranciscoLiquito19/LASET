@@ -49,7 +49,7 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
 | `drc_resumo.py placa [REDES…]` | DRC com as zonas cheias, numa cópia, com o `.kicad_pro` e o `.kicad_dru`. Mostra os erros graves, os avisos (vias em cima de pads SMD) e as ligações por fazer por rede. Usar só o fim do nome da rede: `SW1`, não `/Alimentação/SW1`. |
 | **`auditoria.py placa [prefixo]`** | **Auditoria global de encaminhamento** (45–95 s). Encaminha todas as ligações em grelha de 0,3 mm com congestão negociada e diz onde há sobrecarga: `prefixo.txt` (zonas sobrecarregadas, com redes e peças por perto; pinos de plano sem caminho) e `prefixo.png`. Mede as **células em conflito** (menos é melhor), mas a mesma placa varia entre cerca de 35 e 66: **uma corrida só não prova nada**. Fazer 5 corridas por placa e comparar a mediana e, sobretudo, os conflitos na zona em causa. `ITER=20` no ambiente dá mais iterações. **Exagera os ganhos**: confirmar com o Freerouting antes de mexer no esquema. |
 | **`freerouting_teste.sh placa pasta [passagens]`** | (Git Bash) Freerouting numa cópia: DSN remendado → encaminhamento → importa → DRC → **o que fica por ligar, por rede**. 30–40 min. Precisa do `freerouting-cli` v2.6.0 (ver o cabeçalho do script). Comparar placas pelo nº na paragem e pelos **sinais** que falham (potência e planos falham sempre). |
-| **`largura_5v.py placa [outra…]`** | Largura útil do caminho +5V na In2, da saída do U1 às cargas. A linha «coluna esquerda» tem de dar ≥ 1,5 mm (regra 5b, secção 3). **O DRC não avisa disto**: correr depois de cada etapa. Só leitura. |
+| **`largura_5v.py placa [outra…]`** | Largura útil dos planos +5V e +3V3 na In2, da saída do U1 e do U2 às cargas. Limites nas regras 5b e 5c (secção 3). **O DRC não avisa disto**: correr depois de cada etapa. Só leitura. |
 | `medir_u7.py placa` | Comprimento das ligações do C81 e do C80 aos pinos 8 e 9 do U7, de centro a centro, e distância destas peças ao cobre isolado. Só leitura. |
 | **`isolamento.py placa`** | Distância entre os lados isolados (CAN1, CAN2, RS485, PWM) e o resto, em todas as camadas (regra 8, secção 3). **O DRC não avisa disto**: correr depois de cada etapa. Não conta os pads sem ligação. Só leitura. |
 | `folgas_u3.py placa` | Mede o canal U3/U6 e a coluna U3/U7 (folgas e lugares de via). |
@@ -70,8 +70,8 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
 
 - 70 × 70 mm, 4 camadas: F.Cu, In1 = GND, In2 = +3V3 com uma região de +5V, B.Cu.
 - MCU U3 = STM32H563VIT6 (LQFP100).
-- DRC: **0 erros graves, 1 aviso (via CSA sobre o R11.2), 310 ligações por fazer.** 212 peças,
-  886 pistas e 142 vias. ERC: só o erro antigo dos dois VCAP do U3. Paridade com o esquema: 0 diferenças. Corredor +5V («coluna esquerda» do `largura_5v.py`): 2,42 mm.
+- DRC: **0 erros graves, 0 avisos, 256 ligações por fazer.** 212 peças,
+  1031 pistas e 201 vias. ERC: só o erro antigo dos dois VCAP do U3. Paridade com o esquema: 0 diferenças. Corredor +5V («coluna esquerda» do `largura_5v.py`): 2,36 mm.
 - **Feito:**
   - disposição, planos, andar de potência;
   - pistas de porta HO1, HO2, LO1 e LO2, e bloco HB1/SW1/CSA/CSB;
@@ -159,6 +159,59 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
     - Para abrir lugar ao C112 e ao C113, foram desviados no canto do U7 o ETH_MDC, o ETH_MDIO, o
       ETH_TX_EN, o ETH_TXD0 (agora com 2 vias), o ETH_TXD1, o ETH_NRST e o REF_CLK_PHY.
     - Os ficheiros anteriores estão em `hardware/_copias/antes_pecas_em_falta/`.
+  - **andar do U1 (LM5177)** (15/12, com OK do avaliador):
+    - ligações feitas: VIN, VCC, HB2, SW1, SW2, LA, EN, o +5V do U1.20 (vem do C13) e as massas do U1 e das
+      peças de potência, com vias;
+    - VCC, pino 31 ao C7: 4,4 mm de pista, 0,5 mm de largura (0,3 à saída do pino), 1 via. HB2 ao C10: 2,8 mm.
+      SW2 ao C10: 3,9 mm;
+    - SW1 do U1.36 e do C8: entra por baixo com 2 vias na fonte do Q1, junto à HO1;
+    - medida da R10 (Kelvin): as R11 e R12 ficam por baixo da R10, ligadas ao bordo de dentro dos pads. Dois
+      recortes no cobre de cima isolam as tomadas. O par CSA/CSB segue junto até ao C9, ao pé dos pinos, e só
+      se separa cerca de 2 mm à volta de um furo do pad exposto. Fica a ≥ 0,2 mm de tudo, exceto SW1, LA,
+      HB1, HO1 e o próprio par;
+    - peças movidas (todas em B.Cu, centro em mm):
+
+      | Peça | Antes | Agora |
+      |---|---|---|
+      | C7 | (132,475; 122,363) 0° | (133,75; 115,265) −90° |
+      | C9 | (127,475; 116,638) 180° | (128,3; 119,3) 180° |
+      | C10 | (135,275; 116,638) 0° | (136,375; 114,3) 0° |
+      | R1 | (128,425; 124,113) 0° | (127,1; 124,113) 0° |
+      | R2 | (127,5; 121,538) 90° | (127,7; 121,538) 90° |
+      | R11 | (128,175; 118,388) 0° | (121,575; 111,5) 0° |
+      | R12 | (124,925; 118,388) 0° | (125,075; 111,5) 0° |
+
+    - aceite assim pelo avaliador: C12 e C13 com 2 vias GND cada; C7 com 1 via, mais os furos do pad exposto;
+      C107 sem via própria (liga a esses furos); C2 partilha as vias do Q2; as 3 do C109 ficam a mais de
+      1,5 mm do pad; R7.1 continua ligado ao plano +5V pela via (135,3; 124,4);
+    - a placa anterior está em `hardware/_copias/antes_u1/`.
+  - **rearranjo do U2 (TPS62162)** (15/12, com OK do avaliador):
+    - L2 à direita do U2 e C16 por cima dele. Distâncias de bordo a bordo: U2.7 à L2, 2,17 mm; L2 ao C16, 1,04 mm;
+      C16 (massa) ao U2.1, 1,47 mm;
+    - SW3 em zona de 5,5 mm² com ≥ 1,05 mm de largura; L2 ao C16 com 1,54 mm;
+    - saída +3V3: zona em B.Cu de 2,25 mm até 4 vias por baixo do U3, onde já há plano +3V3 (por baixo do U2 a
+      In2 é +5V);
+    - VOS do C16 ao U2.6: 5,2 mm em B.Cu, sem vias, fora da L2 e a 0,31 mm da zona SW3;
+    - C15 e C16 com 3 vias GND cada. A massa do C16 volta ao U2 pelas vias e pela In1, porque a pista +5V está no
+      meio. O contorno da região +5V da In2 foi alargado em (108,85; 140,85)–(109,6; 142,6), para as duas vias de
+      entrada assentarem bem no plano;
+    - os condensadores do U5 ficaram ligados ao U5. Falta levar o +3V3 do U5.4 ao plano;
+    - a NRST foi desviada em B.Cu, entre o J2 e a via (113,1; 135,9), para dar lugar ao C16;
+    - peças movidas (centro em mm; F = cima, B = baixo):
+
+      | Peça | Antes | Agora |
+      |---|---|---|
+      | L2 | B (116,55; 134,325) 90° | B (117,14; 140,1) 90° |
+      | C16 | B (118,025; 129,25) 0° | B (111,5; 139,8) 180° |
+      | R14 | B (110,975; 145,4) 0° | B (110,6; 145,4) 0° |
+      | C60 | B (119,675; 143,875) 90° | B (121,15; 145,25) 0° |
+      | C61 | B (122,7; 145,35) 0° | **F** (120,74; 142,59) 90° |
+      | C62 | B (117,405; 144,575) 90° | B (117,37; 145,35) 180° |
+      | C63 | B (115,655; 144,575) 90° | **F** (119,28; 142,59) 90° |
+      | TP2 | B (112,3; 139,5) | B (115,3; 133,5) |
+      | TP4 | B (117,7; 139,5) | B (118,3; 133,5) |
+
+    - a placa anterior está em `hardware/_copias/antes_u2/`.
 - **Regras que ficam a valer nas etapas seguintes:**
   - **1.** Sinais Ethernet rápidos a ≥ 0,5 mm (objetivo 0,8) dos pads e pistas FB, COMP, CZ, SS, RT,
     SLOPE e CFG do U1, na mesma camada. O pior caso hoje é o ETH_TXD0, a 0,61 mm do R7.2.
@@ -169,21 +222,26 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
   - **5.** Sem vias de outras redes nos recortes +3V3 da In2 nem na tira +5V de baixo (coordenadas na
     secção 4 do `prompt_vias_planos.md`).
   - **5b.** Corredor +5V da saída do U1 até à coluna da esquerda ≥ 1,5 mm, medido com
-    `largura_5v.py`. O DRC não avisa disto. Na cópia da placa inteira desce para 0,38 mm por causa
-    das vias do resto da placa, por isso **mede-se depois de cada etapa**.
+    `largura_5v.py`. O DRC não avisa disto. As vias do resto da placa estreitam-no: na prova da placa
+    inteira mede 1,84 mm com o plano do U1 e 2,36 mm com a versão aplicada, por isso **mede-se depois de
+    cada etapa**. A ferramenta anterior a 15/12/2026 media mal (tratava os furos do plano como falhas no
+    cobre): os valores antigos, como 0,38 mm, não servem.
+  - **5c.** Plano +3V3 da In2 ≥ 0,55 mm em todos os caminhos medidos por `largura_5v.py`, da saída do U2 até à
+    coluna esquerda, ao U4, à direita do U3 e ao U6 (hoje 0,55 / 0,55 / 1,88 / 0,98 mm). Os pontos apertados são
+    perto de (146,3; 124,4) e (145,9; 112,5), e já existiam antes do U2. A tira +5V de baixo tem de ficar
+    ≥ 0,6 mm (hoje 1,75; 0,64 na prova da placa inteira). O DRC não avisa.
   - **6.** Vias fora dos pads SMD e a > 2 mm dos pinos do U1, exceto as redes do próprio U1.
   - **7.** Potência com a largura da classe, ou 0,5 mm em troços curtos. Exceção aceite: pistas +3V3
     finas junto aos pinos do U3, do U4 e do U7.
   - **8.** Lados isolados (CAN1, CAN2, RS485 e PWM) a ≥ 2,5 mm do resto em todas as camadas, medido com
     `isolamento.py` depois de cada etapa. O DRC não avisa disto. Exceção aceite: o canto U7/J3, com
     2,22 mm (1,86 mm aos pads sem ligação J3.1 e J3.2).
+  - **9.** CSA, CSB, SW1, SW2, HB, HO e LO a ≥ 4 mm de FB, COMP, SS, RT, SLOPE e CFG, na mesma camada. O
+    mínimo hoje é 4,25 mm, entre pinos do próprio U1 (SLOPE–SW2 e CFG–HB2). Nas pistas CSA/CSB, o mínimo é
+    4,39 mm, da CSB à CFG.
 - **Pendentes pequenos:**
-  - Etapa do U1: VCC, HB2, LA e o +3V3 do U2.6 com a largura certa. Na cópia da placa inteira
-    ficaram finas demais.
   - **Compras:** a lista de material e os códigos LCSC ainda não têm as 5 peças novas (C112, C113, C114,
     FB7 e R96) nem a ferrite nova (BLM18HE152SN1D, na FB6 e na FB7). Tratar na etapa das compras.
-  - Via CSA em (128,85; 118,45) em cima do pad R11.2: é o AVISO do `drc_resumo.py`. Resolver na
-    etapa das ligações Kelvin do R10.
 - **Não aplicado:** a fase B e o desenho do interior do U3 em `desenho_u3.py`. O bloco resolveu de
   outra forma as ligações curtas do U1 e as vias de alimentação do U3; o estudo fica só como registo.
 
@@ -257,12 +315,12 @@ aceitável.
 2. ~~Plano para os sinais difíceis (Ethernet e RS485, secção 4, ponto 3).~~ Feito e aplicado a
    15/12/2026 (secção 3).
 3. Etapas 3–7 do `prompt_vias_planos.md`, só no que falta: o bloco já fez as vias GND e +3V3 do U3,
-   do U4, do U7 e dos seus condensadores, e as ligações curtas do U1. Por fazer nos planos: GND 84,
-   +3V3 28 e +5V 12. Cumprir as regras da secção 3 e, depois de cada etapa, correr `drc_resumo.py`,
+   do U4, do U7 e dos seus condensadores, e as ligações curtas do U1, e o andar do U1 e o U2 estão feitos. Por fazer nos planos: GND 57,
+   +3V3 23 e +5V 5. Cumprir as regras da secção 3 e, depois de cada etapa, correr `drc_resumo.py`,
    `largura_5v.py` e `isolamento.py`. Continua a valer: correr `auditoria.py` 5 vezes depois de cada passo e só avançar
    se a mediana e os conflitos na zona em causa não subirem.
 4. Restantes sinais: Freerouting como ajuda (importar o SES só numa cópia e rever) ou à mão.
-5. Ligações Kelvin do R10 (e a via CSA em cima do R11.2), resto do LM5177. Serigrafia, Gerbers, stocks e preços (mudar os
+5. ~~Ligações Kelvin do R10, resto do LM5177.~~ Feito a 15/12/2026 (secção 3). Serigrafia, Gerbers, stocks e preços (mudar os
    códigos LCSC das 0402).
 
 **Pendentes de documentação:**
@@ -285,9 +343,9 @@ TX 14,97 / 16,40 mm, com 2 vias cada; RX 11,87 / 13,53 mm (o RXP mudou com o des
    `.exe`.
 4. `git pull` no ramo `feedback-stor-v2`. A pasta `hardware/_copias/` não está no git: faz uma
    cópia de segurança nova antes de gravar.
-5. Teste rápido: `python drc_resumo.py ../laset_gateway.kicad_pcb` deve dar 0 erros graves, 1 aviso e
-   310 ligações por fazer (ou menos, se já houver etapas novas). Se der 319, essa cópia do git ainda
-   não tem as peças em falta; se der 451, também não tem o bloco Ethernet + RS485.
+5. Teste rápido: `python drc_resumo.py ../laset_gateway.kicad_pcb` deve dar 0 erros graves, 0 avisos e
+   256 ligações por fazer (ou menos, se já houver etapas novas). Se der 278, essa cópia do git ainda
+   não tem o rearranjo do U2; se der 310, também não tem o andar do U1; se der 319, também não tem as peças em falta; se der 451, também não tem o bloco Ethernet + RS485.
 
 ## 7. Como começar num chat novo
 
