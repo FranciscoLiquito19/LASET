@@ -31,6 +31,10 @@ saídas PWM, TP8 massa isolada do PWM, TP9 PPS do GPS.
    em vazio.
 5. Repetir a 5 V, 24 V e 48 V. A 5 V a placa liga a partir de cerca de 4,0 V e desliga
    abaixo de 3,6 V. Não passar de 60 V.
+6. **A 60 V, nunca ligar o cabo com a fonte já ligada.** Ligar primeiro o cabo, com a fonte a
+   0 V ou a uma tensão baixa, e só depois subir aos poucos. Ao ligar de repente, o cabo e os
+   condensadores da entrada fazem um pico de tensão que pode passar o máximo do LM5177 (85 V).
+   Medir o pico em VIN (TP1) com o osciloscópio, primeiro a 12 V, 24 V e 48 V.
 
 ## 3. Programar
 

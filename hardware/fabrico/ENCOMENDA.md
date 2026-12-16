@@ -1,5 +1,10 @@
 # Encomendar a placa na JLCPCB
 
+> **ATENÇÃO (16/12/2026): não usar. Tudo nesta pasta é da placa antiga** (100 × 100 mm, com o STM32H743).
+> Os Gerbers, a lista de material, as posições e estas instruções não servem para a placa v2 (70 × 70 mm) até ao
+> ponto 11 da `docs/passagem_pcb_v2.md`, em que serão feitos de novo. Não correr `hardware/gerador/`.
+> A lista de compras da placa v2 ainda está em revisão.
+
 Ficheiros desta pasta (gerados a partir do desenho; ver o fim):
 
 | Ficheiro | Para quê |

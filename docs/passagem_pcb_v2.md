@@ -339,6 +339,7 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
 - **Auditoria «datasheet contra placa»** (16/12): `docs/auditoria_datasheets.md`. Tem 7 correções obrigatórias (cristais Y1 e Y2,
   R97 nova, R30, C45, condensadores e ferrites dos CAN, C106). **Aplicadas a 16/12/2026** na placa e no esquema.
 - **Pendentes pequenos:**
+  - **Espaçadores ≥ 10 mm** por baixo da placa: o J13 está em B.Cu e tem 6,6 mm de altura, ou 8,6 mm com a ficha.
   - **Firmware:** não desligar o Auto-MDIX do U4 (LAN8742A). Os pares de transmissão e receção chegam trocados ao J3 e só
     funciona com ele ligado, como vem por omissão.
   - **Compras:** a lista de material e os códigos LCSC ainda não têm as 5 peças novas (C112, C113, C114,
@@ -427,30 +428,33 @@ aceitável.
 
 **A partir daqui, a placa tem todas as ligações feitas. Próximos passos, por esta ordem:**
 
-8. **Acabar a auditoria das peças** (`auditoria_datasheets.md`, secção 5), **antes da serigrafia**: se uma pegada estiver
-   errada, mexe-se outra vez nas pistas. Comparar o desenho do fabricante com a pegada (pads, furos, pino 1, polaridade):
-
-   | Peça | Datasheet a descarregar | O que confirmar |
-   |---|---|---|
-   | J1 | Molex 43650-0224 (desenho) | pads, patilhas, qual é o pino 1 |
-   | J4 a J13 | JST PH SMD (B3B-PH-SM4-TB) | pads, patilhas, qual é o pino 1 |
-   | F1 | Littelfuse 451/453 | pads |
-   | L1 | Bourns SRP1245A | pads e altura |
-   | L2 | Bourns SRN6045TA e Sunlord SWPA6045S | escolher uma (a Bourns estava sem stock) e ver se a Sunlord encaixa |
-   | C3 | Panasonic FK SMD, EEE-FK2A470P | **suspeita:** pode ter 10 mm de diâmetro, e a pegada é `CP_Elec_8x10` |
-   | C14 | por escolher (o `bom.csv` só diz «série OS-CON 10 V») | escolher a referência e ver se encaixa em `CP_Elec_6.3x7.7` |
-   | D1, D2, D3 | SMCJ60CA, MB510 e Würth 150060VS75000 | pads e polaridade do D2 e do D3 |
-
-   Falta também o Y3 (NX3215SA, versão de 7 pF) e as medidas da pegada dos MOSFET Q1 a Q4 (TDSON-8) no desenho da Infineon.
-9. **Serigrafia:** 337 avisos (171 textos sobrepostos, 151 em cima de pads, 15 junto à borda). Arrumar as referências; marcar
-   bem o pino 1, a polaridade e os nomes dos conectores.
+8. ~~Acabar a auditoria das peças.~~ Feito a 16/12/2026, com OK do avaliador: nenhuma pegada está errada. As peças e os datasheets
+   estão na `auditoria_datasheets.md`, secção 4. Mudou o seguinte:
+   - **C3:** de 47 µF para **22 µF / 100 V** no esquema e na placa (só o valor, com OK do professor). A 100 V, a série FK não tem
+     47 µF em 8 mm, e uma peça de 10 mm não cabe entre o C1 e o C14. Panasonic EEE-FK2A220P, com a EEEFK2A220L como alternativa.
+   - **C14:** Panasonic 16SVPC100M (100 µF, 16 V). **L2:** Bourns SRN6045TA-2R2Y, com a Sunlord SWPA6045S2R2NT como alternativa.
+     Não mudam a placa nem o esquema; entram na lista de compras (ponto 10).
+   - Os ficheiros anteriores estão em `hardware/_copias/antes_c3/`.
+9. ~~Serigrafia.~~ Feito e aplicado a 16/12/2026, com OK do avaliador. Os avisos passaram de 337 para 3. Só mudou a serigrafia.
+   - **Avisos que ficam:** 3 linhas do desenho do J3 (RJ45) junto à borda, porque o conector sai da placa. São aceites.
+   - **Marcações:** pino 1 com ponto cheio em todos os conectores e CI, exceto no U2 e no U4 (não cabe; fica o triângulo da
+     biblioteca); «+» no C3 e no C14; «K» (cátodo) no D2 e no D3; nome e função dos pinos em cada conector (o J3 só tem o nome). O
+     texto do J13 e o nome da placa, «LASET Gateway v2 12/2026», leem-se do lado de baixo.
+   - **TX e RX:** no **J10**, «3 TX GPS» e «4 RX GPS» são vistos do módulo GPS: o TX é a saída do módulo e entra na nossa placa. No
+     **J7**, «1 TX OUT» e «2 RX IN» são vistos da nossa placa: o pino 1 é saída e o 2 é entrada.
+   - **Tamanho do texto:** 1,0 mm, ou 0,8 mm onde não cabia, com traço de 0,15 mm ou mais. A altura mínima no `.kicad_pro` baixou de
+     1,0 para 0,8 mm; mais nenhuma regra mudou.
+   - **Textos por cima de vias tapadas pela máscara (aceites):** CANL (J4), FALHA (J11), «GPS», «3 TX GPS» e «5 PPS» (J10).
+   - **29 referências escondidas na serigrafia por falta de espaço** (continuam na camada Fab). Em cima: C45, C63, C71, C72, C112, C113,
+     C114, R30, R97, H1, H2. Em baixo: C4, C15, C20, C25, C32, C38, C39, C44, C87, C92, C95, R2, R4, R20, R33, R36, R62, Y3.
+   - A placa e o `.kicad_pro` anteriores estão em `hardware/_copias/antes_serigrafia/`.
 10. **Lista de compras:**
     - o `hardware/bom/lcsc.csv` é ainda quase todo da versão antiga e **não se pode usar como está**: tem o STM32H743,
       os JST de furo passante, o HR911105A e os cristais Yangxing de 3,2 × 2,5 mm, que já não encaixam no Y1 e no Y2
       (agora de 2,5 × 2,0 mm, para o CTS 425F22A025M0000);
     - o `bom.csv` está mais perto da placa; juntar as peças novas e as mudanças indicadas em «Pendentes pequenos» (secção 3);
     - ver stocks e preços.
-11. **Última revisão e Gerbers:** todas as verificações outra vez, PDF do esquema novo (o atual não tem a R97), Gerbers,
+11. **Última revisão e Gerbers:** todas as verificações outra vez, PDF do esquema novo (o atual não tem a R97 nem o C3 de 22 µF), Gerbers,
     furação e ficheiro de posições, e vê-los num visualizador antes de encomendar.
 
 **Depois de cada etapa:** `drc_resumo.py`, `largura_5v.py`, `isolamento.py` e `anel.py`, as regras da secção 3 e a

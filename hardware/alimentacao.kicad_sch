@@ -8513,7 +8513,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "47 uF 100 V"
+		(property "Value" "22 uF 100 V"
 			(at 170.426 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
