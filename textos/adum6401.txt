@@ -1,0 +1,1763 @@
+Data Sheet                     Quad-Channel, 5 kV Isolators with
+                                  Integrated DC-to-DC Converter
+
+            ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+FEATURES                                                                                                          FUNCTIONAL BLOCK DIAGRAMS
+
+isoPower integrated, isolated dc-to-dc converter                                                                      VDD1 1  OSC          RECT REG                       16 VISO
+Regulated 5 V or 3.3 V output                                                                                        GND1 2                                               15 GNDISO
+Up to 400 mW output power                                                                                         VIA/VOA 3   4-CHANNEL iCOUPLER CORE                     14 VIA/VOA
+16-lead SOIC wide body package (RW-16)                                                                            VIB/VOB 4                                               13 VIB/VOB
+16-lead SOIC wide body package with enhanced                                                                      VIC/VOC 5   ADuM6400/ADuM6401/                          12 VIC/VOC
+                                                                                                                  VID/VOD 6   ADuM6402/ADuM6403/                          11 VID/VOD
+   creepage (RI-16-1)                                                                                                VDDL 7                                               10 VSEL
+Quad dc-to-25 Mbps (NRZ) signal isolation channels                                                                   GND1 8           ADuM6404                            9 GNDISO
+Schmitt triggered inputs
+High temperature operation: 105°C maximum                                                                                                                                             08141-001
+High common-mode transient immunity: >25 kV/s
+Safety and regulatory approvals (RI-16-1 package)                                                                                          Figure 1.
+
+   UL recognition                                                                                                             VIA                         VOA
+      5000 V rms for 1 minute per UL 1577                                                                                             3               14
+
+   CSA Component Acceptance Notice #5A (pending)                                                                              VIB   4                 13  VOB
+      IEC 60601-1: 250 V rms
+      IEC 60950-1: 400 V rms                                                                                                  VIC ADuM6400 VOC
+                                                                                                                                    5                 12
+   VDE certificate of conformity
+      DIN V VDE V 0884-10 (VDE V 0884-10):2006-12                                                                             VID                         VOD  08141-002
+      VIORM = 846 V peak                                                                                                              6               11
+
+APPLICATIONS                                                                                                                        Figure 2. ADuM6400
+
+RS-232/RS-422/RS-485 transceivers                                                                                              VIA  3                 14  VOA
+Medical isolation                                                                                                              VIB                        VOB
+AC/DC power supply start-up bias and gate drives                                                                               VIC  4                 13  VOC
+Isolated sensor interfaces                                                                                                    VOD                         VID
+                                                                                                                                           ADuM6401
+GENERAL DESCRIPTION
+                                                                                                                                    5                 12
+The ADuM6400/ADuM6401/ADuM6402/ADuM6403/
+ADuM64041 are quad-channel digital isolators with isoPower®,                                                                        6                 11       08141-003
+an integrated, isolated dc-to-dc converter. Based on the Analog
+Devices, Inc., iCoupler® technology, the dc-to-dc converter provides                                                                Figure 3. ADuM6401
+up to 400 mW of regulated, isolated power at either 5.0 V or 3.3 V
+from a 5.0 V input supply, or at 3.3 V from a 3.3 V supply at the                                                              VIA  3                 14  VOA
+power levels shown in Table 1. These devices eliminate the need                                                                VIB                        VOB
+for a separate, isolated dc-to-dc converter in low power, isolated                                                            VOC   4                 13  VIC
+designs.                                                                                                                      VOD                         VID
+                                                                                                                                           ADuM6402
+The ADuM6400/ADuM6401/ADuM6402/ADuM6403/
+ADuM6404 isolators provide four independent isolation                                                                               5                 12
+channels in a variety of channel configurations and data rates
+(see the Ordering Guide for more information).                                                                                      6                 11       08141-004
+
+isoPower uses high frequency switching elements to transfer power                                                                   Figure 4. ADuM6402
+through its transformer. Special care must be taken during printed
+circuit board (PCB) layout to meet emissions standards. See the                                                                VIA  3                 14  VOA
+AN-0971 Application Note for board layout recommendations.                                                                    VOB                         VIB
+                                                                                                                              VOC   4                 13  VIC
+1 Protected by U.S. Patents 5,952,849; 6,873,065; 6,903,578; and 7,075,329.                                                   VOD                         VID
+                                                                                                                                           ADuM6403
+Rev. A
+                                                                                                                                    5                 12
+Information furnished by Analog Devices is believed to be accurate and reliable. However, no
+responsibility is assumed by Analog Devices for its use, nor for any infringements of patents or other                              6                 11       08141-005
+rights of third parties that may result from its use. Specifications subject to change without notice. No
+license is granted by implication or otherwise under any patent or patent rights of Analog Devices.                                 Figure 5. ADuM6403
+Trademarks and registered trademarks are the property of their respective owners.
+                                                                                                                              VOA                         VIA
+                                                                                                                                        3             14
+
+                                                                                                                              VOB   4                 13  VIB
+
+                                                                                                                              VOC ADuM6404 VIC
+                                                                                                                                    5                 12
+
+                                                                                                                              VOD                         VID  08141-006
+                                                                                                                                        6             11
+
+                                                                                                                                    Figure 6. ADuM6404
+
+                                                                                                           Table 1. Power Levels
+
+                                                                                                           Input Voltage      Output Voltage                              Output Power
+                                                                                                                                                                          400 mW
+                                                                                                           5.0 V              5.0 V                                       330 mW
+                                                                                                                                                                          132 mW
+                                                                                                           5.0 V              3.3 V
+
+                                                                                                           3.3 V              3.3 V
+
+                                                                                                           One Technology Way, P.O. Box 9106, Norwood, MA 02062-9106, U.S.A.
+
+                                                                                                           Tel: 781.329.4700                                              www.analog.com
+
+                                                                                                           Fax: 781.461.3113 ©2009­2012 Analog Devices, Inc. All rights reserved.
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                                                               Data Sheet
+
+TABLE OF CONTENTS                                                                                          Pin Configurations and Function Descriptions ......................... 12
+                                                                                                             Truth Table .................................................................................. 16
+Features .............................................................................................. 1
+Applications....................................................................................... 1      Typical Performance Characteristics ........................................... 17
+General Description ......................................................................... 1            Terminology .................................................................................... 20
+Functional Block Diagrams............................................................. 1                   Applications Information .............................................................. 21
+Revision History ............................................................................... 2
+Specifications..................................................................................... 3        PCB Layout ................................................................................. 21
+                                                                                                             Start-Up Behavior....................................................................... 21
+  Electrical Characteristics--5 V Primary Input Supply/                                                      EMI Considerations ................................................................... 22
+  5 V Secondary Isolated Supply ................................................... 3                        Propagation Delay Parameters ................................................. 22
+  Electrical Characteristics--3.3 V Primary Input Supply/                                                    DC Correctness and Magnetic Field Immunity..................... 22
+  3.3 V Secondary Isolated Supply ................................................ 5                         Power Consumption .................................................................. 23
+  Electrical Characteristics--5 V Primary Input Supply/                                                      Current Limit and Thermal Overload Protection ................. 24
+  3.3 V Secondary Isolated Supply ................................................ 6                         Power Considerations................................................................ 24
+  Package Characteristics ............................................................... 8                  Thermal Analysis ....................................................................... 25
+  Regulatory Information............................................................... 9                    Insulation Lifetime ..................................................................... 25
+  Insulation and Safety-Related Specifications............................ 9                               Outline Dimensions ....................................................................... 26
+  Insulation Characteristics.......................................................... 10                    Ordering Guide .......................................................................... 27
+  Recommended Operating Conditions .................................... 10
+Absolute Maximum Ratings.......................................................... 11
+  ESD Caution................................................................................ 11
+
+REVISION HISTORY                                                                                           Changes to Figure 19 and Figure 20............................................. 18
+                                                                                                           Added Figure 21 and Figure 22; Renumbered
+4/12--Rev. 0 to Rev. A                                                                                     Figures Sequentially ....................................................................... 18
+Changes to Features Section, General Description Section,                                                  Added Definition of IISO(LOAD) to Terminology Section.............. 20
+and Table 1......................................................................................... 1     Changes to PCB Layout Section ................................................... 21
+Changes to Table 2 and Table 3....................................................... 3                    Added Start-Up Behavior Section................................................ 21
+Changes to Endnote 1 in Table 5 .................................................... 4                     Changes to EMI Considerations Section .................................... 22
+Changes to Table 6 and Table 7....................................................... 5                    Moved Propagation Delay Parameters Section .......................... 22
+Change to Propagation Delay Parameter in Table 8 .................... 5                                    Changes to Power Consumption Section.................................... 23
+Changes to Endnote 1 in Table 9; Changes to Table 10 ............... 6                                     Added Current Limit and Thermal Overload Protection
+Changes to Table 11.......................................................................... 7            Section.............................................................................................. 24
+Changes to Endnote 1 in Table 13; Changes to Table 14............. 8                                       Moved Thermal Analysis Section ................................................ 25
+Changes to Regulatory Information Section, Table 15,                                                       Changes to Insulation Lifetime Section and Figure 33 ............. 25
+and Table 16....................................................................................... 9      Updated Outline Dimensions ....................................................... 26
+Changes to Insulation Characteristics Section, Table 17,                                                   Changes to Ordering Guide .......................................................... 27
+and Table 18..................................................................................... 10
+Changes to Table 20........................................................................ 11             5/09--Revision 0: Initial Version
+Changes to Table 26........................................................................ 16
+Changes to Figure 13, Figure 14, Figure 15, Figure 17,
+and Figure 18................................................................................... 17
+
+Rev. A | Page 2 of 28
+Data Sheet                                   ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+SPECIFICATIONS
+
+ELECTRICAL CHARACTERISTICS--5 V PRIMARY INPUT SUPPLY/5 V SECONDARY ISOLATED SUPPLY
+
+Typical specifications are at TA = 25°C, VDD1 = VSEL = VISO = 5 V. Minimum/maximum specifications apply over the entire recommended
+operation range, which is 4.5 V  VDD1, VSEL, VISO  5.5 V, and -40°C  TA  +105°C, unless otherwise noted. Switching specifications are
+tested with CL = 15 pF and CMOS signal levels, unless otherwise noted.
+
+Table 2. DC-to-DC Converter Static Specifications
+
+Parameter                  Symbol Min              Typ  Max   Unit             Test Conditions/Comments
+                                                        5.4
+DC-TO-DC CONVERTER SUPPLY                               5
+
+Setpoint                   VISO         4.7        5.0  35    V                IISO = 0 mA
+Line Regulation                                    1          mV/V             IISO = 40 mA, VDD1 = 4.5 V to 5.5 V
+Load Regulation            VISO(LINE)              1          %                IISO = 8 mA to 72 mA
+Output Ripple                                      75         mV p-p           20 MHz bandwidth, CBO = 0.1 F||10 F, IISO = 72 mA
+Output Noise               VISO(LOAD)              200        mV p-p           CBO = 0.1 F||10 F, IISO = 72 mA
+Switching Frequency                                180        MHz
+                           VISO(RIP)                          kHz              VISO > 4.5 V
+                                                              mA               IISO = 80 mA
+                           VISO(NOISE)                        %
+                                                              mA
+                           fOSC                               mA
+
+PWM Frequency              fPWM                    625
+
+Output Supply Current      IISO(MAX)    80
+
+Efficiency at IISO(MAX)                            34
+
+IDD1, No VISO Load         IDD1(Q)                 13
+
+IDD1, Full VISO Load       IDD1(MAX)               290
+
+Table 3. DC-to-DC Converter Dynamic Specifications
+
+                                        1 Mbps--A or C Grade      25 Mbps--C Grade             Test Conditions/
+                                                              Min Typ Max           Unit Comments
+Parameter                  Symbol Min Typ Max
+                                                                          64
+SUPPLY CURRENT                                                            68
+                                                                          71
+Input                      IDD1(D)                                        75
+                                                                          78
+ADuM6400                                           12                               mA  No VISO load
+                                                                          69
+ADuM6401                                           12                     67        mA  No VISO load
+                                                                          65
+ADuM6402                                           13                     63        mA  No VISO load
+                                                                          61
+ADuM6403                                           14                               mA  No VISO load
+
+ADuM6404                                           14                               mA  No VISO load
+
+Available to Load          IISO(LOAD)
+
+ADuM6400                                           80                               mA
+                                                                                    mA
+ADuM6401                                           80                               mA
+                                                                                    mA
+ADuM6402                                           80                               mA
+
+ADuM6403                                           80
+
+ADuM6404                                           80
+
+                                                        Rev. A | Page 3 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                                                                 Data Sheet
+
+Table 4. Switching Specifications
+
+                                                 A Grade                    C Grade                          Test Conditions/
+
+Parameter                      Symbol Min Typ Max Min Typ Max Unit Comments
+
+SWITCHING SPECIFICATIONS
+
+Data Rate                                                 1                          25               Mbps Within PWD limit
+
+Propagation Delay              tPHL, tPLH        55       100               45       60               ns     50% input to 50% output
+
+Pulse Width Distortion         PWD                        40                         6                ns     |tPLH - tPHL|
+
+Change vs. Temperature                                                      5                         ps/°C
+
+Pulse Width                    PW          1000                      40                               ns     Within PWD limit
+
+Propagation Delay Skew         tPSK                       50                         15               ns     Between any two units
+
+Channel Matching
+
+Codirectional1                 tPSKCD                     50                         6                ns
+
+Opposing Directional2          tPSKOD                     50                         15               ns
+
+1 7Codirectional channel matching is the absolute value of the difference in propagation delays between any two channels with inputs on the same side of the isolation
+ barrier.
+
+2 Opposing directional channel matching is the absolute value of the difference in propagation delays between any two channels with inputs on opposite sides of the
+ isolation barrier.
+
+Table 5. Input and Output Characteristics
+
+Parameter                      Symbol Min                            Typ    Max                       Unit   Test Conditions/
+DC SPECIFICATIONS                                                           0.3 × VISO or 0.3 × VDD1         Comments
+                               VIH         0.7 × VISO or 0.7 × VDD1  5.0    0.1                       V
+   Logic High Input Threshold                                        4.8    0.4                       V      IOx = -20 A, VIx = VIxH
+   Logic Low Input Threshold   VIL                                   0.0                              V      IOx = -4 mA, VIx = VIxH
+   Logic High Output Voltages                                        0.2    +20                       V      IOx = 20 A, VIx = VIxL
+                               VOH         VDD1 - 0.3 or VISO - 0.3                                   V      IOx = 4 mA, VIx = VIxL
+   Logic Low Output Voltages                                         2.7                              V      VDD1, VDDL, VISO supplies
+                                           VDD1 - 0.5 or VISO - 0.5  2.4
+                                                                     0.3                              V      0 V  VIx  VDDx
+                               VOL                                   +0.01                            V
+                                                                                                      V      10% to 90%
+Undervoltage Lockout           UVLO                                  2.5                              A      VIx = VDD1 or VISO, VCM = 1000 V,
+                                                                     35                                      transient magnitude = 800 V
+Positive-Going Threshold VUV+                                                                         ns
+                                                                     1.0                              kV/s
+Negative-Going Threshold VUV-
+                                                                                                      Mbps
+Hysteresis                     VUVH
+
+Input Currents per Channel II              -20
+
+AC SPECIFICATIONS
+
+Output Rise/Fall Time          tR/tF
+
+Common-Mode Transient          |CM|        25
+
+Immunity1
+
+Refresh Rate                   fr
+
+1 |CM| is the maximum common-mode voltage slew rate that can be sustained while maintaining VO > 0.7 × VDD1 or 0.7 × VISO for a high input or VO < 0.3 × VDD1 or 0.3 × VISO for a low
+ input. The common-mode voltage slew rates apply to both rising and falling common-mode voltage edges.
+
+                                                     Rev. A | Page 4 of 28
+Data Sheet                                   ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+ELECTRICAL CHARACTERISTICS--3.3 V PRIMARY INPUT SUPPLY/3.3 V SECONDARY ISOLATED SUPPLY
+
+Typical specifications are at TA = 25°C, VDD1 = VISO = 3.3 V, VSEL = GNDISO. Minimum/maximum specifications apply over the entire
+recommended operation range, which is 3.0 V  VDD1, VSEL, VISO  3.6 V, and -40°C  TA  +105°C, unless otherwise noted. Switching
+specifications are tested with CL = 15 pF and CMOS signal levels, unless otherwise noted.
+
+Table 6. DC-to-DC Converter Static Specifications
+
+Parameter                  Symbol Min              Typ         Max      Unit        Test Conditions/Comments
+                                                               3.6
+DC-TO-DC CONVERTER SUPPLY                                      5
+
+Setpoint                   VISO         3.0        3.3         28       V           IISO = 0 mA
+Line Regulation                                    1                    mV/V        IISO = 20 mA, VDD1 = 3.0 V to 3.6 V
+Load Regulation            VISO(LINE)              1                    %           IISO = 4 mA to 36 mA
+Output Ripple                                      50                   mV p-p      20 MHz bandwidth, CBO = 0.1 F||10 F, IISO = 54 mA
+Output Noise               VISO(LOAD)              130                  mV p-p      CBO = 0.1 F||10 F, IISO = 54 mA
+Switching Frequency                                180                  MHz
+                           VISO(RIP)                                    kHz         VISO > 3 V
+                                                                        mA          IISO = 40 mA
+                           VISO(NOISE)                                  %
+                                                                        mA
+                           fOSC                                         mA
+
+PWM Frequency              fPWM                    625
+
+Output Supply Current      IISO(MAX)    40
+
+Efficiency at IISO(MAX)                            33
+
+IDD1, No VISO Load         IDD1(Q)                 15
+
+IDD1, Full VISO Load       IDD1(MAX)               175
+
+Table 7. DC-to-DC Converter Dynamic Specifications
+
+                                        1 Mbps--A or C Grade            25 Mbps--C Grade               Test Conditions/
+                                                                    Min Typ Max             Unit Comments
+Parameter                  Symbol Min Typ Max
+                                                                                41
+SUPPLY CURRENT                                                                  44
+                                                                                46
+Input                      IDD1(D)                                              47
+                                                                                51
+ADuM6400                                           8                                        mA     No VISO load
+                                                                                33
+ADuM6401                                           8                            31          mA     No VISO load
+                                                                                30
+ADuM6402                                           8                            29          mA     No VISO load
+                                                                                28
+ADuM6403                                           9                                        mA     No VISO load
+
+ADuM6404                                           9                                        mA     No VISO load
+
+Available to Load          IISO(LOAD)
+
+ADuM6400                                           40                                       mA
+                                                                                            mA
+ADuM6401                                           40                                       mA
+                                                                                            mA
+ADuM6402                                           40                                       mA
+
+ADuM6403                                           40
+
+ADuM6404                                           40
+
+Table 8. Switching Specifications
+
+                                                   A Grade                     C Grade             Test Conditions/
+
+Parameter                  Symbol Min Typ Max Min Typ Max Unit Comments
+
+SWITCHING SPECIFICATIONS
+
+Data Rate                                                   1                           25  Mbps Within PWD limit
+
+Propagation Delay          tPHL, tPLH              60       100                 45      65  ns     50% input to 50% output
+
+Pulse Width Distortion     PWD                              40                          6   ns     |tPLH - tPHL|
+
+Change vs. Temperature                                                          5           ps/°C
+
+Pulse Width                PW           1000                        40                      ns     Within PWD limit
+
+Propagation Delay Skew     tPSK                             50                          45  ns     Between any two units
+
+Channel Matching
+
+Codirectional1             tPSKCD                           50                          6   ns
+
+Opposing Directional2      tPSKOD                           50                          15  ns
+
+1 7Codirectional channel matching is the absolute value of the difference in propagation delays between any two channels with inputs on the same side of the isolation
+ barrier.
+
+2 Opposing directional channel matching is the absolute value of the difference in propagation delays between any two channels with inputs on opposite sides of the
+ isolation barrier.
+
+                                                        Rev. A | Page 5 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                                                                    Data Sheet
+
+Table 9. Input and Output Characteristics
+
+Parameter                      Symbol Min                             Typ       Max                       Unit  Test Conditions/
+DC SPECIFICATIONS                                                               0.3 × VISO or 0.3 × VDD1        Comments
+                               VIH          0.7 × VISO or 0.7 × VDD1  3.3       0.1                       V
+   Logic High Input Threshold                                         3.1       0.4                       V     IOx = -20 A, VIx = VIxH
+   Logic Low Input Threshold   VIL                                    0.0                                 V     IOx = -4 mA, VIx = VIxH
+   Logic High Output Voltages                                         0.0       +10                       V     IOx = 20 A, VIx = VIxL
+                               VOH          VDD1 - 0.2 or VISO - 0.2                                      V     IOx = 4 mA, VIx = VIxL
+   Logic Low Output Voltages                                          2.7                                 V     VDD1, VDDL, VISO supplies
+                                            VDD1 - 0.5 or VISO - 0.5  2.4
+                                                                      0.3                                 V     0 V  VIx  VDDx
+                               VOL                                    +0.01                               V
+                                                                                                          V     10% to 90%
+Undervoltage Lockout           UVLO                                   2.5                                 A     VIx = VDD1 or VISO, VCM = 1000 V,
+                                                                      35                                        transient magnitude = 800 V
+Positive-Going Threshold VUV+                                                                             ns
+                                                                      1.0                                 kV/s
+Negative-Going Threshold VUV-
+                                                                                                          Mbps
+Hysteresis                     VUVH
+
+Input Currents per Channel II               -10
+
+AC SPECIFICATIONS
+
+Output Rise/Fall Time          tR/tF
+
+Common-Mode Transient          |CM|         25
+
+Immunity1
+
+Refresh Rate                   fr
+
+1 |CM| is the maximum common-mode voltage slew rate that can be sustained while maintaining VO > 0.7 × VDD1 or 0.7 × VISO for a high input or VO < 0.3 × VDD1 or 0.3 × VISO for a low
+ input. The common-mode voltage slew rates apply to both rising and falling common-mode voltage edges.
+
+ELECTRICAL CHARACTERISTICS--5 V PRIMARY INPUT SUPPLY/3.3 V SECONDARY ISOLATED SUPPLY
+
+Typical specifications are at TA = 25°C, VDD1 = 5.0 V, VISO = 3.3 V, VSEL = GNDISO. Minimum/maximum specifications apply over the entire
+recommended operation range, which is 4.5 V  VDD1  5.5 V, 3.0 V  VISO  3.6 V, and -40°C  TA  +105°C, unless otherwise noted.
+Switching specifications are tested with CL = 15 pF and CMOS signal levels, unless otherwise noted.
+
+Table 10. DC-to-DC Converter Static Specifications
+
+Parameter                      Symbol Min           Typ               Max       Unit Test Conditions/Comments
+                                                                      3.6
+DC-TO-DC CONVERTER SUPPLY                                             5
+
+Setpoint                       VISO         3.0     3.3               20        V       IISO = 0 mA
+Line Regulation                                     1                           mV/V    IISO = 50 mA, VDD1 = 4.5 V to 5.5 V
+Load Regulation                VISO(LINE)           1                           %       IISO = 10 mA to 90 mA
+Output Ripple                                       50                          mV p-p  20 MHz bandwidth, CBO = 0.1 F||10 F, IISO = 90 mA
+Output Noise                   VISO(LOAD)           130                         mV p-p  CBO = 0.1 F||10 F, IISO = 90 mA
+Switching Frequency                                 180                         MHz
+                               VISO(RIP)                                        kHz     VISO > 3 V
+                                                                                mA      IISO = 100 mA
+                               VISO(NOISE)                                      %
+                                                                                mA
+                               fOSC                                             mA
+
+PWM Frequency                  fPWM                 625
+
+Output Supply Current          IISO(MAX)    100
+Efficiency at IISO(MAX)
+IDD1, No VISO Load             IDD1(Q)              30
+IDD1, Full VISO Load           IDD1(MAX)            11
+                                                    230
+
+                                                         Rev. A | Page 6 of 28
+Data Sheet                                ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+Table 11. DC-to-DC Converter Dynamic Specifications
+
+Parameter                                      1 Mbps--A or C Grade      25 Mbps--C Grade             Test Conditions/
+                              Symbol Min Typ Max                     Min Typ Max           Unit Comments
+
+SUPPLY CURRENT
+
+Input                         IDD1(D)
+
+ADuM6400                                        6                           43             mA     No VISO load
+
+ADuM6401                                        6                           44             mA     No VISO load
+
+ADuM6402                                        7                           45             mA     No VISO load
+
+ADuM6403                                        7                           46             mA     No VISO load
+
+ADuM6404                                        7                           47             mA     No VISO load
+
+Available to Load             IISO(LOAD)
+
+ADuM6400                                        100                         93             mA
+
+ADuM6401                                        100                         92             mA
+
+ADuM6402                                        100                         91             mA
+
+ADuM6403                                        100                         89             mA
+
+ADuM6404                                        100                         88             mA
+
+Table 12. Switching Specifications
+
+Parameter                     Symbol      Min   A Grade                         C Grade               Test Conditions/
+SWITCHING SPECIFICATIONS                  1000  Typ Max              Min Typ Max           Unit Comments
+                              tPHL, tPLH
+   Data Rate                  PWD                    1                          25         Mbps   Within PWD limit
+   Propagation Delay                                                                       ns     50% input to 50% output
+   Pulse Width Distortion     PW                60   100                    45  60         ns     |tPLH - tPHL|
+                              tPSK                                                         ps/°C
+      Change vs. Temperature                         40                         6          ns     Within PWD limit
+   Pulse Width                tPSKCD                                                       ns     Between any two units
+   Propagation Delay Skew     tPSKOD                                        5
+   Channel Matching
+                                                                     40
+      Codirectional1
+      Opposing Directional2                          50                         15
+
+                                                     50                         6          ns
+                                                     50                         15         ns
+
+1 7Codirectional channel matching is the absolute value of the difference in propagation delays between any two channels with inputs on the same side of the isolation
+ barrier.
+
+2 Opposing directional channel matching is the absolute value of the difference in propagation delays between any two channels with inputs on opposite sides of the
+ isolation barrier.
+
+                                                     Rev. A | Page 7 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                                                                                               Data Sheet
+
+Table 13. Input and Output Characteristics
+
+Parameter                          Symbol       Min            Typ                    Max            Unit Test Conditions/Comments
+
+DC SPECIFICATIONS                               0.7 × VISO or  VDD1 or VISO           0.3 × VISO or
+                                                0.7 × VDD1     VDD1 - 0.2 or          0.3 × VDD1
+Logic High Input Threshold         VIH                         VISO - 0.2                            V
+                                                               0.0                    0.1
+Logic Low Input Threshold          VIL                         0.0                    0.4            V
+
+Logic High Output Voltages         VOH          VDD1 - 0.2 or  2.7                    +10            V          IOx = -20 A, VIx = VIxH
+                                                VISO - 0.2     2.4
+                                                               0.3                                   V          IOx = -4 mA, VIx = VIxH
+                                                VDD1 - 0.5 or  +0.01
+                                                VISO - 0.5
+                                                               2.5
+Logic Low Output Voltages          VOL                         35                                    V          IOx = 20 A, VIx = VIxL
+                                                               1.0
+                                                                                                     V          IOx = 4 mA, VIx = VIxL
+
+Undervoltage Lockout               UVLO                                                                         VDD1, VDDL, VISO supplies
+
+Positive-Going Threshold           VUV+                                                              V
+
+Negative-Going Threshold VUV-                                                                        V
+
+Hysteresis                         VUVH                                                              V
+
+Input Currents per Channel         II           -10                                                  A          0 V  VIx  VDDx
+
+AC SPECIFICATIONS
+
+Output Rise/Fall Time              tR/tF                                                             ns         10% to 90%
+                                                                                                     kV/s
+Common-Mode Transient              |CM|         25                                                              VIx = VDD1 or VISO, VCM = 1000 V,
+   Immunity1                                                                                         Mbps       transient magnitude = 800 V
+
+Refresh Rate                       fr
+
+1 |CM| is the maximum common-mode voltage slew rate that can be sustained while maintaining VO > 0.7 × VDD1 or 0.7 × VISO for a high input or VO < 0.3 × VDD1 or 0.3 × VISO for a low
+ input. The common-mode voltage slew rates apply to both rising and falling common-mode voltage edges.
+
+PACKAGE CHARACTERISTICS
+
+Table 14.                                 Symbol Min           Typ   Max              Unit           Test Conditions/Comments
+Parameter
+RESISTANCE AND CAPACITANCE                RI-O                 1012                   
+                                                                                      pF
+   Resistance (Input-to-Output)1          CI-O                 2.2                    pF             f = 1 MHz
+   Capacitance (Input-to-Output)1                                                     °C/W
+   Input Capacitance2                     CI                   4.0                                   Thermocouple is located at the center of
+   IC Junction-to-Ambient Thermal                                                                    the package underside; test conducted
+                                          JA                   45                                    on a 4-layer board with thin traces3
+      Resistance
+                                          TSSD                 150                    °C             TJ rising
+THERMAL SHUTDOWN
+   Thermal Shutdown Threshold             TSSD-HYS             20                     °C
+   Thermal Shutdown Hysteresis
+
+1 This device is considered a 2-terminal device; Pin 1 through Pin 8 are shorted together, and Pin 9 through Pin 16 are shorted together.
+2 Input capacitance is from any input data pin to ground.
+3 Refer to the Thermal Analysis section for thermal model definitions.
+
+                                                               Rev. A | Page 8 of 28
+Data Sheet                               ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+REGULATORY INFORMATION
+
+The ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404 are approved by the organizations listed in Table 15. Refer to Table 20
+and the Insulation Lifetime section for more information about the recommended maximum working voltages for specific cross-insulation
+waveforms and insulation levels.
+
+Table 15.                                CSA (Pending)                                                  VDE
+UL 1                                     Approved under CSA Component Acceptance Notice #5A             RW-16 package:2
+Recognized under UL 1577 component                                                                      Certified according to IEC 60747-5-2
+recognition program                      Basic insulation per CSA 60950-1-07 and IEC 60950-1,           (VDE 0884 Part 2):2003-01 (pending)
+Single protection, 5000 V rms isolation  600 V rms (848 V peak) maximum working voltage                 Basic insulation, 846 V peak
+voltage                                                                                                 RI-16-1 package:3
+                                         RW-16 package:                                                 Certified according to DIN V VDE V
+File E214100                             Reinforced insulation per CSA 60950-1-07 and IEC 60950-1,      0884-10 (VDE V 0884-10):2006-12
+                                         380 V rms (537 V peak) maximum working voltage                 Reinforced insulation, 846 V peak
+                                         Reinforced insulation per IEC 60601-1, 125 V rms (176 V peak)
+                                         maximum working voltage                                        File 2471900-4880-0001
+                                         RI-16-1 package:
+                                         Reinforced insulation per CSA 60950-1-07 and IEC 60950-1,
+                                         400 V rms (565 V peak) maximum working voltage
+                                         Reinforced insulation per IEC 60601-1, 250 V rms (353 V peak)
+                                         maximum working voltage
+                                         File 205078
+
+1 In accordance with UL 1577, each ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404 is proof-tested by applying an insulation test voltage  6000 V rms for
+ 1 sec (current leakage detection limit = 20 A).
+
+2 In accordance with IEC 60747-5-2 (VDE 0884 Part 2):2003-01, each ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404 in the RW-16 package is proof-tested
+ by applying an insulation test voltage  1590 V peak for 1 sec (partial discharge detection limit = 5 pC). The asterisk (*) marking branded on the component designates
+ IEC 60747-5-2 (VDE 0884 Part 2):2003-01 approval.
+
+3 In accordance with DIN V VDE V 0884-10 (VDE V 0884-10):2006-12, each ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404 in the RI-16-1 package is proof-tested
+ by applying an insulation test voltage  1590 V peak for 1 sec (partial discharge detection limit = 5 pC). The asterisk (*) marking branded on the component designates
+ DIN V VDE V 0884-10 (VDE V 0884-10):2006-12 approval.
+
+INSULATION AND SAFETY-RELATED SPECIFICATIONS
+
+Table 16.                                Symbol       Value  Unit            Test Conditions/Comments
+Parameter                                L(I01)       5000   V rms           1-minute duration
+Rated Dielectric Insulation Voltage                   8.0    mm              Measured from input terminals to output terminals,
+Minimum External Air Gap (Clearance)                                         shortest distance through air
+                                                                             Measured from input terminals to output terminals,
+Minimum External Tracking (Creepage)     L(I02)                              shortest distance path along body
+
+   RW-16 Package                                      7.6    mm              Distance through insulation
+   RI-16-1 Package                                                           DIN IEC 112/VDE 0303, Part 1
+Minimum Internal Distance (Internal Clearance)        8.3    mm              Material Group (DIN VDE 0110, 1/89, Table 1)
+Tracking Resistance (Comparative Tracking Index) CTI
+Material Group                                        0.017 min mm
+
+                                                      >175   V
+
+                                                      IIIa
+
+                                                      Rev. A | Page 9 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                                                                                                                                                                      Data Sheet
+
+INSULATION CHARACTERISTICS
+IEC 60747-5-2 (VDE 0884 Part 2):2003-01 and DIN V VDE V 0884-10 (VDE V 0884-10):2006-12
+
+These isolators are suitable for reinforced electrical isolation only within the safety limit data. Maintenance of the safety data is ensured by
+protective circuits. The asterisk (*) marking branded on the components designates IEC 60747-5-2 (VDE 0884 Part 2):2003-01 or DIN V
+VDE V 0884-10 (VDE V 0884-10):2006-12 approval.
+
+Table 17.                                                                              Test Conditions/Comments                                                                                     Symbol  Characteristic Unit
+Description
+Installation Classification per DIN VDE 0110                                                                                                                                                        VIORM   I to IV    V peak
+                                                                                                                                                                                                            I to II
+   For Rated Mains Voltage  300 V rms                                                                                                                                                                       I to II
+   For Rated Mains Voltage  450 V rms                                                                                                                                                                       40/105/21
+   For Rated Mains Voltage  600 V rms                                                                                                                                                                       2
+Climatic Classification                                                                                                                                                                                     846
+Pollution Degree per DIN VDE 0110, Table 1
+Maximum Working Insulation Voltage                                                     VIORM × 1.875 = VPR, 100% production test, tm = 1 sec, VPR                                                           1590       V peak
+Input-to-Output Test Voltage                                                           partial discharge < 5 pC
+   Method b1                                                                                                                                                                                                1375       V peak
+                                                                                                                                                            VPR                                             1018       V peak
+   Method a                                                                            VIORM × 1.6 = VPR, tm = 60 sec, partial discharge < 5 pC
+      After Environmental Tests Subgroup 1                                             VIORM × 1.2 = VPR, tm = 60 sec, partial discharge < 5 pC                                                             6000       V peak
+      After Input and/or Safety Tests
+         Subgroup 2 and Subgroup 3                                                     Transient overvoltage, tTR = 10 sec                                                                          VIOTM   150        °C
+                                                                                       Maximum value allowed in the event of a failure
+Highest Allowable Overvoltage                                                          (see Figure 7)                                                                                               TS      555        mA
+Safety-Limiting Values                                                                                                                                                                              IS1
+                                                                                       VIO = 500 V                                                                                                  RS      >109       
+   Case Temperature
+   Side 1 Current (IDD1)
+Insulation Resistance at TS
+
+Thermal Derating Curve
+
+                                                                                  600
+
+                          SAFE OPERATING VDD1 CURRENT (mA)500
+
+                                                                                                                                                                                         08141-007400
+
+                                              300
+
+                                              200
+
+                                              100
+
+                                              0                                        0  50   100                     150   200
+
+                                                                                          AMBIENT TEMPERATURE (°C)
+
+Figure 7. Thermal Derating Curve, Dependence of Safety-Limiting Values on Case Temperature, per DIN EN 60747-5-2
+
+RECOMMENDED OPERATING CONDITIONS
+
+Table 18.                                     Symbol Min                                       Max                     Unit  Test Conditions/Comments
+Parameter
+TEMPERATURE                                   TA                                          -40  +105                    °C    Operation at 105°C requires reduction of the
+                                                                                                                             maximum load current as specified in Table 19
+   Operating Temperature                      VDD1                                                                           Each voltage is relative to its respective ground
+                                                              3.0
+SUPPLY VOLTAGES                                               4.5                              5.5                     V
+   VDD1 @ VSEL = GNDISO
+   VDD1 @ VSEL = VISO                                                                          5.5                     V
+
+                                                                                               Rev. A | Page 10 of 28
+Data Sheet                                         ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+ABSOLUTE MAXIMUM RATINGS                                                       Stresses above those listed under Absolute Maximum Ratings
+                                                                               may cause permanent damage to the device. This is a stress
+TA = 25°C, unless otherwise noted.                                             rating only; functional operation of the device at these or any
+                                                                               other conditions above those indicated in the operational
+Table 19.                                     Rating                           section of this specification is not implied. Exposure to absolute
+Parameter                                     -55°C to +150°C                  maximum rating conditions for extended periods may affect
+                                              -40°C to +105°C                  device reliability.
+Storage Temperature Range (TST)
+Ambient Operating Temperature                 -0.5 V to +7.0 V                 ESD CAUTION
+                                              -0.5 V to VDDI + 0.5 V
+   Range (TA)                                 -0.5 V to VDDO + 0.5 V
+Supply Voltages (VDD1, VDDL, VISO)1           -10 mA to +10 mA
+Input Voltage (VIA, VIB, VIC, VID, VSEL)1, 2  -100 kV/s to +100 kV/s
+Output Voltage (VOA, VOB, VOC, VOD)1, 2
+Average Output Current per Pin3
+Common-Mode Transients4
+
+1 Each voltage is relative to its respective ground.
+2 VDDI and VDDO refer to the supply voltages on the input and output sides of
+
+ a given channel, respectively. See the PCB Layout section.
+3 See Figure 7 for maximum rated current values for various temperatures.
+4 Common-mode transients exceeding the absolute maximum ratings may
+
+ cause latch-up or permanent damage.
+
+Table 20. Maximum Continuous Working Voltage1
+
+Parameter                                     Max  Unit                        Applicable Certification
+                                                                               All certifications, 50-year operation
+AC Voltage, Bipolar Waveform                  424  V peak
+                                                                               Working voltage per IEC 60950-1
+AC Voltage, Unipolar Waveform
+                                                                               Working voltage per IEC 60950-1
+Basic Insulation                              600  V peak
+
+Reinforced Insulation                         565  V peak
+
+DC Voltage
+
+Basic Insulation                              600  V peak
+
+Reinforced Insulation                         565  V peak
+
+1 Refers to the continuous voltage magnitude imposed across the isolation barrier. See the Insulation Lifetime section for more information.
+
+                                                           Rev. A | Page 11 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                                                                      Data Sheet
+
+PIN CONFIGURATIONS AND FUNCTION DESCRIPTIONS
+
+                                              VDD1 1  16 VISO
+
+                                              GND1 2  15 GNDISO
+
+                                              VIA 3 ADuM6400 14 VOA
+
+                                              VIB 4 TOP VIEW 13 VOB
+
+                                              VIC 5 (Not to Scale) 12 VOC
+
+                                              VID 6   11 VOD
+
+                                              VDDL 7  10 VSEL                 08141-008
+
+                                              GND1 8  9 GNDISO
+
+                                              Figure 8. ADuM6400 Pin Configuration
+
+Table 21. ADuM6400 Pin Function Descriptions
+
+Pin No. Mnemonic Description
+
+1      VDD1    Primary Supply Voltage, 3.0 V to 5.5 V. Pin 1 and Pin 7 must be connected to the same external voltage source.
+
+2, 8   GND1    Ground Reference for the Primary Side of the Isolator. Pin 2 and Pin 8 are internally connected to each other, and
+
+               it is recommended that both pins be connected to a common ground.
+
+3      VIA     Logic Input A.
+
+4      VIB     Logic Input B.
+
+5      VIC     Logic Input C.
+
+6      VID     Logic Input D.
+
+7      VDDL    Data Channel Supply Voltage, 3.0 V to 5.5 V. Pin 1 and Pin 7 must be connected to the same external voltage source.
+
+9, 15  GNDISO  Ground Reference for the Secondary Side of the Isolator. Pin 9 and Pin 15 are internally connected to each other,
+
+               and it is recommended that both pins be connected to a common ground.
+
+10     VSEL    Output Voltage Selection. When VSEL = VISO, the VISO setpoint is 5.0 V. When VSEL = GNDISO, the VISO setpoint is 3.3 V.
+
+11     VOD     Logic Output D.
+
+12     VOC     Logic Output C.
+
+13     VOB     Logic Output B.
+
+14     VOA     Logic Output A.
+
+16     VISO    Secondary Supply Voltage Output for External Loads: 3.3 V (VSEL = GNDISO) or 5.0 V (VSEL = VISO).
+
+                                                      Rev. A | Page 12 of 28
+Data Sheet                      ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+                                              VDD1 1  16 VISO
+
+                                              GND1 2  15 GNDISO
+
+                                              VIA 3 ADuM6401 14 VOA
+
+                                              VIB 4 TOP VIEW 13 VOB
+
+                                              VIC 5 (Not to Scale) 12 VOC
+
+                                              VOD 6   11 VID
+
+                                              VDDL 7  10 VSEL                 08141-009
+
+                                              GND1 8  9 GNDISO
+
+                                              Figure 9. ADuM6401 Pin Configuration
+
+Table 22. ADuM6401 Pin Function Descriptions
+
+Pin No. Mnemonic Description
+
+1      VDD1    Primary Supply Voltage, 3.0 V to 5.5 V. Pin 1 and Pin 7 must be connected to the same external voltage source.
+
+2, 8   GND1    Ground Reference for the Primary Side of the Isolator. Pin 2 and Pin 8 are internally connected to each other, and
+
+               it is recommended that both pins be connected to a common ground.
+
+3      VIA     Logic Input A.
+
+4      VIB     Logic Input B.
+
+5      VIC     Logic Input C.
+
+6      VOD     Logic Output D.
+
+7      VDDL    Data Channel Supply Voltage, 3.0 V to 5.5 V. Pin 1 and Pin 7 must be connected to the same external voltage source.
+
+9, 15  GNDISO  Ground Reference for the Secondary Side of the Isolator. Pin 9 and Pin 15 are internally connected to each other,
+
+               and it is recommended that both pins be connected to a common ground.
+
+10     VSEL    Output Voltage Selection. When VSEL = VISO, the VISO setpoint is 5.0 V. When VSEL = GNDISO, the VISO setpoint is 3.3 V.
+
+11     VID     Logic Input D.
+
+12     VOC     Logic Output C.
+
+13     VOB     Logic Output B.
+
+14     VOA     Logic Output A.
+
+16     VISO    Secondary Supply Voltage Output for External Loads: 3.3 V (VSEL = GNDISO) or 5.0 V (VSEL = VISO).
+
+                                                      Rev. A | Page 13 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                                                                      Data Sheet
+
+                                              VDD1 1  16 VISO
+
+                                              GND1 2  15 GNDISO
+
+                                               VIA 3 ADuM6402 14 VOA
+
+                                               VIB 4 TOP VIEW 13 VOB
+
+                                              VOC 5 (Not to Scale) 12 VIC
+
+                                              VOD 6   11 VID
+
+                                              VDDL 7  10 VSEL                 08141-010
+
+                                              GND1 8  9 GNDISO
+
+                                              Figure 10. ADuM6402 Pin Configuration
+
+Table 23. ADuM6402 Pin Function Descriptions
+
+Pin No. Mnemonic Description
+
+1      VDD1    Primary Supply Voltage, 3.0 V to 5.5 V. Pin 1 and Pin 7 must be connected to the same external voltage source.
+
+2, 8   GND1    Ground Reference for the Primary Side of the Isolator. Pin 2 and Pin 8 are internally connected to each other, and
+
+               it is recommended that both pins be connected to a common ground.
+
+3      VIA     Logic Input A.
+
+4      VIB     Logic Input B.
+
+5      VOC     Logic Output C.
+
+6      VOD     Logic Output D.
+
+7      VDDL    Data Channel Supply Voltage, 3.0 V to 5.5 V. Pin 1 and Pin 7 must be connected to the same external voltage source.
+
+9, 15  GNDISO  Ground Reference for the Secondary Side of the Isolator. Pin 9 and Pin 15 are internally connected to each other,
+
+               and it is recommended that both pins be connected to a common ground.
+
+10     VSEL    Output Voltage Selection. When VSEL = VISO, the VISO setpoint is 5.0 V. When VSEL = GNDISO, the VISO setpoint is 3.3 V.
+
+11     VID     Logic Input D.
+
+12     VIC     Logic Input C.
+
+13     VOB     Logic Output B.
+
+14     VOA     Logic Output A.
+
+16     VISO    Secondary Supply Voltage Output for External Loads: 3.3 V (VSEL = GNDISO) or 5.0 V (VSEL = VISO).
+
+                                                      Rev. A | Page 14 of 28
+Data Sheet                      ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+                                              VDD1 1  16 VISO
+
+                                              GND1 2  15 GNDISO
+
+                                               VIA 3 ADuM6403 14 VOA
+
+                                              VOB 4 TOP VIEW 13 VIB
+
+                                              VOC 5 (Not to Scale) 12 VIC
+
+                                              VOD 6   11 VID
+
+                                              VDDL 7  10 VSEL                 08141-011
+
+                                              GND1 8  9 GNDISO
+
+                                              Figure 11. ADuM6403 Pin Configuration
+
+Table 24. ADuM6403 Pin Function Descriptions
+
+Pin No. Mnemonic Description
+
+1      VDD1    Primary Supply Voltage, 3.0 V to 5.5 V. Pin 1 and Pin 7 must be connected to the same external voltage source.
+
+2, 8   GND1    Ground Reference for the Primary Side of the Isolator. Pin 2 and Pin 8 are internally connected to each other, and
+
+               it is recommended that both pins be connected to a common ground.
+
+3      VIA     Logic Input A.
+
+4      VOB     Logic Output B.
+
+5      VOC     Logic Output C.
+
+6      VOD     Logic Output D.
+
+7      VDDL    Data Channel Supply Voltage, 3.0 V to 5.5 V. Pin 1 and Pin 7 must be connected to the same external voltage source.
+
+9, 15  GNDISO  Ground Reference for the Secondary Side of the Isolator. Pin 9 and Pin 15 are internally connected to each other,
+
+               and it is recommended that both pins be connected to a common ground.
+
+10     VSEL    Output Voltage Selection. When VSEL = VISO, the VISO setpoint is 5.0 V. When VSEL = GNDISO, the VISO setpoint is 3.3 V.
+
+11     VID     Logic Input D.
+
+12     VIC     Logic Input C.
+
+13     VIB     Logic Input B.
+
+14     VOA     Logic Output A.
+
+16     VISO    Secondary Supply Voltage Output for External Loads: 3.3 V (VSEL = GNDISO) or 5.0 V (VSEL = VISO).
+
+                                                      Rev. A | Page 15 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                                                                                Data Sheet
+
+                                              VDD1 1     16 VISO
+
+                                              GND1 2     15 GNDISO
+
+                                              VOA 3 ADuM6404 14 VIA
+
+                                              VOB 4 TOP VIEW 13 VIB
+
+                                              VOC 5 (Not to Scale) 12 VIC
+
+                                              VOD 6      11 VID
+
+                                              VDDL 7     10 VSEL              08141-012
+
+                                              GND1 8     9 GNDISO
+
+                                              Figure 12. ADuM6404 Pin Configuration
+
+Table 25. ADuM6404 Pin Function Descriptions
+
+Pin No. Mnemonic Description
+
+1           VDD1         Primary Supply Voltage, 3.0 V to 5.5 V. Pin 1 and Pin 7 must be connected to the same external voltage source.
+
+2, 8        GND1         Ground Reference for the Primary Side of the Isolator. Pin 2 and Pin 8 are internally connected to each other, and
+
+                         it is recommended that both pins be connected to a common ground.
+
+3           VOA          Logic Output A.
+
+4           VOB          Logic Output B.
+
+5           VOC          Logic Output C.
+
+6           VOD          Logic Output D.
+
+7           VDDL         Data Channel Supply Voltage, 3.0 V to 5.5 V. Pin 1 and Pin 7 must be connected to the same external voltage source.
+
+9, 15       GNDISO       Ground Reference for the Secondary Side of the Isolator. Pin 9 and Pin 15 are internally connected to each other,
+
+                         and it is recommended that both pins be connected to a common ground.
+
+10          VSEL         Output Voltage Selection. When VSEL = VISO, the VISO setpoint is 5.0 V. When VSEL = GNDISO, the VISO setpoint is 3.3 V.
+
+11          VID          Logic Input D.
+
+12          VIC          Logic Input C.
+
+13          VIB          Logic Input B.
+
+14          VIA          Logic Input A.
+
+16          VISO         Secondary Supply Voltage Output for External Loads: 3.3 V (VSEL = GNDISO) or 5.0 V (VSEL = VISO).
+
+TRUTH TABLE
+
+Table 26. Power Control Truth Table (Positive Logic)
+
+VSEL Input        VDD1 Input  VISO Output     Operation
+
+High              5V          5V              Self-regulation mode, normal operation
+
+Low               5V          3.3 V           Self-regulation mode, normal operation
+
+Low               3.3 V       3.3 V           Self-regulation mode, normal operation
+
+High              3.3 V       5V              This supply configuration is not recommended due to extremely poor efficiency
+
+                                                      Rev. A | Page 16 of 28
+Data Sheet                                                                           ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+TYPICAL PERFORMANCE CHARACTERISTICS
+
+                                              35                                                                                                            4.0                                                                        4.0
+
+                                              30                                                                                                            3.5                                                 POWER                  3.5
+
+                                              25                                                                                                            3.0                                                                        3.0
+
+                              EFFICIENCY (%)                                                              08141-033                                         2.5                                                                        2.5  POWER (W)
+
+                                              20                                                                                         INPUT CURRENT (A)
+
+                                                                                                                                                            2.0                                                                        2.0
+
+                                              15
+
+                                                                                                                                                            1.5                                                                        1.5
+
+                                              10                                                                                                            1.0                                                                        1.0
+
+                                                                      5.0V INPUT/5.0V OUTPUT                                                                                                                           IDD1
+
+                                              5                       5.0V INPUT/3.3V OUTPUT                                                                0.5                                                                        0.5
+
+                                                                      3.3V INPUT/3.3V OUTPUT
+
+                                              0    0     20  40   60            80   100             120                                                               0                                                               0               08141-036
+
+                                                             IISO CURRENT (mA)                                                                                         3.0      3.5        4.0  4.5  5.0        5.5          6.0  6.5
+
+                                                                                                                                                                                           INPUT SUPPLY VOLTAGE (V)
+
+                                                         Figure 13. Typical Power Supply Efficiency                                                                          Figure 16. Typical Short-Circuit Input Current and Power
+                                                          in All Supported Power Configurations                                                                                                 vs. VDD1 Supply Voltage
+
+                                              120                                                                                                                      5.4
+
+                                              100                                                                                                                      5.2
+
+                                                                                                                                                            VISO (V)   5.0
+
+IISO CURRENT (mA)                             80
+
+                                                                                                                                                                       4.8
+
+                                              60
+
+                                                                                                                                                                       4.6
+
+                                              40
+
+                                                                                                                                                                       40
+
+                                              20                       5.0V INPUT/5.0V OUTPUT                                                               IISO (mA)                           90% LOAD
+
+                                                                       5.0V INPUT/3.3V OUTPUT                                                                          20
+                                                                                                                                                                                 10% LOAD
+                                                                       3.3V INPUT/3.3V OUTPUT                                                                                                                          10% LOAD
+
+                                              0    0     50  100  150           200  250             300  08141-035                                                       0                                                                 08141-107
+
+                                                                                                                                                                             0  0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0
+
+                                                                 IDD1 CURRENT (mA)                                                                                                                   TIME (ms)
+
+                              Figure 14. Typical Isolated Output Supply Current vs. Input Current                                                                         Figure 17. Typical VISO Transient Load Response, 5 V Output,
+                                              in All Supported Power Configurations                                                                                                             10% to 90% Load Step
+
+                                              1200                                                                                                                     3.7
+
+TOTAL POWER DISSIPATION (mW)                  1000                                                                                                                     3.5
+
+                                                                                                                     VISO (V)                                          3.3
+
+                                              800
+
+                                                                                                                                                                       3.1
+
+                                              600
+
+                                                                                                                                                                       60
+
+                                              400
+
+                                                                                                                                                                       40
+
+                                              200                      5.0V INPUT/5.0V OUTPUT                        08141-034                                                                  90% LOAD
+
+                                                                       5.0V INPUT/3.3V OUTPUT                                                       IISO (mA)          20                                              10% LOAD
+                                                                                                                                                                                 10% LOAD
+                                                                       3.3V INPUT/3.3V OUTPUT
+
+                                                  0                                                                                                                       0                                                                 08141-108
+
+                                                      0  20  40   60            80   100             120                                                                     0  0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0
+
+                                                                  IISO CURRENT (mA)                                                                                                                  TIME (ms)
+
+Figure 15. Typical Total Power Dissipation vs. Isolated Output Supply Current                                                                                             Figure 18. Typical VISO Transient Load Response, 3.3 V Output,
+                      in All Supported Power Configurations                                                                                                                                      10% to 90% Load Step
+
+                                                                                                          Rev. A | Page 17 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                                                                                                                                     Data Sheet
+
+               5.02                                                                                                                   5
+
+               5.00
+
+               4.98                                                                                                                   4
+
+VISO (V)       4.96
+
+                                                                              08141-109                                               3
+
+               4.94                                                                                           VISO (V)
+
+               4.92
+
+                                                                                                                                      2
+
+               4.90
+
+RC             5.0                                                                                                                                         90% LOAD
+   SIGNAL (V)
+                                                                                                                                      1                    10% LOAD
+
+               2.5
+
+                  0                                                                                                                   0                                                               08141-113
+
+                     0  0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0                                                                               ­1.0 ­0.5     0  0.5 1.0 1.5 2.0 2.5 3.0
+
+                             TIME (µs)                                                                                                                 Time (ms)
+
+          Figure 19. Typical Output Voltage Ripple at 90% Load, VISO = 5 V                                                                  Figure 22. Typical Output Voltage Start-Up Transient
+                                                                                                                                                       at 10% and 90% Load, VISO = 3.3 V
+
+          3.34                                                                                                                        20
+                                                                                                                                                     5.0V INPUT/5.0V OUTPUT
+          3.32                                                                                                                                       5.0V INPUT/3.3V OUTPUT
+                                                                                                                                                     3.3V INPUT/3.3V OUTPUT
+
+                                                                                                                                      16
+
+VISO (V)  3.30                                                                08141-110
+
+          3.28                                                                                                 SUPPLY CURRENT (mA)    12
+
+          3.26                                                                                                                           8
+
+          3.24
+              4
+
+RC                                                                                                                                       4
+   SIGNAL (V)
+               2
+
+               0                                                                                                                         0  0    5     10                    15  20               25  08141-041
+
+                     0  0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0                                                                                                DATA RATE (Mbps)
+
+                             TIME (µs)
+
+          Figure 20. Typical Output Voltage Ripple at 90% Load, VISO = 3.3 V                          Figure 23. Typical ICHn Supply Current per Forward Data Channel
+                                                                                                                                (15 pF Output Load)
+
+               7                                                                                                                      20
+                                                                                                                                                    5.0V INPUT/5.0V OUTPUT
+               6                                                                                                                                    5.0V INPUT/3.3V OUTPUT
+                                                                                                                                                    3.3V INPUT/3.3V OUTPUT
+
+                                                                                                                                      16
+
+               5                                                              08141-112
+
+VISO (V)       4                                                                                                 SUPPLY CURRENT (mA)  12
+
+               3                                                                                                                         8
+
+               2                                                                                                                         4
+                                                              90% LOAD
+                                                              10% LOAD
+
+               1
+
+               0                                                                                                                         0                                                            08141-042
+
+               ­1.0 ­0.5  0  0.5 1.0 1.5 2.0 2.5 3.0                                                                                        0    5     10                    15  20               25
+
+                             TIME (ms)                                                                                                                 DATA RATE (Mbps)
+
+                     Figure 21. Typical Output Voltage Start-Up Transient                                                           Figure 24. Typical ICHn Supply Current per Reverse Data Channel
+                                 at 10% and 90% Load, VISO = 5 V                                                                                             (15 pF Output Load)
+
+                                                                              Rev. A | Page 18 of 28
+Data Sheet                                                 ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+5                                                                                          3.0
+
+4                                                                                          2.5
+
+SUPPLY CURRENT (mA)                                                                        2.0
+
+                                                                                                                                                            08141-043
+
+                                                                                                                                            SUPPLY CURRENT (mA)
+
+                                                                                                                                                                                                                                                                                                                                                                               08141-044
+3                                                                                          1.5
+                                                                                                                                        5V
+                                             5V
+2                                                                                          1.0
+                                                                                                                                           3.3V
+                                                 3.3V
+1                                                                                          0.5
+
+0  0        5  10                                      15  20  25                          0    0  5  10                                         15  20  25
+
+               DATA RATE (Mbps)                                                                       DATA RATE (Mbps)
+
+Figure 25. Typical IISO(D) Dynamic Supply Current per Input                                Figure 26. Typical IISO(D) Dynamic Supply Current per Output
+                                                                                                                  (15 pF Output Load)
+
+                                                                   Rev. A | Page 19 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                        Data Sheet
+
+TERMINOLOGY                                                         tPLH Propagation Delay
+                                                                    The tPLH propagation delay is measured from the 50% level of
+IDD1(Q)                                                             the rising edge of the VIx signal to the 50% level of the rising
+IDD1(Q) is the minimum operating current drawn at the VDD1          edge of the VOx signal.
+pin when there is no external load at VISO and the I/O pins are
+operating below 2 Mbps, requiring no additional dynamic             Propagation Delay Skew (tPSK)
+supply current. IDD1(Q) reflects the minimum current operating      tPSK is the magnitude of the worst-case difference in tPHL and/
+condition.                                                          or tPLH that is measured between units at the same operating
+                                                                    temperature, supply voltages, and output load within the
+IDD1(D)                                                             recommended operating conditions.
+IDD1(D) is the typical input supply current with all channels
+simultaneously driven at a maximum data rate of 25 Mbps             Channel-to-Channel Matching (tPSKCD/tPSKOD)
+with full capacitive load representing the maximum dynamic          Channel-to-channel matching is the absolute value of the
+load conditions. Resistive loads on the outputs should be           difference in propagation delays between two channels when
+treated separately from the dynamic load.                           operated with identical loads.
+
+IDD1(MAX)                                                           Minimum Pulse Width
+IDD1(MAX) is the input current under full dynamic and VISO load     The minimum pulse width is the shortest pulse width at which
+conditions.                                                         the specified pulse width distortion is guaranteed.
+
+IISO(LOAD)                                                          Maximum Data Rate
+IISO(LOAD) is the current available to the load.                    The maximum data rate is the fastest data rate at which the
+                                                                    specified pulse width distortion is guaranteed.
+tPHL Propagation Delay
+The tPHL propagation delay is measured from the 50% level of
+the falling edge of the VIx signal to the 50% level of the falling
+edge of the VOx signal.
+
+Rev. A | Page 20 of 28
+Data Sheet  ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+APPLICATIONS INFORMATION                                               The total lead length between the ends of the low ESR capacitor
+                                                                       and the input power supply pin must not exceed 2 mm. Installing
+The dc-to-dc converter section of the ADuM640x works on                the bypass capacitor with traces more than 2 mm in length may
+principles that are common to most switching power supplies. It        result in data corruption. Consider bypassing between Pin 1
+has a secondary side controller architecture with isolated pulse-      and Pin 8 and between Pin 9 and Pin 16 unless both common
+width modulation (PWM) feedback. VDD1 power is supplied to             ground pins are connected together close to the package.
+an oscillating circuit that switches current into a chip scale air
+core transformer. Power transferred to the secondary side is           BYPASS < 2mm  VISO     08141-025
+rectified and regulated to either 3.3 V or 5 V. The secondary                        GNDISO
+(VISO) side controller regulates the output by creating a PWM              VDD1      VIA/VOA
+control signal that is sent to the primary (VDD1) side by a dedicated     GND1       VIB/VOB
+iCoupler data channel. The PWM modulates the oscillator                VIA/VOA       VIC/VOC
+circuit to control the power being sent to the secondary side.         VIB/VOB       VID/VOD
+Feedback allows for significantly higher power and efficiency.         VIC/VOC       VSEL
+                                                                       VID/VOD       GNDISO
+The ADuM640x implements undervoltage lockout (UVLO)                        VDDL
+with hysteresis on the VDD1 power input. This feature ensures             GND1
+that the converter does not enter oscillation due to noisy input
+power or slow power-on ramp rates.                                                            Figure 27. Recommended PCB Layout
+
+A minimum load current of 10 mA is recommended to ensure               In applications involving high common-mode transients, ensure
+optimum load regulation. Smaller loads can generate excess noise       that board coupling across the isolation barrier is minimized.
+on chip due to short or erratic PWM pulses. Excess noise that is       Furthermore, design the board layout such that any coupling that
+generated in this way can cause data corruption, in some cases.        does occur affects all pins equally on a given component side.
+                                                                       Failure to ensure this can cause voltage differentials between
+PCB LAYOUT                                                             pins exceeding the absolute maximum ratings for the device
+                                                                       as specified in Table 19, thereby leading to latch-up and/or
+The ADuM640x digital isolators with 0.4 W isoPower integrated          permanent damage.
+dc-to-dc converter require no external interface circuitry for the
+logic interfaces. Power supply bypassing is required at the input      The ADuM640x is a power device that dissipates approximately
+and output supply pins (see Figure 27). Note that low ESR bypass       1 W of power when fully loaded and running at maximum speed.
+capacitors are required between Pin 1 and Pin 2 and between            Because it is not possible to apply a heat sink to an isolation
+Pin 15 and Pin 16, as close to the chip pads as possible.              device, the device primarily depends on heat dissipation into
+                                                                       the PCB through the GND pins. If the device is used at high
+The power supply section of the ADuM640x uses a 180 MHz                ambient temperatures, provide a thermal path from the GND
+oscillator frequency to pass power efficiently through its chip        pins to the PCB ground plane. The board layout in Figure 27
+scale transformers. In addition, the normal operation of the data      shows enlarged pads for Pin 8 (GND1) and Pin 9 (GNDISO).
+section of the iCoupler introduces switching transients on the         Multiple vias should be implemented from the pad to the ground
+power supply pins. Bypass capacitors are required for several          plane to significantly reduce the temperature inside the chip.
+operating frequencies. Noise suppression requires a low induc-         The dimensions of the expanded pads are at the discretion of
+tance, high frequency capacitor, whereas ripple suppression and        the designer and depend on the available board space.
+proper regulation require a large value capacitor. These capacitors
+are most conveniently connected between Pin 1 and Pin 2 for            START-UP BEHAVIOR
+VDD1, and between Pin 15 and Pin 16 for VISO.
+                                                                       The ADuM640x devices do not contain a soft start circuit.
+To suppress noise and reduce ripple, a parallel combination of         Therefore, the start-up current and voltage behavior must be
+at least two capacitors is required. The recommended capacitor         taken into account when designing with this device.
+values are 0.1 F and 10 F for VDD1 and VISO. The smaller
+capacitor must have a low ESR; for example, use of a ceramic           When power is applied to VDD1, the input switching circuit begins
+capacitor is advised.                                                  to operate and draw current when the UVLO minimum voltage
+                                                                       is reached. The switching circuit drives the maximum available
+                                                                       power to the output until it reaches the regulation voltage where
+                                                                       PWM control begins. The amount of current and the time
+                                                                       required to reach regulation voltage depends on the load and
+                                                                       the VDD1 slew rate.
+
+                                                                       With a fast VDD1 slew rate (200 s or less), the peak current draws
+                                                                       up to 100 mA/V of VDD1. The input voltage goes high faster than
+                                                                       the output can turn on, so the peak current is proportional to
+                                                                       the maximum input voltage.
+
+            Rev. A | Page 21 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                                                 Data Sheet
+
+With a slow VDD1 slew rate (in the millisecond range), the input   DC CORRECTNESS AND MAGNETIC FIELD
+voltage is not changing quickly when VDD1 reaches the UVLO         IMMUNITY
+minimum voltage. The current surge is approximately 300 mA
+because VDD1 is nearly constant at the 2.7 V UVLO voltage. The     Positive and negative logic transitions at the isolator input
+behavior during startup is similar to when the device load is a    cause narrow (~1 ns) pulses to be sent to the decoder via the
+short circuit; these values are consistent with the short-circuit  transformer. The decoder is bistable and is, therefore, either set
+current shown in Figure 16.                                        or reset by the pulses, indicating input logic transitions. In the
+                                                                   absence of logic transitions at the input for more than 1 s, a
+When starting the device for VISO = 5 V operation, do not limit    periodic set of refresh pulses indicative of the correct input state
+the current available to the VDD1 power pin to less than 300 mA.   is sent to ensure dc correctness at the output. If the decoder
+The ADuM640x devices may not be able to drive the output to        receives no internal pulses for more than approximately 5 s, the
+the regulation point if a current-limiting device clamps the VDD1  input side is assumed to be unpowered or nonfunctional, and
+voltage during startup. As a result, the ADuM640x devices can      the isolator output is forced to a default state by the watchdog
+draw large amounts of current at low voltage for extended          timer circuit. This situation should occur in the ADuM640x
+periods of time.                                                   devices only during power-up and power-down operations.
+
+The output voltage of the ADuM640x devices exhibits VISO           The limitation on the magnetic field immunity of the ADuM640x
+overshoot during startup. If this overshoot could potentially      is set by the condition in which induced voltage in the receiving
+damage components attached to VISO, a voltage-limiting device      coil of the transformer is sufficiently large to either falsely set or
+such as a Zener diode can be used to clamp the voltage. Typical    reset the decoder. The following analysis defines the conditions
+behavior is shown in Figure 21 and Figure 22.                      under which this may occur. The 3.3 V operating condition of the
+                                                                   ADuM640x is examined because it represents the most suscept-
+EMI CONSIDERATIONS                                                 ible mode of operation.
+
+The dc-to-dc converter section of the ADuM640x devices must        The pulses at the transformer output have an amplitude greater
+operate at 180 MHz to allow efficient power transfer through the   than 1.0 V. The decoder has a sensing threshold at approximately
+small transformers. This creates high frequency currents that can  0.5 V, thus establishing a 0.5 V margin in which induced voltages
+propagate in circuit board ground and power planes, causing        can be tolerated. The voltage induced across the receiving coil is
+edge emissions and dipole radiation between the primary and        given by
+secondary ground planes. Grounded enclosures are recommended
+for applications that use these devices. If grounded enclosures         V = (-d/dt)  rn2; n = 1, 2, ... , N
+are not possible, follow good RF design practices in the layout
+of the PCB. See the AN-0971 Application Note for board layout      where:
+recommendations.                                                    is the magnetic flux density (gauss).
+                                                                   rn is the radius of the nth turn in the receiving coil (cm).
+PROPAGATION DELAY PARAMETERS                                       N is the total number of turns in the receiving coil.
+
+Propagation delay is a parameter that describes the time it takes  Given the geometry of the receiving coil in the ADuM640x and
+a logic signal to propagate through a component. The propagation   an imposed requirement that the induced voltage be, at most,
+delay to a logic low output may differ from the propagation        50% of the 0.5 V margin at the decoder, a maximum allowable
+delay to a logic high output.                                      magnetic field is calculated as shown in Figure 29.
+
+INPUT (VIx)               50%                                                  100
+OUTPUT (VOx)                     50%
+              tPLH  tPHL                                      08141-02610
+
+                     Figure 28. Propagation Delay Parameters                             MAXIMUM ALLOWABLE MAGNETIC FLUX1
+                                                                                            DENSITY (kgauss)
+Pulse width distortion is the maximum difference between           0.1
+these two propagation delay values and is an indication of how                                                                                                                                                                                                             08141-027
+accurately the timing of the input signal is preserved.            0.01
+
+Channel-to-channel matching refers to the maximum amount           0.001      10k  100k  1M  10M             100M
+that the propagation delay differs between channels within a              1k
+single ADuM640x component.
+                                                                              MAGNETIC FIELD FREQUENCY (Hz)
+Propagation delay skew refers to the maximum amount that
+the propagation delay differs between multiple ADuM640x            Figure 29. Maximum Allowable External Magnetic Flux Density
+components operating under the same conditions.
+
+                                      Rev. A | Page 22 of 28
+Data Sheet                                 ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+For example, at a magnetic field frequency of 1 MHz, the                                  IDD1(Q)  CONVERTER                                    IISO
+maximum allowable magnetic field of 0.2 kgauss induces a                                  IDD1(D)    PRIMARY     CONVERTER
+voltage of 0.25 V at the receiving coil. This voltage is approxi-                                                SECONDARY
+mately 50% of the sensing threshold and does not cause a faulty                                    IDDP(D)
+output transition. Similarly, if such an event occurs during a                                                           IISO(D)
+transmitted pulse (and is of the worst-case polarity), it reduces
+the received pulse from >1.0 V to 0.75 V--still well above the                                         PRIMARY    SECONDARY
+0.5 V sensing threshold of the decoder.                                                                   DATA          DATA
+
+The preceding magnetic flux density values correspond to                                           INPUT/OUTPUT  INPUT/OUTPUT
+specific current magnitudes at given distances from the                                              4-CHANNEL     4-CHANNEL
+ADuM640x transformers. Figure 30 expresses these allowable
+current magnitudes as a function of frequency for selected
+distances. As shown in Figure 30, the ADuM640x is extremely
+immune and can be affected only by extremely large currents
+operated at high frequency very close to the component. For the
+1 MHz example noted, a 0.5 kA current placed 5 mm away from
+the ADuM640x is required to affect the operation of the device.
+
+             1k
+
+                                                                           DISTANCE = 1m
+
+           100
+MAXIMUM ALLOWABLE CURRENT (kA)                                                            Figure 31. Power Consumption Within the ADuM640x
+
+                                                                                                                                                                     08141-028Both dynamic input and output current is consumed only
+                                                                                                                                                                                                                                                                                                                                                                                  08141-029when operating at channel speeds higher than the refresh
+                                                                                          rate, fr. Each channel has a dynamic current determined by
+                                                                                          its data rate. Figure 23 shows the current for a channel in the
+                                                                                          forward direction, which means that the input is on the primary
+                                                                                          side of the part. Figure 24 shows the current for a channel in the
+                                                                                          reverse direction, which means that the input is on the secondary
+                                                                                          side of the part. Both figures assume a typical 15 pF load. The
+                                                                                          following relationship allows the total IDD1 current to be calculated:
+
+                                                                                          IDD1 = (IISO × VISO)/(E × VDD1) +  ICHn; n = 1 to 4                                                                                                                                                                                                                                                (1)
+
+10                                                                                        where:
+         DISTANCE = 100mm                                                                 IDD1 is the total supply input current.
+                                                                                          IISO is the current drawn by the secondary side external loads.
+  1                                                                                       E is the power supply efficiency at the maximum load from
+                       DISTANCE = 5mm                                                     Figure 13 at the VISO and VDD1 condition of interest.
+                                                                                          ICHn is the current drawn by a single channel, determined from
+0.1                                                                                       Figure 23 or Figure 24, depending on channel direction.
+
+0.01        10k  100k                  1M  10M     100M                                   Calculate the maximum external load by subtracting the
+     1k                                                                                   dynamic output load from the maximum allowable load.
+
+            MAGNETIC FIELD FREQUENCY (Hz)
+
+           Figure 30. Maximum Allowable Current                                           IISO(LOAD) = IISO(MAX) -  IISO(D)n; n = 1 to 4                                                                                                                                                                                                                                                     (2)
+         for Various Current-to-ADuM640x Spacings
+
+Note that at combinations of strong magnetic field and high                               where:
+frequency, any loops formed by PCB traces can induce error                                IISO(LOAD) is the current available to supply an external secondary
+voltages sufficiently large to trigger the thresholds of succeeding                       side load.
+circuitry. Exercise care in the layout of such traces to avoid this                       IISO(MAX) is the maximum external secondary side load current
+possibility.                                                                              available at VISO.
+                                                                                          IISO(D)n is the dynamic load current drawn from VISO by an input
+POWER CONSUMPTION                                                                         or output channel, as shown in Figure 23 and Figure 24 for a
+                                                                                          typical 15 pF load.
+The VDD1 power supply input provides power to the iCoupler data
+channels as well as to the power converter. For this reason, the                          This analysis assumes a 15 pF capacitive load on each data output.
+quiescent currents drawn by the data converter and the primary                            If the capacitive load is larger than 15 pF, the additional current
+and secondary input/output channels cannot be determined                                  must be included in the analysis of IDD1 and I . ISO(LOAD)
+separately. All of these quiescent power demands are combined
+into the IDD1(Q) current shown in Figure 31. The total IDD1 supply                        To determine IDD1 in Equation 1, additional primary side
+current is the sum of the quiescent operating current, the dynamic                        dynamic output current (IAOD) is added directly to IDD1.
+current IDD1(D) demanded by the I/O channels, and any external                            Additional secondary side dynamic output current (IAOD)
+IISO load.                                                                                is added to IISO on a per-channel basis.
+
+                                                                                          To determine IISO(LOAD) in Equation 2, additional secondary
+                                                                                          side output current (IAOD) is subtracted from IISO(MAX) on a
+                                                                                          per-channel basis.
+
+                                                         Rev. A | Page 23 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                             Data Sheet
+
+For each output channel with CL greater than 15 pF, the                  During application of power to VDD1, the primary side circuitry
+additional capacitive supply current is given by                         is held idle until the UVLO preset voltage is reached. At that
+                                                                         time, the data channels initialize to their default low output
+     IAOD = 0.5 × 10-3 × ((CL - 15) × VISO) × (2f - fr); f > 0.5 fr (3)  state until they receive data pulses from the secondary side.
+
+where:                                                                   When the primary side is above the UVLO threshold, the data
+CL is the output load capacitance (pF).                                  input channels sample their inputs and begin sending encoded
+VISO is the output supply voltage (V).                                   pulses to the inactive secondary output channels. The outputs
+f is the input logic signal frequency (MHz); it is half the input        on the primary side remain in their default low state because no
+data rate expressed in units of Mbps.                                    data comes from the secondary side inputs until secondary side
+fr is the input channel refresh rate (Mbps).                             power is established. The primary side oscillator also begins to
+                                                                         operate, transferring power to the secondary power circuits.
+CURRENT LIMIT AND THERMAL OVERLOAD
+PROTECTION                                                               The secondary VISO voltage is below its UVLO limit at this point;
+                                                                         the regulation control signal from the secondary side is not being
+The ADuM640x is protected against damage due to excessive                generated. The primary side power oscillator is allowed to free
+power dissipation by thermal overload protection circuits.               run under these conditions, supplying the maximum amount of
+Thermal overload protection limits the junction temperature to           power to the secondary side.
+a maximum of 150°C (typical). Under extreme conditions (that
+is, high ambient temperature and power dissipation), when the            As the secondary side voltage rises to its regulation setpoint,
+junction temperature starts to rise above 150°C, the PWM is              a large inrush current transient is present at VDD1. When the
+turned off, turning off the output current. When the junction            regulation point is reached, the regulation control circuit pro-
+temperature drops below 130°C (typical), the PWM turns on                duces the regulation control signal that modulates the oscillator
+again, restoring the output current to its nominal value.                on the primary side. The VDD1 current is then reduced and is
+                                                                         proportional to the load current. The inrush current is less than
+Consider the case where a hard short from VISO to ground occurs.         the short-circuit current shown in Figure 16. The duration of
+At first, the ADuM640x reaches its maximum current, which is             the inrush current depends on the VISO loading conditions and
+proportional to the voltage applied at VDD1. Power dissipates on         on the current and voltage available at the VDD1 pin.
+the primary side of the converter (see Figure 16). If self-heating
+of the junction becomes great enough to cause its temperature            As the secondary side converter begins to accept power from
+to rise above 150°C, thermal shutdown is activated, turning off          the primary, the VISO voltage starts to rise. When the secondary
+the PWM and turning off the output current. As the junction              side UVLO is reached, the secondary side outputs are initialized
+temperature cools and drops below 130°C, the PWM turns on                to their default low state until data is received from the corre-
+and power dissipates again on the primary side of the converter,         sponding primary side input. It can take up to 1 s after the
+causing the junction temperature to rise to 150°C again. This            secondary side is initialized for the state of the output to
+thermal oscillation between 130°C and 150°C causes the part              correlate to the primary side input.
+to cycle on and off as long as the short remains at the output.
+                                                                         Secondary side inputs sample their state and transmit it to the
+Thermal limit protections are intended to protect the device             primary side. Outputs are valid about 1 s after the secondary
+against accidental overload conditions. For reliable operation,          side becomes active.
+externally limit device power dissipation to prevent junction
+temperatures from exceeding 130°C.                                       Because the rate of charge of the secondary side power supply is
+                                                                         dependent on loading conditions, the input voltage, and the output
+POWER CONSIDERATIONS                                                     voltage level selected, take care that the design allows the con-
+                                                                         verter sufficient time to stabilize before valid data is required.
+The ADuM6400/ADuM6401/ADuM6402/ADuM6403/
+ADuM6404 power input, data input channels on the primary                 When power is removed from VDD1, the primary side converter
+side, and data input channels on the secondary side are all              and coupler shut down when the UVLO level is reached. The
+protected from premature operation by undervoltage lockout               secondary side stops receiving power and starts to discharge.
+(UVLO) circuitry. Below the minimum operating voltage, the
+power converter holds its oscillator inactive, and all input channel     The outputs on the secondary side hold the last state that they
+drivers and refresh circuits are idle. Outputs remain in a high          received from the primary side. Either the UVLO level is reached
+impedance state to prevent transmission of undefined states              and the outputs are placed in their high impedance state, or the
+during power-up and power-down operations.                               outputs detect a lack of activity from the primary side inputs
+                                                                         and the outputs are set to their default low value before the
+                                                                         secondary power reaches UVLO.
+
+Rev. A | Page 24 of 28
+Data Sheet  ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+THERMAL ANALYSIS                                                      08141-030Bipolar ac voltage is the most stringent environment. The goal
+                                                                      of a 50-year operating lifetime under the bipolar ac condition
+The ADuM640x devices consist of four internal silicon die             08141-032determines the maximum working voltage recommended by
+attached to a split lead frame with two die attach paddles. For       Analog Devices.
+the purposes of thermal analysis, the device is treated as a thermal  08141-031In the case of unipolar ac or dc voltage, the stress on the insu-
+unit with the highest junction temperature reflected in the JA        lation is significantly lower. This allows operation at higher
+value from Table 14. The value of JA is based on measurements         working voltages while still achieving a 50-year service life.
+taken with the part mounted on a JEDEC standard 4-layer board         The working voltages listed in Table 20 can be applied while
+with fine width traces and still air. Under normal operating          maintaining the 50-year minimum lifetime, provided that the
+conditions, the ADuM640x operates at full load across the full        voltage conforms to either the unipolar ac or dc voltage cases.
+temperature range without derating the output current. How-           Any cross-insulation voltage waveform that does not conform
+ever, following the recommendations in the PCB Layout section         to Figure 33 or Figure 34 should be treated as a bipolar ac wave-
+decreases the thermal resistance to the PCB, allowing increased       form and its peak voltage limited to the 50-year lifetime voltage
+thermal margin at high ambient temperatures.                          value listed in Table 20. The voltage presented in Figure 33 is
+                                                                      shown as sinusoidal for illustration purposes only. It is meant to
+INSULATION LIFETIME                                                   represent any voltage waveform varying between 0 V and some
+                                                                      limiting value. The limiting value can be positive or negative,
+All insulation structures eventually break down when subjected        but the voltage cannot cross 0 V.
+to voltage stress over a sufficiently long period. The rate of insu-
+lation degradation is dependent on the characteristics of the                                       RATED PEAK VOLTAGE
+voltage waveform applied across the insulation. In addition to
+the testing performed by the regulatory agencies, Analog Devices                                     0V
+carries out an extensive set of evaluations to determine the life-
+time of the insulation structure within the ADuM640x devices.                                   Figure 32. Bipolar AC Waveform
+
+Analog Devices performs accelerated life testing using voltage                                       RATED PEAK VOLTAGE
+levels higher than the rated continuous working voltage. Accel-
+eration factors for several operating conditions are determined.                                      0V
+These factors allow calculation of the time to failure at the actual
+working voltage. The values shown in Table 20 summarize the                                    Figure 33. Unipolar AC Waveform
+peak voltage for 50 years of service life for a bipolar ac operating
+condition and the maximum CSA/VDE approved working vol-                                             RATED PEAK VOLTAGE
+tages. In many cases, the approved working voltage is higher than
+the 50-year service life voltage. Operation at these high working                                    0V
+voltages can lead to shortened insulation life in some cases.
+                                                                                                     Figure 34. DC Waveform
+The insulation lifetime of the ADuM640x devices depends on
+the voltage waveform type imposed across the isolation barrier.
+The iCoupler insulation structure degrades at different rates
+depending on whether the waveform is bipolar ac, unipolar ac,
+or dc. Figure 32, Figure 33, and Figure 34 illustrate these
+different isolation voltage waveforms.
+
+            Rev. A | Page 25 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                                                                                            Data Sheet
+OUTLINE DIMENSIONS
+
+                        10.50 (0.4134)
+                        10.10 (0.3976)
+
+                    16                   9
+
+                                               7.60 (0.2992)
+
+                                               7.40 (0.2913)
+
+                    1                    8     10.65 (0.4193)
+
+                                               10.00 (0.3937)
+
+    0.30 (0.0118)         1.27 (0.0500)        2.65 (0.1043)                    0.75 (0.0295)
+    0.10 (0.0039)               BSC            2.35 (0.0925)                    0.25 (0.0098) 45°
+
+COPLANARITY             0.51 (0.0201)                                       8°               1.27 (0.0500)
+       0.10             0.31 (0.0122)                                       0°               0.40 (0.0157)
+
+                                               SEATING        0.33 (0.0130)
+                                               PLANE          0.20 (0.0079)
+
+                                      COMPLIANT TO JEDEC STANDARDS MS-013-AA                                03-27-2007-B
+                    CONTROLLING DIMENSIONS ARE IN MILLIMETERS; INCH DIMENSIONS
+                    (IN PARENTHESES) ARE ROUNDED-OFF MILLIMETER EQUIVALENTS FOR
+                    REFERENCE ONLY AND ARE NOT APPROPRIATE FOR USE IN DESIGN.
+
+                         Figure 35. 16-Lead Standard Small Outline Package [SOIC_W]
+                                                        Wide Body
+                                                          (RW-16)
+
+                                   Dimensions shown in millimeters and (inches)
+
+                        13.00 (0.5118)
+                        12.60 (0.4961)
+
+                    16                      9
+
+                                               7.60 (0.2992)
+
+                                               7.40 (0.2913)
+
+                    1                       8                 10.65 (0.4193)
+
+                                                              10.00 (0.3937)
+
+     0.30 (0.0118)    1.27                     2.65 (0.1043)                    0.75 (0.0295)
+                    (0.0500) 0.51 (0.0201)     2.35 (0.0925)                    0.25 (0.0098) 45°
+     0.10 (0.0039)
+                      BSC 0.31 (0.0122)                                    8°               1.27 (0.0500)
+COPLANARITY                                                                0°               0.40 (0.0157)
+       0.10
+                                               SEATING
+                                               PLANE 0.33 (0.0130)
+
+                                                              0.20 (0.0079)
+
+                              COMPLIANT TO JEDEC STANDARDS MS-013-AC                                                      10-12-2010-A
+            CONTROLLING DIMENSIONS ARE IN MILLIMETERS; INCH DIMENSIONS
+            (IN PARENTHESES) ARE ROUNDED-OFF MILLIMETER EQUIVALENTS FOR
+            REFERENCE ONLY AND ARE NOT APPROPRIATE FOR USE IN DESIGN.
+
+Figure 36. 16-Lead Standard Small Outline Package, with Increased Creepage [SOIC_IC]
+                                             Wide Body
+                                               (RI-16-1)
+
+                        Dimensions shown in millimeters and (inches)
+
+                                               Rev. A | Page 26 of 28
+Data Sheet                          ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404
+
+ORDERING GUIDE
+
+Model1, 2   Number      Number      Maximum    Maximum          Maximum                                            Temperature      Package          Package
+            of Inputs,  of Inputs,  Data Rate  Propagation      Pulse Width                                        Range            Description      Option
+            VDD1 Side   VISO Side   (Mbps)     Delay, 5 V (ns)  Distortion (ns)                                    -40°C to +105°C  16-Lead SOIC_W   RW-16
+                        0           1          100              40                                                 -40°C to +105°C  16-Lead SOIC_W   RW-16
+ADuM6400ARWZ 4          0           25         60               6                                                  -40°C to +105°C  16-Lead SOIC_W   RW-16
+                        1           1          100              40                                                 -40°C to +105°C  16-Lead SOIC_W   RW-16
+ADuM6400CRWZ 4          1           25         60               6                                                  -40°C to +105°C  16-Lead SOIC_W   RW-16
+                        2           1          100              40                                                 -40°C to +105°C  16-Lead SOIC_W   RW-16
+ADuM6401ARWZ 3          2           25         60               6                                                  -40°C to +105°C  16-Lead SOIC_W   RW-16
+                        3           1          100              40                                                 -40°C to +105°C  16-Lead SOIC_W   RW-16
+ADuM6401CRWZ 3          3           25         60               6                                                  -40°C to +105°C  16-Lead SOIC_W   RW-16
+                        4           1          100              40                                                 -40°C to +105°C  16-Lead SOIC_W   RW-16
+ADuM6402ARWZ 2          4           25         60               6                                                  -40°C to +105°C  16-Lead SOIC_IC  RI-16-1
+                        0           1          100              40                                                 -40°C to +105°C  16-Lead SOIC_IC  RI-16-1
+ADuM6402CRWZ 2          0           25         60               6                                                  -40°C to +105°C  16-Lead SOIC_IC  RI-16-1
+                        1           1          100              40                                                 -40°C to +105°C  16-Lead SOIC_IC  RI-16-1
+ADuM6403ARWZ 1          1           25         60               6                                                  -40°C to +105°C  16-Lead SOIC_IC  RI-16-1
+                        2           1          100              40                                                 -40°C to +105°C  16-Lead SOIC_IC  RI-16-1
+ADuM6403CRWZ 1          2           25         60               6                                                  -40°C to +105°C  16-Lead SOIC_IC  RI-16-1
+                        3           1          100              40                                                 -40°C to +105°C  16-Lead SOIC_IC  RI-16-1
+ADuM6404ARWZ 0          3           25         60               6                                                  -40°C to +105°C  16-Lead SOIC_IC  RI-16-1
+                        4           1          100              40                                                 -40°C to +105°C  16-Lead SOIC_IC  RI-16-1
+ADuM6404CRWZ 0          4           25         60               6
+
+ADuM6400ARIZ 4
+
+ADuM6400CRIZ 4
+
+ADuM6401ARIZ 3
+
+ADuM6401CRIZ 3
+
+ADuM6402ARIZ 2
+
+ADuM6402CRIZ 2
+
+ADuM6403ARIZ 1
+
+ADuM6403CRIZ 1
+
+ADuM6404ARIZ 0
+
+ADuM6404CRIZ 0
+
+1 Z = RoHS Compliant Part.
+2 Tape and reel are available. The additional -RL suffix designates a 13-inch (1,000 units) tape and reel option.
+
+                                               Rev. A | Page 27 of 28
+ADuM6400/ADuM6401/ADuM6402/ADuM6403/ADuM6404                                                                    Data Sheet
+NOTES
+
+©2009­2012 Analog Devices, Inc. All rights reserved. Trademarks and
+registered trademarks are the property of their respective owners.
+
+                                                                      D08141-0-4/12(A)
+
+                                                                                        Rev. A | Page 28 of 28
+

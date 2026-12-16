@@ -1,0 +1,60 @@
+Quartz Crystal Units                         For OA / AV / Mobile Communications
+
+                  NX3215SA
+
+ n Features
+
+Ultra compact, thin, and light weight tuning fork crystal unit.
+
+lExcellent heat resistance and environmental characteristics.
+lExcellent electric performance optimum for mobile communications,
+
+  OA (office automation) and AV (audiovisual) applications are exhibited.
+lRoHS compliant. These can meet the requirements of re-flow profiling using lead-free
+
+  solder.
+lUse a metal lid: Excellent shock resistance during chip mounting process comparing to
+
+  a glass lid.
+
+n Specifications
+
+Item                            Model                    NX3215SA
+
+Nominal frequency                                         32.768kHz
+Operating temperature range ()                          -40 to +85
+Storage temperature range ()                            -40 to +85
+Level of drive                                     0.1W (0.5W Max.)
+Frequency tolerance (25 ±3 )
+Turning point                                             ±20 × 10-6
+Temperature coefficient                                 +25 ± 5
+Load capacitance                             -0.04 × 10-6/ 2 Max.
+Equivalent series resistance                            9.0pF, 12.5pF
+Shunt capacitance                                         70k Max.
+Insulation resistance                             1.01pF typ./ 1.5pF Max.
+                                                         500M Min.
+
+n List of Ordering Codes                                 Ordering Code
+                                             NX3215SA-32.768K-STD-MUA-9
+      Load capacitance                       NX3215SA-32.768K-STD-MUA-8
+              9.0pF
+             12.5pF
+
+n Dimensions
+
+                                3.2±0.1          Terminal land connections                                           mm
+                                                          (TOP VIEW)
+
+1.5±0.1                                      #1                                                   #2
+
+0.8±0.1                                                                                 Land pattern (Typical)
+
+                                                 1.0                                    1.5  1.0
+
+                      0.75
+
+1.3               #1                     #2                                                                     1.8
+
+                                1.7                                                     3.5
+                                                                                                                            ccuu5500__110000430293__nnxx33221155ssaa__ee
+

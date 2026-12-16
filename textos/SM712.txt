@@ -1,0 +1,229 @@
+PROTECTION PRODUCTS                                                                      SM712
+
+ Description                                                      Asymmetrical TVS Diode for
+                                                            Extended Common-Mode RS-485
+The SM712 transient voltage suppressor (TVS) diode is
+designed for asymmetrical (12V to -7V ) protection in      Features
+multi-point data transmission standard RS-485 applica-
+tions. The SM712 may be used to protect devices            u 400 watts peak pulse power (tp = 8/20µs)
+from transient voltages resulting from electrostatic       u Transient protection for asymmetrical data lines to
+discharge (ESD), electrical fast transients (EFT), and
+lightning.                                                     IEC 61000-4-2 (ESD) 15kV (air), 8kV (contact)
+                                                               IEC 61000-4-4 (EFT) 40A (t5/50ns)
+The SM712 features 400 Watts (tp = 8/20µs) of                  IEC 61000-4-5 (Lightning) 12A (8/20µs)
+power handling capability to accommodate the higher        u Protects two +12V to -7V lines
+transient voltage levels which may be expected in          u Low capacitance
+extended common mode applications. This provides           u Low clamping voltage
+higher equipment reliability and eliminates the guess      u Solid-state silicon avalanche technology
+work required when using zener diodes that are not
+rated to handle such transient conditions.                 Mechanical Characteristics
+
+The SM712 replaces four discrete components by             u JEDEC SOT23 package
+integrating two 12V and two 7V TVS diodes in a single      u Molding compound flammability rating: UL 94V-0
+package. The integrated design aids in reducing            u Marking : 712
+voltage over-shoot associated with trace inductance.       u Packaging : Tape and Reel per EIA 481
+The low clamping voltage of the SM712 minimizes the
+stress on the protected transceiver. The SOT23             Applications
+package allows flexibility in the design of crowded
+circuit boards.                                            u Protection of RS-485 transceivers with extended
+                                                               common-mode range
+
+                                                           u Security systems
+                                                           u Automatic Teller Machines
+                                                           u HFC systems
+                                                           u Networks
+
+Circuit Diagram                                            Schematic & PIN Configuration
+
+                                                           SOT23 (Top View)
+
+Revision 9/2000                                         1                                 www.semtech.com
+                                                                                                       SM712
+
+PROTECTION PRODUCTS                                                    Symbol               Value             Units
+Absolute Maximum Rating                                                   Ppk                400              Watts
+                                                                          IPP                 17
+                                      Rating                              TL            260 (10 sec.)           A
+Peak Pulse Power (tp = 8/20µs)                                            TJ            -55 to +125             °C
+Peak Pulse Current (tp = 8/20µs)                                         TSTG           -55 to +150             °C
+Lead Soldering Temperature                                                                                      °C
+Operating Temperature
+Storage Temperature
+
+Electrical Characteristics
+
+SM712                                                                  Pins 1 to 3 and      Pins 3 to 1 and
+                                                                             2 to 3               3 to 2
+Parameter
+Reverse Stand-Off Voltage                                                 (12V TVS)             (7V TVS)
+Reverse Breakdown Voltage
+Reverse Leakage Current    Symbol                 Conditions           MIN TYP MAX MIN TYP MAX                Units
+Clamping Voltage                                                                                                V
+Clamping Voltage            VRWM Pin 3 to 1 or Pin 2 to 1                      12                      7        V
+Junction Capacitance                                                                                           nA
+                            VBR                   IPT = 1mA            13.3                 7.5                 V
+                                                                                                                V
+                                              IR  VR = VRWM                    1                       20
+                                                                                                               pF
+                            VC                    IPP = 5A,                    20                      10
+
+                                                  tp = 8/20µs
+
+                            VC                    IPP = 17A,                   26                      12
+
+                                                  tp = 8/20µs
+
+                            Cj                    VR = 0V, f = 1MHz                     75                75
+                                                                               45                45
+                                                  VR = VRWM, f = 1MHz
+
+ã 2000 Semtech Corp.                                           2                                       www.semtech.com
+                                                                                                                                                                              SM712
+
+PROTECTION PRODUCTS                                                                                                                      Power Derating Curve
+Typical Characteristics
+                                                                                                                         110
+  Non-Repetitive Peak Pulse Power vs. Pulse Time                                                                         100
+
+             10                                                                                                           90
+                                                                                                                          80
+Peak Pulse Power - PPP (kW)  1                                                                % of Rated Power or IPP     70
+                                                                                                                          60
+                             0.1                                                                                          50
+                                                                                                                          40
+                             0.01          1      10                    100          1000                                 30         25     50     75     100      125        150       175
+                                   0.1                                                                                    20
+                                                                                                                          10
+
+                                                                                                                            0
+                                                                                                                               0
+
+                                              Pulse Duration - tp (µs)                                                                      Ambient Temperature - TA (oC)
+
+                                           Pulse Waveform                                                                Clamping Voltage vs. Peak Pulse Current
+
+                  110                                                                                                    24
+                  100
+                                                                        Waveform                                         22
+                   90                                                   Parameters:
+                   80                                                                         Clamping Voltage - VC (V)  20
+                   70                                                     tr = 8µs
+                   60                                                    td = 20µs                                       18                                        Pin 1 to 3 & 2 to 3
+                   50
+Percent of IPP     40                                                                                                    16
+                   30
+                   20                             e-t                                                                    14
+                   10                                   td = IPP/2
+                                                                                                                         12
+                     0                                                                                                   10
+                        0
+                                                                                                                         8                                         Pin 3 to 1 & 3 to 2
+
+                                                                                                                         6
+
+                                                                                                                         4
+                                                                                                                         2
+
+                                                                                                                         0
+
+                                        5     10  15                20       25      30                                      0    2      4      6      8       10         12  14        16
+
+                                                  Time (µs)                                                                                 Peak Pulse Current - IPP (A)
+
+                                        Capacitance vs. Reverse Voltage
+
+Capacitance (pF)             80
+                             70
+                             60
+                             50
+                             40
+                             30
+                             20
+                             10
+
+                              0
+                                  0 1 2 3 4 5 6 7 8 9 10 11 12 13
+                                                                     Reverse Voltage (V)
+
+ã 2000 Semtech Corp.                                                                       3                                                                               www.semtech.com
+PROTECTION PRODUCTS                                                                 SM712
+
+Applications Information                                      RS-485 Common Mode Voltages
+
+Device Connection for Protection of Two RS-485 Data               RS-485 Protection Circuit
+Lines
+
+EIA RS-485 specifies a ±7V ground difference between
+devices on the bus. This permits the bus voltage to
+range from +12V (5V + 7V) to -7V (0 - 7V).
+
+The SM712 is designed to protect two RS-485 data
+lines in extended common mode applications. The
+SM712 may be used to protect devices from transient
+voltages resulting from ESD, EFT, and lightning. The
+device is designed with asymmetrical operating volt-
+ages for optimum protection. The TVS diodes at pins 1
+& 2 have a working voltage of 12 volts. These pins are
+connected to the differential data line pairs. The TVS
+diodes at pin 3 have a working voltage of 7 volts. Pin
+3 is connected to ground. The internal TVS diodes of
+the SM712 will protect the transceiver input from
+positive transient voltage spikes greater than 12V and
+negative spikes greater than 7V.
+
+A series current limiting resistor may be added in
+applications requiring enhanced surge immunity.
+
+Circuit Board Layout Recommendations.
+
+Good circuit board layout is critical for the suppression
+of fast rise-time transients such as ESD. The following
+guidelines are recommended:
+
+l Place the SM712 near the input terminals or
+    connectors to restrict electromagnetic coupling.
+
+l Minimize the path length between the SM712 and
+    the protected line. This minimizes voltage over-
+    shoot due to parasitic inductance of board traces.
+
+l Use ground planes whenever possible.
+l Long, single trace ground conductors should be
+
+    avoided. The ground pin (Pin 3) should be con-
+    nected directly to a ground plane on the circuit
+    board for best results.
+l Minimize all conductive loops including power and
+    ground loops.
+l Never run critical signals near board edges.
+
+ã 2000 Semtech Corp.                                       4  www.semtech.com
+                            SM712
+
+PROTECTION PRODUCTS
+Outline Drawing - SOT23
+
+Land Pattern - SOT23
+
+Note 1 : Grid placement courtyard is 8 x 8 elements (4mm x 4mm) in accordance with the international grid detailed in IEC
+Publication 97.
+
+ã 2000 Semtech Corp.     5  www.semtech.com
+                                                                     SM712
+
+PROTECTION PRODUCTS
+Ordering Information
+
+Part Number  Qty per Reel  Reel Size
+  SM712.TC       3,000       7 Inch
+  SM712.TG      10,000      13 Inch
+
+Contact Information
+
+                                         Semtech Corporation
+                                     Protection Products Division
+                           652 Mitchell Rd., Newbury Park, CA 91320
+                           Phone: (805)498-2111 FAX (805)498-3804
+
+ã 2000 Semtech Corp.                  6                              www.semtech.com
+

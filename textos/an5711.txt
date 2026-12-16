@@ -1,0 +1,3036 @@
+                                                                                     AN5711
+
+                                                                                                           Application note
+
+                              Getting started with STM32H5 MCU hardware development
+
+Introduction
+
+This application note is intended for system designers who require a hardware implementation overview of the development
+board features. Examples of these features are power supply, clock management, reset control, boot mode settings and debug
+management.
+This document details how to use the STM32H5 series microcontrollers (MCUs) and describes the minimum hardware
+resources required to develop an application using these MCUs. Detailed reference design schematics are given in this
+document with the description of the main components, interfaces and modes.
+For additional information, refer to the product datasheets and reference manuals available on www.st.com.
+
+AN5711 - Rev 5 - July 2026                                                    www.st.com
+For further information, contact your local STMicroelectronics sales office.
+1                                                                                                                      AN5711
+
+Note:                                                                                                                                                          General information
+
+                General information
+
+                This document applies to the STM32H5 series Arm®-based microcontrollers.
+                Arm and Cortex are registered trademarks of Arm Limited (or its subsidiaries or affiliates) in the US and/or
+                elsewhere.
+                The Arm word and logo are trademarks of Arm Limited (or its subsidiaries) in the US and/or elsewhere. All rights
+                reserved.
+
+AN5711 - Rev 5  page 2/56
+                                                                                                            AN5711
+
+                                                                                             Power supply management
+
+2               Power supply management
+
+2.1             Power supplies
+
+Note:           The STM32H5 series requires a 1.71 V to 3.6 V operating voltage supply VDD.
+
+                Several independent supplies can be provided for specific peripherals. Those supplies must not be provided
+                without a valid operating supply on the VDD pin.
+
+                ·  VDD = 1.71 V to 3.6 V.
+
+                   VDD is the external power supply for the I/Os that is, the internal regulator and the system analog such as
+
+                   reset, power management, and internal clocks. It is provided externally through the VDD pins.
+
+                ·  VDDA = 1.62 V (ADCs) / 1.8 V (DAC), 2.1 V (VREFBUF) to 3.6 V for STM32H523/H533/H562/H563/H573
+
+                   devices.
+
+                ·  VDDA = 1.62 V (ADC, COMP) / 1.8 V (DAC) / 2.0 V (OPAMP) to 3.6 V for STM32H503 devices.
+
+                ·  VDDA = 1.62 V (ADC, COMP) / 1.8 V (DAC), 2.0 V (OPAMP), 2.1 V (VREFBUF) to 3.6 V for
+
+                   STM32H5Ex/5Fx devices.
+
+                ·  VDDA = 1.62 V (ADC, COMP) / 1.8 V (DAC) / 2.1 V (VREFBUF) to 3.6 V for STM32H543/H553 devices.
+
+                ·  VDDA is the external analog power supply for A/D converters, D/A converters, voltage reference buffer,
+
+                   operational amplifier and comparator. The VDDA voltage level is independent from the VDD voltage and can
+
+                   be connected to VDD or 0 V when these peripherals are not used.
+
+                ·  VDDSMPS = 1.71 V to 3.6 V
+
+                   VDDSMPS is the external power supply for the SMPS step-down converter. It is provided externally through
+
+                   VDDSMPS supply pin, and must be connected to the same supply as VDD pin.
+
+                ·  VLXSMPS is the switched SMPS step-down converter output.
+
+                ·  VDDUSB = 3.0 V to 3.6 V
+
+                   VDDUSB is the external independent power supply for USB/OTG_FS/OTG_HS(1) transceivers. It is
+
+                   independent from VDD, and must preferably be connected to VDD when the USB is not used.
+
+                ·  VDD11USB = 0.95 V to 1.40 V
+
+                   VDD11USB is the dedicated digital power supply for the OTG_HS transceiver. This supply is only
+
+                   available on specific packages and must be connected to VCAP when used, and to GND when not used.
+
+                ·  VDDIO2 = 1.08 V to 3.6 V
+
+                   VDDIO2 is the external power supply for:
+
+                   ­ 10 I/Os (PD6, PD7, PG9:14, PB8, PB9) only available for STM32H523/H533/H543/H553/H562/H563/
+                          H573/H5Ex/H5Fx devices.
+
+                   ­ 9 I/Os (PA8, PA9, PA15, PB3:8) only available for STM32H503 devices
+
+                1. The OTG_HS and OTG_FS are only available on STM32H5E5/5F5 devices.
+
+                ·  The SMPS power supply pins are available only on a specific package with SMPS step-down converter
+
+                   option:
+
+                   ­ VDDSMPS, VLXSMPS only available for STM32H563/H573/H5Ex/H5Fx devices.
+
+                   ­ VDDUSB pin is not available on STM32H503 devices.
+                   ­ VDD11USB is only available on STM32H5E5x/F5x devices.
+
+AN5711 - Rev 5                                                                                                     page 3/56
+                                                                                                             AN5711
+
+                                                                                              Power supply management
+
+                The VDDIO2 voltage level is independent from the VDD voltage and must preferably be connected to VDD when
+                those pins are not used.
+
+                ·  VCAP = 1.0 V to 1.35 V: digital core domain supply. This power supply is independent from all the other
+
+                   power supplies:
+
+                   ­ When the voltage regulator is enabled, VCORE is delivered by the internal voltage regulator.
+
+                   ­ When the voltage regulator is disabled, VCORE is delivered by an external power supply through
+                          VCAP pin, or by the switched mode power supply.
+
+                ·  VBAT = 1.2 V to 3.6 V
+
+                   VBAT is the power supply when VDD is not present through power switch for RTC (real-time clock), external
+
+                   clock 32 kHz oscillator, backup registers and optionally backup SRAM
+
+                ·  VREF-, VREF+:
+
+                   VREF+ is the input reference voltage for ADCs and DACs.
+
+                   For STM32H5 devices except the STM32H503, it is also the output of the internal voltage reference buffer
+
+                   when enabled. VREF+ can be grounded when ADC and DAC are not active.
+
+                   The internal voltage reference buffer supports four output voltages, that are configured with the VRS bit in
+
+                   the VREFBUF_CSR register:
+
+                   ­ VREF+ ~1.8 V. This requires VDDA  2.1 V
+                   ­ VREF+ ~2.048 V. This requires VDDA  2.4 V
+                   ­ VREF+ ~2.5 V. This requires VDDA  2.8 V
+
+                For STM32H5 devices, VREF- and VREF+ pins are not available on all packages. When these are not available,
+                they are bonded to VSSA and VDDA, respectively.
+
+                When the VREF+ is double-bonded with VDDA in a package, the internal voltage reference buffer is not available
+                and must be kept disabled. VREF- must always be equal to VSSA.
+
+                For STM32H503 devices, independent VREF- and VREF+ pins are not available. They are bonded to VSSA and
+                VDDA, respectively.
+
+                Figure 1 and Figure 3 show the power supply overview of the STM32H5 devices.
+
+AN5711 - Rev 5                                                                                                     page 4/56
+                                                                                           AN5711
+
+                                                                                                           Power supply management
+
+                Figure 1. STM32H503 power-supply overview with LDO
+
+                VDDA                 VDDA domain
+                VSSA
+                                         A/D converters
+                                          Comparators
+                                         D/A converters
+                                     Operational amplifiers
+
+                                     VDDIO2 domain
+
+                VDDIO2               VDDIO2       I/O ring
+                     VSS
+                                     (PA8, PA9, PA15, PB3:8)
+                     VSS
+                    VDD          VDD domain                          VCORE domain
+                  VCAP         VDDIO I/O ring
+                                                                                Core
+                   VBAT         Reset block
+                                Temperature sensor                            SRAM1
+                                2 x PLL                                       SRAM2
+                                Internal RC oscillators
+                                                              VCORE     Digital
+                               Standby circuitry                     peripherals
+                               (Wakeup logic, IWDG)
+
+                                     LDO regulator
+
+                                                                     Flash memory
+
+                          Low-voltage detector
+
+                               Backup domain (VSW)
+
+                          VSW  LSE crystal 32kHz  oscillator
+                                Backup registers
+
+                               RCC_BDCR register
+
+                               RTC
+
+                               TAMP
+
+                               BKPSRAM
+
+AN5711 - Rev 5                                                                        page 5/56
+                                                                                                               AN5711
+
+                                                                                                Power supply management
+
+                Figure 2. STM32H523/H533/H543/H553/H562/H563/H573/H5Ex/H5Fx power-supply overview with LDO
+
+                         VDDA      VDDA domain
+                         VSSA
+                     VDDUSB           A/D converters
+                VDD11USB(1)           Comparators(2)
+                                      D/A converters
+                           VSS  Operational amplifiers(1)
+                      VDDIO2    Voltage reference buffer
+
+                           VSS          USB transceiver
+
+                           VSS          VDDIO2 domain
+                           VDD
+                     2x VCAP            VDDIO
+
+                         VBAT                            I/O ring
+
+                                        (PD6, PD7, PG9:14,
+                                                     PB8, PB9)
+
+                                VDD domain
+
+                                VDDIO2  I/O ring
+
+                                Reset block                                    Core domain
+
+                                Temperature sensor                                     Core
+                                3 x PLL(3)
+                                Internal RC oscillators                              SRAM1
+                                                                                     SRAM2
+                                Standby circuitry                                    SRAM3
+                                (Wakeup logic, IWDG)                                SRAM4(1)
+                                                                                    SRAM5(1)
+                                Voltage regulator        VCORE
+                                  LDO regulator                                       Digital
+                                                                                   peripherals
+
+                                                                               Flash memory
+
+                                                         Low-voltage detector                               DT79383V2
+
+                                        Backup domain (VSW)
+                                VSW LSE crystal 32 kHz oscillator
+
+                                         Backup registers
+                                         RCC_BDCR register
+                                         RTC
+                                         TAMP
+                                         BKPSRAM
+
+                               (1) Only available on STM32H5Ex/5Fx devices.
+                (2) Only available on STM32H543x/553x andSTM32H5Ex/5Fx devices.
+
+                     (3) Only two PLLs are available on STM32H543x/553x devices.
+
+AN5711 - Rev 5                                                                                  page 6/56
+                                                                                                             AN5711
+
+                                                                                              Power supply management
+
+                Figure 3. STM32H563/H573/H5Ex/H5Fx power-supply overview with SMPS
+
+                          VDDA                     VDDA domain
+                          VSSA
+                     VDDUSB                        A/D converters
+                VDD11USB(1)                        Comparators(1)
+                                                   D/A converters
+                            VSS              Operational amplifiers(1)
+                                             Voltage reference buffer
+                      VDDIO2
+                            VSS                USB transceiver
+
+                            VSS                VDDIO2 domain
+                            VDD
+                                             VDDIO2           I/O ring
+                      2x VCAP
+                    VLXSMPS                (PD6, PD7, PG9:14, PB8, PB9)
+                   VDDSMPS
+                   VSSSMPS                  VDD domain
+
+                          VBAT        VDDIO    I/O ring
+
+                                      Reset block                              Core domain
+                                      Temperature sensor
+                                      3 x PLL                                        Core
+                                      Internal RC oscillators
+                                                                                   SRAM1
+                                      Standby circuitry                            SRAM2
+                                      (Wake-up logic, IWDG)                        SRAM3
+                                                                                  SRAM4(1)
+                                           Voltage regulator            VCORE     SRAM5(1)
+                                           SMPS regulator
+                                                                                    Digital
+                                                                                 peripherals
+
+                                                                               Flash memory
+
+                                 Low-voltage detector
+
+                                           Backup domain (VSW)
+
+                                 VSW  LSE crystal 32kHz oscillator
+                                      Backup registers
+
+                                      RCC_BDCR register                                       DT79376V1
+
+                                      RTC
+
+                                      TAMP
+
+                                      BKPSRAM
+
+                (1) Only available on STM32H5Ex/5Fx devices.
+
+2.1.1           Independent analog peripherals supply
+
+                To improve ADC and DAC conversion accuracy and to extend the supply flexibility, the analog peripherals have
+                an independent power supply that can be separately filtered and shielded from noise on the PCB.
+
+                The analog peripherals voltage supply input is available on a separate VDDA pin. An dedicated supply ground
+                connection is provided on VSSA pin. The VDDA supply voltage can be different from VDD.
+                The presence of VDDA must be checked before enabling any of the analog peripherals supplied by VDDA (A/D
+                converter, D/A converter, voltage reference buffer). Power supply level monitoring is available on VDDA via AVDO
+                bit in PWR_VMSR register. When a single supply is used, VDDA can be externally connected to VDD through a
+                separate routing in order to ensure a noise-free VDDA voltage.
+
+                ADC and DAC reference voltage
+
+                To ensure a better accuracy on analog inputs and outputs, the user can connect to VREF+, a separate reference
+                voltage lower than VDDA.
+                VREF+ is the highest voltage, represented by the full-scale value, for an analog input (ADC) or output (DAC)
+                signal. VREF+ can be provided either by an external reference of by an internal buffered voltage reference
+                (VREFBUF). The internal voltage reference can output a configurable voltage: 1.8 V, 2.048 V or 2.5 V. The
+                internal voltage reference can also provide the voltage to external components through VREF+ pin.
+
+AN5711 - Rev 5                                                                                page 7/56
+                                                                                                             AN5711
+
+                                                                                              Power supply management
+
+                For more details, refer to the device datasheet and to the reference manual.
+
+Note:           ·  The ADC and DAC reference voltage is not available only on STM32H503 devices.
+2.1.2
+                ·  For STM32H523/H533/H543/H553/H562/H563/H573/H5Ex/H5Fx devices, the VREF+ and VREF- pins
+Note:
+2.1.3              are not available on all packages (connected internally respectively to VDDA and VSSA). Do not enable
+
+Note:              the internal voltage reference buffer when an external power supply is applied to the VREF+ pin.
+
+                ·  Reference buffer supplied by VDDA is not available on STM32H503 devices.
+
+                Independent I/O supply rail
+
+                Some I/Os are supplied from a separate supply rail. The power supply for this rail can range from 1.08 V to 3.6 V
+                and is provided externally through the VDDIO2 pin. The VDDIO2 voltage level is completely independent from
+                VDD or VDDA.
+
+                The VDDIO2 pin is available only for some packages. Refer to the pinout diagrams or tables in the related device
+                datasheet for I/O list(s). The power supply level monitoring is available on VDDIO2 via VDDIO2RDY bit in
+                PWR_VMSR register. The VDDIO2 supply is monitored by the IO2 voltage monitoring (IO2VM) and compared
+                with the internal reference voltage (3/4 VREFINT, around 0.9 V). If enabled through the EXTI registers, the IO2VM
+                monitor output, which is attached to the EXTI66 line (for STM32H543/H553/H5Ex/ H5Fx devices), has the ability
+                to generate a wake-up event, when the independent power supply falls below the IO2VM threshold or increases
+                over the IO2VM threshold.
+
+                ·  I/Os: PD6, PD7, PG9:14, PB8, PB9 supplied for STM32H523/H533/H543/H553/H562/H563/H573/H5Ex/
+
+                   H5Fx devices.
+
+                ·  I/Os: PA8, PA9, PA15, PB3:8 supplied for STM32H503 devices.
+
+                Independent USB transceivers supply
+
+                The USB transceivers are supplied from a separate VDDUSB power supply pin. VDDUSB range is from 3.0 V to
+                3.6 V and is completely independent from VDD or VDDA. The power supply level monitoring is available on
+                VDDUSB via USB33RDY bit in PWR_VMSR register.
+
+                Before setting USB33SV bit in PWR USB supply control register (PWR_USBSCR), check that VDDUSB is
+                available by monitoring USB33RDY bit in PWR voltage monitor status register (PWR_VMSR). The VDDUSB
+                supply voltage monitor must be enabled through USB33DEN bit in PWR USB supply control register
+                (PWR_USBSCR). Setting USB33SV bit is mandatory to use the OTG_FS peripheral. Similarly, setting USB33SV
+                and OTGHSEN bits is mandatory to enable the high-speed PHY and use the OTG_HS. The USB33SV bit must
+                be used to validate the VDDUSB supply for electrical and logical isolation purposes.
+
+                The independent VDDUSB supply pin is available only on STM32H523/H533/H543/H553/H562/H563/H573/
+                H5Ex/H5Fx.
+
+                OTG_HS and OTG_FS are available only on STM32H5E5/5F5.
+
+AN5711 - Rev 5                                                                                                       page 8/56
+                                                                                                        AN5711
+
+                                                                                         Power supply management
+
+2.1.4           Backup domain
+Caution:
+                To retain the content of the backup registers and supply the RTC function when VDD is turned off, the VBAT pin
+Note:           can be connected to an optional backup voltage supplied by a battery or by another source. The VBAT pin powers
+                the RTC unit, the LSE oscillator, PC13 to PC15 and PI8 I/Os (PI8 is only available on STM32H562/H563/H573/
+                H5Ex/H5Fx devices), allowing the RTC to operate even when the main power supply is turned off. The backup
+                SRAM is optionally powered by the VBAT pin when the BREN bit is set in the PWR backup domain control
+                register (PWR_BDCR). The power-down reset embedded in the reset block controls the switch to the VBAT
+                supply.
+
+                ·  During tRSTTEMPO (temporization at VDD startup) or after a PDR (power-down reset) has been detected,
+
+                   the power switch between VBAT and VDD remains connected to VBAT pin.
+
+                ·  During the startup phase, if VDD is established in less than tRSTTEMPO (refer to the datasheet for
+
+                   tRSTTEMPO value) and VDD > VBAT + 0.6 V, a current may be injected into VBAT through an internal diode
+
+                   connected between VDD and the power switch (VBAT). If the power supply or battery connected to the
+
+                   VBAT pin cannot support this current injection, it is strongly recommended to connect an external low-
+
+                   drop diode between this power supply and the VBAT pin.
+
+                If no external battery is used in the application, it is recommended to connect VBAT externally to VDD with a 100
+                nF external ceramic decoupling capacitor.
+
+                When the backup domain is supplied by VBAT (analog switch connected to VBAT), the following pins are
+                available:
+
+                ·  PC13, PI8, PC14 and PC15, that can be configured by RTC or LSE
+
+                ·  PC13, PI8,, PA0, PA1 and PA2 (PI8 is only available on STM32H562/H563/H573/H5Ex/H5Fx devices,
+
+                   PA1 and PA2 are not available on STM32H503 devices) when they are configured by TAMP peripheral as
+
+                   tamper pins
+
+                Because the analog switch can transfer only a limited amount of current, the use of GPIO PC13 and PI8 in
+                output mode is restricted. The speed must be limited to 2 MHz with a maximum load of 30 pF and these I/Os
+                must not be used as a current source for instance to drive an LED. Current limit for PC14 and PC15 is described
+                in product datasheet.
+
+                PI8 is not available on all devices. Refer to the product associated datasheet.
+
+                Backup domain access
+
+                After a system reset, the backup domain (RCC backup domain control register RCC_BDCR, RTC registers,
+                TAMP registers, backup registers and backup SRAM) is protected against possible unwanted write accesses. To
+                enable access to the backup domain, set the DBP bit in the PWR disable backup domain control register
+                (PWR_DBPR) to enable access to the backup domain.
+
+                The backup domain includes up to 4 Kbytes of backup RAM and 2 Kbytes of backup RAM (for STM32H503
+                devices) accessible in 32-, 16-, or 8-bit data mode. The backup RAM is supplied from the backup regulator in the
+                Backup domain. When the backup regulator is enabled through BREN bit in the PWR_BDCR, the backup RAM
+                content is retained even in Standby and/or VBAT mode (it can be considered as an internal EEPROM if VBAT is
+                always present).
+
+                The backup regulator can be ON or OFF depending whether the application needs the backup RAM function in
+                Standby or VBAT modes. The backup RAM is read protected and mass erased when a tamper event occurs, this
+                prevents confidential data (such as a cryptographic private key) from being accessed.
+
+                The backup RAM can be erased in two ways:
+
+                ·  Through the flash interface after a full product state regression
+
+                ·  After a tamper event
+
+                VBAT battery charging
+
+                When VDD is present the external battery can be charged on VBAT through an internal resistance. The VBAT
+                charging is done either through a 5 k resistor or through a 1.5 k resistor depending on the VBRS bit value in
+                the PWR_BDCR register. The battery charging is enabled by setting VBE bit in the PWR_BDCR register. It is
+                automatically disabled in VBAT mode.
+
+AN5711 - Rev 5                                                                                                         page 9/56
+                                                                                     AN5711
+
+                                                                      Power supply management
+
+2.1.5           Voltage regulator
+
+Note:           Linear voltage regulator (LDO) is enabled on power-on reset. To supply the VCORE from the external source, it is
+Note:           possible to disable the regulator by setting BYPASS bit in the PWR_SCCR register. The BYPASS bit is written
+                once after power-on reset. The written-once mechanism locks the register and any further write access is ignored.
+                The system must be power cycled before writing a new value. When VCORE is supplied from an external source,
+                the externally applied voltage level must be reflected in the VOSx bits in the PWR_VOSCR register.
+
+                The STM32H562/H563/H573/H5Ex/H5Fx devices embed two internal regulators, one LDO or one SMPS to
+                provide the digital peripherals, SRAMs (SRAM1/2/3/4/5) and the embedded flash memory.
+
+                SRAM 4/5 is only available on STM32H5Ex/5Fx devices.
+
+                Depending on the package configuration, the regulator is selected by the hardware (SMPS and LDO regulators
+                are exclusively selected).
+
+                The SMPS regulator is available only on STM32H563/H573/H5E5x/H5F5x devices.
+
+                Dynamic voltage scaling
+
+                The STM32H5 series support dynamic voltage scaling to optimize its power consumption in run mode. The
+                voltage from the main regulator that supplies the logic (VCORE) can be adjusted according to the maximum
+                operating frequency of the system.
+
+                Both regulators (LDO or SMPS) provide four different voltages (voltage scaling) and operates in Stop modes.
+
+                The main regulator operates in the following ranges:
+
+                ·  VOS0 (1.35 V, 250 MHz)
+
+                ·  VOS1 (1.2 V, 200 MHz)
+
+                ·  VOS2 (1.1 V, 150 MHz)
+
+                ·  VOS3 (1.0 V, 100 MHz)
+
+                Embedded voltage regulator operating modes
+
+                There are three different power modes:
+
+                ·  Run mode
+
+                   The voltage regulator (LDO or SMPS) provides full power to the VCORE domain (core, memories, and
+
+                   digital peripherals). The regulator output voltage either LDO or SMPS can be scaled by the software to
+
+                   different voltage levels (VOS0, VOS1, VOS2, and VOS3) that are configured through the VOS bits in the
+
+                   PWR voltage-scaling control register (PWR_VOSCR). The VOS voltage scaling allows optimization of the
+
+                   power consumption when the system is clocked below the maximum frequency. By default, VOS3 is
+
+                   selected after system reset. VOSx bits can be changed on-the-fly to adapt to the required system
+
+                   performance.
+
+                ·  Stop mode
+
+                   The voltage regulator (LDO or SMPS) supplies the VCORE domain to retain the content of registers and
+
+                   internal memories. The regulator level is selected through the SVOS bits in the PWR power mode control
+
+                   register (PWR_PMCR). Stop mode power consumption can be further reduced using SVOS (lower voltage
+
+                   level than VOS3) and even further with SVOS5.
+
+                ·  Standby mode
+
+                   The regulator (LDO or SMPS) is OFF and the VCORE domains are powered down. The content of the
+
+                   registers and memories is lost except for the Standby circuitry and the backup domain.
+
+AN5711 - Rev 5                                                                                                       page 10/56
+                                                                                                                                              AN5711
+
+                                                                                                                               Power supply management
+
+2.2             Power supply schemes
+
+                The following figures show the power supply schemes for STM32H5 devices.
+
+                                      Figure 4. STM32H503 power-supply scheme
+
+                                                                                                                               STM32H503
+
+                                                                     VCAP1/2                                                   Core domain
+
+                      2.2 F           100 nF
+
+                       LDO enabled LDO disabled                                                         LDO
+                                                  (Bypass)                                            Voltage
+                                                                                                      regulator
+                      Two different possible use cases
+
+                                                                                                                 VDDLDO
+
+                        VDDIO2(1)                                       VDDIO2   VDDIO2
+                                                                                  IOs
+                                   1 F                               100 nF
+                               Two different possible use cases                   VDD
+                                                                       VDD        IOs
+                                                              4.7 F
+                VDD   Two different possible use cases               100 nF
+
+                                  Battery 1 F                         VDD                                            VDD            Backup
+                                                                                                                  domain            domain
+                                                                     100 nF
+                                                                                                                 Power switch
+                                                                          VSS
+                                                                         VBAT                                                  VSW
+
+                                                                      100 nF
+
+                                                                                 BKUP
+                                                                                  IOs
+
+                VDDA                                                 VDDA/VREF+                       Analog domain
+
+                                              1 F                    100 nF
+
+                                                                                               VREF+
+                                                                                              VREF-
+
+                                                                     VSSA/VREF-
+
+                                                                                                                                                                         Defines different use case options  DT71332V1
+
+                                                                                                                                                                          Define power domains
+
+                1. Dedicated VDDIO2 supply pin is only available on WLCSP25 package; it represents the external power supply
+                    for nine I/Os (PA8, PA9, PA15, and PB[3:8]). On packages without VDDIO2 pin, those I/Os are supplied by VDD.
+
+Caution:        If there are two VCAP pins (such as LQFP64 package), each pin must be connected to a 2.2 F (typical)
+                capacitor (for a total approximately 4.4 F). If only one VCAP pin is available, then it must be connected to a 4.7
+                µF capacitor.
+
+AN5711 - Rev 5                                                                                                                                                                                               page 11/56
+                                                                                                                                                    AN5711
+
+                                                                                                                                     Power supply management
+
+                Figure 5. STM32H563/H573/H5Ex/H5Fx power-supply scheme with SMPS
+
+                VDDSMPS                                    SMPS disabled          VDDSMPS
+                                                              (BYPASS)
+                       10 F 4.7  F
+                       4.7 F 4.7 F                  2.2 H                    VLXSMPS                                               SMPS packages
+
+                SMPS enabled                                         100 pF or 200 pF(1)                            SMPS
+                                                                                                              Switched Mode
+                                                           floating                                            Power Supply
+
+                                                                             VSSSMPS                             step down
+                                                                                VCAP1/2                           converter
+
+                                                                                                                                     Core
+                                                                                                                                     domain
+
+                                                           100 nF
+
+                                                                                  VDD11USB(4)
+
+                         VDDIO2                                                     VDDIO2(2)                 VDDIO2
+                                                                                                               IOs
+                                    1 F                                           100 nF
+                                Two different possible use cases                                               VDD
+                                                                                    VDD                        IOs
+                                                               4.7 F
+                VDD    Two different possible use cases                           100 nF
+
+                                   Battery 1 F                                     VDD                                    VDD        Backup
+                                                                                                                       domain        domain
+                                                                                  100 nF
+                                                                                                                      Power switch
+                                                                                       VSS
+                                                                                      VBAT
+
+                                                                                   100 nF
+
+                                                                     VDD                                      BKUP
+                                                                                                               IOs
+
+                       Two different possible use cases
+
+                                    VDDUSB                                        VDDUSB(3)
+
+                                                           1 F                    100 nF                      USB FS (5)
+                                                                                                              OTG FS/ OTG HS (6)
+
+                                                                                                              IOs
+
+                VDDA                                                              VDDA                                Analog domain
+
+                                                                     1 F          100 nF
+
+                VREF+  47W                                                100 nF  VREF+
+                                   1 F                                            VREF-
+                                                                                   VSSA
+
+                Three different possible use cases                1 F
+
+                                                           Internal VREFBUF
+                                                                  enabled
+
+                                                                                  Define power domaines                             Defines different use case options
+
+                (1) 220 pF ceramic capacitor for LQFP packages. 100 pF ceramic capacitor for BGA packages                                                               DT70017V2
+                (2) Dedicated supply for PD6, PD7, PG9:14, PB8, PB9 IOs. On packages without VDDIO2 pin,
+                those I/Os are supplied by VDD.
+                (3) This pin is internally tied to VDD when it is not present in some specific packages. In
+                consequence, the VDD supply level must be compliant with VDDUSB if the USB is used for these
+                packages.
+                (4) VDD11USB power supply is only available for STM32H5E5/5F5 devices.
+                (5) USB FS is available for STM32H562xx ,STM32H563xx and STM32H573xx devices.
+                (6) OTG FS is available only on STM2H5Ex/5Fx devices. OTG HS is available only on
+                STM2H5E5/5F5 devices.
+
+AN5711 - Rev 5                                                                                                                                                          page 12/56
+                                                                                                                   AN5711
+
+                                                                                                                                              Power supply management
+
+                Figure 6. STM32H523/H533/H543/H553/H562/H563/H573/H5Ex/H5Fx power-supply scheme with LDO
+
+                                                                                        VCAP1/2                                            LDO packages
+
+                                                                                                                                               Core domain
+
+                       2.2 F                                           100 nF
+
+                       LDO enabled LDO disabled (BYPASS)
+
+                                                                                        VDD11USB(3)         LDO
+                                                                                                         Voltage
+                                                                                                         regulator  VDDLDO
+
+                       VDDIO2                                                             VDDIO2 (1)     VDDIO2
+                                                                                                          IOs
+                                1 F                                                     100 nF
+
+                             Two different possible use cases                              VDD
+
+                VDD                                                                     100 nF           VDD
+                                                                                                         IOs
+                                                               4.7 F                     VDD                                                        Backup
+                       Two different possible use cases                                                                VDD                          domain
+                                                                                        100 nF                       domain
+                                   Battery 1 F                                                      VSS
+                                                                                                                       Power switch
+                                                                                            VBAT                             Power switch
+
+                                                                                         100 nF
+
+                                                                               VDD                       BKUP
+                                                                                                          IOs
+
+                       Two different possible use cases
+
+                       VDDUSB                                                           VDDUSB(2)
+
+                                                                  1 F                   100 nF           USB FS(4)
+                                                                                                         OTG FS/ OTG HS(5)
+                VDDA                                                                    VDDA             IOs
+
+                                                                                                                  Analog domain
+
+                VREF+  47W                                                     1 F      100 nF
+                                 1 F                                            100 nF
+                                                                                           VREF+
+                                                                                           VREF-
+                                                                                            VSSA
+
+                Three different possible use cases
+
+                                                         1 F                                             Define power domaines             Defines different use case options
+
+                                                    Internal VREFBUF
+                                                           enabled
+
+                (1) Dedicated supply for PD6, PD7, PG9:14, PB8, PB9 IOs. On packages without VDDIO2 pin, those I/Os are supplied by VDD.                                       DT79384V1
+                (2) This pin is internally tied to VDD when it is not present in some specific packages. In consequence, the VDD supply level must
+                be compliant with VDDUSB if the USB is used for these packages
+                (3) VDD11USB power supply is only available for STM32H5E5/5F5 devices.
+                (4) USB FS is available for STM32H523xx, STM32H533xx, STM32H543xx, STM32H553xx, STM32H562xx, STM32H563xx and
+                STM32H573xx devices.
+                (5) OTG FS is available only on STM2H5Ex/5Fx devices. OTG HS is available only on STM2H5E5/5F5 devices.
+
+Note:           The 47-ohm resistor provides a possible solution to generate VREF+ from VDDA at reduced cost. This resistor
+                effectively allows filtering of VREF+ compared to VDDA but with a quite relative efficiency. This resistor can create
+                the degradation of the VREF+ voltage when there is current consumption.
+
+AN5711 - Rev 5                                                                                                                                              page 13/56
+                                                                                                                  AN5711
+
+                                                                                                   Power supply management
+
+2.3             Power supply sequence between VDDA, VDDUSB, VDD11USB, VDDIO2, and VDD
+
+Note:           VDD11USB power supply is only available for STM32H5E5/5F5 devices.
+2.3.1
+                Power supply isolation
+2.3.2           The devices feature a reset system that ensures the main power supply (VDD) has reached a valid operating
+                range before releasing the MCU reset.
+Note:           This reset system is also in charge of isolating the independent power domains: VDDA, VDDUSB, VDDIO2, and VDD.
+                This reset system is supplied by VDD and is not functional before VDD reaches a minimal voltage (1 V in worse-
+                case conditions).
+                In order to avoid leakage currents between the available supplies and VDD (or ground), VDD must be provided first
+                to the MCU and released last with tolerance during power down (see Section 2.3.3).
+
+                General requirements
+
+                During power-up and power-down phases, the following power sequence requirements must be respected:
+
+                ·  When VDD is below 1 V, other power supplies (VDDA, VDDIO2, VDDUSB, VDD11USB) must remain below VDD
+
+                   + 300 mV.
+
+                ·  When VDD is above 1 V, all power supplies are independent.
+
+                VDDUSB power supply is only for STM32H523/H533/H543/H553/H562/H563/H573/H5Ex/H5Fx devices.
+
+                                        Figure 7. Power-up/down sequence
+
+                           V
+                   VDD_MAX
+
+                                                   VDDX(1)
+                                                   VDD
+
+                   VDD_MIN
+
+                   1
+
+                   0.3
+
+                              Power-on             Operating mode                                  Power-down  time
+
+                              Invalid supply area  VDDX independent from VDD
+
+                              VDDX < VDD + 300 mV  Transient phase with energy below 1 mJ                            DT64360V1
+
+                              (1) VDDX refers to any power supply among VDDA, VDDIO2, and VDDUSB.
+
+AN5711 - Rev 5                                                                                                 page 14/56
+                                                                                                      AN5711
+
+                                                                                       Power supply management
+
+                                     Figure 8. Power-up/down sequence
+
+                        V                       VDDX(1)
+                VDD_MAX                         VDD
+
+                VDD_MIN
+                        1
+
+                0.3
+
+                           Power-on             Operating mode                         Power-down  time
+
+                           Invalid supply area  VDDX independent from VDD
+
+                           VDDX < VDD + 300 mV  Transient phase with energy below 1 mJ
+
+                           (1) VDDX refers to any power supply among VDDA and VDDIO2.
+
+Note:           VDDX refers to any power supply among VDDA, VDDUSB, and VDDIO2.
+2.3.3
+                Particular conditions during power-down phase
+2.4             During the power-down phase, VDD can temporarily become lower than other supplies only if the energy provided
+                to the MCU remains below 1 mJ. This allows external decoupling capacitors to be discharged with different time
+2.4.1           constants during the power-down transient phase (refer to Figure 7 and Figure 8).
+
+                Reset and power-supply supervisor
+
+                Power-on reset (POR), power-down reset (PDR) and Brownout reset (BOR)
+
+                The devices have an integrated power-on reset (POR) and power-down reset (PDR), coupled with a Brownout
+                reset (BOR) circuitry. The BOR is by default disabled and can be enabled by setting BORH_EN option bit to 1.
+                The BOR monitors the backup domain supply voltage that is, VDD when present, VBAT otherwise.
+
+                The BOR thresholds can be selected through option bytes.
+
+                During power-on, the BOR keeps the device under reset until the supply voltage VDD reaches the specified
+                VBORx threshold. When VDD drops below the selected threshold, a device reset is generated. When VDD is
+                above the VBORx upper limit, the device reset is released and the system can start.
+
+AN5711 - Rev 5                                                                                     page 15/56
+                                                                                                     AN5711
+
+                                                                                      Power supply management
+
+                For more details on the Brownout reset thresholds, refer to the electrical characteristics section in the datasheet.
+                                                                   Figure 9. Brownout reset waveform
+
+                                                          VDD
+
+                   VBOR (rising edge)                             Hysteresis
+                   VBOR (falling edge)
+                                                    tRSTTEMPO
+                                                    temporization(1)
+
+                                     Reset                                                                                                   DT64361V1
+
+                                                (1) The reset temporization tRSTTEMPO is present only for the BOR lowest threslhold (VBOR0)
+
+2.4.2           Programmable voltage detector (PVD)
+2.4.3
+2.4.4           The PVD can be used to monitor the VDD power supply by comparing it to a threshold selected by the PLS[2:0]
+                bits in the PWR voltage monitor control register (PWR_VMCR). The PVD can also be used to monitor a voltage
+                level on the PVD_IN pin. In this case PVD_IN voltage is compared to the internal VREFINT level. The PVD is
+                enabled by setting the PVDE bit in PWR voltage monitor control register (PWR_VMCR).
+
+                A PVDO flag is available in the PWR voltage monitor status register (PWR_VMSR) to indicate if VDD or PVD_IN
+                voltage is higher or lower than the PVD threshold. This event is internally connected to the EXTI and can
+                generate an interrupt, provided it has been enabled through the EXTI registers.
+
+                The rising/falling edge sensitivity of the EXTI line must be configured according to PVD output behavior that is, if
+                the EXTI line is configured to rising edge sensitivity, the interrupt is generated when VDD or PVD_IN voltage
+                drops below the PVD threshold. As an example, the service routine could perform emergency shutdown.
+
+                Analog voltage detector (AVD)
+
+                The AVD can be used to monitor the VDDA supply by comparing it to a threshold selected by the ALS[1:0] bits in
+                the PWR voltage monitor control register (PWR_VMCR). The AVD is enabled by setting the AVDEN bit in PWR
+                voltage monitor control register (PWR_VMCR). An AVDO flag is available in the PWR voltage monitor status
+                register (PWR_VMSR) to indicate whether VDDA is higher or lower than the AVD threshold.
+
+                This event is internally connected to the EXTI and can generate an interrupt if enabled through the EXTI registers.
+                The AVDO interrupt can be generated when VDDA drops below the AVD threshold and/or when VDDA rises
+                above the AVD threshold depending on EXTI rising/falling edge configuration. As an example the service routine
+                could indicate when the VDDA supply drops below a minimum level.
+
+                System reset
+
+                A system reset sets all registers to their reset values except the reset flags in RCC reset status register
+                (RCC_RSR) and the registers in the backup domain.
+
+                A system reset is generated when one of the following events occurs:
+
+                ·  a low level on the NRST pin (external reset)
+
+                ·  a window watchdog event (WWDG reset)
+
+                ·  an independent watchdog event (IWDG reset)
+
+                ·  a software reset (SW reset)
+
+                ·  a low-power mode security reset
+
+                ·  a Brownout reset
+
+                These sources act on the NRST pin and this pin is always kept low during the delay phase. The reset service
+                routine vector is selected depending on the product state, on Boot option bytes or on both.
+
+AN5711 - Rev 5                                                                                                                               page 16/56
+                                                                                                                       AN5711
+
+                                                                                                                                                    Power supply management
+
+                The system reset signal provided to the device is output on the NRST pin. The pulse generator guarantees a
+                minimum reset pulse duration of 20 s for each internal reset source. In case of an external reset, the reset pulse
+                is generated while the NRST pin is asserted low. In case on an internal reset, the internal pull-up RPU is
+                deactivated in order to save the power consumption through the pull-up resistor.
+
+                                                         Figure 10. Simplified diagram of the reset circuit
+
+                                                  VDD
+
+                                      RPU
+
+                   External                                                  Filter                System reset
+                   reset
+                                                               Pulse                   WWDG reset
+                                NRST                         generator                 IWDG reset
+                                                            (min 20 s)                 Software reset
+                                                                                       Low-power manager reset
+                                                                                       POR                                                                                   DT70018V1
+
+2.4.5           Bypass mode
+
+                The power management unit is configurable by software with the option to bypass. When bypassed, the core
+                power supply should be provided through VCAPx pins connected together.
+
+                In Bypass mode, the internal voltage scaling is not managed internally, and the external voltage value (1.0 to 1.3
+                V) must be consistent with the targeted maximum frequency (see the applicable datasheet for the actual VOS
+                level).
+
+                In Stop mode, it can be lowered to 1.0 V (see the applicable datasheet for the actual SVOS level).
+
+                In Bypass mode, the external voltage must be present at the same time as VDD. To avoid conflict with the LDO,
+                the external voltage must be kept above 1.15 V until the LDO is disabled by software.
+
+                When operating in Bypass mode, the application must adjust VOS, using bits VOS[1:0] in PWR_VOSCR register.
+                VOS[1:0] must be set according to the external provided core voltage level and related performance. To adjust the
+                VOS level, the software must select sequentially the intermediate levels.
+
+                When increasing the performance:
+
+                ·  First, voltage scaling must be incremented (for example when changing from VOS3 to VOS0, lower levels
+
+                   must be selected in the VOS[1:0] bits: VOS2, VOS1, and then VOS0).
+
+                ·  The external voltage can be increased.
+
+                ·  The system frequency can be increased.
+
+                When decreasing the performance:
+
+                ·  The system frequency must be decreased.
+
+                ·  The external voltage must be decreased.
+
+                ·  The voltage scaling can be decremented (for example when changing from VOS1 to VOS3, lower levels
+
+                   must be selected in the VOS[1:0] bits: VOS2, and then VOS3).
+
+AN5711 - Rev 5                                                                                                      page 17/56
+                                                                                                             AN5711
+
+                                                                                              Power supply management
+
+2.4.6           Backup domain reset
+
+                A backup domain reset is generated when one of the following events occurs:
+
+                ·  a software reset, triggered by setting the BDRST bit in RCC_BDCR register
+
+                ·  a VDD or VBAT power on, if both supplies have previously been powered off
+
+                A backup domain reset affects the LSE oscillator, the RTC, the backup registers, the backup SRAM, all secrets
+                protected by tamper and the RCC_BDCR register.
+
+AN5711 - Rev 5                                                                                page 18/56
+                                                                                                                         AN5711
+
+                                                                                                                                 Clock
+
+3               Clock
+
+                The following clock sources can be used to drive the system clock (SYSCLK):
+
+                ·  HSI: high-speed internal 64 MHz RC oscillator clock
+
+                ·  CSI: multi-speed internal RC oscillator clock
+
+                ·  HSE: high-speed external crystal or clock, from 4 MHz to 50 MHz
+
+                ·  PLL1 clock
+
+                The HSI is used as a system clock source after startup from reset, configured at 32 MHz.
+
+                The devices have the following additional clock sources:
+
+                ·  LSI: 32 kHz low-speed internal RC that drives the independent watchdog and optionally the RTC used for
+
+                   auto-wakeup from Stop and Standby modes
+
+                ·  LSE: 32.768 kHz low-speed external crystal or clock that optionally drives the real-time clock (rtc_ck)
+
+                ·  HSI48: internal 48 MHz RC that potentially drives the OTG_FS(1) and the RNG
+
+                ·  PLL2 and PLL3 clocks (PLL3 clock is not available on STM32H543/H553 and STM32H503 devices)
+
+                1. OTG_FS is only available on STM32H5Ex/H5Fx.
+
+                Each clock source can be switched on or off independently when it is not used, to optimize power consumption.
+
+3.1             HSE clock
+
+                The high-speed external clock signal (HSE) can be generated from two possible clock sources:
+
+                ·  HSE external crystal/ceramic resonator
+
+                ·  HSE user external clock
+
+                The resonator and the load capacitors must be placed as close as possible to the oscillator pins in order to
+                minimize output distortion and startup stabilization time. The loading capacitance values must be adjusted
+                according to the selected oscillator.
+
+                       Clock source            Table 1. HSE/LSE clock sources
+                                                                                    Hardware configuration
+
+                       External clock                                             OSC_IN       OSC_OUT      DT46306V1
+                                                                               External souce      GPIO
+
+                                                                               OSC_IN          OSC_OUT
+
+                   Crystal/ceramic resonators                                                                 DT46308V1
+
+                                                                          CL1          Load    CL2
+
+                                                                               capacitors
+
+                                               CL1 and CL2 values depend on the quartz. Refer to the application note Oscillator
+                                                design guide for STM8AF/AL/S and STM32 microcontrollers (AN2867) for more
+                                                                                                 details.
+
+AN5711 - Rev 5                                                                                                           page 19/56
+                                                                                     AN5711
+
+                                                                                             Clock
+
+3.1.1           External crystal/ceramic resonator (HSE crystal)
+3.1.2
+                The 4 MHz to 50 MHz external oscillator has the advantage of producing a very accurate rate on the main clock.
+3.2             The associated hardware configuration is shown in Table 1. Refer to the electrical characteristics section of the
+3.3             datasheet for more details.
+
+3.4             External source (HSE bypass)
+
+                In this mode, an external clock source must be provided. It can have a frequency of up to 50 MHz. The external
+                clock signal (square, sinus or triangle) with ~40-60 % duty cycle depending on the frequency (refer to the
+                datasheet) must drive the OSC_IN pin while the OSC_OUT pin can be used a GPIO (see Table 1).
+
+                HSI clock
+
+                The HSI clock signal is generated from an internal 64 MHz RC oscillator. The HSI block provides the default
+                system clock (32MHz) after a reset. The HSI RC oscillator has the advantage of providing a clock source at low
+                cost (no external components). It also has a faster startup time than the HSE crystal oscillator. However, even
+                with calibration, the frequency is less accurate than an external crystal oscillator or ceramic resonator. The HSI
+                clock can be selected as system clock after wakeup from Stop mode.
+
+                For more details, refer to section 'Clock security system (CSS)' in the reference manual.
+
+                CSI oscillator
+
+                The CSI is a low-power RC oscillator that can be used directly as system clock, peripheral clock, or PLL input.
+
+                The CSI advantages are the following:
+
+                ·  low-cost clock source since no external crystal is required
+
+                ·  faster startup time than HSE (a few microseconds)
+
+                ·  very low-power consumption,
+
+                The CSI provides a clock frequency of about 4 MHz, while the HSI is able to provide a clock up to 64 MHz. CSI
+                frequency, even with frequency calibration, is less accurate than an external crystal oscillator or ceramic
+                resonator. The CSI can be switched ON and OFF through the CSION bit. The CSIRDY flag indicates whether the
+                CSI is stable or not. At startup, the CSI output clock is not released until this bit is set by hardware.
+
+                The CSI cannot be switched OFF if one of the two conditions is met:
+
+                ·  The CSI is used directly (via software mux) as system clock.
+
+                ·  The CSI is selected as reference clock for PLL1, with PLL1 enabled and selected to provide the system
+
+                   clock (via software mux).
+
+                   In that case the hardware does not allow programming the CSION bit to 0. The CSI can be disabled or not
+
+                   when the system enters Stop mode. In addition, the CSI clock can be driven to the MCO2 output and used
+
+                   as clock source for other application components.
+
+                   Even if the CSI settling time is faster than the HSI, care must be taken when the CSI is used as kernel
+
+                   clock for communication peripherals: the application must take into account the following parameters:
+
+                   ­ the time interval between the moment where the peripheral generates a kernel clock request and the
+                          moment where the clock is really available
+
+                   ­ the frequency precision
+
+                LSE clock
+
+                The LSE crystal is a 32.768 kHz low-speed external crystal or ceramic resonator (see Table 1). It provides a low-
+                power but highly accurate clock source to the real-time clock peripheral (RTC) for clock/calendar or other timing
+                functions.
+                The crystal oscillator driving strength is configured using the LSEDRV[1:0] bits in the RCC_BDCR, according to
+                crystal specification, to obtain the best compromise between robustness and short start-up time on one side and
+                low-power-consumption on the other side.
+
+                External source (LSE bypass)
+
+                In this mode, an external clock source must be provided, with a frequency up to 1 MHz. The external clock signal
+                (square, sinus or triangle) with ~50 % duty cycle, must drive the OSC32_IN pin while the OSC32_OUT pin can be
+                used as GPIO (see Table 1).
+
+AN5711 - Rev 5                                                                       page 20/56
+                           AN5711
+
+                                   Clock
+
+3.5             LSI clock
+
+                The LSI RC acts as a low-power clock source that can be kept running in Stop and Standby modes for the
+                independent watchdog (IWDG) and RTC.
+
+                The clock frequency is 32 kHz. When the IWDG is enabled or when the RTC or TAMP is clocked by the LSI.
+
+AN5711 - Rev 5             page 21/56
+                                                                                                                 AN5711
+
+                                                                                                                   Packages
+
+4               Packages
+
+4.1             Package summary
+
+                The package selection must consider the constraints that are strongly dependent upon the application. The list
+                below summarizes the most frequent ones:
+
+                ·  Number of interfaces required: some interfaces may not be available on some packages. Some interfaces
+
+                   combination may not be possible on some packages.
+
+                ·  PCB technology constrains: small pitch and high-ball density may require more PCB layers and
+
+                   higherclass PCB
+
+                ·  Package height.
+
+                ·  PCB available area.
+
+                ·  Noise emission or signal integrity of high-speed interfaces.
+
+                ·  Smaller packages usually provide better signal integrity. This is further enhanced as small-pitch and high-
+
+                   ball density requires multilayer PCBs that allow better supply/ground distribution.
+
+                ·  Compatibility with other devices.
+
+                                   Table 2. Package summary for STM32H5Ex/5Fx devices
+
+    Package        Size (mm)       Height (mm)   Pitch (mm)  LDO option          LDO option  SMPS option   SMPS option
+                                                                                  USBPHY                      USBPHY
+LQFP176              24 × 24             1.6          0.5           X                   -            X             X
+LQFP144              20 × 20             1.6          0.5           X                   X            X             -
+LQFP100              14 × 14             1.6          0.5           X                   -            X             -
+TFBGA225             13 × 13             1.2          0.8           -                   -            -             X
+UFBGA144             10 × 10             0.6          0.8           x                   -            X             -
+UFBGA
+(176+25)             10 × 10        0.6               0.65            X              -                  X        X
+UFBGA169
+WLCSP105              7×7           0.6               0.5             X              -                  X        -
+                    4.4 × 4.4
+                                    -                 0.4             -              -                  -        X
+
+                                    Table 3. Package summary for STM32H562/H563/H573 devices
+
+                        Package     Size (mm)         Height (mm)(1)     Pitch (mm)          LDO option    SMPS option
+                       LQFP176        24 × 24                 1.6             0.5                   X              X
+                       LQFP144        20 × 20                 1.6             0.5                   X              X
+                       LQFP100        14 × 14                 1.6             0.5                   X              X
+                        LQFP64        10 × 10                 1.6             0.5                   X             NA
+                      UFBGA176        10 × 10                 0.6            0.65                   X              X
+                      VFQFPN68          8×8                    1              0.4                   X             NA
+                      UFBGA169          7×7                   0.6            0.50                   X              X
+                       WLCSP80                               0.58            0.35                  NA              X
+                1. Maximum value.   3.50 × 3.27
+
+AN5711 - Rev 5                                                                                                   page 22/56
+                                                                                              AN5711
+
+                                                                                                Packages
+
+                                         Table 4. Package summary for STM32H543/553 devices
+
+                                Package  Size (mm)    Height (mm)                             Pitch (mm)(1)
+                               LQFP144     20 x 20          1.6                                      0.5
+                             LQFP144-EP    20 x 20          1.6                                      0.5
+                               LQFP100     14 x 14          1.6                                      0.5
+                             LQFP100-EP    14 x 14          1.6                                      0.5
+                                LQFP64     10 x 10          0.5                                      1.6
+                              UFBGA144     10 x 10          0.8                                      0.6
+                              UFBGA100       7x7            0.5                                      0.6
+                                LQFP48       7x7            1.6                                      0.5
+                              UFQFPN48       7x7            0.6                                      0.5
+                               WLCSP63                     0.58                                     0.35
+                1. Maximum value         3.01 x 2.97
+
+                              Package    Table 5. Package summary for STM32H523/H533 devices
+                             LQFP144
+                             LQFP100     Size (mm)    Pitch (mm)                              Height (mm)(1)
+                            UFBGA144       20 × 20         0.5                                        1.6
+                              LQFP64       14 × 14         0.5                                        1.6
+                            UFBGA100       10 × 10         0.8                                        0.6
+                              LQFP48       10 × 10        0.65                                        0.6
+                            UFQFPN48         7×7           0.5                                        0.6
+                             WLCSP39         7×7           1.6                                        0.5
+                1. Maximum value.            7×7           0.6                                        0.5
+                                                           0.4                                       0.58
+                              Package    2.76 × 2.78
+                              LQFP64
+                              LQFP48     Table 6. Package summary for STM32H503 devices
+                            UFQFPN48
+                            UFQFPN32     Size (mm)    Pitch (mm)                              Height (mm)(1)
+                             WLCSP25       10 × 10         0.5                                        1.6
+                1. Maximum value.            7×7           0.5                                        1.6
+                                             7×7           0.5                                        0.6
+                                             5×5           0.5                                        0.6
+                                                           0.4                                       0.58
+                                         2.33 × 2.24
+
+AN5711 - Rev 5                                                                                                page 23/56
+                                                                                                                 AN5711
+
+                                                                                                                   Packages
+
+4.2             Pinout summary
+
+                           Table 7. Pinout summary for STM32H5Ex/5Fx devices
+
+                STM32H5Ex/5Fx packages (LDO packages)                    STM32H5Ex/5Fx packages (SMPS packages)
+
+Pin name(1)     LQFP100
+                          LQFP144
+                                    LQFP144 USBPHY
+                                              UFBGA144
+                                                        UFBGA169
+                                                                  UFBGA176+25
+                                                                             LQFP176
+                                                                                       LQFP100 SMPS
+                                                                                                 WLCSP105 USBPHY
+                                                                                                           LQFP144 SMPS
+                                                                                                                     UFBGA144 SMPS
+                                                                                                                               UFBGA169 SMPS
+                                                                                                                                          UFBGA176+25 SMPS
+                                                                                                                                                    UFBGA176+25 USBPHY
+                                                                                                                                                              LQFP176 SMPS
+                                                                                                                                                                        LQFP176 USBPHY
+                                                                                                                                                                                  TFBGA225 USBPHY
+
+                                                       Specific I/Os
+
+  PC14-         X  X   X   X    X  X  X                X              X  X   X  X  X  X  X                       X  X
+OSC32-IN
+
+    PC15-       X  X   X   X    X  X  X                X              X  X   X  X  X  X  X                       X  X
+OSC32-OUT
+
+PH0-OSC-IN X       X   X   X    X  X  X                X              X  X   X  X  X  X  X                       X  X
+
+PH1-OSC-        X  X   X   X    X  X  X                X              X  X   X  X  X  X  X                       X  X
+    OUT
+
+                                                       System pins
+
+NRST            X  X   X   X    X  X  X                X              X  X   X  X  X  X  X                       X  X
+
+BOOT0           X  X   X   X    X  X  X                X              X  X   X  X  X  X  X                       X  X
+
+                                                       Power pins
+
+VDDA            X  X   X   X    X  X  X                X              X  X   X  X  X  X  X                       X  X
+
+VSSA            X  X   X   X    X  X  X                X              X  X   X  X  X  X  X                       X  X
+
+VDDIO2          -  X   X   X    X  X  X                X              -  X   X  X  X  X  X                       X  X
+
+VDD11USB -         -   X   -    -  -  -                -              X  -   -  -  -  X  -                       X  X
+
+VDDUSB          X  X   X   X    X  X  X                X              X  X   X  X  X  X  X                       X  X
+
+VCAP            X  X   X   X    X  X  X                X              X  X   X  X  X  X  X                       X  X
+
+     VBAT       X  X   X   X    X  X  X                X              X  X   X  X  X  X  X                       X  X
+
+VDDSMPS -          -   -   -    -  -  -                X              X  X   X  X  X  X  X                       X  X
+
+VSSSMPS -          -   -   -    -  -  -                X              X  X   X  X  X  X  X                       X  X
+
+VLXSMPS         -  -   -   -    -  -  -                X              X  X   X  X  X  X  X                       X  X
+
+VSSUSB          -  -   X   -    -  -  -                -              X  -   -  -  -  X  -                       X  X
+
+VREF+           X  X   X   X    X  X  X                X              X  X   X  X  X  X  X                       X  X
+
+VREF-           X  -   -   X    X  X  -                -              X  X   X  X  X  X  X                       X  X
+
+Number of       5  11  11  7    11 13 14               5              5  10  7  10 11 11 14 14 12
+   VDD
+
+Number of       6  11  11  11   11 36 12               6              5  11 12 11 36 32 13 13 19
+    VSS
+
+AN5711 - Rev 5                                                                                                      page 24/56
+                                                                                                       AN5711
+
+                                                                                                         Packages
+
+                                Table 8. Pinout summary for STM32H562/H563/H573 devices
+
+                                STM32H562/H563/H573 packages (LDO option)                  STM32H563/H573 packages
+                                                                                                    (SMPS option)
+
+                Pin name(1)  LQFP64
+                                       LQFP100
+                                                  LQFP144
+                                                              LQFP176
+                                                                          UFBGA169
+                                                                                      UFBGA176
+                                                                                                  VFQFPN68
+                                                                                                            LQFP100
+                                                                                                                        LQFP144
+                                                                                                                                    LQFP176
+                                                                                                                                                UFBGA169
+                                                                                                                                                            UFBGA176
+                                                                                                                                                                       WLCSP80
+
+                                                                      Specific I/Os
+
+                   PC14-     X  X  X                          X   X   X              X  X  X   X   X   X            X
+                OSC32_IN
+
+                PC15-        X  X  X                          X   X   X              X  X  X   X   X   X            X
+
+                OSC32_OUT
+
+                PH0-OSC_IN X    X  X                          X   X   X              X  X  X   X   X   X            X
+
+                   PH1-      X  X  X                          X   X   X              X  X  X   X   X   X            X
+                OSC_OUT
+
+                                                                      System pins
+
+                NRST         X  X  X                          X   X   X              X  X  X   X   X   X            X
+
+                BOOT0        X  X  X                          X   X   X              X  X  X   X   X   X            X
+
+                                                                      Power pins
+
+                VDDA         X  X  X                          X   X   X              X  X  X   X   X   X            X
+
+                VSSA         X  X  X                          X   X   X              X  X  X   X   X   X            X
+
+                VDDIO2       -  -  X                          X   X   X              -  -  X   X   X   X            -
+
+                VDDUSB       -  X  X                          X   X   X              -  X  X   X   X   X            X
+
+                VCAP         X  X  X                          X   X   X              X  X  X   X   X   X            X
+
+                VBAT         X  X  X                          X   X   X              X  X  X   X   X   X            X
+
+                VDDSMPS      -  -  -                          -   -   -              -  X  X   X   X   X            X
+
+                VSSSMPS      -  -  -                          -   -   -              -  X  X   X   X   X            X
+
+                VLXSMPS      -  -  -                          -   -   -              -  X  X   X   X   X            X
+
+                VREF+        -  X  X                          X   X   X              -  X  X   X   X   X            -
+
+                VREF-        -  X  -                          -   X   X              -  -  -   -   X   X            -
+
+                Number of    4  5  10                         14  10  13             4  5  10  14  10  11           6
+                   VDD
+
+                Number of    4  5  11                         12  11  37             4  5  11  13  11  37           6
+                    VSS
+
+                1. 'X' = pin is present; '-' = pin is absent
+
+AN5711 - Rev 5                                                                                                      page 25/56
+                                                                                                                    AN5711
+
+                                                                                                                      Packages
+
+                                     Table 9. Pinout summary for STM32H543/H553 devices
+
+                Pin name(1)  UFQFPN48
+                                           LQFP48
+                                                          WLCSP63
+                                                                        LQFP64
+                                                                                       LQFP100
+
+                                                                                                     LQFP100-EP
+                                                                                                                    UFBGA100
+                                                                                                                                   LQFP144
+                                                                                                                                                   LQFP144-EP
+                                                                                                                                                                  UFBGA144
+
+                                                                     Specific I/Os
+
+                   PC14-          X  X                         X  X     X           X  X         X        X         X
+                OSC32_IN
+
+                    PC15-         X  X                         X  X     X           X  X         X        X         X
+                OSC32_OUT
+
+                PH0-OSC_IN        X  X                         X  X     X           X  X         X        X         X
+
+                   PH1-           X  X                         X  X     X           X  X         X        X         X
+                OSC_OUT
+
+                                                                     System pins
+
+                NRST              X  X                         X  X     X           X  X         X        X         X
+
+                BOOT0             X  X                         X  X     X           X  X         X        X         X
+
+                                                                        Power pins
+
+                VDDA              X  X                         X  X     X           X  X         X        X         X
+
+                VSSA              X  X                         X  X     X           X  X         X        X         X
+
+                VDDIO2            -  -                         -  -     -           -  X         X        X         X
+
+                VDDUSB            -  -                         -  -     X           X  X         X        X         X
+
+                VCAP              2  2                         2  2     2           2  2         2        2         2
+
+                VBAT              X  X                         X  X     X           X  X         X        X         X
+
+                VREF+             -  -                         X  -     X           X  X         X        X         X
+
+                VREF-             -  -                         -  -     X           X         -  -        -         X
+
+                Number of         3  3                         4  4     5           5  5         11       11        7
+                   VDD
+
+                Number of         3  3                         4  4     5           5  5         11       11        13
+                    VSS
+
+                1. 'X' = pin is present; '-' = pin is absent.
+
+                                     Table 10. Pinout summary for STM32H523/H533 devices
+
+                     Pin name(1)     WLCSP39  UFQFPN48 LQFP48 LQFP64                UFBGA100     LQFP100  UFBGA144  LQFP144
+
+                 PC14-OSC32_IN             x                         Specific I/Os         x          x          x       x
+                PC15-OSC32_OUT             x                                               x          x          x       x
+                                           x                   x     x     x               x          x          x       x
+                    PH0-OSC_IN             x                                               x          x          x       x
+                  PH1-OSC_OUT                                  x     x     x
+                                           x                                               x          x          x       x
+                         NRST              x                   x     x     x               x          x          x       x
+                        BOOT0
+                                           x                   x     x     x               x          x          x       x
+                         VDDA              x                                               x          x          x       x
+                         VSSA              -                         System pins           x           -         x       x
+                       VDDIO2
+                                                               x     x     x
+
+                                                               x     x     x
+
+                                                                        Power pins
+
+                                                               x     x     x
+
+                                                               x     x     x
+
+                                                               -     -     -
+
+AN5711 - Rev 5                                                                                                      page 26/56
+                                                                                                         AN5711
+
+                                                                                                           Packages
+
+                Pin name(1)    WLCSP39 UFQFPN48 LQFP48 LQFP64 UFBGA100 LQFP100 UFBGA144 LQFP144
+
+                VDDUSB         -                              -     -        -        x   x          x   x
+
+                VCAP           2                              2     2        2        2   2          2   2
+
+                VBAT           x                              x     x        x        x   x          x   x
+
+                VREF+          -                              -     -        -        x   x          x   x
+
+                VREF-          -                              -     -        -        -   -          x   -
+
+                Number of VDD  3                              3     3        4        5   5          7   11
+
+                Number of VSS  3                              3     3        4        5   5          12  11
+
+                1. 'X' = pin is present; '-' = pin is absent
+
+                                  Table 11. Pinout summary for STM32H503 devices
+
+                Pin name(1)       LQFP64                         LQFP48         UFQFPN48  UFQFPN32       WLCSP25
+
+                                                                    Specific I/Os               X              X
+                                                                                                X              X
+                PC14-OSC32_IN     X                              X                 X             -             -
+                                                                                                 -             -
+                    PC15-                                        X                 X
+                                                       X                                        X              X
+                                                                                                X              X
+                OSC32_OUT
+                                                                                                X            X(2)
+                PH0-OSC_IN        X                              X                 X           X(3)          X(4)
+                                                                                                               X
+                PH1-OSC_OUT       X                              X                 X             -             X
+                                                                                                X
+                                                                    System pins                  -             -
+                                                                                                 2             1
+                NRST              X                              X                 X           1(5)            1
+
+                BOOT0             X                              X                 X
+
+                                                                       Power pins
+
+                VDDA              X                              X                 X
+
+                VSSA              X                              X                 X
+
+                VDDIO2            -                              -                 -
+
+                VCAP              X                              X                 X
+
+                VBAT              X                              X                 X
+
+                Number of VDD     4                              3                 3
+
+                Number of VSS     4                              3                 3
+
+                1. 'X' = pin is present; '-' = pin is absent.
+                2. VDDA is connected with VDD on same ball.
+                3. VSSA and VSS are connected and available on exposed pad.
+                4. VSSA is connected with VSS on same ball.
+                5. VSS connected to exposed pad.
+
+AN5711 - Rev 5                                                                                           page 27/56
+                                                                                                                   AN5711
+
+                                                                                                            Boot configuration
+
+5               Boot configuration
+
+5.1             Boot mode selection
+
+5.1.1           The STM32H523/H533/H543/H553/H562/H563/H573/H5Ex/H5Fx devices embed the SBS peripheral that
+                controls key boot and security features.
+
+                The main boot control actions are listed below:
+
+                ·  Run the product with or without TrustZone® enabled.
+
+                ·  Select between ST-iROT or OEM-iROT.
+
+                ·  Boot when launching a debug authentication sequence.
+
+                ·  Select boot between the Bootloader or the user flash memory boot/
+
+                ·  Initialize the HDPL boot value.
+
+                For STM32H503 devices, at startup, a BOOT0 pin and NSBOOTADD[31:8] option bytes are used to select the
+                boot memory address that includes:
+
+                ·  Boot from any address in user flash memory
+
+                ·  Boot from system memory
+
+                   ­ Bootloader
+
+                   ­ Debug authentication library (ST-DA)
+
+                When boot from user flash memory is selected, the boot address is defined by NSBOOTADD. This address can
+                be locked thanks to NSBOOT_LOCK.
+
+                Boot configuration for STM32H523/H533/H543/H553/H562/H563/H573/H5Ex/H5Fx devices
+
+                For STM32H562/H563/H573/H5Ex/H5Fx devices, the boot configurations are selected considering the product
+                settings:
+
+                ·  BOOT0: to select booting on user flash memory or RSS (root secure services)
+
+                ·  BOOT_UBE option byte to select the iROT between ST-iROT and OEM-iROT
+
+                ·  TZEN option byte to activate/deactivate the Trust Zone
+
+                ·  sbs_boot_addresses: list of addresses defined by the flash memory:
+
+                   ­ NSBOOTADD: nonsecure boot address
+
+                   ­ SECBOOTADD: secure boot address
+
+                   ­ RSS-SFI (Flash signal BOOT_ST_RSS_ADD)
+
+                   ­ ST_iROT (Flash signal BOOT_ST_iROT_ADD)
+
+                   ­ ST RSS-DA (Flash signal BOOT_DBG_AUTH_ADD)
+
+                ·  PRODUCT_STATE: option byte to activate the different security mechanisms depending on the product
+
+                   use.
+
+                ·  sbs_dbg_req: used to launch the debug authentication protocol when booting
+
+                For STM32H562/H563/H573 devices, the boot control logic sets the following data:
+
+                ·  sbs_init_vtor_s: vector address for Cortex-M33 secure entry point
+
+                ·  sbs_init_vtor_ns: vector address for Cortex-M33 nonsecure entry point
+
+                ·  sbs_tz_state (secure/nonsecure): Informs the Cortex-M33 on the secure state of the core
+
+                ·  HDPL: a monotonic counter incremented during the boot stages
+
+AN5711 - Rev 5                                                                                              page 28/56
+                                                                                                                      AN5711
+
+                                                                                                               Boot configuration
+
+                Table 12. STM32H533/H553/H573/H5Fx Boot mode when TrustZone is disabled (TZEN=0xC3)
+
+                     PRODUCT_STATE                             BOOT_UBE    Boot address       Boot area        ST programmed
+                                           BOOT0 pin FLASH_OPT              option-byte                          default value
+                              Open
+                                                                SR[29:22]     selection
+                          Provisioning
+                    Provisioned, Closed,                                                 Boot address defined
+
+                             Locked        0          NA(1)                NSBOOTADD[31:8] by user option byte Flash: 0x0800 0000
+                1. NA = Not available.
+                                                                                         NSBOOTADD[31:8]
+
+                                           1          NA                   NA            Bootloader            Bootloader
+
+                                           X          NA                   NA            RSS                   RSS
+
+                                                                                         Boot address defined
+
+                                           X          NA                   NSBOOTADD[31:8] by user option byte Flash: 0x0800 0000
+
+                                                                                         NSBOOTADD[31:8]
+
+                Table 13. STM32H533/H553/H573/H5Fx Boot mode when TrustZone is enabled (TZEN=0xB4)
+
+                     PRODUCT_STATE                             BOOT_UBE    Boot address       Boot area        ST programmed
+                                           BOOT0 pin FLASH_OPT              option-byte                          default value
+                              Open
+                                                                SR[29:22]     selection
+                          Provisioning
+                  Provisioned, TZ_Closed,                                                Boot address defined
+
+                        Closed, Locked     0          X                    SECBOOTADD[31:8] by user option byte Flash: 0x0C00 0000
+                1. NA = Not available.
+                                                                                         SECBOOTADD[31:8]
+
+                                           1          0xB4                 NA(1)         Bootloader            Bootloader
+
+                                           1          0xC3                 NA            ST-iROT               ST-iROT
+
+                                           X          NA                   NA            RSS                   RSS
+
+                                           X          0xC3                 ST-iROT       ST-iROT               ST-iROT
+
+                                                                                         Boot address defined
+
+                                           X          0xB4                 SECBOOTADD[31:8] by user option byte Flash: 0x0C00 0000
+
+                                                                                         SECBOOTADD[31:8]
+
+                Table 14. STM32H523/H543/H563/H5Ex Boot mode when TrustZone is disabled (TZEN=0xC3)
+
+                     PRODUCT_STATE         BOOT0 pin  Boot address option-                  Boot area      ST programmed default
+                                                           byte selection                                               value
+                              Open                0                               Boot address defined by
+                                                  1    NSBOOTADD[31:8]            user option byte            Flash: 0x0800 0000
+                          Provisioning           X                                NSBOOTADD[31:8]
+                    Provisioned, Closed,         X               NA(1)                                              Bootloader
+                                                                   NA             Bootloader                            RSS
+                             Locked
+                1. NA = Not available.                 NSBOOTADD[31:8]            RSS                         Flash: 0x0800 0000
+
+                                                                                  Boot address defined by
+                                                                                  user option byte
+                                                                                  NSBOOTADD[31:8]
+
+AN5711 - Rev 5                                                                                                 page 29/56
+                                                                                                          AN5711
+
+                                                                                                   Boot configuration
+
+                Table 15. STM32H523/H543/H563/H5Ex Boot mode when TrustZone is enabled (TZEN=0xB4)
+
+                PRODUCT_STATE            BOOT0 pin  Boot address option-            Boot area      ST programmed default
+                                                         byte selection                                         value
+                                                 0                        Boot address defined by
+                Open                                SECBOOTADD[31:8]      user option byte            Flash: 0x0C00 0000
+                                                                          SECBOOTADD[31:8]
+                                         1                     NA(1)                                        Bootloader
+                                                                 NA       Bootloader                            RSS
+                Provisioning             X
+                                                    SECBOOTADD[31:8]      RSS                         Flash: 0x0C00 0000
+                Provisioned, TZ_Closed,  X
+                      Closed, Locked                                      Boot address defined by
+                                                                          user option byte
+                                                                          SECBOOTADD[31:8]
+
+                1. NA = Not available.
+
+AN5711 - Rev 5                                                                                     page 30/56
+                                                                                                                      AN5711
+
+                                                                                                               Boot configuration
+
+5.1.2           Boot configuration for STM32H503 devices
+
+5.2             For STM32H503 devices, the boot configurations are selected considering the product settings.
+
+                At startup, a BOOT0 pin and NSBOOTADD[31:8] option bytes are used to select the boot memory address that
+                includes:
+
+                ·     Boot from any address in user flash memory
+
+                ·     Boot from system memory
+
+                      ­ Bootloader
+
+                      ­ Debug authentication library (ST-DA)
+
+                                               Table 16. Boot modes for STM32H503 devices
+
+                  PRODUCT_STATE       BOOT0     Boot address option-              Boot area               ST programmed default
+                                        pin          byte selection                                                    value
+                Open
+                                          0     NSBOOTADD[31:8]       Boot address defined by user       Flash: 0x0800 0000
+                Provisioning                                          option byte NSBOOTADD[31:8]
+                Provisioned, closed,      1                                                              Bootloader
+                locked                    x     NA                    Bootloader                         Bootloader
+
+                                          x     NA                    Bootloader                         Flash: 0x0800 0000
+
+                                                NSBOOTADD[31:8]       Boot address defined by user
+                                                                      option byte NSBOOTADD[31:8]
+
+                System bootloader
+
+                The system bootloader is located in the system memory, programmed by ST during the production. It is used to
+                reprogram the flash memory using one of the following serial interfaces.
+
+                                            Table 17. STM32H5 devices bootloader communication peripherals
+
+                System                STM32H503 I/O   STM32H523/533    STM32H562, and        STM32H5Ex/5Fx      STM32H543/553
+                bootloader                    pin           I/O pin    STM32H563/573                                  I/O pin
+                peripherals                                                                      PA11/PA12
+                                                      PA11/PA12               I/O pin             OTG_FS            PA11/PA12
+                DFU                                                                            OTG_HS_DP
+                                                      N/A                   PA9/PA10           OTG_HS_DM                N/A
+                USART1                                                       PA2/PA3
+                USART2                PA5/PA15        PA2/PA3               PD8/PD9               PA2/PA3            PA2/PA3
+                USART3                                                      PB5/PB13              PD8/PD9          PD8/PD9(1)
+                FDCAN                 PA3/PA4         PD8/PD9(1)                                 PB5/PB13           PB5/PB13
+                I2C1                                                            N/A                                 PB8/PB9(4)
+                I2C2                  PB5/PB15        PB5/PB13                  N/A                   N/A
+                I2C3                                                         PA8/PC9                  N/A               N/A
+                I2C4                  N/A             PB8/PB9(3)           PD12/PD13              PA8/PC9           PA8/PC9(8)
+                I3C1                                                       PB6/PB7(5)                 N/A
+                SPI1                  PB3/PB4         N/A              PA7/PA6/PA5/PA4            PB6/PB7               N/A
+                                                                                                      N/A            PB6/PB7
+                                      N/A             PA8/PC9(8)                                               PA7/PA6/PA5/PA4
+                                                                                                               PC1/PB14/PB10/
+                                      N/A             N/A                                                        PB12 or PB15/
+                                                                                                               PB14/PB10/PB12
+                                      PB6/PB7         PB6(9)/PB7                                               PC12/PC11/PC10/
+                                                                                                                      PA15 (7)
+                                      PA7/PA0/PA8/PB8 PA7/PA6/PA5/PA4
+
+                SPI2                  PB1/PB14/PB10/  PC1(10)/PB14/    PC1/PB14/PB13/               N/A
+                                             PB12      PB10/PB12             PB12(6)
+
+                SPI3                  PC12/PC11/      PC12/PC11/PC10/ PC12/PC11/PC10/               N/A
+                                       PC10/PD2
+                                                      PA15(3)          PA15
+
+                1. Only for LQFP100, LQFP100-EP, LQFP144, LQFP144-EP, UFBGA144 and UFBGA100
+
+AN5711 - Rev 5                                                                                                 page 31/56
+                                                                                                                       AN5711
+
+                                                                                                                                                                Boot configuration
+
+                2. On STM32H5 devices, FDCAN bootloader does not use an external quartz, and uses instead HSI and PLL
+                3. Not available for LQFP48, UFQFN48 and WLCSP39;
+                4. Not available in LQFP48, UFQFN48, LQFP64 and WLCSP63.
+                5. Not available in LQFP64, VFQFN68, and WLCSP80.
+                6. Not available for LQFP100 SMPS and LQFP144 SMPS.
+                7. Not available in LQFP48 and UFQFN48.
+                8. PC9 is replaced by PB4 on LQFP48, UFQFN48 and WLCSP39
+                9. PB6 is replaced by PB8 on LQFP48, UFQFN48 and WLCSP39
+                10. PC1 is replaced by PB15 on LQFP48, UFQFN48 and WLCSP39
+
+                For more details refer to the application note STM32 microcontroller system memory boot mode (AN2606).
+
+AN5711 - Rev 5  page 32/56
+                                                                                                               AN5711
+
+                                                                                                       Debug management
+
+6               Debug management
+
+                The Host/Target interface is the hardware equipment that connects the host to the application board. This
+                interface is made of three components, a hardware debug tool, a JTAG or a serial-wire connector and a cable
+                connecting the host to the debug tool.
+                The figure below shows the connection of the host to a development board.
+
+                                                                  Figure 11. Host-to-board connection
+
+                                                                       JTAG/Serial wire connector
+
+                                  Debug tool
+
+                                                          STM32 board                                  Power supply            DT67885V3
+
+                   Host PC
+
+6.1             SWJ-DP (serial-wire and JTAG debug port)
+
+Note:           The core of the STM32H5 microcontrollers integrates the serial wire / JTAG debug port (SWJ-DP). It is an Arm®
+                standard CoreSightTM debug port that combines a 5-pin JTAG-DP interface and a 2-pin SW-DP interface.
+6.2
+                ·  The JTAG debug port (JTAG-DP) provides a 5-pin standard JTAG interface to the AHP-AP port.
+6.2.1
+                ·  The serial wire debug port (SW-DP) provides a 2-pin (clock + data) interface to the AHP-AP port.
+
+                In the SWJ-DP, the two JTAG pins of the SW-DP are multiplexed with some of the five JTAG pins of the JTAG-DP.
+
+                All SWJ port IOs can be reconfigured to other functions by software, but debugging is no longer possible. All
+                SWJ port IOs can be reconfigured to other functions by software, but debugging is no longer possible.
+
+                For more details on the SWJ debug port, refer to the reference manual of the product.
+                The NRST pin is needed to run debug authentication.
+
+                Pinout and debug port pins
+
+                The devices are available in various packages with different numbers of available pins. As a result, some
+                functionality related to the pin availability may differ from one package to another.
+
+                SWJ-DP pins
+
+                Five pins are used as outputs for the SWJ-DP, as alternate functions of the GPIOs (general-purpose I/Os). These
+                pins are available on all packages and detailed in the table below.
+
+AN5711 - Rev 5                                                                                                             page 33/56
+                                                                                                                         AN5711
+
+                                                                                                                 Debug management
+
+                                             Table 18. JTAG/Serial-wire debug port pins
+
+                   Pin name              JTAG debug port                           SW debug port                    Pin assignment
+                                                                                                 Description
+                             Type            Description             Type
+
+                   JTMS/SWDIO Input        JTAG test mode select     Input/Output     Serial-wire data in/out       PA13
+
+                   JTCK/SWCLK Input          JTAG test clock         Input            Serial-wire clock             PA14
+
+                   JTDI (1)  Input         JTAG test data input      -                         -                    PA15
+
+                   JTDO      Ouput         JTAG test data output     -                         -                    PB3
+
+                   nJTRST    Input           JTAG test reset         -                         -                    PB4
+
+                1. TDI is hosted on the same IO as a USBPD-CC line. To avoid pull-up/down conflict, a user option can help to decide whether
+                     the pad is used as TDI or as CC.
+
+6.2.2           Flexible SWJ-DP pin assignment
+Note:           After reset (SYSRESETn or PORESETn), all five pins used for the SWJ-DP are assigned as dedicated pins that
+                are immediately usable by the debugger host.
+6.2.3
+                The trace outputs are not assigned except if explicitly programmed by the debugger host.
+Note:
+                The table below shows the different possibilities for releasing some pins
+
+                                                        Table 19. SWJ-DP I/O pin availability
+
+                                                                            SWJ-DP I/O pin assigned
+
+                              Available debug ports     PA13 /JTMS/     PA14 /JTCK/            PA15 /JTDI PB3 /JTDO PB4/nJTRST
+                                                           SWDIO           SWCLK
+                   Full SWJDP (JTAGDP + SWDP) Reset             x
+                                           state                                   x              x              x        x
+                                                                x
+                    Full SWJDP (JTAGDP + SWDP) but              x                  x              x              x
+                                   without JNTRST
+                                                                                   x                          -           -
+                   JTAG-DP disabled and SW-DP enabled
+                   JTAG-DP disabled and SW-DP disabled                      Released
+
+                Internal pull-up and pull-down resistors on JTAG pins
+
+                The JTAG input pins must not be floating since they are directly connected to flip-flops that control the debug
+                mode features. Special care must be taken with the SWCLK/TCK pin that is directly connected to the clock of
+                some of these flip-flops.
+
+                To avoid any uncontrolled I/O levels, the devices embed the following internal resistors on the JTAG input pins:
+
+                ·  JNTRST: internal pull-up
+
+                ·  JTDI: internal pull-up
+
+                ·  JTMS/SWDIO: internal pull-up
+
+                ·  TCK/SWCLK: internal pull-down
+
+                Once a JTAG I/O is released by the user software, the GPIO controller takes the control again, and the software
+                can then use these I/Os as standard GPIOs. The reset states of the GPIO control registers put the I/Os in the
+                following equivalent states:
+
+                ·  JNTRST: input pull-up
+
+                ·  JTDI: input pull-up
+
+                ·  JTMS/SWDIO: input pull-up
+
+                ·  JTCK/SWCLK: input pull-down
+
+                ·  JTDO: input floating
+
+                The JTAG IEEE standard recommends to add pull-up resistors on TDI, TMS and nTRST, but there is no special
+                recommendation for TCK. However, for the devices, an integrated pull-down resistor is used for JTCK. Having
+                embedded pull-up and pull-down resistors removes the need to add external resistors.
+
+AN5711 - Rev 5                                                                                                      page 34/56
+                                                                                                                 AN5711
+
+                                                                                                         Debug management
+
+6.2.4           SWJ-DP connection with standard JTAG connector
+                The figure below shows the connection between the device and a standard JTAG connector.
+
+                                              Figure 12. JTAG connector implementation
+
+                                                                                         JTAG connector
+
+                                                                                    VDD  Connector 2 x 10  VDD
+
+                   STM32H5 MCU
+
+                                    nJTRST                                               (1) VTREF        (2)
+                                        JTDI                                             (3) nTRST        (4)
+                                                                                         (5) TDI          (6)
+                            JTMS/SWDIO                                                   (7) TMS          (8)
+                            JTCK/SWCLK                                                   (9) TCK         (10)
+                                                                                         (11) RTCK       (12)
+                                       JTDO                                              (13) TDO        (14)
+                                       nRST                                              (15) nSRST      (16)
+                                                                                         (17) DBGRQ      (18)
+                                                            10 k                         (19) DBGACK     (20)
+
+                                                                  10 k              10 k                          VSS
+
+6.3             Serial wire debug (SWD) pin assignment
+
+6.3.1           The same SWD pin assignment, detailed in the table below, is available on all packages.
+6.3.2
+                   SWD pin      Type               Table 20. SWD port pins                               Pin assignment
+                            Input/Output                SWD port
+                    SWDIO                                         Debug assignment                              PA13
+                   SWCLK        Input                                                                           PA14
+                                              Serial-wire data input/output
+                                              Serial-wire clock
+
+                SWD pin assignment
+
+                After reset, the pins used for the SWD are assigned as dedicated pins that can be immediately used by the
+                debugger host. However, the MCU offers the possibility to disable the SWD, therefore releasing the associated
+                pins for GPIO use.
+
+                For more details on how to disable SWD port, refer to the section 'I/O pin alternate function multiplexer and
+                mapping section of the reference manual.
+
+                Internal pull-up and pull-down on SWD pins
+
+                Once the SWD I/O is released by the user software, the GPIO controller takes control of it. The reset states of the
+                GPIO control registers put the I/Os in the equivalent states:
+
+                ·  SWDIO: alternate function pull-up
+
+                ·  SWCLK: alternate function pull-down
+
+                The embedded pull-up and pull-down resistors remove the need to add external resistors.
+
+AN5711 - Rev 5                                                                                                         page 35/56
+6.3.3                                                                                                                  AN5711
+
+                                                                                                                                                              Debug management
+
+                SWD port connection with standard SWD connector
+                The figure below shows the connection between the device and a standard SWD connector.
+
+                                                             Figure 13. SWD connector implementation
+
+                CN1  10             NRST
+
+                     9              SWCLK/PA14
+                                    SWDIO/PA13
+                     8
+                                      STM32H5 devices
+                     7
+
+                     6
+
+                     5
+
+                     4
+
+                     3
+
+                     2         VDD
+
+                     1
+
+                SWD connector
+
+AN5711 - Rev 5                                         page 36/56
+                                                                                                            AN5711
+
+                                                                                                     Recommendations
+
+7               Recommendations
+
+7.1             PCB (printed circuit board)
+
+                For technical reasons, it is best to use a multilayer printed circuit board PCB, with a separate layer dedicated to
+                the ground (VSS) and another dedicated to the VDD supply.
+
+                This provides both good decoupling and good shielding effect. For many applications, cost reasons prohibit the
+                use of this type of board. In this case, the major requirement is to ensure a good structure for the ground and the
+                power supply.
+
+7.2             Component position
+
+                A preliminary layout of the PCB must separate circuits into different blocks:
+
+                ·  high-current circuits
+
+                ·  low-voltage circuits
+
+                ·  digital component circuits
+
+                ·  circuits separated according to their EMI contribution, in order to reduce noise due to cross-coupling on the
+
+                   PBC.
+
+7.3             Ground and power supply
+
+                The following rules related to grounding must be respected:
+
+                ·  Ground every block (noisy, low-level sensitive, digital or others) individually.
+
+                ·  Return all grounds to a single point.
+
+                ·  Avoid loops or ensure they have a minimum area.
+
+                In order to improve analog performance, the user must use separate supply sources for VDD and VDDA, and place
+                the decoupling capacitors as close as possible to the device.
+
+                The power supplies must be implemented close to the ground line to minimize the area of the supplies loop. This
+                is due to the fact that the supply loop acts as an antenna, and acts as the main transmitter and receiver of EMI.
+                All component-free PCB areas must be filled with additional grounding to create a kind of shielding (especially
+                when using singlelayer PCBs).
+
+7.4             Decoupling
+
+                All power-supply and ground pins must be properly connected to the power supplies. These connections
+                (including pads, tracks and vias) must have the lowest possible impedance. This is typically achieved with thick
+                track widths and, preferably, the use of dedicated power-supply planes in multilayer PCBs.
+
+                In addition, each power supply pair should be decoupled with filtering ceramic capacitors (100 nF) and one single
+                ceramic capacitor (minimum 4.7 F) connected in parallel.
+
+                Some package use a common VSS for several VDD instead of a pair of power pins (one VSS for each VDD), in
+                that case the capacitors must be between each VDD and the common VSS. These capacitors need to be placed
+                as close as possible to, or below, the appropriate pins on the underside of the PCB. Typical values are 10 nF to
+                100 nF, but exact values depend on the application requirements.
+
+AN5711 - Rev 5                                                                                       page 37/56
+                                                                                                                  AN5711
+
+                                                                                                           Recommendations
+
+                The figure below shows the typical layout of such a VDD/VSS pair.
+                                                           Figure 14. Typical layout for VDD/VSS pin pair
+
+                                      Via to VDD                              Via to VSS
+
+                                                                     VDD VSS                                                 DT63912V1
+                                                   STM32
+
+7.5             Other signals
+
+                When designing an application, the EMC performance can be improved by closely studying the following:
+
+                ·  Signals for which a temporary disturbance affects the running process permanently (which is the case for
+
+                   interrupts and handshaking strobe signals but, not the case for LED commands).
+
+                   For these signals, a surrounding ground trace, shorter lengths, and the absence of noisy and sensitive
+
+                   traces nearby (crosstalk effect) improve EMC performance. For digital signals, the best possible electrical
+
+                   margin must be reached for the two logical states and slow Schmitt triggers are recommended to eliminate
+
+                   parasitic states.
+
+                ·  Noisy signals (example, clock)
+
+                ·  Sensitive signals (example: high impedance)
+
+                ·  Return current path for the digital output signals
+
+7.6             Unused I/Os and features
+
+                All microcontrollers are designed for a variety of applications and often a particular application does not use 100%
+                of the MCU resources.
+
+                To increase the EMC performance and avoid extra power consumption, the unused features of the device must
+                be disabled and disconnected from the clock tree, as follows:
+
+                ·  The unused clock source must be disabled.
+
+                ·  The unused I/Os must not be left floating.
+
+                ·  The unused I/O pins must be configured as analog input by software, and must be connected to a fixed
+
+                   logic level 0 or 1 by an external or internal pull-up or pull-down, or configured as output mode using
+
+                   software.
+
+AN5711 - Rev 5                                                                                                         page 38/56
+                                                                                                            AN5711
+
+                                                                                                      Reference design
+
+8               Reference design
+
+8.1             Description
+
+Note:           The reference design shown in the following figures is based on the STM32H573I-DK Discovery board, the
+Note:           NUCLEO-H563ZI and the NUCLEO-H503 in UFBGA176+25 SMPS, LQFP144 and LQFP64 packages,
+                respectively.
+8.2
+                This reference design can be tailored to any STM32H503, STM32H523/33, STM32H543/53 and
+                STM32H562/63/73 device with a different package, using the pin correspondence given in Section 8.2.
+
+                Clock
+
+                Two clock sources are used for the MCU:
+
+                ·      LSE: X1­ 32.768 kHz crystal for the embedded RTC
+
+                ·      HSE: X2­ crystal for the MCU
+
+                See Section 3 for more details.
+
+                Reset
+
+                The reset signal is active low in the reference design figures shown in Section 8.2.
+
+                The reset sources include:
+
+                ·      the reset button (B1)
+
+                ·      debugging tools via the connector CN1
+
+                See Section 2.4 for more details.
+
+                Boot mode
+
+                The user can add a switch on the board to change the boot option.
+                See Section 5 for more details.
+                When waking up from Standby mode, the BOOT pin is sampled, and the user must pay attention to its value.
+
+                SWD interface
+
+                The reference design shows the connection between the devices and a standard SWD connector.
+                See Section 6 for more details.
+
+                It is recommended to connect the RESET pins, so as to be able to reset the application from the tools and also
+                to run debug authentication for debug opening.
+
+                Power supply
+                See Section 2 for more details.
+
+                Component references
+
+                The following tables list the components in the STM32H5 Nucleo-64 boards (reference design MB1814). The
+                STM32H5 Nucleo-144 boards (reference design MB1404) and the STM32H5 Discovery boards (reference design
+                MB1677).
+
+                The components list is based on:
+
+                ·      STM32H503 device (see Figure 15)
+
+                ·      STM32H543/H553 and STM32H503 devices, without SMPS (see Figure 16)
+
+                ·      STM32H573 device, with SMPS (see Figure 17)
+
+AN5711 - Rev 5                                                                                        page 39/56
+                                                                                                   AN5711
+
+                                                                                             Reference design
+
+                                           Table 21. Components of STM32H5 Nucleo-64 boards
+
+                   Reference              Type         Value    Quantity                     Comments
+                        B1       Push-button               -         1                              -
+                                 Tantalum or                         1
+                        C4       ceramic capacitor      1 µF              Decoupling capacitor
+                                 Tantalum or                         1
+                        C2       ceramic capacitor     4.7 µF             Decoupling capacitor required for the
+                                                                     7    package
+                        C1       Ceramic capacitor    100 nF
+                C3(x4), C5, C11                        2.2 µF        2    For each external power pin
+                                 Tantalum or           5.1 pF        2
+                      C6(x2)     ceramic capacitor     6.8 pF        2    Required by the internal LDO regulator
+                      C7, C8                        32.768 kHz       1
+                     C9, C10     Quartz               24 MHz         1    Used for LSE, HSE: values depend on
+                                                                     1    crystal characteristics
+                        X1                             10 k          3
+                        X2                                           1    Used for LSE
+                                                           -              Used for HSE
+                     R1          Resistor                                 Maintains BOOT0 pin at a logic low or
+                                 Switch                                   high level
+                R2, R3, R4                                                Used for the ST-LINK interface
+                    SW1                                                   Used to select the right boot mode
+
+                                           Figure 15. STM32H503 reference design
+
+AN5711 - Rev 5                                                                               page 40/56
+                                                                                                          AN5711
+
+                                                                                                    Reference design
+
+Note:           It is recommended to connect the two VCAP pins together.
+
+                If there are two VCAP pins (such as for the LQFP64 package), each pin must be connected to a 2.2µF (typical)
+                capacitor (for a total approximately 4.4 µF).
+
+                If only one VCAP pin is available, it must be connected to a 4.7 µF capacitor.
+
+                                            Table 22. Components of STM32H5 Nucleo-144 boards
+
+                   Reference               Type         Value    Quantity                     Comments
+                         B1       Push-button               -         1                              -
+                                  Tantalum or                         2
+                      C4, C6      ceramic capacitor      1 µF              Decoupling capacitor
+                                  Tantalum or           4.7 µF        1
+                         C2       ceramic capacitor                        Decoupling capacitor required for the
+                                                       100 nF              package
+                         C1       Ceramic capacitor
+                C3(x11), C5, C7,                         1 µF    15        For each external power pin
+                                  Tantalum or           2.2 µF
+                        C15       ceramic capacitor     5.1 pF   2         Required by the internal LDO regulator
+                         C9                             5.6 pF
+                                  Tantalum or        32.768 kHz  2         Used for LSE, HSE: values depend on
+                        C10       ceramic capacitor    25 MHz
+                                                                 2         crystal characteristics
+                      C8(x2)      Quartz                10 k
+                    C11, C12                                     1         Used for LSE
+                    C13, C14                              0
+                                                            -    1         Used for HSE
+                         X1
+                         X2
+
+                R1                                               1         Maintains BOOT0 pin at a logic low or
+                                                                           high level
+
+                R2, R3, R4        Resistor                       3         Used for the ST-LINK interface
+
+                R5                                               1         Optionality mounted if VDDA is
+                                                                           connected to VREFP
+
+                SW1               Switch                         1         Used to select the right boot mode
+
+AN5711 - Rev 5                                                                                             page 41/56
+                                                                                                  AN5711
+
+                                                                                                                                 Reference design
+
+                Figure 16. STM32H523/H543/H56x reference design (LDO example)
+
+Note:           It is recommended to connect the two VCAP pins together.
+
+AN5711 - Rev 5                                                            page 42/56
+                                                                                                          AN5711
+
+                                                                                                    Reference design
+
+                                            Table 23. Components of STM32H5 Discovery boards
+
+                   Reference               Type         Value    Quantity                     Comments
+                         B1       Push-button               -         1                              -
+                                  Tantalum or                         2
+                      C4, C6      ceramic capacitor      1 µF              Decoupling capacitor
+                                  Tantalum or           4.7 µF        1
+                         C2       ceramic capacitor                        Decoupling capacitor required for the
+                                                       100 nF              package
+                         C1       Ceramic capacitor
+                C3(x11), C5, C7,                         1 µF    17        For each external power pin
+                                  Tantalum or           4.7 µF
+                        C17       ceramic capacitor    220 pF
+                        C11                             4.7 µF
+                                                        1.5 pF
+                        C12                             5.6 pF
+                                                     32.768 kHz
+                C8(x2)                                 25 MHz    2         Required on each VCAP pin of
+                                                        2.2 µH             packages with SMPS
+
+                    C9            Tantalum or           10 k     1         Required on VLXSMPS pin of packages
+                                  ceramic capacitor                        with SMPS
+                   C10                                    0
+                C13, C14          Quartz                    -    1         Required by the internal SMPS regulator
+                C15, C16          Coil
+                                                                 2         Used for LSE, HSE: values depend on
+                    X1
+                    X2                                           2         crystal characteristics
+
+                    L1                                           1         Used for LSE
+
+                                                                 1         Used for HSE
+
+                                                                 1         Required for SMPS packages on
+                                                                           VLXSMPS pin
+
+                     R1                                          1         Maintains BOOT0 pin at a logic low or
+                R2, R3, R4                                                 high level
+
+                     R5           Resistor                       3         Used for the ST-LINK interface
+                    SW1           Switch
+                                                                 1         Optionally mounted if VDDA is
+                                                                           connected to VREFP
+
+                                                                 1         Used to select the right boot mode
+
+AN5711 - Rev 5                                                                                             page 43/56
+                                                                            AN5711
+
+                                                                      Reference design
+
+                Figure 17. STM32H573 reference design (SMPS example)
+
+Note:           It is recommended to connect the two VCAP pins together.
+
+                It is recommended to use a large plane VCAP and connect the SMPS pin to the VCAP plane with a large wire
+                (as the total power is flowing through this wire). Then, put the 100nF ceramic capacitor on each VCAP (as close
+                as possible to the VCAP ball) and add the 4.7uF on each VCAP ball.
+
+AN5711 - Rev 5                                                        page 44/56
+                                                                                                        AN5711
+
+                                                                        PCB routing guidelines for STM32H5 devices
+
+9               PCB routing guidelines for STM32H5 devices
+
+9.1             PCB stack-up
+
+                In order to reduce the reflections on high-speed signals, it is necessary to match the impedance between the
+                source, sink, and transmission lines. The impedance of a signal trace depends on its geometry and its position
+                with respect to any reference planes. The trace width and spacing between differential pairs for a specific
+                impedance requirement is dependent on the chosen PCB stack-up. As there are limitations in the minimum trace
+                width and spacing which depend on the type of PCB technology and cost requirements, a PCB stack-up needs to
+                be chosen which allows all the required impedances to be realized. The minimum configuration that can be used
+                is 4 or 6 layers stack-up. An 8 layers boards may be required for a very dense PCBs that have multiple SDRAM/
+                SRAM/NOR/LCD components.
+
+                The following stack-ups are intended as examples as a starting point for helping in a stack-up evaluation and
+                selection. These stack-up configurations are using a GND plane adjacent to the power plane to increase the
+                capacitance and reduce the gap between GND and power plane. Therefore, high speed signals on top layer have
+                a solid GND reference plane which helps to reduce the EMC emissions, as going up in number of layers and
+                having a GND reference for each PCB signal layer further improves the radiated EMC performance.
+
+                                    Figure 18. Four layer PCB stack-up example
+
+                              Layer_1 (Top)              Solder Mask
+                              Layer_2 (Inner1)  High Speed Signals+GND
+                              Layer_3 (Inner2)
+                              Layer_4 (Bottom)               Prepeg
+                                                          GND Plane
+
+                                                              Core
+
+                                                         Power Plane
+                                                             Prepeg
+
+                                                High Speed Signals+GND
+                                                         Solder Mask
+
+                                    Figure 19. Six layer PCB stack-up example
+
+                Layer_1 (Top)                            Solder Mask
+                Layer_2 (Inner1)                High Speed Signals+GND
+                Layer_3 (Inner2)
+                Layer_4 (Inner3)                             Prepeg
+                                                          GND Plane
+                Layer_5 (Inner4)
+                Layer_6 (Bottom)                              Core
+
+                                                         Power Plane
+                                                             Prepeg
+
+                                                    Low Speed Signals
+
+                                                              Core
+
+                                                          GND Plane
+                                                             Prepeg
+
+                                                High Speed Signals+GND
+                                                         Solder Mask
+
+9.2             Crystal oscillator
+
+                Use the application note: Oscillator design guide for STM8S, STM8A and STM32 microcontrollers (AN2867), for
+                further guidance on how to layout and route crystal oscillator circuits.
+
+AN5711 - Rev 5                                                                  page 45/56
+                                                                                                               AN5711
+
+                                                                               PCB routing guidelines for STM32H5 devices
+
+9.3             Power supply decoupling
+
+                An adequate power decoupling for STM32H5 devices is necessary to prevent an excessive power noise and
+                ground bounce noise. Refer to Section 2.2: Power supply schemes.
+
+                The follow the recommendations:
+
+                ·  Place the decoupling capacitors as close as possible to the power and ground pins of the MCU. For BGA
+
+                   packages, it is recommended to place the decoupling capacitors on the other side of the PCB (see
+
+                   Figure 20).
+
+                ·  Add the recommended decoupling capacitors for as many VDD/GND pairs as possible.
+
+                ·  Connect the decoupling capacitor pad to the power and ground plane with a wider, short trace/via. This
+
+                   allows reducing the series inductance, maximizing the current flow and minimizing the transient voltage
+
+                   drops from the power plane which also reduces the possibility of ground bounce.
+
+                Figure 21 shows an example of decoupling capacitor placement underneath STM32 devices, closer to the pins
+                and with fewer vias.
+
+                                Figure 20. Decoupling capacitor placement depending on package type
+
+                                       Distance to be
+                                          minimized
+
+                   Decoupling
+                    capacitor
+
+                                                       STM32                         STM32
+
+                                                PCB                            PCB                                            DT43766V1
+
+                   Decoupling capacitor and STM32 MCU on the       Decoupling
+                   same side of the package (all packages except    capacitor
+
+                                              BGA)                              Decoupling capacitor and STM32 MCU on the
+                                                                                opposite sides of the package (BGA package )
+
+                   Figure 21. Example of decoupling capacitor placed underneath the STM32 device
+
+                                                              Via  Decoupling  BGA
+                                                                    capacitor  ball
+
+AN5711 - Rev 5                                                                                                       page 46/56
+                                                                                                                   AN5711
+
+                                                                                   PCB routing guidelines for STM32H5 devices
+
+9.4             High speed signal layout
+
+9.4.1           SDMMC bus interface
+
+Note:           Interface connectivity
+Note:
+                The SD/SDIO MMC card host interface (SDMMC) provides an interface between the AHB peripheral bus and
+                Multi Media cards (MMCs), SD memory cards and SDIO cards. The SDMMC interface is a serial data bus
+                interface, that consists of a clock (CK), command signal (CMD) and 8 data lines (D[0:7]).
+
+                Interface signal layout guidelines
+
+                ·  Reference the plane using GND or PWR (if PWR, add 10nf switching cap between PWR and GND).
+
+                ·  Trace the impedance: 50  ± 10%
+
+                ·  The skew being introduced into the clock system by unequal trace lengths and loads, minimize the board
+
+                   skew, keep the trace lengths equal between the data and clock.
+
+                ·  The maximum skew between data and clock should be below 250 ps @ 10mm.
+
+                ·  The maximum trace length should be below 120 mm. If the signal trace exceeds this trace-length/speed
+
+                   criterion, then a termination should be used.
+
+                ·  The trace capacitance should not exceed 20 pF at 3.3 V and 15 pF at 1.8 V.
+
+                ·  The maximum signal trace inductance should be less than 16 nH.
+
+                ·  Use the recommended pull-up resistance for CMD and data signals to prevent bus floating.
+
+                ·  The mismatch within data bus, data, and CK or CK and CMD should be below 10mm.
+
+                ·  Keep the same number of vias between the data signals.
+
+                The total capacitance of the SD memory card bus is the sum of the bus master capacitance CHOST, the bus
+                capacitance CBUS itself and the capacitance CCARD of each card connected to this line. The total bus
+                capacitance is CL = CHost + CBus + N*CCard where the host is an STM32H5 devices, bus is all the signals and
+                Card is SD card.
+
+                Two SDMMC interfaces are available on The STM32H5Ex/5Fx devices.
+
+9.4.2           Flexible memory controller (FMC) interface
+
+                Interface connectivity
+
+                The FMC controller and in particular SDRAM memory controller which has many signals, most of them have a
+                similar functionality and work together. The controller I/O signals could be split in four groups as follows:
+
+                ·  An address group which consists of row/column address and bank address
+
+                ·  A command group which includes the row address strobe (NRAS), the column address strobe (NCAS), and
+
+                   the write enable (SDWE)
+
+                ·  A control group which includes a chip select bank1 and bank2 (SDNE0/1), a clock enable bank1 and bank2
+
+                   (SDCKE0/1), and an output byte mask for the write access (DQM)
+
+                ·  A data group/lane which contains 8 signals: the eight D (D7­D0) and the data mask (DQM)
+
+       Note:       It depends on the used memory: SDRAM with x8 bus widths have only one data group, while x16 bus-
+                   width SDRAM has two lanes
+
+AN5711 - Rev 5                                                                                               page 47/56
+                                                                                                                    AN5711
+
+                                                                                    PCB routing guidelines for STM32H5 devices
+
+                Interface signal layout guidelines
+
+                ·  Reference the plane using GND or PWR (if PWR, add 10nf stitching cap between PWR and GND
+
+                ·  Trace the impedance: 50  ± 10%
+
+                ·  The maximum trace length should be below 120mm. If the signal trace exceeds this trace-length/speed
+
+                   criterion, then a termination should be used
+
+                ·  Reduce the crosstalk, place data tracks on the different layers from the address and control lanes, if
+
+                   possible. However, when the data and address/control tracks coexist on the same layer they must be
+
+                   isolated from each other by at least 5 mm.
+
+                ·  Match the trace lengths for the data group within ± 10 mm of each other to diminish the skew. Serpentine
+
+                   traces (back and forth traces in an "S" pattern to increase trace length) can be used to match the lengths.
+
+                ·  Placing the clock (SDCLK) signal on an internal layer, minimizes the noise (EMI). Route the clock signal at
+
+                   least 3x of the trace away from others signals. Use as less vias as possible to avoid impedance change
+
+                   and reflection. Avoid using serpentine routing.
+
+                ·  Match the clock traces to the data/address group traces within ±10mm.
+
+                ·  Match the clock traces to each signal trace in the address and command groups to within ±10mm (with
+
+                   maximum of <= 20 mm).
+
+                ·  Trace the capacitances:
+
+                   ­ At 3.3 V keep the trace within 20 pF with overall capacitive loading (including Data, Address, SDCLK
+                          and Control) no more than 30 pF.
+
+                   ­ At 1.8 V keep the trace within 15 pF with overall capacitive loading (including Data, Address, SDCLK
+                          and Control) no more than 20 pF.
+
+9.4.3           Octo-SPI interface (OCTOSPI)
+
+Note:           Interface connectivity
+9.4.4
+                The OCTOSPI is a specialized communication interface targeting the regular-command frame format with the
+                command, address, alternate byte, dummy cycles, and data phase and the HyperBusTM protocol with its frame
+                format. OCTOSPI interface consists of a clock (CLK), Inverted clock to support 1.8 V HyperBus protocol (NCLK),
+                a chip select signal (nCS), up to 8 data lines (IO[0:7]) and Data strobe/write mask signal from/to the memory
+                (DQS).
+
+                Interface signal layout guidelines
+
+                ·  Reference the plane using GND or PWR (if PWR, add 10nf stitching cap between PWR and GND
+
+                ·  Trace the impedance: 50  ± 10%
+
+                ·  The maximum trace length should be below 120 mm. If the signal trace exceeds this trace-length/speed
+
+                   criterion, then a termination should be used
+
+                ·  Avoid using multiple signal layers for the data signal routing.
+
+                ·  Route the clock signal at least 3x of the trace away from other signals. Use as less vias as possible to
+
+                   avoid the impedance change and reflection. Avoid using a serpentine routing.
+
+                ·  Match the trace lengths for the data group within ± 10 mm of each other to diminish skew. Serpentine
+
+                   traces (back and forth traces in an "S" pattern to increase trace length) can be used to match the lengths.
+
+                Two OCTO-SPI interfaces are available on STM32H5Ex/5Fx devices.
+
+                Embedded trace macrocell (ETM)
+
+                Interface connectivity
+
+                The ETM enables the reconstruction of the program execution. The data are traced using the data watchpoint and
+                trace (DWT) component or the instruction trace macrocell (ITM) whereas instructions are traced using the
+                embedded trace macrocell (ETM). The ETM interface is synchronous with the data bus of 4 lines D[0:3] and the
+                clock signal CLK.
+
+AN5711 - Rev 5                                                                                               page 48/56
+                                                                                                                 AN5711
+
+                                                                                 PCB routing guidelines for STM32H5 devices
+
+                Interface signals layout guidelines
+
+                ·  Reference the plane using GND or PWR (if PWR, add 10nf stitching cap between PWR and GND.
+
+                ·  Trace the impedance: 50  ± 10%
+
+                ·  All the data trace should be as short as possible (<=25 mm).
+
+                ·  Trace the lines which should run on the same layer with a solid ground plane underneath it without a via.
+
+                ·  Trace the clock which should have only point-to-point connection. Any stubs should be avoided.
+
+                ·  It is strongly recommended also for other (data) lines to be point-to-point only. If any stubs are needed, they
+
+                   should be as short as possible. If longer are required, there should be a possibility to optionally disconnect
+
+                   them (for example, by jumpers).
+
+AN5711 - Rev 5                                                                                                     page 49/56
+                                                                                                                   AN5711
+
+Revision history                               Table 24. Document revision history
+
+                                       Date    Version                                 Changes
+                                  27-Mar-2023      1
+                                  12-Jul-2023      2    Initial release.
+                                  11-Mar-2024      3
+                                                        In Section 2.2: Power supply schemes::
+                                  05-Feb-2026      4
+                                                        · Corrected Figure 5. STM32H563/H573 power-supply scheme with
+                                                                SMPS and Figure 6. STM32H523/H533/H562/H563/H573 power-supply
+                                                                scheme with LDO
+
+                                                        · Added note below the figures.
+
+                                                        Added:
+
+                                                        · STM32H523/H533 to devices
+                                                        · Section 9: PCB routing guidelines for STM32H5xx devices
+
+                                                        Updated:
+
+                                                        · Section 2.2: Power supply schemes
+                                                        · Section 2.4.5: Bypass mode
+                                                        · Section 4.1: Package summary
+                                                        · Section 4.2: Pinout summary
+                                                        · Section 5.2: System bootloader
+                                                        · Section 8.1: Description
+                                                        · Section 8.2: Component references
+
+                                                        Added the STM32H5Ex/F5x to devices
+
+                                                        Updated:
+
+                                                        · Section 2.1: Power supplies
+
+                                                        · Section 2.1.2: Independent I/O supply rail
+
+                                                        · Section 2.1.3: Independent USB transceivers supply
+
+                                                        · Section 2.1.4: Backup domain
+
+                                                        · Section 2.1.5: Voltage regulator
+
+                                                        · Section 2.2: Power supply schemes
+
+                                                        · Figure 5. STM32H563/H573/H5Ex/H5Fx power-supply scheme with
+                                                                SMPS
+
+                                                        · Section 2.2: Power supply schemes
+
+                                                        ·  Section 2.3: Power supply sequence between VDDA, VDDUSB,
+
+                                                           VDD11USB, VDDIO2, and VDD
+
+                                                        ·  Section 2.3: Power supply sequence between VDDA, VDDUSB,
+
+                                                           VDD11USB, VDDIO2, and VDD
+
+                                                        · Section 2.3.2: General requirements
+
+                                                        · Section 4.1: Package summary
+
+                                                        · Section 4.2: Pinout summary
+
+                                                        · Section 5.1: Boot mode selection
+
+                                                        · Section 5.1.1: Boot configuration for STM32H523/H533/H543/H553/
+
+                                                           H562/H563/H573/H5Ex/H5Fx devices
+
+                                                        · Section 5.2: System bootloader
+
+                                                        · Section 9.4.1: SDMMC bus interface
+
+                                                        · Section 9.4.3: Octo-SPI interface (OCTOSPI)
+
+AN5711 - Rev 5                                                                                                       page 50/56
+                                      AN5711
+
+                    Date     Version                                                Changes
+                03-Jul-2026      4
+                                      Updated:
+
+                                      · Section 2.1: Power supplies
+                                      · Section 2.1.1: Independent analog peripherals supply
+                                      · Section 2.1.2: Independent I/O supply rail
+                                      · Section 2.1.3: Independent USB transceivers supply
+                                      · Section 2.1.4: Backup domain
+                                      · Section 2.1.5: Voltage regulator
+                                      · Section 2.2: Power supply schemes
+                                      · Section 2.3.2: General requirements
+                                      · Section 2.3.3: Particular conditions during power-down phase
+                                      · Section 3: Clock
+                                      · Section 4.1: Package summary
+                                      · Section 5.1: Boot mode selection
+                                      · Section 5.2: System bootloader
+                                      · Section 8.1: Description
+                                      · Section 8.2: Component references
+                                      · Section 9: PCB routing guidelines for STM32H5 devices
+                                      · Section 9.3: Power supply decoupling
+                                      · Section 9.4.1: SDMMC bus interface
+
+AN5711 - Rev 5                                                                                        page 51/56
+                       AN5711
+
+                          Contents
+
+Contents
+
+1 General information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2
+
+2 Power supply management . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2.1 Power supplies . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+                2.1.1 Independent analog peripherals supply. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+
+                2.1.2 Independent I/O supply rail . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+                2.1.3 Independent USB transceivers supply . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 8
+
+                2.1.4 Backup domain . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+                2.1.5 Voltage regulator. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10
+
+2.2 Power supply schemes. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+
+2.3 Power supply sequence between VDDA, VDDUSB, VDD11USB, VDDIO2, and VDD . . . . . . . . 14
+
+                2.3.1 Power supply isolation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+                2.3.2 General requirements . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+                2.3.3 Particular conditions during power-down phase . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+2.4 Reset and power-supply supervisor . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+
+                2.4.1 Power-on reset (POR), power-down reset (PDR) and Brownout reset (BOR) . . . . . . . . . . 15
+
+                2.4.2 Programmable voltage detector (PVD) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+                2.4.3 Analog voltage detector (AVD) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+                2.4.4 System reset . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+
+                2.4.5 Bypass mode . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+
+                2.4.6 Backup domain reset . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 18
+
+3 Clock . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .19
+
+3.1 HSE clock. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+
+                3.1.1 External crystal/ceramic resonator (HSE crystal) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+                3.1.2 External source (HSE bypass) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+3.2 HSI clock . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+3.3 CSI oscillator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+3.4 LSE clock . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 20
+
+3.5 LSI clock. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 21
+
+4 Packages . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .22
+
+4.1 Package summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+
+4.2 Pinout summary . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+
+5 Boot configuration. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .28
+
+5.1 Boot mode selection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+
+                5.1.1  Boot configuration for STM32H523/H533/H543/H553/H562/H563/H573/H5Ex/H5Fx
+                       devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28
+
+AN5711 - Rev 5         page 52/56
+                                                                                                                     AN5711
+
+                                                                                                                                                                                    Contents
+
+                  5.1.2 Boot configuration for STM32H503 devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+       5.2 System bootloader . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+
+6 Debug management . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .33
+       6.1 SWJ-DP (serial-wire and JTAG debug port) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+       6.2 Pinout and debug port pins . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+
+                  6.2.1 SWJ-DP pins. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+                  6.2.2 Flexible SWJ-DP pin assignment . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+                  6.2.3 Internal pull-up and pull-down resistors on JTAG pins. . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+                  6.2.4 SWJ-DP connection with standard JTAG connector . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+       6.3 Serial wire debug (SWD) pin assignment. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+                  6.3.1 SWD pin assignment. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+                  6.3.2 Internal pull-up and pull-down on SWD pins . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+                  6.3.3 SWD port connection with standard SWD connector. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+
+7 Recommendations. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .37
+       7.1 PCB (printed circuit board). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+       7.2 Component position . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+       7.3 Ground and power supply . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+       7.4 Decoupling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 37
+       7.5 Other signals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+       7.6 Unused I/Os and features . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+
+8 Reference design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .39
+       8.1 Description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+       8.2 Component references . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39
+
+9 PCB routing guidelines for STM32H5 devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .45
+       9.1 PCB stack-up. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+       9.2 Crystal oscillator . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+       9.3 Power supply decoupling . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+       9.4 High speed signal layout . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+
+                  9.4.1 SDMMC bus interface . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+                  9.4.2 Flexible memory controller (FMC) interface. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 47
+                  9.4.3 Octo-SPI interface (OCTOSPI) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+                  9.4.4 Embedded trace macrocell (ETM). . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 48
+
+Revision history . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .50
+List of tables . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .54
+List of figures. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .55
+
+AN5711 - Rev 5  page 53/56
+                 AN5711
+
+                List of tables
+
+List of tables
+
+Table 1.   HSE/LSE clock sources . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19
+Table 2.   Package summary for STM32H5Ex/5Fx devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+Table 3.   Package summary for STM32H562/H563/H573 devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22
+Table 4.   Package summary for STM32H543/553 devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+Table 5.   Package summary for STM32H523/H533 devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+Table 6.   Package summary for STM32H503 devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23
+Table 7.   Pinout summary for STM32H5Ex/5Fx devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 24
+Table 8.   Pinout summary for STM32H562/H563/H573 devices. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25
+Table 9.   Pinout summary for STM32H543/H553 devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Table 10.  Pinout summary for STM32H523/H533 devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26
+Table 11.  Pinout summary for STM32H503 devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 27
+Table 12.  STM32H533/H553/H573/H5Fx Boot mode when TrustZone is disabled (TZEN=0xC3) . . . . . . . . . . . . . . . . . . . 29
+Table 13.  STM32H533/H553/H573/H5Fx Boot mode when TrustZone is enabled (TZEN=0xB4). . . . . . . . . . . . . . . . . . . . 29
+Table 14.  STM32H523/H543/H563/H5Ex Boot mode when TrustZone is disabled (TZEN=0xC3) . . . . . . . . . . . . . . . . . . . 29
+Table 15.  STM32H523/H543/H563/H5Ex Boot mode when TrustZone is enabled (TZEN=0xB4) . . . . . . . . . . . . . . . . . . . 30
+Table 16.  Boot modes for STM32H503 devices . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Table 17.  STM32H5 devices bootloader communication peripherals . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 31
+Table 18.  JTAG/Serial-wire debug port pins . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Table 19.  SWJ-DP I/O pin availability . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34
+Table 20.  SWD port pins . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+Table 21.  Components of STM32H5 Nucleo-64 boards . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+Table 22.  Components of STM32H5 Nucleo-144 boards . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 41
+Table 23.  Components of STM32H5 Discovery boards . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 43
+Table 24.  Document revision history . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 50
+
+AN5711 - Rev 5  page 54/56
+                   AN5711
+
+                 List of figures
+
+List of figures
+
+Figure 1.       STM32H503 power-supply overview with LDO . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5
+Figure 2.       STM32H523/H533/H543/H553/H562/H563/H573/H5Ex/H5Fx power-supply overview with LDO . . . . . . . . . . . . 6
+Figure 3.       STM32H563/H573/H5Ex/H5Fx power-supply overview with SMPS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7
+Figure 4.       STM32H503 power-supply scheme . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 11
+Figure 5.       STM32H563/H573/H5Ex/H5Fx power-supply scheme with SMPS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 12
+Figure 6.       STM32H523/H533/H543/H553/H562/H563/H573/H5Ex/H5Fx power-supply scheme with LDO . . . . . . . . . . . . 13
+Figure 7.       Power-up/down sequence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+Figure 8.       Power-up/down sequence . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 15
+Figure 9.       Brownout reset waveform. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16
+Figure 10.      Simplified diagram of the reset circuit . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 17
+Figure 11.      Host-to-board connection . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33
+Figure 12.      JTAG connector implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35
+Figure 13.      SWD connector implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36
+Figure 14.      Typical layout for VDD/VSS pin pair. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 38
+Figure 15.      STM32H503 reference design . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40
+Figure 16.      STM32H523/H543/H56x reference design (LDO example) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 42
+Figure 17.      STM32H573 reference design (SMPS example) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 44
+Figure 18.      Four layer PCB stack-up example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+Figure 19.      Six layer PCB stack-up example . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45
+Figure 20.      Decoupling capacitor placement depending on package type . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+Figure 21.      Example of decoupling capacitor placed underneath the STM32 device . . . . . . . . . . . . . . . . . . . . . . . . . . . . 46
+
+AN5711 - Rev 5   page 55/56
+                                                                                                                     AN5711
+
+                                                                           IMPORTANT NOTICE ­ READ CAREFULLY
+STMicroelectronics NV and its subsidiaries ("ST") reserve the right to make changes, corrections, enhancements, modifications, and improvements to ST
+products and/or to this document at any time without notice.
+In the event of any conflict between the provisions of this document and the provisions of any contractual arrangement in force between the purchasers and
+ST, the provisions of such contractual arrangement shall prevail.
+The purchasers should obtain the latest relevant information on ST products before placing orders. ST products are sold pursuant to ST's terms and
+conditions of sale in place at the time of order acknowledgment.
+The purchasers are solely responsible for the choice, selection, and use of ST products and ST assumes no liability for application assistance or the design of
+the purchasers' products.
+No license, express or implied, to any intellectual property right is granted by ST herein.
+Resale of ST products with provisions different from the information set forth herein shall void any warranty granted by ST for such product.
+If the purchasers identify an ST product that meets their functional and performance requirements but that is not designated for the purchasers' market
+segment, the purchasers shall contact ST for more information.
+ST and the ST logo are trademarks of ST. For additional information about ST trademarks, refer to www.st.com/trademarks. All other product or service names
+are the property of their respective owners.
+Information in this document supersedes and replaces information previously supplied in any prior versions of this document.
+
+                                                                          © 2026 STMicroelectronics ­ All rights reserved
+
+AN5711 - Rev 5  page 56/56
+

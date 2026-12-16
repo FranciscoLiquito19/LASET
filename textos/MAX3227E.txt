@@ -1,0 +1,1529 @@
+AVAILABLE                                                         MAX3224E/MAX3225E/
+                                                                  MAX3226E/MAX3227E/
+                                                                  MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps, 3.0V to 5.5V,
+   RS-232 Transceivers with AutoShutdown Plus
+
+________________General Description                               __Next Generation Device Features
+
+The MAX3224E/MAX3225E/MAX3226E/MAX3227E/                           For Space-Constrained Applications:
+MAX3244E/MAX3245E are 3V-powered EIA/TIA-232                         MAX3228E/MAX3229E: ±15kV ESD-Protected,
+and V.28/V.24 communications interfaces with automat-                +2.5V to +5.5V, RS-232 Transceivers in UCSPTM
+ic shutdown/wakeup features, high data-rate capabili-
+ties, and enhanced electrostatic discharge (ESD)                     MAX3222E/MAX3232E/MAX3241E/MAX3246E:
+protection. All transmitter outputs and receiver inputs              ±15kV ESD-Protected, Down to 10nA, +3.0V to
+are protected to ±15kV using IEC 1000-4-2 Air-Gap                    +5.5V, Up to 1Mbps, True RS-232 Transceivers
+Discharge, ±8kV using IEC 1000-4-2 Contact Discharge,                (MAX3246E Available in UCSP)
+and ±15kV using the Human Body Model.
+                                                                   For Low-Voltage or Data Cable Applications:
+All devices achieve a 1µA supply current using Maxim's               MAX3380E/MAX3381E: +2.35V to +5.5V, 1µA,
+revolutionary AutoShutdown PlusTM feature. These                     2Tx/2Rx RS-232 Transceivers with ±15kV
+devices automatically enter a low-power shutdown                     ESD-Protected I/O and Logic Pins
+mode when the RS-232 cable is disconnected or the
+transmitters of the connected peripherals are inactive,                                Ordering Information
+and the UART driving the transmitter inputs is inactive
+for more than 30 seconds. They turn on again when                 PART                 TEMP RANGE PIN-PACKAGE
+they sense a valid transition at any transmitter or receiv-
+er input. AutoShutdown Plus saves power without                   MAX3224ECTP+         0°C to +70°C 20 TQFN-EP*
+changes to the existing BIOS or operating system.
+                                                                  MAX3224ECUP+         0°C to +70°C 20 TSSOP
+The MAX3225E/MAX3227E/MAX3245E also feature
+MegaBaudTM operation, guaranteeing 1Mbps for high-                MAX3224ECAP+         0°C to +70°C 20 SSOP
+speed applications such as communicating with ISDN
+modems. The MAX3224E/MAX3226E/MAX3244E guar-                      MAX3224ECPP+         0°C to +70°C 20 Plastic DIP
+antee 250kbps operation. The transceivers have a pro-
+prietary low-dropout transmitter output stage enabling            MAX3224EETP+         -40°C to +85°C 20 TQFN-EP*
+true RS-232 performance from a +3.0V to +5.5V supply
+with a dual charge pump. The charge pump requires                 MAX3224EEUP+         -40°C to +85°C 20 TSSOP
+only four small 0.1µF capacitors for operation from a
+3.3V supply. The MAX3224E­MAX3227E feature a logic-               MAX3224EEAP+         -40°C to +85°C 20 SSOP
+
+level output (READYF) uthnatcatsisoenrtsawl hDeinatgherachmarsge  MAX3224EEPP+         -40°C to +85°C 20 Plastic DIP
+
+pump is regulating and the device is ready to begin                MAX3224EAAP+ -40°C to +125°C 20 SSOP
+transmitting.                                                     +Denotes a lead(Pb)-free/RoHS-compliant package.
+                                                                  *EP = Exposed pad.
+All devices are available in a space-saving TQFN,
+SSOP, and TSSOP (MAX3224E/MAX3225E/MAX3244E/                      Ordering Information continued at end of data sheet.
+MAX3245E) packages.
+                                                                  _____________________ Selector Guide
+________________________Applications
+                                                                  PART        NO. OF   GUARANTEED   READY        Auto-
+       Notebook, Subnotebook, and Palmtop Computers                          DRIVERS/   DATA RATE   OUTPUT     Shutdown
+                                                                            RECEIVERS        (bps)
+       Cellular Phones                                                                                            Plus
+
+       Battery-Powered Equipment                                  MAX3224E  2/2        250k                             
+
+       Hand-Held Equipment                                        MAX3225E  2/2        1M                               
+
+       Peripherals                                                MAX3226E  1/1        250k                             
+
+       Printers                                                   MAX3227E  1/1        1M                               
+
+                                                                  MAX3244E  3/5        250k         --                  
+
+                                                                  MAX3245E  3/5        1M           --                  
+
+Pin Configurations appear at end of data sheet.                                                     19-1339; Rev 10; 3/11
+FAuuntoctSiohuntadloDwiangPralums,s McoengtainBuaeudd,atanedndUoCfSdPataarsehteraedt.emarks of
+UMCaSxPimisInatetrgardaetemdaPrkroodfuMcatsx,imIncIn. tegrated Products, Inc.
+
+For pricing, delivery, and ordering information, please contact Maxim Direct
+at 1-888-629-4642, or visit Maxim's website at www.maximintegrated.com.
+MAX3224E/MAX3225E/
+
+MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps, 3.0V to 5.5V,
+RS-232 Transceivers with AutoShutdown Plus
+
+ABSOLUTE MAXIMUM RATINGS
+
+VCC to GND ..............................................................-0.3V to +6V       20-Pin TQFN (derate 21.3mW/°C above +70°C) ....1702.1mW
+V+ to GND (Note 1) ..................................................-0.3V to +7V           20-Pin Plastic DIP (derate 11.11mW/°C above +70°C) ...889mW
+                                                                                            20-Pin SSOP (derate 8.00mW/°C above +70°C) .........640mW
+V- to GND (Note 1) ...................................................+0.3V to -7V          20-Pin TSSOP (derate 10.9mW/°C above +70°C) .......879mW
+V+ + V-(Note 1) ................................................................+13V        28-Pin Wide SO (derate 12.5mW/°C above +70°C)............1W
+Input Voltages                                                                              28-Pin SSOP (derate 9.52mW/°C above +70°C) .........762mW
+                                                                                            28-Pin TSSOP (derate 12.8mW/°C above +70°C) .......1026mW
+   T_IN, FORCEON, FORCEOFF to GND ................ -0.3V to +6V                             36-Pin TQFN (derate 26.3mW/°C above +70°C)...........2105mW
+                                                                                         Operating Temperature Ranges
+   R_IN to GND ....................................................................±25V     MAX32_ _EC_ _ .................................................0°C to +70°C
+                                                                                            MAX32_ _EE_ _................................................-40°C to +85°C
+Output Voltages                                                                             MAX32_ _EAA_ ..............................................-40°C to +125°C
+                                                                                         Storage Temperature Range .............................-65°C to +160°C
+    T_OUT to GND.............................................................±13.2V      Lead Temperature (soldering, 10s) .................................+300°C
+   R_OUT, INVALID, READY to GND .........-0.3V to (VCC + 0.3V)                           Soldering Temperature (reflow) .......................................+260°C
+Short-Circuit Duration
+
+   T_OUT to GND .......................................................Continuous
+
+Continuous Power Dissipation (TA = +70°C)
+   16-Pin SSOP (derate 7.14mW/°C above +70°C) .........571mW
+
+   16-Pin TSSOP (derate 9.4mW/°C above +70°C) ......754.7mW
+
+   16-Pin TQFN (derate 20.8mW/°C above +70°C) ....1666.7mW
+
+Note 1: V+ and V- can have maximum magnitudes of 7V, but their absolute difference cannot exceed 13V.
+
+Stresses beyond those listed under "Absolute Maximum Ratings" may cause permanent damage to the device. These are stress ratings only, and functional
+operation of the device at these or any other conditions beyond those indicated in the operational sections of the specifications is not implied. Exposure to
+absolute maximum rating conditions for extended periods may affect device reliability.
+
+ELECTRICAL CHARACTERISTICS
+
+(VCC = +3V to +5.5V, C1­C4 = 0.1µF, tested at 3.3V ±10%; C1 = 0.047µF, C2­C4 = 0.33µF, tested at 5.0V ±10%; TA = TMIN to TMAX,
+unless otherwise noted. Typical values are at TA = +25°C.)
+
+   PARAMETER                     SYMBOL                 CONDITIONS                                   MIN TYP MAX UNITS
+
+   DC CHARACTERISTICS (VCC = 3.3V or 5.0V, TA = +25°C)
+
+   Supply Current,                       FORCEON = GND, FORCEOFF = VCC,                                   1               10   µA
+   AutoShutdown Plus                     all R_IN idle, all T_IN idle
+
+   Supply Current, Shutdown              FORCEOFF = GND                                                   1               10   µA
+
+   Supply Current,                       FORCEON = FORCEOFF = VCC, no load                                0.3             1    mA
+   AutoShutdown Plus Disabled
+
+   LOGIC INPUTS AND RECEIVER OUTPUTS
+
+   Input Logic Threshold Low             T_IN, FORCEON, FORCEOFF                                                          0.8  V
+
+   Input Logic Threshold High            T_IN, FORCEON,                                  VCC = 3.3V   2
+                                         FORCEOFF                                        VCC = 5.0V                                         V
+
+                                                                                                     2.4
+
+   Transmitter Input Hysteresis                                                                           0.5                  V
+
+   Input Leakage Current                 T_IN, FORCEON, FORCEOFF                                          ±0.01 ±1             µA
+
+   Output Leakage Current                R_OUT (MAX3244E/MAX3245E), receivers                             ±0.05 ±10            µA
+                                         disabled
+
+   Output Voltage Low                    IOUT = 1.6mA                                                                     0.4  V
+   Output Voltage High                   IOUT = -1.0mA
+   RECEIVER INPUTS                                                                                   VCC - 0.6 VCC - 0.1       V
+   Input Voltage Range                   TA = +25°C
+                                         TA = +25°C                                                  -25                  +25  V
+   Input Threshold Low                   TA = +25°C
+                                                                                         VCC = 3.3V  0.6  1.2                  V
+   Input Threshold High                                                                  VCC = 5.0V
+                                                                                         VCC = 3.3V  0.8  1.5
+   Input Hysteresis                                                                      VCC = 5.0V
+   Input Resistance                                                                                       1.5             2.4  V
+
+                                                                                                          1.8             2.4
+
+                                                                                                          0.5                  V
+
+                                                                                                     3    5               7    k
+
+2                                                                                                                         Maxim Integrated
+                                     MAX3224E/MAX3225E/
+
+ MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps, 3.0V to 5.5V,
+   RS-232 Transceivers with AutoShutdown Plus
+
+ELECTRICAL CHARACTERISTICS (continued)
+
+(VCC = +3V to +5.5V, C1­C4 = 0.1µF, tested at 3.3V ±10%; C1 = 0.047µF, C2­C4 = 0.33µF, tested at 5.0V ±10%; TA = TMIN to TMAX,
+unless otherwise noted. Typical values are at TA = +25°C.)
+
+PARAMETER                        SYMBOL                    CONDITIONS                  MIN TYP MAX UNITS
+
+TRANSMITTER OUTPUTS
+
+Output Voltage Swing                        All transmitter outputs loaded with 3k to  ±5         ±5.4        V
+                                            ground
+
+Output Resistance                           VCC = V+ = V- = 0V, transmitter outputs = ±2V 300 10M             
+Output Short-Circuit Current
+                                                                                                        ±60   mA
+
+Output Leakage Current                      VCC = 0V or 3V to 5.5V, VOUT = ±12V,                        ±25   µA
+                                            Transmitters disabled
+
+MOUSE DRIVEABILITY (MAX3244E/MAX3245E)
+
+                                            T1IN = T2IN = GND, T3IN = VCC,
+
+Transmitter Output Voltage                  T3OUT loaded with 3k to GND,               ±5                     V
+                                            T1OUT and T2OUT loaded with
+
+                                            2.5mA each
+
+ESD PROTECTION
+
+                                            IEC 1000-4-2 Air Discharge                            ±15
+
+R_IN, T_OUT                                 IEC 1000-4-2 Contact Discharge                        ±8          kV
+
+                                            Human Body Model                                      ±15
+
+AutoShutdown Plus (FORCEON = GND, FORCEOFF = VCC)
+
+Receiver Input Threshold to                 Figure 4a         Positive threshold                        2.7
+INVALID Output High                                           Negative threshold -2.7                                V
+
+Receiver Input Threshold to                 Figure 4a                                  -0.3             +0.3  V
+INVALID Output Low
+
+INVALID, READY                              IOUT = -1.6mA                                               0.4   V
+Output Voltage Low
+(MAX3224E­MAX3227E)
+
+INVALID, READY                              IOUT = -1.0mA                              VCC - 0.6              V
+Output Voltage High
+(MAX3224E­MAX3227E)
+
+Receiver Positive or Negative    tINVH VCC = 5V, Figure 4b                                        1           µs
+Threshold to INVALID High
+
+Receiver Positive or Negative    tINVL VCC = 5V, Figure 4b                                        30          µs
+Threshold to INVALID Low
+
+Receiver or Transmitter Edge to  tWU        VCC = 5V, Figure 5b (Note 2)                          100         µs
+Transmitters Enabled
+
+Receiver or Transmitter Edge to  tAUTOSHDN  VCC = 5V, Figure 5b (Note 2)               15         30    60    s
+Transmitters Shutdown
+
+Maxim Integrated                                                                                                        3
+MAX3224E/MAX3225E/
+
+MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps, 3.0V to 5.5V,
+RS-232 Transceivers with AutoShutdown Plus
+
+TIMING CHARACTERISTICS--MAX3224E/MAX3226E/MAX3244E
+
+(VCC = +3V to +5.5V, C1­C4 = 0.1µF, tested at 3.3V ±10%; C1 = 0.047µF, C2­C4 = 0.33µF, tested at 5.0V ±10%; TA = TMIN to TMAX,
+unless otherwise noted. Typical values are at TA = +25°C.)
+
+   PARAMETER                     SYMBOL                  CONDITIONS                      MIN TYP MAX UNITS
+
+   Maximum Data Rate                            RL = 3k, CL = 1000pF,                    250                                 kbps
+                                                one transmitter switching
+
+   Receiver Propagation Delay    tPHL           R_IN to R_OUT, CL = 150pF                      0.15
+                                 tPLH                                                                                     µs
+
+                                                                                               0.15
+
+   Receiver Output Enable Time                  Normal operation (MAX3244E only)               200                           ns
+
+   Receiver Output Disable Time                 Normal operation (MAX3244E only)               200                           ns
+
+   Transmitter Skew               tPHL - tPLH  (Note 3)                                        100                           ns
+
+   Receiver Skew                  tPHL - tPLH                                                  50                            ns
+
+                                                VCC = 3.3V, TA = +25°C,
+
+   Transition-Region Slew Rate                  RL = 3k to 7k,             CL = 150pF    6                               30  V/µs
+                                                measured from +3V to -3V   to 1000pF
+
+                                                or -3V to +3V, one trans-
+
+                                                mitter switching
+
+TIMING CHARACTERISTICS--MAX3225E/MAX3227E/MAX3245E
+
+(VCC = +3V to +5.5V, C1­C4 = 0.1µF, tested at 3.3V ±10%; C1 = 0.047µF, C2­C4 = 0.33µF, tested at 5.0V ±10%; TA = TMIN to TMAX,
+unless otherwise noted. Typical values are at TA = +25°C.)
+
+   PARAMETER                     SYMBOL                  CONDITIONS                      MIN TYP MAX UNITS
+
+                                                RL = 3k, CL = 1000pF,                    250
+                                                one transmitter switching
+
+   Maximum Data Rate                            VCC = 3.0V to 4.5V, RL = 3k,             1000                                kbps
+                                                CL = 250pF, one transmitter switching
+
+                                                VCC = 4.5V to 5.5V, RL = 3k,             1000
+                                                CL = 1000pF, one transmitter switching
+
+   Receiver Propagation Delay    tPHL           R_IN to R_OUT, CL = 150pF                      0.15
+                                 tPLH                                                                                     µs
+
+                                                                                               0.15
+
+   Receiver Output Enable Time                  Normal operation (MAX3245E only)               200                           ns
+
+   Receiver Output Disable Time                 Normal operation (MAX3245E only)               200                           ns
+
+   Transmitter Skew               tPHL - tPLH   (Note 3)                                       25                            ns
+   Receiver Skew                  tPHL - tPLH 
+                                                VCC = 3.3V, TA = +25°C,                        50                            ns
+   Transition-Region Slew Rate                  RL = 3k to 7k, CL = 150pF to 1000pF,
+                                                measured from +3V to -3V or -3V to +3V,  24                              150 V/µs
+                                                one transmitter switching
+
+Note 2: A transmitter/receiver edge is defined as a transition through the transmitter/receiver input logic thresholds.
+Note 3: Transmitter skew is measured at the transmitter zero cross points.
+
+4                                                                                                                        Maxim Integrated
+                                     MAX3224E/MAX3225E/
+
+ MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps, 3.0V to 5.5V,
+   RS-232 Transceivers with AutoShutdown Plus
+
+__________________________________________Typical Operating Characteristics
+
+(VCC = +3.3V, 250kbps data rate, 0.1µF capacitors, all transmitters loaded with 3k and CL, TA = +25°C, unless otherwise noted.)
+
+                                          MAX3224E/MAX3226E                                                                                                                                            MAX3224E/MAX3226E
+                                                                                                                                                                                                  OPERATING SUPPLY CURRENT
+                                          TRANSMITTER OUTPUT VOLTAGE                                                     MAX3224E/MAX3226E
+                                                                                                                 SLEW RATE vs. LOAD CAPACITANCE                                                       vs. LOAD CAPACITANCE
+                                          vs. LOAD CAPACITANCE
+                                                                                                          16                                                                            45
+                                6                                          MAX3224-7/44/45E-01                                                               MAX3224-7/44/45E-02                                                                   MAX3224-7/44/45E-03
+                                                                                                          14
+TRANSMITTER OUTPUT VOLTAGE (V)  5                                   VOUT+       SLEW RATE (V/s)                                                                   SUPPLY CURRENT (mA)   40
+                                4                                                                         12
+                                                                                                                                                        -SLEW                                          250kbps
+                                3                                                                                                                                                       35
+                                       T1 TRANSMITTING AT 250kbps                                         10
+                                                                                                                               +SLEW                                                    30                                     120kbps
+                                2 T2 (MAX3224E) TRANSMITTING AT 15.6kbps
+                                1                                                                          8                                                                            25
+
+                                0                                                                          6
+
+                                -1                                                                         4                                                                            20
+                                                                                                                                                                                                                                           20kbps
+                                -2                                                                         2
+                                                                                                                  FOR DATA RATES UP TO 250kbps                                          15
+
+                                -3                                                                         0                                                                            10
+                                                                                                                0 1000 2000 3000 4000 5000
+                                -4                                  VOUT-                                                     LOAD CAPACITANCE (pF)                                      5 T1 TRANSMITTING AT 250kbps
+                                -5                                                                                                                                                               T2 (MAX3224E) TRANSMITTING AT 15.6kbps
+
+                                -6        1000 2000 3000 4000 5000                                                                                                                       0
+                                     0                                                                                                                                                        0 1000 2000 3000 4000 5000
+
+                                          LOAD CAPACITANCE (pF)                                                                                                                                             LOAD CAPACITANCE (pF)
+
+                                                MAX3225E/MAX3227E          MAX3224-7/44/45E-04                           MAX3225E/MAX3227E             MAX3224-7/44/45E-05                              MAX3225E/MAX3227E                          MAX3224-7/44/45E-06
+                                          TRANSMITTER OUTPUT VOLTAGE                                             SLEW RATE vs. LOAD CAPACITANCE                                                     OPERATING SUPPLY CURRENT
+                                                                                SLEW RATE (V/s)                                                             SUPPLY CURRENT (mA)
+                                               vs. LOAD CAPACITANCE                                       80                                                                                            vs. LOAD CAPACITANCE
+
+                                7.5                                                                                                                                                     100
+                                                                                                                                                                                         90 1 TRANSMITTER AT FULL DATA RATE
+TRANSMITTER OUTPUT VOLTAGE (V)  5.0                                                                       70
+                                                                                                                                                                                                 1 TRANSMITTER AT 1/16 DATA RATE
+                                               2Mbps                                                      60                                                                             80 (MAX3225E)
+                                                                                                                                                                                         70 LOAD = 3k + CL
+                                2.5                       1.5Mbps 1Mbps                                                           -SLEW
+                                                                                                          50
+                                          1 TRANSMITTER AT FULL DATA RATE                                                                                                               60     2Mbps
+                                                                                                                   +SLEW
+                                0 1 TRANSMITTER AT 1/16 DATA RATE                                         40                                                                            50
+                                      (MAX3225E)                                                                                                                                                                                         1.5Mbps
+
+                                -2.5 LOAD = 3k + CL 2Mbps 1.5Mbps 1Mbps                                   30                                                                            40
+
+                                                                                                          20                                                                            30
+                                                                                                                                                                                                                        1Mbps
+                                -5.0
+                                                                                                                                                                                        20
+
+                                                                                                          10 1 TRANSMITTER AT 1Mbps                                                     10
+
+                                                                                                                 1 TRANSMITTER AT 62.5kbps (MAX3225E)
+
+                                -7.5                                                                      0                                                                             0
+                                       0                                                                                                                                                    0
+                                          500 1000 1500 2000 2500                                             0  500 1000 1500 2000 2500                                                       500 1000 1500 2000 2500
+                                              LOAD CAPACITANCE (pF)                                                                                                                                LOAD CAPACITANCE (pF)
+                                                                                                                      LOAD CAPACITANCE (pF)
+
+                                          MAX3225E/MAX3227E                                                           MAX3224E­MAX3227E                                                              MAX3224E­MAX3227E
+                                                                                                                       READY TURN-ON TIME                                                            READY TURN-OFF TIME
+                                          TRANSMITTER SKEW
+                                                                                                                         vs. TEMPERATURE                                                                vs. TEMPERATURE
+                                          vs. LOAD CAPACITANCE
+                                                                                                          38                                                                            200
+                                50                                         MAX3224-7/44/45E-07                                                         MAX3224-7/44/45E-08                                                                         MAX3224-7/44/45E-09
+
+                                45        1 TRANSMITTER AT 512kbps                READY TURN-ON TIME (s)  36                                                  READY TURN-OFF TIME (ns)  180
+
+                                          1 TRANSMITTER AT 30kbps
+                                40 (MAX3225E)
+TRANSMITTER SKEW (ns)                                                                                     34                                                                            160
+
+                                35        LOAD = 3k + CL                                                                                                                                140
+
+                                                                                                          32
+
+                                30                                                                                                                                                      120
+
+                                25                                                                        30                                                                            100
+
+                                20                                                                        28                                                                            80
+
+                                15             AVERAGE: 10 PARTS                                          26                                                                            60
+
+                                10                                                                        24                                                                            40
+
+                                5                                                                         22                                                                            20
+
+                                0         500 1000 1500 2000 2500 3000                                    20          0 20 40 60             80 100                                         0          0 20 40 60              80 100
+                                    0           LOAD CAPACITANCE (pF)                                        -40 -20   TEMPERATURE (°C)                                                       -40 -20   TEMPERATURE (°C)
+
+Maxim Integrated                                                                                                                                                                                                                                                        5
+MAX3224E/MAX3225E/
+
+MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps, 3.0V to 5.5V,
+RS-232 Transceivers with AutoShutdown Plus
+
+_____________________________Typical Operating Characteristics (continued)
+
+(VCC = +3.3V, 250kbps data rate, 0.1µF capacitors, all transmitters loaded with 3k and CL, TA = +25°C, unless otherwise noted.)
+
+                                                                           MAX3244E                                                                                                                                                                                          MAX3244E
+                                                                                                                                                                                                                                                                 OPERATING SUPPLY CURRENT
+                                           TRANSMITTER OUTPUT VOLTAGE                                                     MAX3244E
+                                                                                                           SLEW RATE vs. LOAD CAPACITANCE                                                                                                                            vs. LOAD CAPACITANCE
+                                           vs. LOAD CAPACITANCE
+                                                                                                    14                                                                                                                                                 60
+                                   6                                                                MAX3224-7/44/45E-10                                                                                                                                         1 TRANSMITTER AT 250kbps                          MAX3224-7/44/45E-12
+                                                                                                                                                                                                                                                                2 TRANSMITTERS AT 15.6kbps
+   TRANSMITTER OUTPUT VOLTAGE (V)  5                                                 VOUT+          12  SLEW RATE (V/s)
+                                   4                                                                                                                                                                                              MAX3224-7/44/45E-11  50
+
+                                   3                                                                10                                                                            SUPPLY CURRENT (mA)                                                  40           250kbps
+                                          1 TRANSMITTER AT 250kbps
+                                                                                                    8                                                                                                                                                                                    120kbps
+                                   2 2 TRANSMITTERS AT 15.6kbps
+                                   1
+
+                                   0                                                                                                                                                                                                                   30
+                                                                                                                                                                                                                                                                                                          20kbps
+                                   -1                                                               6
+                                                                                                                                                                                                                                                       20
+                                   -2                                                               4
+
+                                   -3
+
+                                   -4                                                VOUT-          2                                                                                                                                                  10
+                                   -5
+
+                                   -6      1000 2000 3000 4000 5000                                 0                  1000 2000 3000 4000 5000                                                                                                        0      1000 2000 3000 4000 5000
+                                        0                                                               0                  LOAD CAPACITANCE (pF)                                                                                                           0      LOAD CAPACITANCE (pF)
+
+                                           LOAD CAPACITANCE (pF)
+
+                                                                                                  MAX3245E             MAX3224-7/44/45E-13                                                 MAX3245E                                                                 MAX3224-7/44/45E-14
+                                                                                     TRANSMITTER OUTPUT VOLTAGE                                                             SLEW RATE vs. LOAD CAPACITANCE
+                                                                                                                                              SLEW RATE (V/s)
+                                                                                          vs. LOAD CAPACITANCE                                                       70
+
+                                                                           7.5
+
+                                           TRANSMITTER OUTPUT VOLTAGE (V)  5.0                                                                                       60
+
+                                                                                             2Mbps                                                                   50
+
+                                                                           2.5                      1.5Mbps 1Mbps
+
+                                                                                 1 TRANSMITTER AT FULL DATA RATE                                                     40
+                                                                           0 2 TRANSMITTERS AT 1/16 DATA RATE
+                                                                                                                                                                     30
+
+                                                                           -2.5              2Mbps  1.5Mbps 1Mbps                                                    20
+
+                                                                           -5.0                                                                                      10 1 TRANSMITTER AT 1Mbps
+
+                                                                                                                                                                              2 TRANSMITTERS AT 62.5kbps
+
+                                                                           -7.5                                                                                      0
+                                                                                  0
+                                                                                     400 800 1200 1600 2000                                                              0    400 800 1200 1600 2000
+                                                                                         LOAD CAPACITANCE (pF)
+                                                                                                                                                                              LOAD CAPACITANCE (pF)
+
+                                                                                                  MAX3245E                                                                           MAX3245E
+                                                                                      OPERATING SUPPLY CURRENT                                                                 TRANSMITTER SKEW
+                                                                                                                                                                              vs. LOAD CAPACITANCE
+                                                                                           vs. LOAD CAPACITANCE
+                                                                                                                       MAX3224-7/44/45E-15                           50                                                                                             MAX3224-7/44/45E-16
+                                                                           100                                                                                       45
+                                                                                                                                              TRANSMITTER SKEW (ns)  40
+                                                                           90                                                                                        35
+                                                                                                                                                                     30
+                                                                           80                                                                                        25
+                                                                                                                                                                     20
+                                           SUPPLY CURRENT (mA)             70                           1.5Mbps                                                      15
+                                                                                      2Mbps                                                                          10
+                                                                                                                                                                      5
+                                                                           60                                                                                         0
+                                                                           50
+                                                                                                                                                                           0
+                                                                           40
+
+                                                                           30                1Mbps
+
+                                                                           20
+
+                                                                           10        1 TRANSMITTER AT FULL DATA RATE
+
+                                                                                     2 TRANSMITTERS AT 1/16 DATA RATE
+
+                                                                           0
+
+                                                                                 0   400 800 1200 1600 2000                                                                   1000                                                                            2000  3000
+
+6                                                                                                                                                                                                                                                                                        Maxim Integrated
+                                     MAX3224E/MAX3225E/
+
+ MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps, 3.0V to 5.5V,
+   RS-232 Transceivers with AutoShutdown Plus
+
+______________________________________________________________ Pin Description
+
+MAX3224E                               PIN       MAX3244E    MAX3245E     NAME     FUNCTION
+MAX3225E                                         MAX3245E        TQFN
+                         MAX3226E           SO/ SSOP/ TSSOP
+                         MAX3227E
+
+TQFN     DIP/         TQFN  SSOP/
+       SSOP/                TSSOP
+       TSSOP
+
+19                1   14    1               --               --           READY    Ready to Transmit Output,
+                                                                                   active-high. READY is
+1                 2   16    2                   28                31        C1+    enabled high when V- goes
+                                                27                           V+    below -4V and the device is
+20                3   15    3                   24                30        C1-    ready to transmit.
+                                                 1                         C2+
+2                 4   1     4                    2                26        C2-    Positive Terminal of Voltage-
+                                                 3                           V-    Doubler Charge-Pump
+3                 5   2     5               9, 10, 11             33      T_OUT    Capacitor
+                                               4-8                         R_IN
+4                 6   3     6                 15-19               34               +5.5V generated by the
+                                                                                   charge pump
+  5       7           4     7                   21                35
+6, 15  8, 17                                                    7, 8, 9            Negative Terminal of Voltage-
+7, 14  9, 16          10    13                12-14                                Doubler Charge-Pump
+8, 13  10, 15                                                     1-5              Capacitor
+                      5     8                                15, 16, 17,
+                                                                                   Positive Terminal of Inverting
+                                                                19, 20             Charge-Pump Capacitor
+
+                                                                  23               Negative Terminal of
+                                                                                   Inverting Charge-Pump
+                                                             11, 12, 13            Capacitor
+
+                                                                                   -5.5V Generated by the
+                                                                                   Charge Pump
+
+                                                                                   RS-232 Transmitter Outputs
+
+                                                                                   RS-232 Receiver Inputs
+
+                      6     9                                             R_OUT TTL/CMOS Receiver Outputs
+
+9                 11  7     10                                            INVALID  Valid Signal Detector Output,
+                                                                            T_IN   active low. A logic high
+10, 11 12, 13         8     11                                                     indicates that a valid RS-232
+                                                                                   level is present on a receiver
+                                                                                   input.
+
+                                                                                   TTL/CMOS Transmitter Inputs
+
+Maxim Integrated                                                                                                   7
+MAX3224E/MAX3225E/
+
+MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+RS-232 Transceivers with AutoShutdown Plus
+
+                                                         Pin Description (continued)
+
+   MAX3224E                    PIN       MAX3244E    MAX3245E     NAME                 FUNCTION
+   MAX3225E                              MAX3245E        TQFN
+                 MAX3226E           SO/ SSOP/ TSSOP
+                 MAX3227E
+
+   TQFN    DIP/  TQFN  SSOP/
+         SSOP/         TSSOP
+         TSSOP
+
+                                                                           Force-On Input, Active High.
+
+                                                                           Drive high to override
+
+   12    14      9     12           23               25           FORCEON  AutoShutdown Plus, keeping
+                                                                           transmitters and receivers on
+
+                                                                           (FORCEOFF must be high)
+
+                                                                           (Table 1).
+
+   16    18      11    14           25               27           GND      Ground
+
+   17    19      12    15           26               29           VCC      +3.0V to +5.5V Single Supply
+
+                                                                           Voltage
+
+                                                                           Force-Off Input, Active Low.
+
+                                                                           Drive low to shut down
+
+                                                                           transmitters, receivers
+
+   18    20      13    16           22               24           FORCEOFF (except R2OUTB), and
+
+                                                                           charge pump. This overrides
+
+                                                                           AutoShutdown Plus and
+
+                                                                           FORCEON (Table 1).
+
+                                                                           TTL/CMOS Noninverting
+
+   --    --      --    --           20               21           R2OUTB Complementary Receiver
+
+                                                                           Outputs. Always active.
+
+   --    --      --    --           --               6, 10, 14,   N.C.     No Connection. Not internally
+                                                     18, 22, 28,           connected.
+
+                                                        32, 36
+
+                                                                           Exposed Pad. Solder the
+
+   --    --      --    --           --               --           EP       exposed pad to the ground
+
+                                                                           plane or leave unconnected.
+
+_______________Detailed Description                 enabled; if the output voltages exceed 5.5V, the
+                                                    charge-pump is disabled. Each charge pump requires
+         Dual Charge-Pump Voltage Converter         a flying capacitor (C1, C2) and a reservoir capacitor
+The MAX3224E­MAX3227E/MAX3244E/MAX3245E's           (C3, C4) to generate the V+ and V- supplies.
+internal power supply consists of a regulated dual
+charge pump that provides output voltages of +5.5V  The READY output (MAX3224E­MAX3227E) is low
+(doubling charge pump) and -5.5V (inverting charge  when the charge pumps are disabled in shutdown
+pump), over the +3.0V to +5.5V range. The charge    mode. The READY signal asserts high when V- goes
+pump operates in discontinuous mode: if the output  below -4V.
+voltages are less than 5.5V, the charge pump is
+
+8                                                                                      Maxim Integrated
+                                     MAX3224E/MAX3225E/
+
+ MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+  RS-232 Transceivers with AutoShutdown Plus
+
+POWER-            FORCEOFF                                                          VCC
+MANAGEMENT        FORCEON
+UNIT OR           INVALID
+KEYBOARD
+CONTROLLER
+
+                                                                        PROTECTION                  PREVIOUS
+                                                                        DIODE                        RS-232
+
+                            MAX3244E                         VCC                                               5k
+                            MAX3245E
+
+                                                                        Rx               I
+
+                                                                  UART
+
+                                                                        Tx
+
+                  I/O                                        GND            SHDN = GND
+
+CPU               CHIP
+
+                  WITH                RS-232
+
+                  UART
+
+                                                             a) OLDER RS-232: POWERED-DOWN UART DRAWS CURRENT FROM ACTIVE
+
+                                                                 RECEIVER OUTPUT IN SHUTDOWN.
+
+                                                                                           VCC
+
+                                                                  TO LOGIC
+                                                                  P TRANSITION
+
+                                                                         DETECTOR
+
+Figure 1. Interface Under Control of PMU                                PROTECTION              I   MAX3244E
+                                                                        DIODE               R2OUTB  MAX3245E
+                                    RS-232 Transmitters
+The transmitters are inverting level translators that        VCC                                                              R2IN
+convert CMOS-logic levels to 5.0V EIA/TIA-232 levels.                                                               5k
+The MAX3224E/MAX3226E/MAX3244E guarantee a                            Rx                     R2OUT
+250kbps data rate (1Mbps, for the MAX3225E/MAX3227E/         UART                   THREE-STATED                              T1OUT
+MAX3245E) with worst-case loads of 3k in parallel with
+1000pF, providing compatibility with PC-to-PC com-                    Tx                  T1IN
+munication software (such as LapLink®). Transmitters         GND            FORCEOFF = GND
+can be paralleled to drive multiple receivers. Figure 1
+shows a complete system connection.                            b) NEW MAX3244E/MAX3245E: IN SHUTDOWN, R2OUTB IS USED TO MONITOR
+When FORCEOFF is driven to ground or when the Auto-
+Shutdown Plus circuitry senses that all receiver and                 EXTERNAL DEVICES AND R2OUT IS THREE STATED, ELIMINATING A CURRENT
+transmitter inputs are inactive for more than 30s, the               PATH THROUGH THE UART'S PROTECTION DIODE.
+transmitters are disabled and the outputs go into a high-
+impedance state. When powered off or shut down, the          Figure 2. The MAX3244E/MAX3245E detect RS-232 activity
+outputs can be driven to ±12V. The transmitter inputs        when the UART and interface are shut down.
+do not have pullup resistors. Connect unused inputs to
+GND or VCC.
+
+LapLink is a registered trademark of Laplink Software, Inc.
+
+Maxim Integrated                                                                                                                        9
+MAX3224E/MAX3225E/
+
+MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+RS-232 Transceivers with AutoShutdown Plus
+
+Table 1. Output Control Truth Table
+
+    OPERATION    FORCEON FORCEOFF        VALID  RECEIVER OR     T_OUT      R_OUT       R_OUT      R2OUTB
+      STATUS                          RECEIVER  TRANSMITTER             (MAX3224E/  (MAX3244E/  (MAX3244E/
+                                                EDGE WITHIN             MAX3225E/   MAX3245E)   MAX3245E)
+                                        LEVEL                           MAX3226E/
+                                                       30s              MAX3227E)
+
+Shutdown         X         0          X                    X    High-Z  Active      High-Z      Active
+(Forced Off)
+
+Normal
+
+Operation        1         1          X                    X    Active  Active      Active      Active
+
+(Forced On)
+
+Normal
+
+Operation        0         1          X                    Yes  Active  Active      Active      Active
+(AutoShutdown
+
+Plus)
+
+Shutdown (Auto-  0         1          X                    No   High-Z  Active      Active      Active
+Shutdown Plus)
+
+Normal           INVALID*  1          Yes                  X    Active  Active      Active      Active
+Operation
+
+Normal           INVALID*  1          X                    Yes  Active  Active      Active      Active
+Operation
+
+Shutdown         INVALID*  1          No                   No   High-Z  Active      Active      Active
+
+Normal
+
+Operation        INVALID* INVALID**   Yes                  X    Active  Active      Active      Active
+
+(AutoShutdown)
+
+Shutdown         INVALID*  INVALID**  No                   X    High-Z  Active      High-Z      Active
+(AutoShutdown)
+
+X = Don't care
+* INVALID connected to FORCEON
+** INVALID connected to FORCEON and FORCEOFF
+
+                                         RS-232 Receivers  The MAX3224E­MAX3227E/MAX3244E/MAX3245E fea-
+The receivers convert RS-232 signals to CMOS-logic         ture an INVALID output that is enabled low when no
+output levels. The MAX3224E­MAX3227E feature               valid RS-232 voltage levels have been detected on all
+inverting outputs that always remain active (Table 1).     receiver inputs. Because INVALID indicates the receiv-
+The MAX3244E/MAX3245E have inverting three-state           er input's condition, it is independent of FORCEON and
+outputs that are high impedance when shut down             FORCEOFF states (Figures 3 and 4).
+(FORCEOFF = GND) (Table 1).
+                                                                                       AutoShutdown Plus Mode
+The MAX3244E/MAX3245E feature an extra, always             The MAX3224E­MAX3227E/MAX3244E/MAX3245E
+active, noninverting output, R2OUTB. R2OUTB output         achieve a 1µA supply current with Maxim's AutoShutdown
+monitors receiver activity while the other receivers are   Plus feature, which operates when FORCEOFF is high
+high impedance, allowing ring indicator applications to    and a FORCEON is low. When these devices do not
+be monitored without forward biasing other devices         sense a valid signal transition on any receiver and trans-
+connected to the receiver outputs. This is ideal for sys-  mitter input for 30s, the on-board charge pumps are
+tems where VCC is set to ground in shutdown to             shut down, reducing supply current to 1µA. This occurs
+accommodate peripherals such as UARTs (Figure 2).          if the RS-232 cable is disconnected or if the connected
+
+10                                                                                              Maxim Integrated
+                                     MAX3224E/MAX3225E/
+
+ MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+  RS-232 Transceivers with AutoShutdown Plus
+
++0.3V                                                                        T_IN                    EDGE
+                                                                                                    DETECT
+                                                                                                                      FORCEOFF
+R_IN                                                                                                                            AUTOSHDN
+                                                               30s                                                         S
+                                                                                                                          30s
+                       TIMER                                        INVALID  R_IN                    EDGE               TIMER
+                                                                                                    DETECT                 R
+-0.3V                  R
+
+INVALID ASSERTED IF ALL RECEIVER INPUTS ARE BETWEEN +0.3V AND -0.3V FOR                                      FORCEON
+AT LEAST 30s.
+                                                                             Figure 3c. AutoShutdown Plus Logic
+Figure 3a. INVALID Functional Diagram, INVALID Low
+
++2.7V                                                                                               FORCEOFF                    POWERDOWN*
+
+R_IN                                                                                                 FORCEON
+                                                               30s                                  AUTOSHDN
+
+                       TIMER                                        INVALID
+
+-2.7V                  R
+
+INVALID DEASSERTED IF ANY RECEIVER INPUT HAS BEEN BETWEEN +2.7V AND -2.7V         * POWERDOWN IS ONLY AN INTERNAL SIGNAL.
+FOR LESS THAN 30s.                                                                  IT CONTROLS THE OPERATIONAL STATUS OF
+                                                                                    THE TRANSMITTERS AND THE POWER SUPPLIES.
+Figure 3b. INVALID Functional Diagram, INVALID High
+                                                                             Figure 3d. Power-Down Logic
+Table 2. INVALID Truth Table
+                                                                             When shut down, the device's charge pumps turn off,
+        RS-232 SIGNAL  INVALID OUTPUT                                        V+ is pulled to VCC, V- is pulled to ground, the transmit-
+       PRESENT AT ANY                                                        ter outputs are high impedance, and READY
+       RECEIVER INPUT           High                                         (MAX3224E­MAX3227E) is driven low. The time
+                                Low                                          required to exit shutdown is typically 100µs (Figure 8).
+                 Yes                                                         By connecting FORCEON to INVALID, the MAX3224E­
+                                                                             MAX3227E/MAX3244E/MAX3245E shut down when no
+                  No                                                         valid receiver level and no receiver or transmitter edge is
+                                                                             detected for 30s, and wake up when a valid receiver
+peripheral transmitters are turned off, and the UART dri-                    level or receiver or transmitter edge is detected.
+ving the transmitter inputs is inactive. The system turns
+on again when a valid transition is applied to any                           RECEIVER INPUT LEVELS  +2.7V      INVALID HIGH
+RS-232 receiver or transmitter input. As a result, the sys-                                                   INDETERMINATE
+tem saves power without changes to the existing BIOS                                                +0.3V
+or operating system.                                                                                    0      INVALID LOW
+                                                                                                              INDETERMINATE
+Figures 3a and 3b depict valid and invalid RS-232                                                   -0.3V      INVALID HIGH
+receiver voltage levels. INVALID indicates the receiver
+input's condition, and is independent of FORCEON and                                                -2.7V
+FORCEOFF states. Figure 3 and Tables 1 and 2 sum-
+marize the operating modes of the MAX3224E­                                  Figure 4a. Receiver Positive/Negative Thresholds for INVALID
+MAX3227E/MAX3244E/MAX3245E. FORCEON and
+FORCEOFF override AutoShutdown Plus circuitry.
+When neither control is asserted, the IC selects
+between these states automatically based on the last
+receiver or transmitter input edge received.
+
+Maxim Integrated                                                                                                                            11
+MAX3224E/MAX3225E/
+
+MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+RS-232 Transceivers with AutoShutdown Plus
+
+    RECEIVER                                                                                                     } INVALID
+      INPUTS                                                                                                       REGION
+
+    TRANSMITTER
+           INPUTS
+
+    TRANSMITTER
+         OUTPUTS
+
+    INVALID  VCC   tINVL
+    OUTPUT
+                          tINVH                                                  tAUTOSHDN
+             0                                             tWU
+                                 tAUTOSHDN
+                                                                                            tWU
+
+             *VCC
+
+    READY    0
+
+                  V+
+                 VCC
+
+                    0
+                  V-
+    *MAX3224E­MAX3227E
+
+Figure 4b. AutoShutdown Plus, INVALID, and READY Timing Diagram
+
+By connecting FORCEON and FORCEOFF to INVALID,             discharges encountered during handling and assembly.
+the MAX3224E­MAX3227E/MAX3244E/MAX3245E shut               The driver outputs and receiver inputs of the
+down when no valid receiver level is detected and          MAX3224E­MAX3227E/MAX3244E/MAX3245E have extra
+wake up when a valid receiver level is detected (same      protection against static electricity. Maxim's engineers
+functionality as AutoShutdown feature on MAX3221E/         have developed state-of-the-art structures to protect
+MAX3223E/MAX3243E).
+                                                                    POWER-   MASTER SHDN LINE
+A mouse or other system with AutoShutdown Plus may               MANAGEMENT                             0.1F 1M
+need time to wake up. Figure 5 shows a circuit that
+forces the transmitters on for 100ms, allowing enough                 UNIT
+time for the other system to realize that the MAX3244E/
+MAX3245E is awake. If the other system outputs valid                                        FORCEOFF FORCEON
+RS-232 signal transitions within that time, the RS-232
+ports on both systems remain enabled.                                                           MAX3224E
+                                                                                                MAX3225E
+                    Software-Controlled Shutdown                                                MAX3226E
+If direct software control is desired, use INVALID to                                           MAX3227E
+indicate DTR or ring indicator signal. Tie FORCEOFF                                             MAX3244E
+and FORCEON together to bypass the AutoShutdown                                                 MAX3245E
+Plus so the line acts like a SHDN input.
+                                                           Figure 5. AutoShutdown Plus Initial Turn-On to Wake Up a
+                                  ±15kV ESD Protection     Mouse or Another System
+As with all Maxim devices, ESD-protection structures are
+incorporated on all pins to protect against electrostatic
+
+12                                                                                                            Maxim Integrated
+                                     MAX3224E/MAX3225E/
+
+ MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+  RS-232 Transceivers with AutoShutdown Plus
+
+                  RC 1M    RD 1500                                     RC 50M to 100M RD 330
+
+         CHARGE-CURRENT     DISCHARGE                                  CHARGE CURRENT         DISCHARGE
+          LIMIT RESISTOR    RESISTANCE                                  LIMIT RESISTOR        RESISTANCE
+
+ HIGH-               Cs   STORAGE           DEVICE             HIGH-                Cs        STORAGE     DEVICE
+VOLTAGE           100pF   CAPACITOR         UNDER             VOLTAGE            150pF        CAPACITOR   UNDER
+                                             TEST                                                          TEST
+   DC                                                            DC
+SOURCE                                                        SOURCE
+
+Figure 6a. Human Body ESD Test Model                          Figure 7a. IEC 1000-4-2 ESD Test Model
+
+        IP 100%           Ir            PEAK-TO-PEAK RINGING               I
+            90%                                                        100%
+                                        (NOT DRAWN TO SCALE)            90%
+AMPERES
+                                                              IPEAK
+          36.8%
+                          TIME
+            10%
+               0                tDL
+                 0 tRL    CURRENT WAVEFORM
+
+                                                                       10%
+
+Figure 6b. Human Body Current Waveform
+
+                                                              tr = 0.7ns to 1ns                           t
+
+                                                                                        30ns
+
+these pins against ESD of ±15kV without damage. The                                           60ns
+ESD structures withstand high ESD in all states: normal
+operation, shutdown, and powered down. After an ESD           Figure 7b. IEC 1000-4-2 ESD Generator Current Waveform
+event, Maxim's E versions keep working without
+latchup, whereas competing RS-232 products can                                                            ESD Test Conditions
+latch and must be powered down to remove latchup.             ESD performance depends on a variety of conditions.
+                                                              Contact Maxim for a reliability report that documents
+ESD protection can be tested in various ways; the             test setup, test methodology, and test results.
+transmitter outputs and receiver inputs of this product
+family are characterized for protection to the following                                                    Human Body Model
+limits:                                                       Figure 6a shows the Human Body Model and Figure 6b
+                                                              shows the current waveform it generates when dis-
+1) ±15kV using the Human Body Model                           charged into a low impedance. This model consists of
+                                                              a 100pF capacitor charged to the ESD voltage of inter-
+2) ±8kV using the Contact-Discharge Method specified          est, which is then discharged into the test device
+   in IEC 1000-4-2                                            through a 1.5k resistor.
+
+3) ±15kV using IEC 1000-4-2's Air-Gap Method.
+
+Maxim Integrated                                                                                                  13
+MAX3224E/MAX3225E/
+
+MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+RS-232 Transceivers with AutoShutdown Plus
+
+                                                        IEC 1000-4-2  5V/div                        FORCEON = FORCEOFF
+The IEC 1000-4-2 standard covers ESD testing and per-                      0                        T1OUT
+formance of finished equipment; it does not specifically
+refer to integrated circuits. The MAX3224E­MAX3227E,                  2V/div
+MAX3244E/MAX3245E help you design equipment that                           0
+meets Level 4 (the highest level) of IEC 1000-4-2, with-
+out the need for additional ESD-protection components.                5V/div  VCC = 3.3V            T2OUT
+                                                                           0  C1­C4 = 0.1F          READY
+The major difference between tests done using the
+Human Body Model and IEC 1000-4-2 is higher peak                                            5s/div
+current in IEC 1000-4-2, because series resistance is
+lower in the IEC 1000-4-2 model. Hence, the ESD with-                 Figure 8. Transmitter Outputs when Exiting Shutdown or
+stand voltage measured to IEC 1000-4-2 is generally                   Powering Up
+lower than that measured using the Human Body
+Model. Figure 7a shows the IEC 1000-4-2 model and                     can be used. The charge pump requires 0.1µF capaci-
+Figure 7b shows the current waveform for the 8kV, IEC                 tors for 3.3V operation. For other supply voltages, see
+1000-4-2, Level 4, ESD Contact-Discharge Method.                      Table 3 for required capacitor values. Do not use val-
+                                                                      ues smaller than those listed in Table 3. Increasing the
+The Air-Gap Method involves approaching the device                    capacitor values (e.g., by a factor of 2) reduces ripple
+with a charged probe. The Contact-Discharge Method                    on the transmitter outputs and slightly reduces power
+connects the probe to the device before the probe is                  consumption. C2, C3, and C4 can be increased without
+energized.                                                            changing C1's value. However, do not increase C1
+                                                                      without also increasing the values of C2, C3, C4,
+                                                    Machine Model     and CBYPASS, to maintain the proper ratios (C1 to
+The Machine Model for ESD tests all pins using a                      the other capacitors).
+200pF storage capacitor and zero discharge resis-
+tance. Its objective is to emulate the stress caused by               When using the minimum required capacitor values,
+contact that occurs with handling and assembly during                 make sure the capacitor value does not degrade
+manufacturing. Of course, all pins require this protec-               excessively with temperature. If in doubt, use capaci-
+tion during manufacturing, not just RS-232 inputs and                 tors with a larger nominal value. The capacitor's equiv-
+outputs. Therefore, after PC board assembly, the                      alent series resistance (ESR), which usually rises at low
+Machine Model is less relevant to I/O ports.                          temperatures, influences the amount of ripple on V+
+                                                                      and V-.
+ __________Applications Information
+                                                                                                  Power-Supply Decoupling
+                                     Capacitor Selection              In most circumstances, a 0.1µF VCC bypass capacitor
+The capacitor type used for C1­C4 is not critical for                 is adequate. In applications that are sensitive to power-
+proper operation; polarized or nonpolarized capacitors                supply noise, use a capacitor of the same value as
+                                                                      charge-pump capacitor C1. Connect bypass capaci-
+Table 3. Required Minimum Capacitance                                 tors as close to the IC as possible.
+Values
+                                                                                                          Transmitter Outputs
+        VCC      C1, CBYPASS  C2, C3, C4                                                             when Exiting Shutdown
+         (V)                                                          Figure 8 shows two transmitter outputs when exiting
+                      (µF)       (µF)                                 shutdown mode. As they become active, the two trans-
+    3.0 to 3.6                                                        mitter outputs are shown going to opposite RS-232 lev-
+    3.15 to 3.6        0.22       0.22                                els (one transmitter input is high, the other is low). Each
+    4.5 to 5.5          0.1        0.1
+    3.0 to 5.5        0.047       0.33
+                       0.22         1
+
+14                                                                                                  Maxim Integrated
+                                     MAX3224E/MAX3225E/
+
+ MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+  RS-232 Transceivers with AutoShutdown Plus
+
+transmitter is loaded with 3k in parallel with 1000pF.      T1IN                          5V/div
+The transmitter outputs display no ringing or undesir-
+able transients as they come out of shutdown. Note that                                   5V/div
+the transmitters are enabled only when the magnitude
+of V- exceeds approximately -3V.                            T1OUT
+
+                                           High Data Rates  R1OUT                         5V/div
+The MAX3224E/MAX3226E/MAX3244E maintain the
+RS-232 ±5.0V minimum transmitter output voltage even               VCC = 3.3V
+at high data rates. Figure 9 shows a transmitter loop-
+back test circuit. Figure 10 shows a loopback test result                      2s/div
+at 120kbps, and Figure 11 shows the same test at
+250kbps. For Figure 10, all transmitters were driven        Figure 10. MAX3224E/MAX3226E/MAX3244E Loopback Test
+simultaneously at 120kbps into RS-232 loads in parallel     Result at 120kbps
+with 1000pF. For Figure 11, a single transmitter was dri-
+ven at 250kbps, and all transmitters were loaded with       T1IN                          5V/div
+an RS-232 receiver in parallel with 250pF.
+
+The MAX3225E/MAX3227E/MAX3245E maintain the
+RS-232 ±5.0V minimum transmitter output voltage at
+data rates up to 1Mbps (MegaBaud). Figure 12 shows
+a loopback test result with a single transmitter driven at
+1Mbps and all transmitters loaded with an RS-232
+receiver in parallel with 250pF.
+
+                                                            T1OUT                         5V/div
+
+VCC                                                         R1OUT                         5V/div
+       CBYPASS
+
+                                                                   VCC = 3.3V
+
+                            VCC                                                2s/div
+
+                  C1+                     V+
+
+C1                          MAX3224E              C3*       Figure 11. MAX3224E/MAX3226E/MAX3244E Loopback Test
+                                                            Result at 250kbps
+                  C1-       MAX3225E
+
+                  C2+       MAX3226E      V-
+
+C2                          MAX3227E              C4
+
+                  C2-       MAX3244E
+
+                            MAX3245E
+
+                  T_ IN                   T_ OUT            T1IN                          5V/div
+
+                  R_ OUT                  R_ IN             T1OUT                         5V/div
+
+                  FORCEON                 5k      1000pF
+
+VCC               FORCEOFF                                  R1OUT                         5V/div
+
+                            GND                                    VCC = 3.3V
+
+                                                                               200ns/div
+
+      *C3 CAN BE RETURNED TO VCC OR GND.                    Figure 12. MAX3225E/MAX3227E/MAX3245E Loopback Test
+                                                            Result at 1Mbps
+Figure 9. Loopback Test Circuit
+
+Maxim Integrated                                                                                                 15
+MAX3224E/MAX3225E/
+
+MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+RS-232 Transceivers with AutoShutdown Plus
+
+           +3.3V
+
+                     0.1F                  26                     27
+                             28 C1+     VCC                 V+
+                             24 C1-
+       C1                     1 C2+     MAX3244E                 3    C3      COMPUTER SERIAL PORT
+    0.1F                      2         MAX3245E            V-        0.1F
+                                   C2-                                             +V
+       C2                    14 T1IN                                  C4           +V
+    0.1F                                                              0.1F         -V
+
+     LOGIC           13 T2IN                      T1OUT 9
+    INPUTS           12 T3IN                      T2OUT 10
+                                                  T3OUT 11
+
+                     20 R2OUTB                                                GND
+
+                     19 R1OUT                               R1IN 4            Tx
+
+                     18 R2OUT                     5k
+                     17 R3OUT                         R2IN 5
+
+       LOGIC                                      5k
+    OUTPUTS                                            R3IN 6
+
+                                                  5k                  RS-232
+                                                                      INPUTS
+
+                     16 R4OUT                               R4IN 7
+
+                     15 R5OUT                     5k                                                SERIAL
+                                                       R5IN 8                                       MOUSE
+
+               VCC   23 FORCEON                         5k                                                    Maxim Integrated
+                     22 FORCEOFF
+       TO POWER-     21 INVALID         GND
+    MANAGEMENT                             25
+
+               UNIT
+
+Figure 13a. Mouse Driver Test Circuit
+
+16
+                                     MAX3224E/MAX3225E/
+
+ MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+  RS-232 Transceivers with AutoShutdown Plus
+
+TRANSMITTER OUTPUT VOLTAGE (V)6                                                                                                                                                   Mouse Driveability
+                                                                                                                      MAX2343E-FIG15       The MAX3244E/MAX3245E are specifically designed to
+          5                                                                                                                                power serial mice while operating from low-voltage
+                                                                                                                                           power supplies. They have been tested with leading
+          4       VCC = 3.0V                VOUT+                                                                                          mouse brands from manufacturers such as Microsoft
+                                                                                                                                           and Logitech. The MAX3244E/MAX3245E successfully
+          3                                                                                                                                drove all serial mice tested and met their respective
+                                                                                                                                           current and voltage requirements. The MAX3244E/
+          2                                                                                                                                MAX3245E dual charge pump ensures the transmitters
+                                                                                                                                           supply at least ±5V during worst-case conditions.
+          1                          VOUT+                                                                                                 Figure 13b shows the transmitter output voltages under
+                                                                                                                                           increasing load current. Figure 13a shows a typical
+          0                                                                                                                                mouse connection.
+
+          -1                                                                                                                                       Interconnection with 3V and 5V Logic
+                                                                                                                                           The MAX3224E­MAX3227E/MAX3244E/MAX3245E can
+          -2                                                                                                                               directly interface with various 5V logic families, includ-
+                                                                                                                                           ing ACT and HCT CMOS. See Table 4 for more informa-
+          -3      VCC                VOUT-                                                                                                 tion on possible combinations of interconnections.
+
+          -4                                VOUT-                                                                                          Table 5 lists other Maxim ESD-powered transceivers.
+
+          -5
+
+          -6
+               0 1 2 3 4 5 6 7 8 9 10
+
+                  LOAD CURRENT PER TRANSMITTER (mA)
+
+Figure 13b. MAX324_E Transmitter Output Voltage vs. Load
+Current per Transmitter
+
+Table 4. Logic Family Compatibility with Various Supply Voltages
+
+      SYSTEM                  VCC SUPPLY                                                                                                                                    COMPATIBILITY
+POWER-SUPPLY                    VOLTAGE
+                                     (V)                                                                                              Compatible with all CMOS families
+  VOLTAGE (V)                                                                                                                         Compatible with all TTL and CMOS families
+                                     3.3                                                                                              Compatible with ACT and HCT CMOS, and with AC, HC, or CD4000 CMOS
+          3.3
+           5                          5
+           5                         3.3
+
+Table 5. ±15kV ESD-Protected, 3.0V to 5.5V Powered RS-232 Transceivers from Maxim
+
+   PART            SUPPLY      NO.    SUPPLY     Auto-                                                                                   Auto-  Human   IEC 1000-4-2  IEC 1000-4-2  GUARANTEED
+                  VOLTAGE       OF   CURRENT  Shutdown                                                                                Shutdown   Body      Contact       Air-Gap     DATA RATE
+MAX3241E                      Tx/Rx                                                                                                             Model                                     (kbps)
+MAX3243E           RANGE                (µA)      Plus                                                                                            (kV)   Discharge     Discharge
+MAX3244E               (V)                                                                                                                                    (kV)          (kV)
+MAX3245E
+MAX3232E  +3.0 to +5.5 3/5           300             --                                                                               --        ±15     ±8            ±15           250
+MAX3222E
+MAX3223E  +3.0 to +5.5 3/5           1               --                                                                               Yes       ±15     ±8            ±15           250
+MAX3224E
+MAX3225E  +3.0 to +5.5 3/5           1               Yes                                                                              --        ±15     ±8            ±15           250
+MAX3221E
+MAX3226E  +3.0 to +5.5 3/5           1               Yes                                                                              --        ±15     ±8            ±15           1Mbps
+MAX3227E
+          +3.0 to +5.5 2/2           300             --                                                                               --        ±15     ±8            ±15           250
+
+          +3.0 to +5.5 2/2           300             --                                                                               --        ±15     ±8            ±15           250
+
+          +3.0 to +5.5 2/2           1               --                                                                               Yes       ±15     ±8            ±15           250
+
+          +3.0 to +5.5 2/2           1               Yes                                                                              --        ±15     ±8            ±15           250
+
+          +3.0 to +5.5 2/2           1               Yes                                                                              --        ±15     ±8            ±15           1Mbps
+
+          +3.0 to +5.5 1/1           1               --                                                                               Yes       ±15     ±8            ±15           250
+
+          +3.0 to +5.5 1/1           1               Yes                                                                              --        ±15     ±8            ±15           250
+
+          +3.0 to +5.5 1/1           1               Yes                                                                              --        ±15     ±8            ±15           1Mbps
+
+Maxim Integrated                                                                                                                                                                           17
+MAX3224E/MAX3225E/
+
+MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+RS-232 Transceivers with AutoShutdown Plus
+
+___________________________________________________Typical Operating Circuits
+
+              +3.3V                                                                                +3.3V
+                                                                                                        26
+    CBYPASS    0.1F                       15       3       C3           CBYPASS   28 C1+                               27  C3
+                   2 C1+              VCC     V+           0.1F           0.1F    24 C1-             VCC         V+        0.1F
+          C1       4 C1-                                                           1 C2+
+       0.1F        5 C2+         MAX3226E*         7       C4                 C1   2 C2-       MAX3244E***             3   C4
+                   6 C2-         MAX3227E     V-           0.1F           0.1F    14 T1IN      MAX3245E          V-        0.1F
+          C2      11 T1IN
+      0.1F                                                                   C2                              T1OUT 9
+                                                                         0.1F
+
+                                              T1OUT 13
+
+                     9 R1OUT                   R1IN 8                             13 T2IN                     T2OUT 10
+                                              5k                                                              T3OUT 11
+                                                                                  12 T3IN                    INVALID 21
+
+                      1 READY    AutoShutdown INVALID 10    TO POWER-             22 FORCEOFF  AutoShutdown
+                     12 FORCEON       Plus                  MANAGEMENT            23 FORCEON        Plus
+                                                            UNIT
+                                              FORCEOFF 16
+                                                           VCC
+                                 GND                                              20 R2OUTB
+                                     14                                           19 R1OUT                   R1IN 4
+
+              +3.3V
+
+    CBYPASS    0.1F                      19        3                              18 R2OUT                   R2IN 5
+                   2 C1+              VCC     V+
+          C1       4 C1-                                   C3                     17 R3OUT                   R3IN 6
+      0.1F         5 C2+         MAX3224E**        7       0.1F
+                   6 C2-         MAX3225E     V-
+         C2       13 T1IN                                  C4
+      0.1F                                                 0.1F
+
+                                              T1OUT 17      RS-232                16 R4OUT                   R4IN 7
+                                              T2OUT 8       OUTPUTS
+    TTL/CMOS         12 T2IN
+       INPUTS
+
+                                                                                  15 R5OUT                   R5IN 8
+
+    TTL/CMOS         15 R1OUT                  R1IN 16     RS-232                              GND
+     OUTPUTS         10 R2OUT                 5k           INPUTS                                  25
+                                               R2IN 9
+                                              5k
+
+                      1 READY    AutoShutdown INVALID 11    TO POWER-     *MAX3226E/MAX3227E PIN OUT REFERS TO SSOP/TSSOP PACKAGES.
+                     14 FORCEON       Plus                  MANAGEMENT   **MAX3224E/MAX3225E PIN OUT REFERS TO DIP/ SSOP/TSSOP PACKAGES.
+                                                            UNIT        ***MAX3244E/MAX3245E PIN OUT REFERS TO SO/SSOP/TSSOP PACKAGES.
+                                              FORCEOFF 20
+                                                           VCC
+                                 GND
+                                     18
+
+18                                                                                                           Maxim Integrated
+                                     MAX3224E/MAX3225E/
+
+ MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+  RS-232 Transceivers with AutoShutdown Plus
+
+___________________________________________________________ Pin Configurations
+
+             +                         16 FORCEOFF                                             +            20 FORCEOFF                             +                             28 C1+
+                                       15 VCC                                                               19 VCC                                                                27 V+
+READY 1                                14 GND                                     READY 1                   18 GND                        C2+ 1                                   26 VCC
+                                       13 T1OUT                                                             17 T1OUT                                                              25 GND
+C1+ 2                                  12 FORCEON                                 C1+ 2                     16 R1IN                        C2- 2                                  24 C1-
+                                       11 T1IN                                                              15 R1OUT                                                              23 FORCEON
+V+ 3                                   10 INVALID                                 V+ 3                      14 FORCEON                     V- 3                                   22 FORCEOFF
+                                       9 R1OUT                                                              13 T1IN                                                               21 INVALID
+C1- 4             MAX3226E                                                        C1- 4                     12 T2IN                  R1IN 4                                       20 R2OUTB
+C2+ 5             MAX3227E                                                        C2+ 5                     11 INVALID                                                            19 R1OUT
+                                                                                  C2- 6           MAX3224E                           R2IN 5                                       18 R2OUT
+                                                                                                  MAX3225E                           R3IN 6                   MAX3244E            17 R3OUT
+                                                                                                                                                              MAX3245E            16 R4OUT
+C2- 6                                                                                                                                                                             15 R5OUT
+
+V- 7                                                                              V- 7                                               R4IN 7
+
+R1IN 8                                                                            T2OUT 8                                            R5IN 8
+
+                  SSOP/TSSOP                                                      R2IN 9                                             T1OUT 9
+
+                                                                                  R2OUT 10                                           T2OUT 10
+
+                                                                FORCEON                                                              T3OUT 11
+
+TOP VIEW                        T1OUT             R1OUT                           DIP/SSOP/TSSOP                                     T3IN 12
+
+                                       R1IN                              T1IN                                                        T2IN 13
+
+                                15 14 13 12 11                                                                                       T1IN 14
+
+      GND 16                                                                      10 T2IN                                                         SO/SSOP/TSSOP
+       VCC 17                                                                     9 INVALID
+FORCEOFF 18                            MAX3224E                                   8 R2OUT                   TOP VIEW     N.C.        C2-   C2+   N.C.  C1+           VCC    N.C.
+    READY 19                           MAX3225E                                   7 R2IN
+         V+ 20                                                                    6 T2OUT                                      V-                             V+
+                                                          *EP
+                  +                                                                                                           36 35 34 33 32 31 30 29 28
+                                       2 3 45
+                          1                                                                                              +
+
+                                                                                                              R1IN    1                                                           27 GND
+                                                                                                              R2IN                                                                26 C1-
+                                                                                                              R3IN    2                                                           25 FORCEON
+                                                                                                              R4IN                                                                24 FORCEOFF
+                                                                                                              R5IN    3                                                           23 INVALID
+                                                                                                              N.C.                                                                22 N.C.
+                                C1+    C1-        C2+           C2-      V-                                 T1OUT     4                                                           21 R2OUTB
+                                                                                                            T2OUT                                                                 20 R1OUT
+                                           TQFN                          FORCEON                            T3OUT     5                                                           19 R2OUT
+                                                                                                                                        MAX3245E
+                                12 11 10 9
+                                                                                                                      6
+
+TOP VIEW                                                 T1OUT                                                        7
+
+                                VCC          GND                                                                      8                                              *EP
+
+                                                                                                                      9
+
+                                                                                                                         10 11 12 13 14 15 16 17 18
+
+FORCEOFF 13                                                                       8 T1IN                                 N.C.  T3IN  T2IN  T1IN  N.C.  R5OUT  R4OUT  R3OUT  N.C.
+                                                                                  7 INVALID
+                  READY 14                                                        6 R1OUT                                                  TQFN
+                      V+ 15                                                       5 R1IN
+                                       MAX3226E
+                                       MAX3227E
+
+                  C1+ 16                                                 *EP
+
+                             +
+
+                                1            2           3               4
+
+                                C1-          C2+         C2-             V-
+
+                                                  TQFN                                                      *CONNECT EP TO GND.
+
+Maxim Integrated                                                                                                                                                                               19
+MAX3224E/MAX3225E/
+
+MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+RS-232 Transceivers with AutoShutdown Plus
+
+    Ordering Information (continued)                                    Chip Information
+
+    PART      TEMP RANGE PIN-PACKAGE              PROCESS: BICMOS
+
+MAX3225ECUP+  0°C to +70°C 20 TSSOP
+
+MAX3225ECTP+  0°C to +70°C 20 TQFN-EP*                                  Package Information
+
+MAX3225ECAP+  0°C to +70°C 20 SSOP                For the latest package outline information and land patterns
+                                                  (footprints), go to www.maxim-ic.com/packages. Note that a
+MAX3225ECPP+  0°C to +70°C 20 Plastic DIP         "+", "#", or "-" in the package code indicates RoHS status only.
+                                                  Package drawings may show a different suffix character, but the
+MAX3225EETP+  -40°C to +85°C 20 TQFN -EP*         drawing pertains to the package regardless of RoHS status.
+
+MAX3225EEUP+  -40°C to +85°C 20 TSSOP
+
+MAX3225EEAP+  -40°C to +85°C 20 SSOP              PACKAGE     PACKAGE   OUTLINE  LAND
+                                                      TYPE       CODE
+MAX3225EEPP+  -40°C to +85°C 20 Plastic DIP                      A16+2  NO. PATTERN NO.
+                                                    16 SSOP     U16+1
+MAX3225EAAP+ -40°C to +125°C 20 SSOP               16 TSSOP             21-0056  90-0106
+                                                  16 TQFN-EP   T1655+2
+MAX3226ECTE+  0°C to +70°C 16 TQFN-EP*                           P20+3  21-0066  90-0117
+                                                     20 DIP      A20+1
+MAX3226ECUE+  0°C to +70°C 16 TSSOP                 20 SSOP     U20+2   21-0140  90-0072
+                                                   20 TSSOP
+MAX3226ECAE+  0°C to +70°C 16 SSOP                20 TQFN-EP   T2055+5  21-0043  --
+                                                  28 Wide SO    W28+6
+MAX3226EEAE+  -40°C to +85°C 16 SSOP                28 SSOP      A28+1  21-0056  90-0094
+                                                   28 TSSOP     U28+2
+MAX3226EETE+  -40°C to +85°C 16 TQFN-EP*            36 TQFN    T3666+3  21-0066  90-0116
+
+MAX3226EEUE+  -40°C to +85°C 16 TSSOP                                   21-0140  90-0010
+
+MAX3226EAAE+ -40°C to +125°C 16 SSOP                                    21-0042  90-0109
+
+MAX3227ECAE+  0°C to +70°C 16 SSOP                                      21-0056  90-0095
+
+MAX3227ECTE+  0°C to +70°C 16 TQFN-EP*                                  21-0066  90-0171
+
+MAX3227ECUE+  0°C to +70°C 16 TSSOP                                     21-0141  90-0050
+
+MAX3227EEAE+  -40°C to +85°C 16 SSOP
+
+MAX3227EEAE/V+ -40°C to +85°C 16 SSOP
+
+MAX3227EETE+  -40°C to +85°C 16 TQFN-EP*
+
+MAX3227EEUE+  -40°C to +85°C 16 TSSOP
+
+MAX3227EAAE+ -40°C to +125°C 16 SSOP
+
+MAX3244ECWI+  0°C to +70°C 28 Wide SO
+
+MAX3244ECAI+  0°C to +70°C 28 SSOP
+
+MAX3244ECUI+  0°C to +70°C 28 TSSOP
+
+MAX3244EEWI+  -40°C to +85°C 28 Wide SO
+
+MAX3244EEAI+  -40°C to +85°C 28 SSOP
+
+MAX3244EEUI+  -40°C to +85°C 28 TSSOP
+
+MAX3245ECWI+  0°C to +70°C 28 Wide SO
+
+MAX3245ECAI+  0°C to +70°C 28 SSOP
+
+MAX3245ECTX+  0°C to +70°C 36 TQFN- EP*
+
+MAX3245EEAI+  -40°C to +85°C 28 SSOP
+
+MAX3245EEWI+  -40°C to +85°C 28 WIDE SO
+
+MAX3245EEUI+  -40°C to +85°C 28 TSSOP
+
+MAX3245EETX+  -40°C to +85°C 36 TQFN- EP*
+
++Denotes a lead(Pb)-free/RoHS-compliant package.
+*EP = Exposed pad.
+/V denotes an automotive qualified part.
+
+20                                                                               Maxim Integrated
+                                     MAX3224E/MAX3225E/
+
+ MAX3226E/MAX3227E/MAX3244E/MAX3245E
+
+±15kV ESD-Protected, 1µA, 1Mbps 3.0V to 5.5V,
+  RS-232 Transceivers with AutoShutdown Plus
+
+                                                                        Revision History
+
+REVISION REVISION   DESCRIPTION                                                                        PAGES
+NUMBER DATE                                                                                          CHANGED
+
+10  3/11            Added an automotive qualified part to the Ordering Information; changed all the      1, 20
+                    parts listed in the Ordering Information to lead free
+
+Maxim cannot assume responsibility for use of any circuitry other than circuitry entirely embodied in a Maxim product. No circuit patent licenses are implied.
+Maxim reserves the right to change the circuitry and specifications without notice at any time. The parametric values (min and max limits) shown in the Electrical
+Characteristics table are guaranteed. Other parametric values quoted in this data sheet are provided for guidance.
+
+Maxim Integrated 160 Rio Robles, San Jose, CA 95134 USA 1-408-601-1000                                          21
+
+© Maxim Integrated  The Maxim logo and Maxim Integrated are trademarks of Maxim Integrated Products, Inc.
+

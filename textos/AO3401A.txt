@@ -1,0 +1,341 @@
+                                                                                       AO3401A
+
+                                                                               30V P-Channel MOSFET
+
+General Description                                                  Product Summary
+
+The AO3401A uses advanced trench technology to                       VDS                              -30V
+provide excellent RDS(ON) , low gate charge and operation            ID (at VGS=-10V)                 -4.0A
+gate voltages as low as 2.5V. This device is suitable for            RDS(ON) (at VGS=-10V)            < 50m
+use as a load switch or other general applications.                  RDS(ON) (at VGS =-4.5V)          < 60m
+                                                                     RDS(ON) (at VGS=-2.5V)           < 85m
+
+                                       SOT23
+
+                        Top View              Bottom View                                          D
+
+                                                    D
+                  D
+
+                                       S                        G              G
+
+                                                        S                                          S
+
+                         G
+
+Absolute Maximum Ratings TA=25°C unless otherwise noted
+
+Parameter                                                  Symbol              Maximum                Units
+                                                                                   -30                  V
+Drain-Source Voltage                                       VDS                     ±12                  V
+                                                                                    -4
+Gate-Source Voltage                                        VGS                     -3.2                 A
+                                                                                   -27
+Continuous Drain        TA=25°C                            ID                      1.4                  W
+Current                 TA=70°C                                                    0.9                  °C
+
+Pulsed Drain Current C                                     IDM                 -55 to 150             Units
+                                                                                                      °C/W
+                              TA=25°C                      PD                                         °C/W
+Power Dissipation B TA=70°C                                                                           °C/W
+
+Junction and Storage Temperature Range                     TJ, TSTG
+
+Thermal Characteristics
+
+Parameter                                                  Symbol         Typ                 Max
+                                                                                               90
+Maximum Junction-to-Ambient A t  10s                            RJA       70                  125
+Maximum Junction-to-Ambient A D Steady-State                              100                  80
+
+Maximum Junction-to-Lead                  Steady-State          RJL       63
+
+Rev 3: Mar. 2011                                           www.aosmd.com                                     Page 1 of 5
+                                                                                                                       AO3401A
+
+Electrical Characteristics (TJ=25°C unless otherwise noted)
+
+Symbol             Parameter               Conditions                              Min Typ Max Units
+
+STATIC PARAMETERS
+
+BVDSS Drain-Source Breakdown Voltage       ID=-250µA, VGS=0V                       -30                                     V
+
+IDSS     Zero Gate Voltage Drain Current   VDS=-30V, VGS=0V                                                            -1
+                                                                                                                                  µA
+                                                                     TJ=55°C
+                                                                                                                       -5
+
+IGSS     Gate-Body leakage current         VDS=0V, VGS= ±12V                                                           ±100 nA
+
+VGS(th) Gate Threshold Voltage             VDS=VGS ID=-250µA                       -0.5  -0.9 -1.3 V
+
+ID(ON)   On state drain current            VGS=-10V, VDS=-5V                       -27                                     A
+
+                                           VGS=-10V, ID=-4.0A                            41                            50  m
+
+RDS(ON) Static Drain-Source On-Resistance                                TJ=125°C        62                            75
+                                           VGS=-4.5V, ID=-3.5A
+                                                                                         47                            60 m
+
+                                           VGS=-2.5V, ID=-2.5A                           60                            85 m
+
+gFS      Forward Transconductance          VDS=-5V, ID=-4.0A                             17                                S
+
+VSD      Diode Forward Voltage             IS=-1A,VGS=0V                                 -0.7 -1                           V
+
+IS       Maximum Body-Diode Continuous Current                                                                         -2  A
+
+DYNAMIC PARAMETERS
+
+Ciss     Input Capacitance                                                               645                               pF
+
+Coss     Output Capacitance                VGS=0V, VDS=-15V, f=1MHz                      80                                pF
+                                           VGS=0V, VDS=0V, f=1MHz
+Crss     Reverse Transfer Capacitance                                                    55                                pF
+
+Rg       Gate resistance                                                           4     7.8 12                            
+
+SWITCHING PARAMETERS
+
+Qg(10V) Total Gate Charge                                                                14                                nC
+
+Qg(4.5V) Total Gate Charge                 VGS=-10V, VDS=-15V, ID=-4.0A                  7                                 nC
+
+Qgs      Gate Source Charge                                                              1.5                               nC
+
+Qgd      Gate Drain Charge                                                               2.5                               nC
+
+tD(on)   Turn-On DelayTime                                                               6.5                               ns
+
+tr       Turn-On Rise Time                 VGS=-10V, VDS=-15V, RL=3.75,                  3.5                               ns
+
+tD(off)  Turn-Off DelayTime                RGEN=3                                        41                                ns
+
+tf       Turn-Off Fall Time                                                              9                                 ns
+
+trr      Body Diode Reverse Recovery Time IF=-4.0A, dI/dt=100A/µs                        11                                ns
+
+Qrr      Body Diode Reverse Recovery Charge IF=-4.0A, dI/dt=100A/µs                      3.5                               nC
+
+A. The value of RJA is measured with the device mounted on 1in2 FR-4 board with 2oz. Copper, in a still air environment with TA =25°C. The
+value in any given application depends on the user's specific board design.
+B. The power dissipation PD is based on TJ(MAX)=150°C, using  10s junction-to-ambient thermal resistance.
+C. Repetitive rating, pulse width limited by junction temperature TJ(MAX)=150°C. Ratings are based on low frequency and duty cycles to keep
+initialTJ=25°C.
+
+D. The RJA is the sum of the thermal impedence from junction to lead RJL and lead to ambient.
+E. The static characteristics in Figures 1 to 6 are obtained using <300µs pulses, duty cycle 0.5% max.
+F. These curves are based on the junction-to-ambient thermal impedence which is measured with the device mounted on 1in2 FR-4 board with
+
+2oz. Copper, assuming a maximum junction temperature of TJ(MAX)=150°C. The SOA curve provides a single pulse ratin g.
+
+THIS PRODUCT HAS BEEN DESIGNED AND QUALIFIED FOR THE CONSUMER MARKET. APPLICATIONS OR USES AS CRITICAL
+COMPONENTS IN LIFE SUPPORT DEVICES OR SYSTEMS ARE NOT AUTHORIZED. AOS DOES NOT ASSUME ANY LIABILITY ARISING
+OUT OF SUCH APPLICATIONS OR USES OF ITS PRODUCTS. AOS RESERVES THE RIGHT TO IMPROVE PRODUCT DESIGN,
+FUNCTIONS AND RELIABILITY WITHOUT NOTICE.
+
+Rev 3: Mar. 2011                           www.aosmd.com                                                               Page 2 of 5
+                                                                                                                                                                   AO3401A
+
+TYPICAL ELECTRICAL AND THERMAL CHARACTERISTICS
+
+             25                 4.5V                                                                               20
+                     10V                                                                                                    VDS=-5V
+
+             20                                                                                                    15
+
+-ID (A)      15                                                                          -ID(A)                    10
+                                                                              -2.5V
+
+             10
+
+                                                                                                                   5                 125°C                   25°C
+
+             5
+                                                                       VGS=-2.0V
+
+             0                                                                                                     0
+
+                0         1     2              3                     4               5                                  0   0.5      1       1.5  2          2.5        3
+
+                                            -VDS (Volts)                                                                                         -VGS(Volts)
+                       Fig 1: On-Region Characteristics (Note E)                                                           Figure 2: Transfer Characteristics (Note E)
+
+             100                                                                                                   1.8
+
+                80                                                                       Normalized On-Resistance  1.6               VGS=-10V
+                                                          VGS=-2.5V
+                                                                                                                                     ID=-4A
+                60
+RDS(ON) (m)                                              VGS=-4.5V                                                 1.4                                  VGS=-4.157V
+
+                                                                                                                                                        ID=-3.5A 5
+
+                                                                                                                   1.2                                             2
+
+                40                                                                                                                                VGS=-2.5V  10
+                                                          VGS=-10V                                                                                ID=-2.5A
+                                                                                                                   1
+
+                20                                                                                                 0.8
+
+                    0        2  4              6                     8               10                                 0 25 50 75 100 125 150 175
+
+                                      -ID (A)                                                                                        Temperature (°C)              0
+
+                       Figure 3: On-Resistance vs. Drain Current and                                                    Figure 4: On-Resistance vs. Junction Tem1p8erature
+
+                                Gate Voltage (Note E)                                                                                                 (Note E)
+
+             150                                                                                                   1.0E+01
+                                                                           ID=-4A
+                                                                                                                   1.0E+00
+             130
+                                                                                                                        40
+             110
+                                                                                                                   1.0E-01
+
+RDS(ON) (m)     90                    125°C                                              IS (A)                    1.0E-02  125°C
+                                                                                                                   1.0E-03
+                70                                                                                                                                25°C
+
+                50        25°C                                                                                     1.0E-04
+
+                30                                                                                                 1.0E-05
+                                                                                                                             0.0 0.2 0.4 0.6 0.8 1.0 1.2
+                    0        2     4           6                     8               10
+                                                                                                                                                        -VSD (Volts)
+                                                  -VGS (Volts)                                                                 Figure 6: Body-Diode Characteristics (Note E)
+                       Figure 5: On-Resistance vs. Gate-Source Voltage
+
+                                                    (Note E)
+
+Rev 3: Mar. 2011                                                        www.aosmd.com                                                                                 Page 3 of 5
+                                                                                                                                                                           AO3401A
+
+TYPICAL ELECTRICAL AND THERMAL CHARACTERISTICS
+
+              10                                                                                               1000
+                      VDS=-15V
+                                                                                                                800
+                      ID=-4A                                                                                                                                Ciss
+               8
+
+-VGS (Volts)  6                                                                              Capacitance (pF)  600
+
+              4                                                                                                400
+
+              2                                                                                                200           Coss
+
+              0                                                                                                0       Crss
+
+                          0               5                  10                    15                               0        5     10           15                20       25    30
+
+                                               Qg (nC)                                                                                 -VDS (Volts)
+
+                                   Figure 7: Gate-Charge Characteristics                                                     Figure 8: Capacitance Characteristics
+
+              100.0                                                                                            10000
+                                                                                                                1000
+                                                                                                                                                                  TA=25°C
+
+-ID (Amps)                10.0   RDS(ON)                                           10µs      Power (W)
+                           1.0   limited                                           100µs
+
+                                                                                   1ms                         100
+                                                                                   10ms
+
+                          0.1             TJ(Max)=150°C                                                        10
+
+                                          TA=25°C                                  10s
+
+                                                                                   DC
+
+                          0.0                                                                                       1
+
+                             0.01         0.1             1                  10         100                    0.00001 0.001                    0.1                    10      1000
+
+                                                         -VDS (Volts)                                                                           Pulse Width (s)
+                                   Figure 9: Maximum Forward Biased Safe                                               Figure 10: Single Pulse Power Rating Junction-to-
+
+                                          Operating Area (Note F)                                                                             Ambient (Note F)
+
+ZJA Normalized Transient     10                                                                                In descending order
+    Thermal Resistance              D=Ton/T                                                                    D=0.5, 0.3, 0.1, 0.05, 0.02, 0.01, single pulse
+                                    TJ,PK=TA+PDM.ZJA.RJA
+
+                              1 RJA=125°C/W
+
+                          0.1
+
+                          0.01                                                                                                  PD
+                                                               Single Pulse                                                           Ton
+                                                                                                                                             T
+
+                          0.001
+
+                             0.00001      0.0001          0.001              0.01            0.1                       1           10                             100      1000
+
+                                                                                       Pulse Width (s)
+                                               Figure 11: Normalized Maximum Transient Thermal Impedance (Note F)
+
+Rev 3: Mar. 2011                                                                 www.aosmd.com                                                                             Page 4 of 5
+                                                                                                                                                   AO3401A
+
+                                            Gate Charge Test Circuit & Waveform
+
+                                                                        +                      Vgs
+                                                                        -                                              Qg
+
+                                                                +                              -10V
+                                                                -
+                  VDC                                           Vds                                       Qgs Qgd
+                                                                +
+                                 Vgs+                      VDC
+                            Ig
+                                                                -DUT
+                                    -
+                                                 Resistive Switching Test Circuit & Waveforms                                                 Charge
+                                            RL
+                                                                                                                                                 90%
+                           Vds                                                                       ton                            toff        10%
+                                                                                               td(on) tr
+                      Vgs                                                  Vgs                                             td(off)        tf
+            Rg
+Vgs                                         DUT  VDC            Vdd
+
+                                                                           Vds
+
+                                            Unclamped Inductive Switching (UIS) Test Circuit & Waveforms
+
+                                         L                                                     2
+                                                                           EAR= 1/2 LIAR
+
+                          Vds                           Vgs                               Vds                                                 BVDSS
+                          Id                DUT                                Vdd                                                            I AR
+                     Vgs
+           Rg                                                            VDC
+
+Vgs                                                                                      Id
+
+                                                                                         Vgs
+
+Vds +                                       Diode Recovery Test Circuit & Waveforms
+                                                                                                    Q rr = - Idt
+                                    DUT
+                                                                                Vgs
+
+Vds -                                    L                                 -Isd                -I F                        t rr
+               Isd
+                                                                                                          dI/dt
+
+     Vgs                                          +                                                       -I RM
+Ig                                                     Vdd
+                                                                                                                                              Vdd
+                                                 VDC
+
+                                                             -             -Vds
+
+Rev 3: Mar. 2011                                                www.aosmd.com                                                                      Page 5 of 5
+

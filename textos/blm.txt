@@ -1,0 +1,99 @@
+                                            
+                                            BLM18HE152SN1#
+BLM18HE152SN1#
+                                            http://www.murata.com/zh-cn/products/productdetail?partno=BLM18HE152SN1%23
+
+                                                                                            "#"
+
+
+
+BLM18HE152SN1B    BLM18HE152SN1D            BLM18HE152SN1J
+
+                                                         
+
+                                            BLM18H/BLM18E series has a modified internal electrode
+                                            structure, that minimizes stray capacitance and
+     For general                            increases the effective frequency range.
+
+                                            Features (BLM18H series)
+                                            1. BLM18H series realizes high impedance at 1GHz and
+                                     
+B                                    1000       is suitable for noise suppression from 500MHz to
+D  180mm                             4000       GHz range. The impedance value of HG/HD-type is
+J  330mm                             10000      about three times as large as that of A/B-type at
+                                                1GHz, though the impedance characteristic of
+                                                HG/HD-type is similar to A/B-type at 100MHz or less.
+                                            2. HG-type is effective in noise suppression in wide
+                                                frequency range (several MHz to several GHz).
+                                                HB/HD-type for high-speed signal line provides a
+                                                sharper roll-off after the cut-off frequency.
+                                                HK-type for digital interface and HE-type for
+                                                optical pickup modules are effective in suppressing
+                                                the ringing because resistance especially grows in
+                                                the lower frequency.
+                                            3. The magnetic shielded structure minimizes crosstalk.
+
+                                            Features (BLM18E series)
+                                            1. Low DC Resistance and a large Rated Current are
+
+                                                suitable for noise suppression of the driver
+                                                circuit.
+                                            2. Excellent direct current characteristics
+                                            3. Thin type (t=0.5mm) is suitable for small and low
+                                                profile equipment such as DSC, cellular phones.
+
+                                                             1 / 3
+1.
+2.                                                          2022/02/22
+
+                          URL : https://www.murata.com/
+                                     
+                                     BLM18HE152SN1#
+BLM18HE152SN1#
+                                     http://www.murata.com/zh-cn/products/productdetail?partno=BLM18HE152SN1%23
+
+                                                                                     "#"
+
+             SMD
+             1.6mm
+             ±0.15mm
+             0.8mm
+             ±0.15mm
+             0.8mm
+             ±0.15mm
+             -55 to 125
+             0.006g
+             1
+()           500mA
+             400mA
+(at 85)      0.5
+(at 125)     1500
+(max)        ±25%
+(at 100MHz)  1500
+(at 100MHz)  (Typ.)
+(at 1GHz)    1608
+(at 1GHz)
+(mm)
+
+                                                          2 / 3
+1.
+2.                                                       2022/02/22
+
+                          URL : https://www.murata.com/
+                                     
+                                     BLM18HE152SN1#
+BLM18HE152SN1#
+                                     http://www.murata.com/zh-cn/products/productdetail?partno=BLM18HE152SN1%23
+      
+                                                                                     "#"
+
+-                                                        
+
+                                                            3 / 3
+
+                                                           2022/02/22
+1.
+2.
+
+                          URL : https://www.murata.com/
+

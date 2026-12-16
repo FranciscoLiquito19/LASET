@@ -1,0 +1,464 @@
+                                   EVAL-ADM3055EEBZ User Guide
+
+                                                                                   UG-1372
+
+One Technology Way · P.O. Box 9106 · Norwood, MA 02062-9106, U.S.A. · Tel: 781.329.4700 · Fax: 781.461.3113 · www.analog.com
+
+Evaluating the ADM3055E 5 kV rms, Signal and Power Isolated, CAN Transceiver for
+                                                  CAN FD
+
+FEATURES                                                            GENERAL DESCRIPTION
+
+ADM3055E with isoPower integrated, isolated, dc-to-dc               The EVAL-ADM3055EEBZ allows the user to evaluate the
+   converter                                                        ADM3055E and the ADM3057E isolated signal and power
+                                                                    transceivers for controller area network (CAN) or CAN with
+2-layer PCB with low radiated emissions, passes EN55022             flexible data rate (CAN FD) networks. The EVAL-ADM3055EEBZ
+   Class B                                                          allows all of the input and output functions to work without the
+                                                                    need for external components.
+On-board LDO for 6 V to 9 V supply, providing 5 V to the
+   ADM3055E VCC pin                                                 Based on the Analog Devices, Inc., iCoupler® technology, the
+                                                                    ADM3055E and the ADM3057E integrate logic side on-off keying
+Screw terminal connectors include                                   (OOK) signal isolation channels and an Analog Devices
+   6 V to 9 V LDO, 5 V power supply to the VCC pin and the VIO pin  isoPower® dc-to-dc converter to provide regulated, isolated power
+   5 V direct power supply to VCC pin                               that is well below EN55022 Class B limits when transmitting on
+   1.7 V to 5.5 V direct power supply to the VIO pin                a 2-layer printed circuit board (PCB) with ferrites.
+   TXD pin, RXD pin, STBY pin, SILENT pin, AUXIN pin,
+      AUXOUT pin, and RS pin signals                                The EVAL-ADM3055EEBZ comes populated with an ADM3055E.
+   Divided PCB return planes for GND1 and GND2
+
+SMA connectors for TXD pin and RXD pin signals
+
+EVALUATION KIT CONTENTS                                             Full specifications of the ADM3055E and the ADM3057E can be
+                                                                    found in the ADM3055E and the ADM3057E data sheets, available
+EVAL-ADM3055EEBZ evaluation board                                   from Analog Devices and must be consulted in conjunction with
+ADM3055EBRIZ                                                        this user guide when using the EVAL-ADM3055EEBZ.
+ADP7104
+
+LTC6900                                                             The EVAL-ADM3055EEBZ is compatible and can be used to
+                                                                    evaluate the ADM3057E. The ADM3055E and the ADM3057E
+DOCUMENTS NEEDED                                                    differ by package and isolation capabilities, but both devices are
+                                                                    functionally equivalent for evaluation.
+ADM3055E and ADM3057E data sheets
+
+                                           PHOTOGRAPH OF EVAL-ADM3055EEBZ
+
+                                                                                         17013-001
+
+PLEASE SEE THE LAST PAGE FOR AN IMPORTANT       Figure 1.
+WARNING AND LEGAL TERMS AND CONDITIONS.    Rev. A | Page 1 of 9
+UG-1372                                                                                                            EVAL-ADM3055EEBZ User Guide
+
+TABLE OF CONTENTS                                                                                            PCB Layout Recomendations ......................................................3
+                                                                                                             EN55022 Radiated Emissions Test Results ................................4
+Features .............................................................................................. 1  Evaluation Board Schematic and Artwork.....................................5
+Evaluation Kit Contents................................................................... 1               Ordering Information .......................................................................8
+Documents Needed .......................................................................... 1                Bill of Materials..............................................................................8
+General Description ......................................................................... 1            Related Links......................................................................................8
+Photograph of EVAL-ADM3055EEBZ .......................................... 1
+Revision History ............................................................................... 2
+Evaluation Board Hardware ............................................................ 3
+
+  Using the Evaluation Board ........................................................ 3
+
+REVISION HISTORY
+
+11/2018--Rev. 0 to Rev. A
+Changes to Features Section and General Description Section . 1
+Changes to PCB Layout Recommendations Section ................... 3
+Changes to Figure 5 .......................................................................... 5
+Changes to Table 3............................................................................ 8
+
+8/2018--Revision 0: Initial Version
+
+Rev. A | Page 2 of 9
+EVAL-ADM3055EEBZ User Guide                                                                                UG-1372
+
+EVALUATION BOARD HARDWARE                                            To reduce the level of electromagnetic radiation, increase the
+                                                                     impedance to high frequency currents between the VISOOUT pin
+USING THE EVALUATION BOARD                                           and the VISOIN pin and between the GNDISO pins and the GND2
+                                                                     pins and PCB connections. Using this method of emissions
+Figure 1 shows the EVAL-ADM3055EEBZ. The VCC and VIO                 suppression controls the radiating signal at its source by placing
+supply pins of the ADM3055E device must be supplied with             surface-mount ferrite beads in series with the VISOOUT pin and
+input power. The VCC and VIO pins can be powered directly with       the GNDISO pins (see E1 and E2 ferrites in Figure 5). The
+separate supplies or through the fixed output 5 V on-board low       impedance of the ferrite bead is approximately 1.8 k between
+dropout regulator (LDO). The LDO input supply requires a             the 100 MHz and 1 GHz frequency range. This impedance
+power supply voltage of 6 V to 9 V and connects to Pin 1 of          value reduces the emissions at the 180 MHz primary switching
+Screw Terminal P1 (marked VIN_LDO on the silkscreen) and             frequency and the 360 MHz secondary side, rectifying frequency
+Pin 2 of Screw Terminal P1 (marked RTN_LDO on the                    and harmonics. See Table 1 for examples of appropriate surface-
+silkscreen). As shipped in the default configuration, the 5 V        mount ferrite beads.
+LDO output is routed to the VCC pin only. To route the 5 V
+LDO output to the VIO pin, populate R7 with a 0  resistor.           Table 1. Surface-Mount Ferrite Beads
+
+Using the LDO, the complete board can be powered by a 9 V            Manufacturer        Part No.
+battery (when testing for electromagnetic compatibility (EMC),
+for example). The ADP7104 LDO features reverse current               Taiyo Yuden         BKH1005LM182-T
+protection and can be left unpowered and connected to the
+evaluation board VCC trace when supplying power directly             Murata Electronics  BLM15HD182SN1
+to the VCC pin of the ADM3055E.
+                                                                     Note that the ADM3055E and the ADM3057E are self contained
+Start with 100 mil jumpers on JP2 and JP1, pulling the SILENT pin    solutions. The devices are not rated for supplying external
+and STBY pin signals low for normal operation. Select either the     power to additional bus side circuitry beyond the ADM3055E
+0  R3 resistor for full speed mode or the 47 k R4 resistor for       or the ADM3057E power requirements. Supplying power to
+slope control mode with the 100 mil jumper on JP4. Do not leave      additional external loads beyond the ADM3055E or the
+the RS signal floating because this disables the transceiver and is  ADM3057E devices themselves causes higher operating
+not a valid mode of operation.                                       temperatures, increased emissions, and is not supported.
+
+PCB LAYOUT RECOMENDATIONS                                            To pass EN55022 Class B on a 2-layer PCB, the following layout
+                                                                     guidelines are recommended (refer to Figure 2 and Figure 5):
+The ADM3055E and the ADM3057E use a 180 MHz oscillator
+frequency to pass power through their chip scale transformers.       · Place ferrite beads between the PCB trace or plane
+Bypass capacitors are required for several operating frequencies.         connections and VISOOUT (Pin 19) and GNDISO (Pin 18
+Noise suppression requires low inductance and a high frequency            and Pin 20).
+capacitor. Ripple suppression and proper regulation require a
+large value capacitor. These capacitors are most effective and       · Do not connect VISOOUT (shown in Figure 5) to a power
+required to be connected directly adjacent to the VISOOUT pin             plane. Connect VISOOUT to VISOIN using a PCB trace.
+and the GNDISO pin and directly adjacent to the VCC pin and
+the GND1 pin. To suppress noise and reduce ripple, a parallel        · Ensure that VISOOUT (Pin 19) is connected first through a
+combination of at least two capacitors is required. The                   ferrite before connecting the pin to the VISOIN (Pin 16), as
+recommended capacitor values for VISOOUT are 0.22 µF and 10 µF.           shown in Figure 2.
+The recommended capacitor values for the VCC pin are 0.1 µF
+and 10 µF. The smaller capacitors must have low equivalent           · Ensure that GNDISO (Pin 18) is connected by a trace to the
+series resistance (ESR) and have a total lead length between the          other GNDISO pin (Pin 20) on the inside (device side) of the
+capacitor and the respective input power supply pin of less than          C4 0.22 µF capacitor, as shown in Figure 2.
+2 mm to be effective.
+                                                                     · Ensure that the 0.22 µF capacitor is connected between
+                                                                          VISOOUT (Pin 19) and GNDISO (Pin 18 and Pin 20) on the
+                                                                          device side of the ferrite beads.
+
+                                                                     · Ensure that there is a keep out area in the PCB layout
+                                                                          around the ferrites, as shown in Figure 2 (no PCB planes
+                                                                          under or alongside E1 and E2).
+
+                                                                     · Place the power delivery circuit in close proximity to the
+                                                                          ADM3055E device to ensure that the VCC trace is as short
+                                                                          as possible. The EVAL-ADM3055EEBZ PCB has a power
+                                                                          delivery circuit located on the PCB with a short trace from
+                                                                          the ADP7104 regulator output (Pin 1, U3) to VCC (Pin 3, U1).
+                                                                          This layout example minimizes the loop area in which high
+                                                                          frequency current can flow. An increase in the loop area
+                                                                          results in an increase in the emissions levels.
+
+                             Rev. A | Page 3 of 9
+UG-1372                                                                                                                 EVAL-ADM3055EEBZ User Guide
+
+                Figure 2. Layout Example for EVAL-ADM3055EEBZ                                                       80
+
+EN55022 RADIATED EMISSIONS TEST RESULTS                                                                             70
+
+The EVAL-ADM3055EEBZ passes the EN55022 Class B                    RADIATED EMISSIONS (dB µV/m)                     60
+standard. Table 2 provides the EN55022 emissions test results
+summary of the EVAL-ADM3055EEBZ.                                                                                    50                                             EN55032
+The EVAL-ADM3055EEBZ was configured and tested with
+5.0 V power supplied to the VCC pin and the VIO pin from the                                                                                                       CLASS A
+ADP7104 regulator output. The on-board LTC6900 generates
+the clock signal input to the TXD pin and can be set to a given                                                     40                                             EN55032
+frequency with the on-board potentiometer at R15. The
+ADP7104 regulator input is supplied from a standard 9 V                                                                                                            CLASS B
+battery.
+Figure 3 shows the measurements carried out according to the                                                        30
+EN55032 Class B standard in a semianechoic chamber at 10 m
+from 30 MHz to 1 GHz. Figure 3 shows the results of the peak                                                        20
+horizontal scan (the worst case), and Figure 4 shows the results
+of the peak vertical scan. Table 2 shows the tabulated quasi peak                                                   10
+(QP) results. These results demonstrate that the ADM3055E has
+a greater than 6.0 dB margin below EN55032 Class B limits on a                                                      0                                                       17013-003
+2-layer PCB with the use of ferrite beads.
+                                                                                                                    30  100                                        1000
+
+                                                                                                                                      FREQUENCY (MHz)
+
+                                                                 17013-002                                        Figure 3. Peak Horizontal Scan from 30 MHz to 1 GHz with 5 Mbps Signal to
+                                                                                                                                              TXD with 60  Termination
+                                                                                      RADIATED EMISSIONS (dB µV/m)
+                                                                                                                    80
+
+                                                                                                                    70
+
+                                                                                                                    60
+
+                                                                                                                    50                                             EN55032
+
+                                                                                                                                                                   CLASS A
+
+                                                                                                                    40                                             EN55032
+
+                                                                                                                                                                   CLASS B
+
+                                                                                                                    30
+
+                                                                                                                    20
+
+                                                                                                                    10
+
+                                                                                                                    0                                                       17013-004
+
+                                                                                                                    30  100                                        1000
+
+                                                                                                                                      FREQUENCY (MHz)
+
+                                                                   Figure 4. Peak Vertical Scan from 30 MHz to 1 GHz with 5 Mbps Signal to TXD
+                                                                                                   with 60  Termination
+
+Table 2. EVAL-ADM3055EEBZ Test Results (QP Measurements)
+
+TXD Data Rate (Mbps)  Frequency  QP Level  Limit EN55032                                                            QP Margin from    Antenna          Antenna     Pass/Fail
+5                     (MHz)      (dBµV/m)  Class B (dBµV/m)                                                         Limit EN55032     Position         Height (m)  Pass
+5                     313.375    23.5      37                                                                       Class B (dBµV/m)  Horizontal       3           Pass
+5                     410.541    28.5      37                                                                                         Horizontal       1.8         Pass
+5                     428.412    26.7      37                                                                       -13.5             Horizontal       2.2         Pass
+5                     431.666    27.7      37                                                                       -8.5              Horizontal       2           Pass
+5                     849.536    28.8      37                                                                       -10.3             Horizontal       1           Pass
+                      934.5      29.5      37                                                                       -9.3              Horizontal       1
+                                                                                                                    -8.2
+                                                                                                                    -7.5
+
+                                           Rev. A | Page 4 of 9
+                                                                                 P1                                          E3                                                                                                                                                                                                                                                                                                        EVAL-ADM3055EEBZ User Guide
+                                                                                                                                                                                                                                                                                                                                                                                                                                 EVALUATION BOARD SCHEMATIC AND ARTWORK
+                                                                                      1          VIN_LDO                  1       2                             VREG                                             R14
+                                                                                                 RTN_LDO
+                                                                691 213 710 002                                                                              C14                                           VIO                                VIO_R14
+                                                                                                                                                             10µF
+                                                                                      2                                                                                                                                 0
+
+                                                                                                                C17 1500                    C16
+                                                                                                                                            390pF
+                                                                                                                390pF        E4
+
+                                                                                                                          1       2                                                  POWER SUPPLY DECOUPLING CAPS
+
+                                                                                                                                                                           VCC                                                                VIO
+                                                                                                                                                                                                                                                         PLACE C3 NEAR PIN4
+                                                                                                                          1500                               AGND1                             PLACE C1 NEAR P1
+
+                                                                                 P10                     AGND1                                                                       C1                                                                 C9
+                                                                                                                                                                                     10µF                                                               10µF
+                                                                                         1  VCC
+                                                                                         2  VIO
+                                                                                         3
+                                                                                                                                                                                     AGND1                                                           AGND1
+                                                                691213710003
+
+                                                                                 P2                                                                                   PLACE C10 AND C2 NEXT TO PIN2 AND PIN3
+
+                                                                                      1                   AGND1
+
+                                                                691 213 710 002       2     RXD                                                                                          C10                      C4
+                                                                                                                                                                                         10µF                     0.1µF
+                                                                                 P9                                                                                                    AGND1                                                                                           PLACE C4, E1, E2 AND C6 NETWORK NEXT TO PIN 19                                           AUXOUT                P5
+                                                                                                                                                                                                                 AGND1
+                                                                                            SILENT                                                                    PLACE C3 AND C5 NEAR PIN4                                                                                                                                                                                                   1
+                                                                                      1     TXD                                                                                                                                                                                                                                                                                                   2
+
+                                                                691 213 710 002       2                                                                                                                                                                                                                                  E2                                                        691 213 710 002
+                                                                                                                                                                                                                                                                                                                                                                                AGND2
+                                                                                                                                                      J1                                                                                                                              VISOOUT                         1                      2             VISOIN
+                                                                                                                                               1
+                                                                                                                                     2345                                     C2                                C3                                                                             C7            1.8k AT 100MHz                                C6
+                                                                                                                                                                              0.1µF                             0.01µF                                                                         0.1µF                                                       10µF
+                          Figure 5. EVAL-ADM3055EEBZ Schematic                                                                          5-1814832-1                                                                                                                   U1                                                 E1                                                                           P6
+Rev. A | Page 5 of 9                                                                                                                      AGND1                            AGND1                                                                                                                                                                           AGND2
+                                                                                                                                                                                                                                                     1  GND1      GNDISO    20                                     1                      2                                                CANH   1
+                                                                                                                                                         J2       TP3                                                                                2                      19                                                                                                                    2
+                                                                                                                                                    1        1 ORG                                              AGND1
+                                                                                                                                        2345
+                                                                                                                                                                                           DNI  C15                                                  3 GND1 VISOOUT 18
+                                                                                                                                                                                     AGND1      C0402                                                4 VCC        GNDISO 17                       AGND3
+                                                                                                                                                                                                                                                                                                            1.8k AT 100MHz                                                                 691 213 710 002
+                                                                                                                                                                                                                                                                                                            VISOIN
+                                                                                                                                                                                                           R5                                        5  VIO       AUXOUT    16
+                                                                                                                                                                                                                                                        RXD         VISOIN  15
+                                                                                                                                                                                                           0                                         6                                                                                               TP11                       AGND2
+                                                                                                                                                                                                                                                                                                                                                1 ORG
+                                                                                                                     TP2                                                                                                                                 SILENT   GND2 14
+                                                                                                                1 ORG                                                                                                                                7
+                                                                                                                                                                                                                                                        TXD       CANH
+                                                                                                                                                                                                                                                     8                      13
+                                                                                                                                                                                                                                                        STBY      CANL
+                                                                                                                                                                                                                                                     9                      12
+                                                                                                                                                                                                                                              10 AUXIN            RS 11                                                                                    R1  60.4
+                                                                                                                                                                                                                                                                                                                                                               R0805            R13
+                                                                                                                                                                                                                                                        GND1      GND2                    C5                C11                                                                 0 DNI
+                                                                                                                                                                                                                                                                                          0.01µF            0.1µF                                                  C8
+                                                                                                                                                                                                                                                        ADM3055EBRIZ                     AGND2
+                                                                                                                                                                                                                                                                                                            AGND2
+                                                                                                                                                                                                                                                                                AGND2                                                                                           AGND2
+
+                                                                                                                                                                                                                                                                                                                                                               4700pF                                             P7
+
+                                                                PLACE P3 AND P4 TO INTERLOCK                                                    5-1814832-1                                                                                                                                                                                                                                                    1
+                                                                                                                                      AGND1                                                                                                                                                                                                                                                CANL
+                                                                                            P3                                                                                                                                                                                                                                                             R2  60.4
+                                                                                                                                                           JP3                                                                                                                                                                                                                                                 2
+                                                                                                 1                     AGND1                          VIO_R14                                                                                 AGND1                                                                                                            R0805                       691 213 710 002
+                                                                                                                                                                                                                                                                                                                                                                         AGND2
+                                                                                                 2        STBY                                                                                                                                                                                               JP4
+                                                                                                                                                                                                                                                                                                                 12                                  TP12
+                                                                                                                                                                                                                                                                                                                                                1 ORG
+                                                                                                                                                                                                                                                                                                                   A
+                                                                      VCC             691 213 710 002     AUXIN                                                                                                                                                                                                       3 B4                                                                                  P8
+                                                                                                P4            AGND1                                                                                                                                                                                                          61300421121                                        RS
+                                                                DNI                                   1
+                                                                R7                                    2                                                                                                                                                      TP1                                                                                                                                        1
+                                                                0                                                                                                                                                                                       1 ORG                                                                                                                                           2
+                                                                                      691 213 710 002
+                                                                                                                                                                                                                                                           VCC                                                                                                                      691 213 710 002
+
+                                                                                                                                                                         JP2                           JP1                                                                                                   R3          R4
+                                                                                                                                                                      VIO_R14                   VIO_R14
+                                                                                                                                                                A                                                                                                                                            0           47k
+                                                                                                                                                                    B
+                                                                                                                                                                         61300421121                                                                                                                                                                            TP10                       AGND2
+                                                                                                                                                                                                A                                                                                                                                                          1 ORG
+                                                                         VIO                                                                                                                        B
+                                                                                                                                                                                                          61300421121
+                                                                                                                                                                                                                                       A                                                                     AGND2 AGND2
+                                                                                                                                                                                                                                           B
+
+                                                                                                                                                                    AGND1            AGND1                                                    AGND1     TP4                      TP5                   TP6
+                                                                                                                                                                                                                                                                            1 ORG                 1 ORG
+                                                                                 DNI                                              U2        DNI                     C13                                                                                 1 ORG                                                                                              VISOIN
+                                                                                                                                            R11                     10µF
+                                                                VIO_R14          R12                                                                                                                                                                                                                                                                               TP13
+                                                                                                                                                       TXD                                                                                                                                                                                                    1 ORG
+                                                                                 0                                           V+       OUT   0
+                                                                                                                             GND       DIV
+                                                                                                                             SET                       VCC                                      U3                                                                                                                                                                                   TP14              TP15
+                                                                                                                                                                                                                                                                                                                                                                                1 BLK             1 BLK
+                                                                                            R6           C12                                   R9                                    1                  8               VREG                            VIO                  SILENT                AUXIN                   TP16
+                                                                                            24.9k        0.1µF                                 0                                         VOUT    VIN                                                                             TP8                   TP9            1 ORG
+                                                                                                                          LTC6900CS5#PBF
+                                                                                                         AGND1                                                                       2                  7                                                                   1 BLK                 1 BLK               RS
+                                                                                            DNI                                                                                      3 SENSE      PG 6                                                       TP7
+                                                                                                                                                                                                GND                                                     1 ORG                   AGND1                 AGND1
+                                                                                                                                                                                         GND
+                                                                                                                                                                                     4                  5
+                                                                                                                                                                                                  EN
+                                                                                                                                                                                         NC
+
+                                                                                                                                                                                     EPAD
+
+                                                                                            R8                                                                                       EPAD
+
+                                                                                 R15        0                                                                                                                                                                                                                                                              AUXOUT               AGND2             AGND2
+
+                                                                         CW      1M                                                         AGND1                                                                                                                                                                                                                                                                     17013-007
+
+                                                                                                                                                                AGND1 ADP7104ARDZ-5.0
+
+                                                                                                                                                                                                                                                        STBY                                                                                                                                                                     UG-1372
+
+                                                                                                                                                                                                                AGND1
+UG-1372                                        EVAL-ADM3055EEBZ User Guide
+
+                                                        17013-008
+
+         Figure 6. EVAL-ADM3055EEBZ Primary Silkscreen
+
+                                                        17013-009
+
+         Figure 7. EVAL-ADM3055EEBZ Top Layer
+
+                                                        17013-010
+
+         Figure 8. EVAL-ADM3055EEBZ Bottom Layer
+                         Rev. A | Page 6 of 9
+EVAL-ADM3055EEBZ User Guide                                   UG-1372
+
+                                                   17013-011
+
+Figure 9. EVAL-ADM3055EEBZ Bottom Silkscreen
+
+                             Rev. A | Page 7 of 9
+UG-1372                                                                                EVAL-ADM3055EEBZ User Guide
+
+ORDERING INFORMATION                                             Description                     Supplier          Part No.
+                                                                                                 Analog Devices    ADM3055EBRIZ
+BILL OF MATERIALS                                                5 kV rms signal and power
+                                                                 isolated CAN FD transceiver     Analog Devices    LTC6900CS5#PBF
+Table 3.                                                         Low power, 1 kHz to 20 MHz
+Name                                                             resistor set SOT-23 oscillator  Analog Devices    ADP7104ARDZ-5.0
+U1                                                               20 V, 500 mA, low noise,
+                                                                 complimentary metal-oxide       Wurth Elektronik  885012207026
+U2                                                               semiconductor (CMOS) LDO        Wurth Elektronik  885012206046
+                                                                 Capacitors, 10 µF, X7R, 0805    AVX               0603YC391KAT2A
+U3                                                               Capacitors, 0.1 µF, X7R, 0603   Wurth Elektronik  885012206014
+                                                                 Capacitors, 390 pF, X7R, 0603   Wurth Elektronik  885012207090
+C1, C6, C9, C10, C13, C14                                        Capacitors, 0.01 µF, X7R, 0603  Taiyo Yuden       BKH1005LM182-T
+C2, C4, C7, C11, C12                                             Capacitor, 4.7 nF, X7R, 0805
+C16, C17                                                         Ferrite beads, 1.8 k at         Murata            BLM18HE152SN1D
+C3, C5                                                           100 MHz, 0402                   TE Connectivity   5-1814832-1
+C8                                                               Ferrite beads, 1500 , 0603
+E1, E2                                                           Connectors, Subminiature,       Wurth Elektronik 61300421121
+                                                                 Version A (SMA)
+E3, E4                                                           100 mil (2.54 mm) connectors,   FCI               65474-001LF
+J1, J2                                                           PCB, HDR
+                                                                 100 mil (2.54 mm) jumper        Wurth Elektronik 691 213 710 002
+JP1, JP2, JP3, JP4                                               Connectors, 2-position screw
+                                                                 terminal block                  Wurth Elektronik 691213710003
+Not applicable                                                   Connector, 3-position screw
+P1, P2, P3, P4, P5, P6, P7, P8, P9                               terminal block                  Panasonic         ERJ-6ENF60R4V
+                                                                 Resistors, 60.4 , 1/8 W, 0805   Panasonic         ERJ-3GEY0R00V
+P10                                                              Resistors, 0 , 1/10 W, 0603     Bourns            3296W-1-105LF
+                                                                 Potentiometer, 1 M              Panasonic         ERJ-PA3F4702V
+R1, R2                                                           Resistor, 47 k, 1/4 W, 0603     Panasonic         ERJ-2GE0R00X
+R3, R9, R14                                                      Resistor, 0 , 1/10 W, 0402      Panasonic         ERA-3AEB2492V
+R15                                                              Resistor, 24.9 k, 1/10 W, 0603  Keystone          5003
+R4                                                               Orange test points              Vero              20-2137
+R5                                                               Black test points               AVX               04023A1R0BAT2A
+R6                                                               Capacitor, 1 pF, 0402 (not
+TP1, TP2, TP3, TP4, TP5, TP6, TP7, TP10, TP11, TP12, TP13, TP16  installed)                      Panasonic         ERJ-3GEY0R00V
+TP8, TP9, TP14, TP15                                             Resistors, 0 , 1/10 W, 0603
+C15                                                              (not installed)                 Panasonic         ERJ-6GEY0R00V
+                                                                 Resistor, 0 , 1/8 W, 0805
+R7, R8, R11, R12                                                 (not installed)
+
+R13
+
+RELATED LINKS
+
+Resource  Description
+ADM3055E  5 kV rms, signal and power isolated, CAN transceiver for CAN FD
+AN-1123   Controller area network (CAN) implementation guide
+AN-1349   PCB implementation guidelines to minimize radiated emissions on the ADM2582E/ADM2587E RS-485/RS-422 transceivers
+AN-0971   Recommendations for control of radiated emissions with isoPower devices
+
+                                                                 Rev. A | Page 8 of 9
+EVAL-ADM3055EEBZ User Guide  UG-1372
+NOTES
+
+               ESD Caution
+               ESD (electrostatic discharge) sensitive device. Charged devices and circuit boards can discharge without detection. Although this product features patented or proprietary protection
+               circuitry, damage may occur on devices subjected to high energy ESD. Therefore, proper ESD precautions should be taken to avoid performance degradation or loss of functionality.
+
+Legal Terms and Conditions
+By using the evaluation board discussed herein (together with any tools, components documentation or support materials, the "Evaluation Board"), you are agreeing to be bound by the terms and conditions
+set forth below ("Agreement") unless you have purchased the Evaluation Board, in which case the Analog Devices Standard Terms and Conditions of Sale shall govern. Do not use the Evaluation Board until you
+have read and agreed to the Agreement. Your use of the Evaluation Board shall signify your acceptance of the Agreement. This Agreement is made by and between you ("Customer") and Analog Devices, Inc.
+("ADI"), with its principal place of business at One Technology Way, Norwood, MA 02062, USA. Subject to the terms and conditions of the Agreement, ADI hereby grants to Customer a free, limited, personal,
+temporary, non-exclusive, non-sublicensable, non-transferable license to use the Evaluation Board FOR EVALUATION PURPOSES ONLY. Customer understands and agrees that the Evaluation Board is provided
+for the sole and exclusive purpose referenced above, and agrees not to use the Evaluation Board for any other purpose. Furthermore, the license granted is expressly made subject to the following additional
+limitations: Customer shall not (i) rent, lease, display, sell, transfer, assign, sublicense, or distribute the Evaluation Board; and (ii) permit any Third Party to access the Evaluation Board. As used herein, the term
+"Third Party" includes any entity other than ADI, Customer, their employees, affiliates and in-house consultants. The Evaluation Board is NOT sold to Customer; all rights not expressly granted herein, including
+ownership of the Evaluation Board, are reserved by ADI. CONFIDENTIALITY. This Agreement and the Evaluation Board shall all be considered the confidential and proprietary information of ADI. Customer may
+not disclose or transfer any portion of the Evaluation Board to any other party for any reason. Upon discontinuation of use of the Evaluation Board or termination of this Agreement, Customer agrees to
+promptly return the Evaluation Board to ADI. ADDITIONAL RESTRICTIONS. Customer may not disassemble, decompile or reverse engineer chips on the Evaluation Board. Customer shall inform ADI of any
+occurred damages or any modifications or alterations it makes to the Evaluation Board, including but not limited to soldering or any other activity that affects the material content of the Evaluation Board.
+Modifications to the Evaluation Board must comply with applicable law, including but not limited to the RoHS Directive. TERMINATION. ADI may terminate this Agreement at any time upon giving written notice
+to Customer. Customer agrees to return to ADI the Evaluation Board at that time. LIMITATION OF LIABILITY. THE EVALUATION BOARD PROVIDED HEREUNDER IS PROVIDED "AS IS" AND ADI MAKES NO
+WARRANTIES OR REPRESENTATIONS OF ANY KIND WITH RESPECT TO IT. ADI SPECIFICALLY DISCLAIMS ANY REPRESENTATIONS, ENDORSEMENTS, GUARANTEES, OR WARRANTIES, EXPRESS OR IMPLIED, RELATED
+TO THE EVALUATION BOARD INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTY OF MERCHANTABILITY, TITLE, FITNESS FOR A PARTICULAR PURPOSE OR NONINFRINGEMENT OF INTELLECTUAL
+PROPERTY RIGHTS. IN NO EVENT WILL ADI AND ITS LICENSORS BE LIABLE FOR ANY INCIDENTAL, SPECIAL, INDIRECT, OR CONSEQUENTIAL DAMAGES RESULTING FROM CUSTOMER'S POSSESSION OR USE OF
+THE EVALUATION BOARD, INCLUDING BUT NOT LIMITED TO LOST PROFITS, DELAY COSTS, LABOR COSTS OR LOSS OF GOODWILL. ADI'S TOTAL LIABILITY FROM ANY AND ALL CAUSES SHALL BE LIMITED TO THE
+AMOUNT OF ONE HUNDRED US DOLLARS ($100.00). EXPORT. Customer agrees that it will not directly or indirectly export the Evaluation Board to another country, and that it will comply with all applicable
+United States federal laws and regulations relating to exports. GOVERNING LAW. This Agreement shall be governed by and construed in accordance with the substantive laws of the Commonwealth of
+Massachusetts (excluding conflict of law rules). Any legal action regarding this Agreement will be heard in the state or federal courts having jurisdiction in Suffolk County, Massachusetts, and Customer hereby
+submits to the personal jurisdiction and venue of such courts. The United Nations Convention on Contracts for the International Sale of Goods shall not apply to this Agreement and is expressly disclaimed.
+
+©2018 Analog Devices, Inc. All rights reserved. Trademarks and
+registered trademarks are the property of their respective owners.
+
+                                                              UG17013-0-11/18(A)
+
+                                                                                             Rev. A | Page 9 of 9
+

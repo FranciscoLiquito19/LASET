@@ -1,0 +1,930 @@
+www.ti.com                                                                                 MAX3227E
+                            3-V TO 5.5-V SINGLE-CHANNEL RS-232 LINE DRIVER/RECEIVER
+
+                                                             WITH ±15-kV IEC ESD PROTECTION
+
+                                                                                                         SLLS715A ­ FEBRUARY 2006 ­ REVISED JUNE 2007
+
+FEATURES                                                        APPLICATIONS
+
+· Meets or Exceeds the Requirements of                          · Battery-Powered, Hand-Held, and Portable
+    TIA/EIA-232-F and ITU v.28 Standards                            Equipment
+
+· Operates With 3-V to 5.5-V VCC Supply                         · PDAs and Palmtop PCs
+· Operates at Least 1 Mbit/s                                    · Notebooks, Sub-Notebooks, and Laptops
+· Low Standby Current . . . 1 A Typ                             · Digital Cameras
+· External Capacitors . . . 4 × 0.1 F                           · Mobile Phones and Wireless Devices
+· Accepts 5-V Logic Input With 3.3-V Supply
+· Designed to Be Interchangeable With MaximTM                                         DB PACKAGE
+                                                                                       (TOP VIEW)
+    MAX3227E
+                                                                READY 1                16 FORCEOFF
+· Latch-Up Performance Exceeds 100 mA Per                           C1+ 2              15 VCC
+    JESD 78, Class II                                                 V+ 3             14 GND
+                                                                    C1- 4              13 DOUT
+· ESD Protection for RS-232 I/O Pins                                C2+ 5              12 FORCEON
+    ­ ±15 kV ­ Human-Body Model                                     C2- 6              11 DIN
+    ­ ±8 kV ­ IEC61000-4-2, Contact Discharge                         V- 7             10 INVALID
+    ­ ±15 kV ­ IEC61000-4-2, Air-Gap Discharge                       RIN 8              9 ROUT
+
+· Auto-Powerdown Plus Feature Automatically
+    Disables Drivers for Power Savings
+
+· Packaged in Plastic Shrink Small-Outline
+    Package
+
+DESCRIPTION/ORDERING INFORMATION
+
+The MAX3227E consists of one line driver, one line receiver, and a dual charge-pump circuit with ±15-kV IEC
+ESD protection pin to pin (serial-port connection pins, including GND). The device meets the requirements of
+TIA/EIA-232-F and provides the electrical interface between an asynchronous communication controller and the
+serial-port connector. The charge pump and four small external capacitors allow operation from a single 3-V to
+5.5-V supply. This device operates at data-signaling rates of 1 Mbit/s in normal operating mode and a maximum
+of 30-V/s driver output slew rate. This device also features a logic-level output (READY) that asserts when the
+charge pump is regulating and the device is ready to begin transmitting.
+
+The MAX3227E achieves a 1-A supply current using the auto-powerdown plus feature. This device
+automatically enters a low-power powerdown mode when the RS-232 cable is disconnected or the drivers of the
+connected peripherals are inactive for more than 30 s. They turn on again when they sense a valid transition at
+any driver or receiver input. Auto-powerdown saves power without changes to the existing BIOS or operating
+system.
+
+The MAX3227EC is characterized for operation from 0°C to 70°C. The MAX3227EI is characterized for
+operation from ­40°C to 85°C.
+
+                                                                ORDERING INFORMATION
+
+             TA             PACKAGE (1) (2)                     ORDERABLE PART NUMBER                TOP-SIDE MARKING
+0°C to 70°C                                                                                        MP227EC
+­40°C to 85°C    SSOP ­ DB  Tube of 80                          MAX3227ECDB                        MP227EI
+                            Reel of 2000                        MAX3227ECDBR
+
+                 SSOP ­ DB  Tube of 80                          MAX3227EIDB
+                            Reel of 2000                        MAX3227EIDBR
+
+(1) Package drawings, standard packing quantities, thermal data, symbolization, and PCB design guidelines are available at
+      www.ti.com/sc/package.
+
+(2) For the most current package and ordering information, see the Package Option Addendum at the end of this document, or see the TI
+      website at www.ti.com.
+
+             Please be aware that an important notice concerning availability, standard warranty, and use in critical applications of Texas
+             Instruments semiconductor products and disclaimers thereto appears at the end of this data sheet.
+
+All trademarks are the property of their respective owners.
+
+PRODUCTION DATA information is current as of publication date.                        Copyright © 2006­2007, Texas Instruments Incorporated
+Products conform to specifications per the terms of the Texas
+Instruments standard warranty. Production processing does not
+necessarily include testing of all parameters.
+MAX3227E                                                                                         www.ti.com
+3-V TO 5.5-V SINGLE-CHANNEL RS-232 LINE DRIVER/RECEIVER
+WITH ±15-kV IEC ESD PROTECTION
+
+SLLS715A ­ FEBRUARY 2006 ­ REVISED JUNE 2007
+
+                                                              FUNCTION TABLE(1)
+
+             INPUT CONDITIONS                                          OUTPUT STATES
+
+   FORCEON   FORCEOFF  RECEIVER     VALID  DRIVER                      RECEIVER  INVALID  READY  OPERATING MODE
+                            OR     RS-232
+         H                         LEVEL
+         H               DRIVER  PRESENT
+         L                EDGE
+         L               WITHIN       AT
+         L                 30 s  RECEIVER
+         L
+         X                       Auto-Powerdown Plus Conditions
+         X
+             H         NO        NO        Active                      Active    L        H      Normal operation,
+    INVALID                                                                                      auto-powerdown plus disabled
+    INVALID
+             H         NO        YES       Active                      Active    H        H      Normal operation,
+                                                                                                 auto-powerdown plus disabled
+
+             H         YES       NO        Active                      Active    L        H      Normal operation,
+                                                                                                 auto-powerdown plus enabled
+
+             H         YES       YES       Active                      Active    H        H      Normal operation,
+                                                                                                 auto-powerdown plus enabled
+
+             H         NO        NO        Z                           Active    L        L      Powerdown,
+                                                                                                 auto-powerdown plus enabled
+
+             H         NO        YES       Z                           Active    H        L      Powerdown,
+                                                                                                 auto-powerdown plus enabled
+
+             L         X         NO        Z                           Active    L        L      Manual powerdown
+
+             L         X         YES       Z                           Active    H        L      Manual powerdown
+
+                                      Auto-Powerdown Conditions
+
+             INVALID   X         NO        Z                           Active    L        L      Powerdown,
+                                                                                                 auto-powerdown enabled
+
+             INVALID   X         YES       Active                      Active    H        H      Normal operation,
+                                                                                                 auto-powerdown enabled
+
+(1) H = high level, L = low level, X = irrelevant, Z = high impedance
+
+2                                    Submit Documentation Feedback
+     www.ti.com                                                                                       MAX3227E
+                                       3-V TO 5.5-V SINGLE-CHANNEL RS-232 LINE DRIVER/RECEIVER
+
+                                                                        WITH ±15-kV IEC ESD PROTECTION
+
+                                                                                                                    SLLS715A ­ FEBRUARY 2006 ­ REVISED JUNE 2007
+
+                                                   TERMINAL FUNCTIONS
+
+     TERMINAL                                             DESCRIPTION
+    NAME NO.
+
+C1+              2 Positive terminal of voltage-doubler charge-pump capacitor
+
+C1­              4 Negative terminal of voltage-doubler charge-pump capacitor
+
+C2+              5 Positive terminal of inverting charge-pump capacitor
+
+C2­              6 Negative terminal of inverting charge-pump capacitor
+
+DIN              11 CMOS driver input
+
+DOUT             13 RS-232 driver output
+
+FORCEOFF         16  Force-off input, active low. Drive low to shut down drivers, receivers, and charge pump. This overrides auto-shutdown
+                     and FORCEON (see Function Table).
+
+FORCEON          12  Force-on input, active high. Drive high to override powerdown, keeping drivers and receivers on (FORCEOFF must
+                     be high) (see Function Table).
+
+GND              14 Ground
+
+INVALID          10 Valid signal detector output, active low. A logic high indicates that a valid RS-232 level is present on a receiver input.
+
+READY            1   Ready to transmit output, active high. READY is enabled high when V­ goes below ­3.5 V and the device is ready to
+                     transmit.
+
+RIN              8 RS-232 receiver input
+
+ROUT             9 CMOS receiver output
+
+V+               3 +2 × VCC generated by the charge pump
+
+V­               7 ­2 × VCC generated by the charge pump
+
+VCC              15 3-V to 5.5-V single-supply voltage
+
+                                          LOGIC DIAGRAM (POSITIVE LOGIC)
+
+                            DIN 11                                                13
+                                                                                           DOUT
+
+                            FORCEOFF 16                   Auto-Powerdown          10 INVALID
+                                               12                  Plus            1
+                                                                                           READY
+                             FORCEON
+                                               9                                   8
+                                                                                           RIN
+                                    ROUT
+
+                                                   Submit Documentation Feedback                                                                3
+MAX3227E                                                                                                                     www.ti.com
+3-V TO 5.5-V SINGLE-CHANNEL RS-232 LINE DRIVER/RECEIVER
+WITH ±15-kV IEC ESD PROTECTION
+
+SLLS715A ­ FEBRUARY 2006 ­ REVISED JUNE 2007
+
+Absolute Maximum Ratings(1)
+
+over operating free-air temperature range (unless otherwise noted)
+
+   VCC   Supply voltage range(2)                                                                            MIN            MAX         UNIT
+                                                                                                           ­0.3                 6        V
+   V+    Positive output supply voltage range(2)                                                           ­0.3                 7        V
+                                                                                                                                         V
+   V­    Negative output supply voltage range(2)                                                             0.3              ­7         V
+                                                                                                                              13         V
+   V+ ­ V­ Supply voltage difference(2)                                                                    ­0.3
+                                                                                                            ­25                 6        V
+   VI    Input voltage range                                   Driver (FORCEOFF, FORCEON)                 ­13.2               25
+                                                               Receiver                                    ­0.3             13.2       °C/W
+                                                                                                                     VCC + 0.3          °C
+   VO    Output voltage range                                  Driver                                       ­65      Unlimited          °C
+                                                               Receiver (INVALID, READY)                                      82
+                                                                                                                             260
+         Short-circuit duration                                DOUT to GND                                                   150
+
+   JA    Package thermal impedance(3)
+
+         Lead temperature 1,6 mm (1/16 in) from case for 10 s
+
+   Tstg  Storage temperature range
+
+(1) Stresses beyond those listed under "absolute maximum ratings" may cause permanent damage to the device. These are stress ratings
+      only, and functional operation of the device at these or any other conditions beyond those indicated under "recommended operating
+      conditions" is not implied. Exposure to absolute-maximum-rated conditions for extended periods may affect device reliability.
+
+(2) All voltages are with respect to network GND.
+(3) The package thermal impedance is calculated in accordance with JESD 51-7.
+
+Recommended Operating Conditions(1)
+
+See Figure 5
+
+                                                                                                          MIN NOM MAX                  UNIT
+                                                                                                                                         V
+            Supply voltage                                                                VCC = 3.3 V             3 3.3 3.6
+                                                                                          VCC = 5 V                                      V
+   VIH Driver and control high-level input voltage                                        VCC = 3.3 V     4.5                5 5.5       V
+   VIL Driver and control low-level input voltage                                         VCC = 5 V                                      V
+   VI Receiver input voltage                        DIN, FORCEOFF, FORCEON                                        2          5.5        °C
+   TA Operating free-air temperature                DIN, FORCEOFF, FORCEON                MAX3227EC
+                                                                                          MAX3227EI       2.4                5.5
+
+                                                                                                                  0          0.8
+
+                                                                                                          ­25                      25
+
+                                                                                                                  0                70
+
+                                                                                                          ­40                      85
+
+(1) Test conditions are C1­C4 = 0.1 F at VCC = 3.3 V ± 0.3 V; C1 = 0.047 F, C2­C4 = 0.33 F at VCC = 5 V ± 0.5 V.
+
+Electrical Characteristics(1)
+
+over recommended ranges of supply voltage and operating free-air temperature (unless otherwise noted) (see Figure 5)
+
+                         PARAMETER                             TEST CONDITIONS                            MIN TYP(2) MAX UNIT
+
+   II    Input leakage current FORCEOFF, FORCEON                                                                     ±0.01   ±1 A
+                                                                                                                        0.3   2 mA
+                                 Auto-powerdown plus disabled  No load,                                                   1
+                                                               FORCEOFF and FORCEON at VCC                                   10
+                                                                                                                          1           A
+   ICC   Supply current          Powered off                   No load, FORCEOFF at GND
+         (TA = 25°C)                                                                                                         10
+                                                                            No load, FORCEOFF at VCC,
+                                 Auto-powerdown plus enabled FORCEON at GND,
+
+                                                                            All RIN are open or grounded
+
+(1) Test conditions are C1­C4 = 0.1 F at VCC = 3.3 V ± 0.3 V; C1 = 0.047 F, C2­C4 = 0.33 F at VCC = 5 V ± 0.5 V.
+(2) All typical values are at VCC = 3.3 V or VCC = 5 V, and TA = 25°C.
+
+4                                                   Submit Documentation Feedback
+www.ti.com                                                                                          MAX3227E
+                                     3-V TO 5.5-V SINGLE-CHANNEL RS-232 LINE DRIVER/RECEIVER
+
+                                                                      WITH ±15-kV IEC ESD PROTECTION
+
+                                                                                                                  SLLS715A ­ FEBRUARY 2006 ­ REVISED JUNE 2007
+
+DRIVER SECTION
+
+abc
+
+Electrical Characteristics(1)
+
+over recommended ranges of supply voltage and operating free-air temperature (unless otherwise noted)
+(see Figure 1 and Figure 2)
+
+        PARAMETER                                       TEST CONDITIONS                    MIN TYP(2) MAX UNIT
+
+VOH High-level output voltage        DOUT at RL = 3 k to GND, DIN = GND                    5                      5.4   V
+VOL Low-level output voltage
+IIH High-level input current         DOUT at RL = 3 k to GND, DIN = VCC                    ­5                     ­5.4  V
+IIL Low-level input current
+                                     VI = VCC                                                          ±0.01 ±1 A
+IOS Short-circuit output current(3)
+                                     VI at GND                                                         ±0.01 ±1 A
+ro Output resistance
+Ioff Output leakage current          VCC = 3.6 V,            VO = 0 V                                             ±35 ±60
+                                                                                                                                     mA
+                                     VCC = 5.5 V,            VO = 0 V
+                                                                                                                  ±35 ±60
+
+                                     VCC, V+, and V­ = 0 V,  VO = ±2 V                     300                    10M   
+
+                                     FORCEOFF = GND,         VO = ±12 V, VCC = 0 to 5.5 V                               ±25 A
+
+(1) Test conditions are C1­C4 = 0.1 F at VCC = 3.3 V ± 0.3 V; C1 = 0.047 F, C2­C4 = 0.33 F at VCC = 5 V ± 0.5 V.
+(2) All typical values are at VCC = 3.3 V or VCC = 5 V, and TA = 25°C.
+(3) Short-circuit durations should be controlled to prevent exceeding the device absolute power dissipation ratings, and not more than one
+
+      output should be shorted at a time.
+
+Switching Characteristics(1)
+
+over recommended ranges of supply voltage and operating free-air temperature (unless otherwise noted)
+(see Figure 1 and Figure 2)
+
+        PARAMETER                                       TEST CONDITIONS                    MIN TYP(2)                   MAX UNIT
+
+                           CL = 1000 pF,                RL = 3 k,                          250                                   kbit/s
+                           One DIN switching,           See Figure 1
+                                                                                                                                   ns
+        Maximum data rate  CL = 1000 pF,                RL = 3 k,         One DIN switching, 1000                        150 V/s
+                           VCC = 4.5 V,                 See Figure 1
+
+                           CL = 250 pF,                 RL = 3 k,         One DIN switching, 1000
+                           VCC = 3 V,                   See Figure 1
+
+tsk(p) Pulse skew(3)       CL = 150 pF to 2500 pF, RL = 3 k to 7 k, See Figure 2                                  25
+
+SR(tr)  Slew rate,         VCC = 3.3 V,                 RL = 3 k to 7 k,                   24
+        transition region
+                           CL = 150 pF to 1000 pF, See Figure 1
+
+(1) Test conditions are C1­C4 = 0.1 F at VCC = 3.3 V ± 0.3 V; C1 = 0.047 F, C2­C4 = 0.33 F at VCC = 5 V ± 0.5 V.
+(2) All typical values are at VCC = 3.3 V or VCC = 5 V, and TA = 25°C.
+
+(3) Pulse skew is defined as |tPLH ­ tPHL| of each channel of the same device.
+
+ESD Protection
+
+TERMINAL                                                TEST CONDITIONS                                                 TYP UNIT
+
+NAME        NO.                                                                                                         ±15
+                                                                                                                          ±8 kV
+DOUT        13        Human-Body Model
+                      Contact Discharge (IEC61000-4-2)                                                                  ±15
+                      Air-Gap Discharge (IEC61000-4-2)
+
+                                               Submit Documentation Feedback                                                                5
+MAX3227E                                                                                                             www.ti.com
+3-V TO 5.5-V SINGLE-CHANNEL RS-232 LINE DRIVER/RECEIVER
+WITH ±15-kV IEC ESD PROTECTION
+
+SLLS715A ­ FEBRUARY 2006 ­ REVISED JUNE 2007
+
+RECEIVER SECTION
+
+abc
+
+Electrical Characteristics(1)
+
+over recommended ranges of supply voltage and operating free-air temperature (unless otherwise noted) (see Figure 3)
+
+                                PARAMETER                        TEST CONDITIONS     MIN             TYP(2) MAX UNIT
+
+   VOH High-level output voltage                                 IOH = ­1 mA         VCC ­ 0.6 VCC ­ 0.1                      V
+   VOL Low-level output voltage                                  IOL = 1.6 mA
+                                                                 VCC = 3.3 V                                         0.4 V
+   VIT+ Positive-going input threshold voltage                   VCC = 5 V
+                                                                 VCC = 3.3 V                           1.5 2.4
+                                                                 VCC = 5 V                                                   V
+
+                                                                 VI = ±3 V to ±25 V                    1.8 2.4
+
+   VIT­ Negative-going input threshold voltage                                       0.6               1.2                    V
+
+                                                                                     0.8               1.5
+
+   Vhys Input hysteresis (VIT+ ­ VIT­)                                                                 0.5                    V
+
+   Ioff       Output leakage current                                                                 ±0.05 ±10 A
+
+   ri         Input resistance                                                                    3               5  7 k
+
+(1) Test conditions are C1­C4 = 0.1 F at VCC = 3.3 V ± 0.3 V; C1 = 0.047 F, C2­C4 = 0.33 F at VCC = 5 V ± 0.5 V.
+(2) All typical values are at VCC = 3.3 V or VCC = 5 V, and TA = 25°C.
+
+Switching Characteristics(1)
+
+over recommended ranges of supply voltage and operating free-air temperature (unless otherwise noted)
+
+   tPLH                                    PARAMETER                             TEST CONDITIONS                     TYP (2)  UNIT
+   tPHL       Propagation delay time, low- to high-level output  CL = 150 pF, See Figure 3                              150    ns
+   tsk(p)     Propagation delay time, high- to low-level output  CL = 150 pF, See Figure 3                              150    ns
+              Pulse skew(3)                                      See Figure 3                                             50   ns
+
+(1) Test conditions are C1­C4 = 0.1 F at VCC = 3.3 V ± 0.3 V; C1 = 0.047 F, C2­C4 = 0.33 F at VCC = 5 V ± 0.5 V.
+(2) All typical values are at VCC = 3.3 V or VCC = 5 V, and TA = 25°C.
+
+(3) Pulse skew is defined as |tPLH ­ tPHL| of each channel of the same device.
+
+ESD Protection
+
+          TERMINAL                                               TEST CONDITIONS                                     TYP UNIT
+       NAME NO.
+                                                                                                                     ±15
+         RIN  8     Human-Body Model                                                                                   ±8 kV
+                    Contact Discharge (IEC61000-4-2)
+                    Air-Gap Discharge (IEC61000-4-2)                                                                 ±15
+
+6                                               Submit Documentation Feedback
+www.ti.com                                                                             MAX3227E
+                        3-V TO 5.5-V SINGLE-CHANNEL RS-232 LINE DRIVER/RECEIVER
+
+                                                         WITH ±15-kV IEC ESD PROTECTION
+
+                                                                                                     SLLS715A ­ FEBRUARY 2006 ­ REVISED JUNE 2007
+
+AUTO-POWERDOWN SECTION
+
+xxx
+
+Electrical Characteristics
+
+over recommended ranges of supply voltage and operating free-air temperature (unless otherwise noted) (see Figure 4)
+
+             PARAMETER                                          TEST CONDITIONS                   MIN MAX UNIT
+                                                                                                              2.7 V
+VT+(valid)   Receiver input threshold               FORCEON = GND, FORCEOFF = VCC
+             for INVALID high-level output voltage
+VT­(valid)
+             Receiver input threshold               FORCEON = GND, FORCEOFF = VCC                 ­2.7                V
+VT(invalid)  for INVALID high-level output voltage
+VOH
+VOL          Receiver input threshold               FORCEON = GND, FORCEOFF = VCC                 ­0.3 0.3 V
+             for INVALID low-level output voltage
+
+             INVALID, READY output voltage high IOH = ­1 mA, FORCEON = GND, FORCEOFF = VCC    VCC ­ 0.6               V
+             INVALID, READY output voltage low IOL = 1.6 mA, FORCEON = GND, FORCEOFF = VCC
+                                                                                                             0.4 V
+
+Switching Characteristics
+
+over recommended ranges of supply voltage and operating free-air temperature (unless otherwise noted) (see Figure 4)
+
+                        PARAMETER                                                             MIN TYP(1) MAX UNIT
+
+tINVH        Propagation delay time, low- to high-level output                                           1            s
+tINVL        Propagation delay time, high- to low-level output
+tWU          Supply enable time                                                                          30           s
+tAUTOPRDN    Driver or receiver edge to driver's shutdown
+                                                                                                  100                 s
+
+                                                                                   VCC = 5 V  15         30 60 s
+
+(1) All typical values are at VCC = 3.3 V or VCC = 5 V, and TA = 25°C.
+
+                                                    Submit Documentation Feedback                                        7
+MAX3227E                                                                                                                          www.ti.com
+3-V TO 5.5-V SINGLE-CHANNEL RS-232 LINE DRIVER/RECEIVER
+WITH ±15-kV IEC ESD PROTECTION
+
+SLLS715A ­ FEBRUARY 2006 ­ REVISED JUNE 2007
+
+                                    PARAMETER MEASUREMENT INFORMATION
+
+                                                                                                                                             3V
+
+                                           RS-232                         Input
+                                           Output
+                                                                                                                                             0V
+
+    Generator    50                        CL                                    tTHL                                                     tTLH
+   (see Note B)                       RL   (see Note A)
+
+                             3V                             Output                     3V                                             3V     VOH
+                       FORCEOFF                                                          -3 V                                     -3 V       VOL
+
+                  TEST CIRCUIT             SR(tr)  +             6V                    VOLTAGE WAVEFORMS
+                                                            tTHL or tTLH
+
+   NOTES: A. CL includes probe and jig capacitance.
+                B. The pulse generator has the following characteristics: PRR = 250 kbit/s, ZO = 50 , 50% duty cycle, tr  10 ns, tf  10 ns.
+
+                                           Figure 1. Driver Slew Rate
+
+                                              RS-232          Input                    1.5 V                                                    3V
+                                              Output                  tPHL                                                 1.5 V
+
+                                           CL               Output                                                                              0V
+                                           (see Note A)
+    Generator    50                                                                                                               tPLH
+   (see Note B)                        RL
+
+                             3V                                                                                                              VOH
+                       FORCEOFF
+                                                                                               50%                                50%
+                   TEST CIRCUIT
+                                                                                                                                             VOL
+
+                                                                                       VOLTAGE WAVEFORMS
+
+   NOTES: A. CL includes probe and jig capacitance.
+                B. The pulse generator has the following characteristics: PRR = 250 kbit/s, ZO = 50 , 50% duty cycle, tr  10 ns, tf  10 ns.
+
+                                           Figure 2. Driver Pulse Skew
+
+                        3 V or 0 V                          Input                      1.5 V                               1.5 V             3V
+                        FORCEON                                                                                                              -3 V
+
+    Generator    50                                 Output                tPHL                                                    tPLH
+   (see Note B)             3V
+                                           CL
+                      FORCEOFF             (see Note A)                                                                                      VOH
+
+                   TEST CIRCUIT                             Output                             50%                                50%
+
+                                                                                                                                             VOL
+
+                                                                                       VOLTAGE WAVEFORMS
+
+   NOTES: A. CL includes probe and jig capacitance.
+                B. The pulse generator has the following characteristics: ZO = 50 , 50% duty cycle, tr  10 ns, tf  10 ns.
+
+                 Figure 3. Receiver Propagation Delay Times
+
+8                                          Submit Documentation Feedback
+www.ti.com                                                                                       MAX3227E
+                                  3-V TO 5.5-V SINGLE-CHANNEL RS-232 LINE DRIVER/RECEIVER
+    Receiver
+        Inputs                                                     WITH ±15-kV IEC ESD PROTECTION
+
+                                                                                                                          SLLS715A ­ FEBRUARY 2006 ­ REVISED JUNE 2007
+
+                       PARAMETER MEASUREMENT INFORMATION (continued)
+
+                                                                                    }                            Invalid
+                                                                                                                 Region
+
+Transmitter
+       Inputs
+
+Transmitter
+    Outputs
+
+INVALID VCC     tINVL
+
+Output  0                            tINVH
+
+                                                            tWU            tWU
+
+          VCC
+Output 0
+
+          V+
+        VCC
+
+           0
+          V-
+
+                                            VOLTAGE WAVEFORMS
+
+                                                                 ÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎ 2.7 V
+                                                                 ÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎ 0.3 V
+                                                                  ÎÎÎÎÎÎÎÎÎÎÎÎ 0 V
+                                                                 ÎÎÎÎÎÎÎÎÎÎÎÎ -0.3 V
+                                                                 ÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎÎ -2.7 V
+ Generator             50                   ROUT                              Valid RS-232 Level, INVALID High
+(see Note B)
+                                                   INVALID                                Indeterminate
+                Auto-Powerdown               CL = 30 pF                    If Signal Remains Within This Region
+                         Plus                (see Note A)                  for More Than 30 µs, INVALID Is Low
+
+                                DIN                                                       Indeterminate
+
+                                                                           Valid RS-232 Level, INVALID High
+
+                                            DOUT                  Auto-powerdown disables drivers and reduces supply
+                                                                   current to 1 µA.
+
+                TEST CIRCUIT
+
+                Figure 4. INVALID Propagation Delay Times and Driver Enabling Time
+
+                                            Submit Documentation Feedback                                                 9
+MAX3227E                                                                                       www.ti.com
+3-V TO 5.5-V SINGLE-CHANNEL RS-232 LINE DRIVER/RECEIVER
+WITH ±15-kV IEC ESD PROTECTION
+
+SLLS715A ­ FEBRUARY 2006 ­ REVISED JUNE 2007
+
+                                                APPLICATION INFORMATION
+
+                 1                                  VCC                  16
+    READY                                           GND                         FORCEOFF
+
+                 2                                                       15
+                             C1+
+                                                                           +
+              3           V+                 Auto-                         - CBYPASS = 0.1 µF
+                                         Powerdown                       14
+        +  +          C3
+    C1                                        Plus
+           -
+        -
+
+              4           C1-
+
+              5                                                          13 DOUT
+                          C2+                                            12 FORCEON
+                                                                         11
+           +
+                                                                                DIN
+           - C2                                                          10 INVALID
+              6
+                          C2-                                             9
+                                                                                ROUT
+               7
+                           V-
+
+           -
+                 C4
+
+           +
+
+                   8
+           RIN
+
+                               5 k
+
+     C3 can be connected to VCC or GND.
+    NOTES: A. Resistor values shown are nominal.
+
+                 B. Nonpolarized ceramic capacitors are acceptable. If polarized tantalum or electrolytic capacitors are used, they should be
+
+                      connected as shown.
+
+                               VCC vs CAPACITOR VALUES
+
+                          VCC            C1         C2, C3, and C4
+
+                          3.3 V ± 0.3 V   0.1 µF    0.1 µF
+                           5 V ± 0.5 V   0.047 µF   0.33 µF
+                          3 V to 5.5 V              0.47 µF
+                                          0.1 µF
+
+    Figure 5. Typical Operating Circuit and Capacitor Values
+
+10                        Submit Documentation Feedback
+www.ti.com                                                                                                                                                   PACKAGE OPTION ADDENDUM
+
+                                                                                                                                                                                                                            11-Nov-2025
+
+PACKAGING INFORMATION
+
+Orderable part number  Status Material type  Package | Pins          Package qty | Carrier  RoHS                   Lead finish/        MSL rating/                                       Op temp (°C)  Part marking
+                                                                                                                   Ball material       Peak reflow
+                       (1)       (2)                                                           (3)                                                                                           0 to 70             (6)
+                                                                                                                             (4)                   (5)                                       0 to 70
+   MAX3227ECDB         Obsolete  Production  SSOP (DB) | 16                      -             -                                                                                            -40 to 85    MP227EC
+  MAX3227ECDBR         Obsolete  Production  SSOP (DB) | 16                      -             -                       Call TI             Call TI                                          -40 to 85    MP227EC
+                       Obsolete  Production  SSOP (DB) | 16                      -             -                       Call TI             Call TI                                          -40 to 85     MP227EI
+    MAX3227EIDB                  Production  SSOP (DB) | 16          2000 | LARGE T&R        Yes                       Call TI             Call TI                                          -40 to 85     MP227EI
+   MAX3227EIDBR         Active   Production  SSOP (DB) | 16          2000 | LARGE T&R        Yes                      NIPDAU      Level-1-260C-UNLIM                                        -40 to 85     MP227EI
+  MAX3227EIDBR.A        Active   Production  SSOP (DB) | 16          2000 | LARGE T&R        Yes                      NIPDAU      Level-1-260C-UNLIM                                                      MP227EI
+ MAX3227EIDBRG4         Active   Production  SSOP (DB) | 16          2000 | LARGE T&R        Yes                      NIPDAU      Level-1-260C-UNLIM                                                      MP227EI
+MAX3227EIDBRG4.A        Active                                                                                        NIPDAU      Level-1-260C-UNLIM
+
+(1) Status: For more details on status, see our product life cycle.
+
+(2) Material type: When designated, preproduction parts are prototypes/experimental devices, and are not yet approved or released for full production. Testing and final process, including without limitation quality assurance,
+reliability performance testing, and/or process qualification, may not yet be complete, and this item is subject to further changes or possible discontinuation. If available for ordering, purchases will be subject to an additional
+waiver at checkout, and are intended for early internal evaluation purposes only. These items are sold without warranties of any kind.
+
+(3) RoHS values: Yes, No, RoHS Exempt. See the TI RoHS Statement for additional information and value definition.
+
+(4) Lead finish/Ball material: Parts may have multiple material finish options. Finish options are separated by a vertical ruled line. Lead finish/Ball material values may wrap to two lines if the finish value exceeds the maximum
+column width.
+
+(5) MSL rating/Peak reflow: The moisture sensitivity level ratings and peak solder (reflow) temperatures. In the event that a part has multiple moisture sensitivity ratings, only the lowest level per JEDEC standards is shown.
+Refer to the shipping label for the actual reflow temperature that will be used to mount the part to the printed circuit board.
+
+(6) Part marking: There may be an additional marking, which relates to the logo, the lot trace code information, or the environmental category of the part.
+
+Multiple part markings will be inside parentheses. Only one part marking contained in parentheses and separated by a "~" will appear on a part. If a line is indented then it is a continuation of the previous line and the two
+combined represent the entire part marking for that device.
+
+Important Information and Disclaimer:The information provided on this page represents TI's knowledge and belief as of the date that it is provided. TI bases its knowledge and belief on information provided by third parties, and
+makes no representation or warranty as to the accuracy of such information. Efforts are underway to better integrate information from third parties. TI has taken and continues to take reasonable steps to provide representative
+and accurate information but may not have conducted destructive testing or chemical analysis on incoming materials and chemicals. TI and TI suppliers consider certain information to be proprietary, and thus CAS numbers
+and other limited information may not be available for release.
+
+In no event shall TI's liability arising out of such information exceed the total purchase price of the TI part(s) at issue in this document sold by TI to Customer on an annual basis.
+
+                                                                     Addendum-Page 1
+www.ti.com                   PACKAGE OPTION ADDENDUM
+
+                                                                                            11-Nov-2025
+
+            Addendum-Page 2
+                                                                     PACKAGE MATERIALS INFORMATION
+
+www.ti.com                                                                                                                             24-Jul-2025
+
+TAPE AND REEL INFORMATION                                               TAPE DIMENSIONS
+                                                                     K0 P1
+         REEL DIMENSIONS
+
+                                                                                                                             B0 W
+
+                                Reel
+                             Diameter
+
+                                                                     Cavity  A0
+
+                                                   A0 Dimension designed to accommodate the component width
+                                                   B0 Dimension designed to accommodate the component length
+                                                   K0 Dimension designed to accommodate the component thickness
+                                                   W Overall width of the carrier tape
+                                                   P1 Pitch between successive cavity centers
+
+                                          Reel Width (W1)
+                             QUADRANT ASSIGNMENTS FOR PIN 1 ORIENTATION IN TAPE
+
+                                                                                                             Sprocket Holes
+
+                                       Q1 Q2             Q1 Q2               User Direction of Feed
+                                       Q3 Q4             Q3 Q4
+
+                                                   Pocket Quadrants
+
+*All dimensions are nominal
+
+Device                       Package Package Pins  SPQ   Reel Reel A0 B0 K0 P1 W                                                   Pin1
+                               Type Drawing
+                                                   2000  Diameter Width (mm) (mm) (mm) (mm) (mm) Quadrant
+                                                   2000
+                                                         (mm) W1 (mm)
+
+MAX3227EIDBR                 SSOP DB 16                  330.0 16.4 8.35 6.6 2.4 12.0 16.0                                         Q1
+
+MAX3227EIDBRG4 SSOP DB 16                                330.0 16.4 8.35 6.6 2.4 12.0 16.0                                         Q1
+
+                                                   Pack Materials-Page 1
+www.ti.com                                        PACKAGE MATERIALS INFORMATION
+ TAPE AND REEL BOX DIMENSIONS
+                                                                                                                                                 24-Jul-2025
+
+                                                  Width (mm)
+
+                                                                     H
+
+W                                              L
+
+*All dimensions are nominal  Package Type  Package Drawing Pins  SPQ    Length (mm)  Width (mm)  Height (mm)
+              Device              SSOP                           2000        353.0       353.0        32.0
+                                  SSOP     DB     16             2000        353.0       353.0        32.0
+       MAX3227EIDBR
+     MAX3227EIDBRG4                        DB     16
+
+                                               Pack Materials-Page 2
+DB0016A                                                                 PACKAGE OUTLINE
+
+            A                                                               SSOP - 2 mm max height
+                    1
+                                                SCALE 1.500
+          6.5
+          5.9                                                                                                SMALL OUTLINE PACKAGE
+       NOTE 3
+                         8.2  TYP                                                  C
+                   8     7.4                                                0.1 C
+                      B
+                              PIN 1 INDEX AREA                                            SEATING
+                                                                                          PLANE
+
+                                                            14X 0.65
+                                                16
+
+                                                    2X
+                                                   4.55
+
+                                                9           0.38
+                                                            0.22
+                                                   16X
+
+                            5.6                          0.1 C A B
+                            5.0
+                         NOTE 4
+
+                                                   0.25
+                                                   0.09
+
+                         SEE DETAIL A
+
+                                                                0.25                      2 MAX
+                                                   GAGE PLANE
+
+                                                   0 -8               0.95                0.05 MIN
+                                                                      0.55
+
+                                                                            DETA15 AIL A
+
+                                                                              TYPICAL
+
+                                                                                                                                                                   4220763/A 05/2022
+
+NOTES:
+
+1. All linear dimensions are in millimeters. Any dimensions in parenthesis are for reference only. Dimensioning and tolerancing
+   per ASME Y14.5M.
+
+2. This drawing is subject to change without notice.
+3. This dimension does not include mold flash, protrusions, or gate burrs. Mold flash, protrusions, or gate burrs shall not
+
+   exceed 0.15 mm per side.
+4. Reference JEDEC registration MO-150.
+
+                                                www.ti.com
+DB0016A                                                               EXAMPLE BOARD LAYOUT
+
+                                                                                 SSOP - 2 mm max height
+
+                                                                                                         SMALL OUTLINE PACKAGE
+
+                             16X (1.85)                   SYMM
+
+                      1                                                                                   (R0.05) TYP
+         16X (0.45)                                                                                 16
+
+         14X (0.65)                                                                                                            SYMM
+                         8
+                                                                                                                           9
+                                                                        (7)
+
+                                                   LAND PATTERN EXAMPLE
+
+                                                       EXPOSED METAL SHOWN
+                                                                  SCALE: 10X
+
+SOLDER MASK                                        METAL        METAL UNDER                         SOLDER MASK
+       OPENING                                                  SOLDER MASK                         OPENING
+
+EXPOSED METAL                                                                                                                        EXPOSED METAL
+
+                                       0.05 MAX                                0.05 MIN
+                                       ALL AROUND                              ALL AROUND
+
+                             NON-SOLDER MASK                                   SOLDER MASK
+                                     DEFINED                                       DEFINED
+
+                                 (PREFERRED)       SOLDER 15.000 MASK DETAILS
+
+                                                                                                                                     4220763/A 05/2022
+
+NOTES: (continued)
+
+5. Publication IPC-7351 may have alternate designs.
+6. Solder mask tolerances between and around signal pads can vary based on board fabrication site.
+
+                                                          www.ti.com
+DB0016A                                                         EXAMPLE STENCIL DESIGN
+
+                                                                             SSOP - 2 mm max height
+
+                                                                                                     SMALL OUTLINE PACKAGE
+
+                                        16X (1.85)  SYMM
+
+                                 1                                                          (R0.05) TYP
+                    16X (0.45)                                                       16
+
+                    14X (0.65)                                                         SYMM
+                                    8
+                                                                                     9
+
+                                                                            (7)
+
+                                                      SOLDER PASTE EXAMPLE
+
+                                                    BASED ON 0.125 mm THICK STENCIL
+                                                                      SCALE: 10X
+
+                                                                                     4220763/A 05/2022
+
+NOTES: (continued)
+
+7. Laser cutting apertures with trapezoidal walls and rounded corners may offer better paste release. IPC-7525 may have alternate
+   design recommendations.
+
+8. Board assembly site may have different recommendations for stencil design.
+
+                                                    www.ti.com
+                                 IMPORTANT NOTICE AND DISCLAIMER
+
+TI PROVIDES TECHNICAL AND RELIABILITY DATA (INCLUDING DATASHEETS), DESIGN RESOURCES (INCLUDING REFERENCE
+DESIGNS), APPLICATION OR OTHER DESIGN ADVICE, WEB TOOLS, SAFETY INFORMATION, AND OTHER RESOURCES "AS IS"
+AND WITH ALL FAULTS, AND DISCLAIMS ALL WARRANTIES, EXPRESS AND IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE OR NON-INFRINGEMENT OF THIRD
+PARTY INTELLECTUAL PROPERTY RIGHTS.
+
+These resources are intended for skilled developers designing with TI products. You are solely responsible for (1) selecting the appropriate
+TI products for your application, (2) designing, validating and testing your application, and (3) ensuring your application meets applicable
+standards, and any other safety, security, regulatory or other requirements.
+
+These resources are subject to change without notice. TI grants you permission to use these resources only for development of an
+application that uses the TI products described in the resource. Other reproduction and display of these resources is prohibited. No license
+is granted to any other TI intellectual property right or to any third party intellectual property right. TI disclaims responsibility for, and you fully
+indemnify TI and its representatives against any claims, damages, costs, losses, and liabilities arising out of your use of these resources.
+
+TI's products are provided subject to TI's Terms of Sale, TI's General Quality Guidelines, or other applicable terms available either on
+ti.com or provided in conjunction with such TI products. TI's provision of these resources does not expand or otherwise alter TI's applicable
+warranties or warranty disclaimers for TI products. Unless TI explicitly designates a product as custom or customer-specified, TI products
+are standard, catalog, general purpose devices.
+
+TI objects to and rejects any additional or different terms you may propose.
+
+IMPORTANT NOTICE
+
+                                                           Copyright © 2025, Texas Instruments Incorporated
+
+                                                                               Last updated 10/2025
+

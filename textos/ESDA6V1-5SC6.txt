@@ -1,0 +1,281 @@
+                   ®                                            ESDA6V1-5SC6
+
+Application Specific Discretes                                  TRANSILTM ARRAY
+                                                       FOR ESD PROTECTION
+               A.S.D.TM
+
+APPLICATIONS                                                               SOT23-6L
+                                                 FUNCTIONAL DIAGRAM
+Where transient overvoltage protection in ESD
+sensitive equipment is required, such as :
+s Computers
+s Printers
+s Communication systems
+s Cellular phone handsets and accessories
+s Other telephone sets
+s Set top boxes
+
+DESCRIPTION
+
+The ESDA6V1-5SC6 is a 5-bit wide monolithic
+suppressor which is designed to protect against
+ESD components connected to data and
+transmission lines.
+
+FEATURES                                         I/O1                                  I/O5
+
+s 5 UNIDIRECTIONAL TRANSILTM FUNCTIONS
+
+s BREAKDOWN VOLTAGE: VBR = 6.1V min
+
+s LOW LEAKAGE CURRENT: IR max < 1 µA             Gnd                                   I/O4
+
+BENEFITS
+
+s High integration                               I/O2                                  I/O3
+
+s Suitable for high density boards
+
+COMPLIES WITH THE FOLLOWING STANDARDS:
+
+                                                 ESD response to IEC61000-4-2
+                                                 (air discharge 16kV, positive surge)
+
+                             Test kV      Max
+                                        current
+
+IEC 61000-4-2           Air         15    -
+level 4                                 30 A
+                        Contact 8
+
+MIL STD                 Contact > 4 > 2.67 A
+
+883C-Method
+
+3015.7 class3
+
+(human body model)
+
+February 2002 - Ed: 2B                                                                 1/5
+ESDA6V1-5SC6
+
+ABSOLUTE MAXIMUM RATINGS (Tamb = 25°C)
+
+Symbol                               Test conditions                                                      Value        Unit
+                                                                                                                        kV
+     VPP       ESD discharge - MIL STD 883E - Method 3015-7                                                   25        W
+                                                                                                                        °C
+                                   IEC 61000-4-2 air discharge                                                20        °C
+                                                                                                                        °C
+                                   IEC 61000-4-2 contact discharge                                            15        °C
+
+     PPP       Peak pulse power (8/20µs)                                                                      100           V
+
+     Tj        Junction temperature                                                                           150
+
+     Tstg      Storage temperature range                                                                  -55 to +150
+
+     TL        Lead solder temperature (10 seconds duration)                                                  260
+
+     Top       Operating temperature range (note 1)                                                       -40 to +125
+
+Note 1: The evolution of the operating parameters versus temperature is given by curves and T parameter.
+
+ELECTRICAL CHARACTERISTICS (Tamb = 25°C)
+
+Symbol         Parameter
+
+     VRM       Stand-off voltage                                                I
+                                                                              IF
+
+     VBR       Breakdown voltage
+
+     VCL       Clamping voltage                          VBR
+
+     IRM       Leakage current                           Vcl    VRM                                                VF
+                                                                                                          IRM
+               Peak pulse current
+     IPP
+
+     T         Voltage temperature
+
+     C         Capacitance                                      Slope = 1/Rd
+
+                                                                                           IPP
+
+     Rd        Dynamic impedance
+
+     VF        Forward voltage drop
+
+                  VBR @ IR                    IRM @ VRM    Rd          T                                  C            VF @ IF
+                                              max.        typ.        max.
+               min. max                                                                                   typ. max
+                           .                             note 2      note 3
+         Type                                             m          10-4/°C
+                                                          590
+                                                                        6          0V bias
+
+               V V mA µA                             V                                                    pF           V mA
+
+ESDA6V1-5SC6 6.1 7.2 1                        1      3                                                    50 1.25 200
+
+Note 2 : Square pulse, Ipp = 15A, tp=2.5µs.
+Note 3: VBR = T * (Tamb - 25°C) * VBR (25°C)
+
+2/5
+Fig. 1: Peak power dissipation versus initial                                             ESDA6V1-5SC6
+junction temperature.
+                                                      Fig. 2: Peak pulse power versus exponential
+                                                      pulse duration (Tj initial = 25°C).
+
+     Ppp[Tj initial]/Ppp[Tj initial=25°C]                   Ppp(W)
+
+1.1                                                   1000
+
+1.0
+
+0.9
+
+0.8
+
+0.7
+
+0.6                                                   100
+
+0.5
+
+0.4
+
+0.3
+
+0.2                                                                      tp(µs)
+
+0.1                         Tj initial(°C)
+
+0.0    25 50 75 100 125 150 175                           10             10                 100
+    0                                                        1
+
+Fig. 3: Clamping voltage versus peak pulse current    Fig. 4: Capacitance versus reverse applied voltage
+(Tj initial = 25°C) Rectangular waveform tp = 2.5µs.  (typical values).
+
+      Ipp(A)                                             C(pF)                     F=1MHz
+                                                                                 Vosc=30mV
+50.0                                                  50
+
+              tp=2.5µs                                40
+
+10.0
+
+                                                      30
+
+1.0
+
+0.1                        Vcl(V)                     20
+    0
+       5 10 15 20 25 30 35 40                                                         VR(V)
+
+                                                      10
+                                                        0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0 4.5 5.0
+
+Fig. 5: Relative variation of leakage current ver-    Fig. 6: Peak forward voltage drop versus peak
+sus junction temperature (typical values).            forward current (typical values).
+
+    IR[Tj] / IR[Tj=25°C]                                    IFM(A)
+50
+                                                      1E+0
+10
+                                                                Tj=25°C
+
+                                                      1E-1
+
+                                                      1E-2
+
+                            Tj(°C)                                       VFM(V)
+
+1                       50  75                        1E-3
+25                                          100  125       0.6 0.7 0.8 0.9 1.0 1.1 1.2 1.3 1.4 1.5 1.6
+
+                                                                                            3/5
+ESDA6V1-5SC6                                                                                      A   REF.           DIMENSIONS
+
+PACKAGE MECHANICAL DATA                                                                           A2        Millimeters          Inches
+SOT23-6L
+
+                                  E
+
+                                                                                                            Min. Typ. Max. Min. Typ. Max.
+
+     e                                                                                                A 0.90         1.45 0.035           0.057
+
+D                                                                                                     A1 0           0.10 0               0.004
+
+                                          b
+
+     e                                                                                                A2 0.90        1.30 0.035           0.0512
+
+                                                                                                      b 0.35         0.50 0.0137          0.02
+
+                                                                                                      c 0.09         0.20 0.004           0.008
+
+                                                                                                      D 2.80         3.00 0.11            0.118
+
+                                                                                                      E 1.50         1.75 0.059           0.0689
+
+                                                                                                      e        0.95               0.0374
+
+                                     A1                                                               H 2.60         3.00 0.102           0.118
+                             L
+        C                                                                                             L 0.10         0.60 0.004           0.024
+                        
+
+                          H                                                                                          10°                  10°
+
+FOOT PRINT
+
+                                                                                 0.60
+                                                                                0.024
+
+                                                                                       1.20
+                                                                                           0.047
+
+     3.50                    mm           1.10
+         0.138               inch             0.043
+              2.30
+                  0.090
+
+                                   0.95
+                                   0.037
+
+4/5
+ORDER CODE                                                                          ESDA6V1-5SC6
+
+                ESDA 6V1 - 5 SC6
+
+ESD ARRAY                VBR min                             SOT23-6L
+                                5 lines protected
+
+MARKING         Marking  Package   Weight          Base Qty  Delivery mode
+          Type    EC62   SOT23-6L  16.7 mg            3000    Tape & Reel
+
+  ESDA6V1-5SC6
+
+Information furnished is believed to be accurate and reliable. However, STMicroelectronics assumes no responsibility for the consequences of
+use of such information nor for any infringement of patents or other rights of third parties which may result from its use. No license is granted by
+implication or otherwise under any patent or patent rights of STMicroelectronics. Specifications mentioned in this publication are subject to
+change without notice. This publication supersedes and replaces all information previously supplied.
+STMicroelectronics products are not authorized for use as critical components in life support devices or systems without express written ap-
+proval of STMicroelectronics.
+
+                                       The ST logo is a registered trademark of STMicroelectronics
+
+                                     © 2002 STMicroelectronics - Printed in Italy - All rights reserved.
+
+                                                 STMicroelectronics GROUP OF COMPANIES
+                                     Australia - Brazil - Canada - China - Finland - France - Germany
+                         Hong Kong - India - Israel - Italy - Japan - Malaysia - Malta - Morocco - Singapore
+                                     Spain - Sweden - Switzerland - United Kingdom - United States.
+
+                                                                  http://www.st.com
+
+                                                                                                                                                           5/5
+

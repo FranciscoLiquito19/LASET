@@ -1,0 +1,481 @@
+NUP2105L
+
+Dual Line CAN                                                                       http://onsemi.com
+Bus Protector
+                                                                                     SOT-23
+  The NUP2105L has been designed to protect the CAN transceiver in        DUAL BIDIRECTIONAL
+high-speed and fault tolerant networks from ESD and other harmful        VOLTAGE SUPPRESSOR
+transient voltage events. This device provides bidirectional protection    350 W PEAK POWER
+for each data line with a single compact SOT-23 package, giving the
+system designer a low cost option for improving system reliability and   PIN 1                           PIN 3
+meeting stringent EMI requirements.                                      PIN 2
+
+Features                                                                     CAN         CAN_H      CAN Bus
+                                                                         Transceiver     CAN_L             NUP2105L
+· 350 W Peak Power Dissipation per Line (8 x 20 msec Waveform)
+· Low Reverse Leakage Current (< 100 nA)                                                            MARKING
+· Low Capacitance High-Speed CAN Data Rates                                                         DIAGRAM
+· IEC Compatibility: - IEC 61000-4-2 (ESD): Level 4
+                                                                          SOT-23                           27DM
+                           - IEC 61000-4-4 (EFT): 40 A ­ 5/50 ns         CASE 318                   1
+                           - IEC 61000-4-5 (Lighting) 8.0 A (8/20 ms)    STYLE 27
+
+· ISO 7637-1, Nonrepetitive EMI Surge Pulse 2, 9.5 A
+
+   (1 x 50 ms)
+
+· ISO 7637-3, Repetitive Electrical Fast Transient (EFT)
+
+   EMI Surge Pulses, 50 A (5 x 50 ns)
+
+· Flammability Rating UL 94 V-0
+· Pb-Free Packages are Available
+
+Applications
+
+· Industrial Control Networks
+
+    Smart Distribution Systems (SDSTM)
+    DeviceNetTM
+
+· Automotive Networks
+
+    Low and High-Speed CAN
+    Fault Tolerant CAN
+
+                                                                                      27D = Device Code
+
+                                                                                      M  = Date Code
+
+                                                                         ORDERING INFORMATION
+
+                                                                         Device          Package      Shipping
+
+                                                                         NUP2105LT1 SOT-23 3000/Tape & Reel
+
+                                                                         NUP2105LT1G      SOT-23    3000/Tape & Reel
+                                                                         NUP2105LT3      (Pb-Free)  10000/Tape & Reel
+
+                                                                                          SOT-23
+
+                                                                         NUP2105LT3G SOT-23 10000/Tape & Reel
+                                                                                                 (Pb-Free)
+
+                                                                         For information on tape and reel specifications,
+                                                                          including part orientation and tape sizes, please
+                                                                          refer to our Tape and Reel Packaging Specification
+                                                                          Brochure, BRD8011/D.
+
+© Semiconductor Components Industries, LLC, 2004  1                                      Publication Order Number:
+                                                                                                          NUP2105L/D
+September, 2004 - Rev. 1
+                                                            NUP2105L
+
+MAXIMUM RATINGS (TJ = 25°C, unless otherwise specified)
+
+Symbol                                         Rating                            Value            Unit
+
+PPK Peak Power Dissipation                                                                                 W
+            8 x 20 ms Double Exponential Waveform (Note 1)                       350
+
+ TJ     Operating Junction Temperature Range                                     -40 to 125       °C
+ TJ
+ TL     Storage Temperature Range                                                -55 to 150       °C
+ESD
+        Lead Solder Temperature (10 s)                                           260              °C
+
+        Human Body model (HBM)                                                   16               kV
+        Machine Model (MM)
+        IEC 61000-4-2 Specification (Contact)                                    400              V
+
+                                                                                 30               kV
+
+Maximum ratings are those values beyond which device damage can occur. Maximum ratings applied to the device are individual stress limit
+values (not normal operating conditions) and are not valid simultaneously. If these limits are exceeded, device functional operation is not im-
+plied, damage may occur and reliability may be affected.
+1. Non-repetitive current pulse per Figure 1.
+
+ELECTRICAL CHARACTERISTICS (TJ = 25°C, unless otherwise specified)
+
+Symbol  Parameter                              Test Conditions        Min   Typ              Max  Unit
+
+VRWM Reverse Working Voltage     (Note 2)                             24                          V
+
+VBR Breakdown Voltage            IT = 1 mA (Note 3)                   26.2                   32   V
+
+IR      Reverse Leakage Current  VRWM = 24 V                                15               100  nA
+
+VC      Clamping Voltage         IPP = 5 A (8 x 20 ms Waveform)                              40   V
+                                 (Note 4)
+
+VC      Clamping Voltage         IPP = 8 A (8 x 20 ms Waveform)                              44   V
+                                 (Note 4)
+
+IPP Maximum Peak Pulse Current   8 x 20 ms Waveform (Note 4)                                 8.0  A
+
+CJ Capacitance                   VR = 0 V, f = 1 MHz (Line to GND)                           30   pF
+
+2. TVS devices are normally selected according to the working peak reverse voltage (VRWM), which should be equal or greater than the DC
+    or continuous peak operating voltage level.
+
+3. VBR is measured at pulse test current IT.
+4. Pulse waveform per Figure 1.
+
+                                               http://onsemi.com
+                                                            2
+                                                                                         NUP2105L
+
+                                                                              TYPICAL PERFORMANCE CURVES
+
+                                                                                      (TJ = 25°C unless otherwise noted)
+
+% OF PEAK PULSE CURRENT       110                                                  WAVEFORM        IPP, PEAK PULSE CURRENT (A)  12.0
+                              100                                                  PARAMETERS                                               PULSE WAVEFORM
+                                                                                   tr = 8 ms
+                               90                                                  td = 20 ms                                   10.0 8 x 20 ms per Figure 1
+                               80                        c-t
+                               70                                                                                               8.0
+                               60                               td = IPP/2
+                               50                                                                                               6.0
+                               40
+                               30                                                                                               4.0
+                               20
+                               10                                                                                               2.0
+
+                                 0      5            10         15            20     25        30                               0.0  25  30  35                     40        45  50
+                                   0
+
+                                                                t, TIME (ms)                                                                 VC, CLAMPING VOLTAGE (V)
+
+                                      Figure 1. Pulse Waveform, 8 × 20 ms                                                       Figure 2. Clamping Voltage vs Peak Pulse Current
+
+                              35                                                                                                50
+
+                                                                f = 1.0 MHz, Line to Ground                                     45
+
+C, CAPACITANCE (pF)           30                                                                                                40
+                                       125°C
+                                                                                                                                35
+
+                              25        25°C                                                       IT, (mA)                     30
+
+                                                                                                                                25           25°C
+
+                              20 -40°C                                                                                          20                                      65°C
+                              15
+                                                                                                                                15
+
+                                                                                                                                10                                            TA = +150°C
+                                                                                                                                                             -55°C
+
+                                                                                                                                 5
+
+                              10  0           2          4          6             8            10                               0
+                                                                                                                                  20 22 24 26 28 30 32 34
+
+                                                 VR, REVERSE VOLTAGE (V)                                                                               VBR, VOLTAGE (V)
+
+                                      Figure 3. Typical Junction Capacitance vs                                                 Figure 4. VBR versus IT Characteristics of the
+                                                        Reverse Voltage                                                                                 NUP2105L
+
+                              25                                                                                                120
+                                                         -55°C
+VR, REVERSE BIAS VOLTAGE (V)
+                              20              +25°C                                                                             100
+
+                                                                TA = +150°C                        PERCENT DERATING (%)
+
+                                      +65°C                                                                                     80
+
+                              15
+
+                                                                                                                                60
+
+                              10
+
+                                                                                                                                40
+
+                              5                                                                                                 20
+
+                              0                                                                                                 0
+                                                                                                                                -60 -30
+                                  0     2            4          6             8      10        12                                            0 30 60 90                 120 150 180
+                                                                                                                                              TEMPERATURE (°C)
+                                              IL, LEAKAGE CURRENT (nA)
+
+                              Figure 5. IR versus Temperature Characteristics of                   Figure 6. Temperature Power Dissipation Derating of
+                                                       the NUP2105L                                                           the NUP2501L
+
+                                                                                         http://onsemi.com
+                                                                                                      3
+                                                    NUP2105L
+
+                                           APPLICATIONS
+
+Background                                                    ESD. The NUP2105L has been tested to EMI and ESD
+  The Controller Area Network (CAN) is a serial               levels that exceed the specifications of popular high speed
+                                                              CAN networks.
+communication protocol designed for providing reliable
+high speed data transmission in harsh environments. TVS       CAN Physical Layer Requirements
+diodes provide a low cost solution to conducted and radiated    Table 1 provides a summary of the system requirements
+Electromagnetic Interference (EMI) and Electrostatic
+Discharge (ESD) noise problems. The noise immunity level      for a CAN transceiver. The ISO 11898-2 physical layer
+and reliability of CAN transceivers can be easily increased   specification forms the baseline for most CAN systems. The
+by adding external TVS diodes to prevent transient voltage    transceiver requirements for the Honeywell® Smart
+failures.                                                     Distribution Systems (SDS®) and Rockwell
+                                                              (Allen-Bradley) DeviceNetTM high speed CAN networks
+  The NUP2105L provides a transient voltage suppression       are similar to ISO 11898-2. The SDS and DeviceNet
+solution for CAN data communication lines. The                transceiver requirements are similar to ISO 11898-2;
+NUP2105L is a dual bidirectional TVS device in a compact      however, they include minor modifications required in an
+SOT-23 package. This device is based on Zener technology      industrial environment.
+that optimizes the active area of a PN junction to provide
+robust protection against transient EMI surge voltage and
+
+Table 1. Transceiver Requirements for High-Speed CAN Networks
+
+Parameter                ISO 11898-2                          SDS Physical Layer          DeviceNet
+                                                              Specification 2.0           Same as ISO 11898-2
+
+Min / Max Bus Voltage    -3.0 V / 16 V                        11 V / 25 V                 Same as ISO 11898-2
+(12 V System)
+                                                                                          500 kb/s @ 100 m
+Common Mode Bus Voltage  CAN_L:                                                           125 kb/s @ 500 m
+                                      -2.0 V (min)                                        Not specified, recommended
+                                      2.5 V (nom)             Same as ISO 11898-2         w $8.0 kV (contact)
+                                                                                          Same as ISO 11898-2
+                         CAN_H:                                                           Industrial Control Systems
+                                      2.5 V (nom)
+                                      7.0 V (max)
+
+Transmission Speed       1.0 Mb/s @ 40 m                      Same as ISO 11898-2
+                         125 kb/s @ 500 m
+
+ESD                      Not specified, recommended           Not specified, recommended
+                         w $8.0 kV (contact)                  w $8.0 kV (contact)
+
+EMI Immunity             ISO 7637-3, pulses `a' and `b' IEC 61000-4-4 EFT
+
+Popular Applications     Automotive, Truck, Medical           Industrial Control Systems
+                         and Marine Systems
+
+                                           http://onsemi.com
+                                                        4
+                                                        NUP2105L
+
+EMI Specifications                                                61000-4 and ISO 7637 tests are similar; however, the IEC
+  The EMI protection level provided by the TVS device can         standard was created as a generic test for any electronic
+                                                                  system, while the ISO 7637 standard was designed for
+be measured using the International Organization for              vehicular applications. The IEC61000-4-4 Electrical Fast
+Standardization (ISO) 7637-1 and -3 specifications that are       Transient (EFT) specification is similar to the ISO 7637-1
+representative of various noise sources. The ISO 7637-1           pulse 1 and 2 tests and is a requirement of SDS CAN
+specification is used to define the susceptibility to coupled     systems. The IEC 61000-4-5 test is used to define the power
+transient noise on a 12 V power supply, while ISO 7637-3          absorption capacity of a TVS device and long duration
+defines the noise immunity tests for data lines. The ISO 7637     voltage transients such as lightning. Table 2 provides a
+tests also verify the robustness and reliability of a design by   summary of the ISO 7637 and IEC 61000-4-X test
+applying the surge voltage for extended durations.                specifications. Table 3 provides the NUP2105L's ESD
+                                                                  test results.
+  The IEC 61000-4-X specifications can also be used to
+quantify the EMI immunity level of a CAN system. The IEC
+
+Table 2. ISO 7637 and IEC 61000-4-X Test Specifications
+
+Test                     Waveform   Test Specifications                    NUP25050L Test    Simulated Noise Source
+
+                         Pulse 1       Vs = 0 to -100 V                  Imax = 1.75 A       DUT in parallel with inductive
+                         Figure 8          Imax = 10 A               Vclamp_max = 31 V       load that is disconnected from
+                                                                   tduration = 5000 pulses   power supply.
+                                    tduration = 5000 pulses
+                                                                   Ri = 10 W, tr = 1.0 ms,
+ISO 7637-1                                                        td = 2000 ms, t1 = 2.5 s,
+                                                                  t2 = 200 ms, t3 = 100 ms
+
+12 V Power Supply Lines                Vs = 0 to +100 V                 Imax = 9.5 A         DUT in series with inductor
+                                           Imax = 10 A              Vclamp_max = 33 V        that is disconnected.
+                                                                  tduration = 5000 pulses
+                         Pulse 2    tduration = 5000 pulses
+                         Figure 9                                 Ri = 10 W, tr = 1.0 ms,
+                                                                  td = 50 ms, t1 = 2.5 s,
+
+                                                                        t2 = 200 ms
+
+                         Pulse `a'        Vs = -60 V                     Imax = 50 A         Switching noise of inductive
+                         Figure 12       Imax = 1.2 A                Vclamp_max = 40 V       loads.
+                                                                   tduration = 60 minutes
+ISO 7637-3               Pulse `b'  tduration = 10 minutes
+Data Line EFT            Figure 13                                 Ri = 50 W, tr = 5.0 ns,
+                                          Vs = +40 V              td = 0.1 ms, t1 = 100 ms,
+                                         Imax = 0.8 A             t2 = 10 ms, t3 = 90 ms
+
+                                    tduration = 10 minutes
+
+                                         Vopen circuit = 2.0 kV            (Note 2)          Switching noise of inductive
+                                          Ishort circuit = 40 A                              loads.
+
+IEC 61000-4-4            Figure 14  (Level 4 = Severe Industrial
+Data Line EFT                                Environment)
+
+                                        Ri = 50 W, tr < 1.0 ms,
+                                     td = 50 ns, tburst = 15 ms,
+
+                                       fburst = 2.0 to 5.0 kHz,
+                                           trepeat = 300 ms
+
+                                          tduration = 1 minute
+
+                                    Vopen circuit = 1.2 x 50 ms,           See Figure 11     Lightning, nonrepetitive power
+                                      Ishort circuit = 8 x 20 ms                             line and load switching
+IEC 61000-4-5                                 Ri = 50 W
+                         Figure 10
+
+1. DUT = device under test.
+2. The EFT immunity level was measured with test limits beyond the IEC 61000-4-4 test, but with the more severe test conditions of
+
+    ISO 7637-3.
+
+Table 3. NUP2505L ESD Test Results
+
+ESD Specification                                 Test                       Test Level            Pass / Fail
+                                                                  16 kV
+Human Body Model         Contact                                  30 kV (Note 3)             Pass
+                                                                  30 kV (Note 3)             Pass
+IEC 61000-4-2            Contact                                                             Pass
+                         Non-contact (Air Discharge)
+
+3. Test equipment maximum test voltage is 30 kV.
+
+                                                        http://onsemi.com
+                                                                     5
+NUP2105L
+
+TVS Diode Protection Circuit                                voltage of the diode that is reversed biased, plus the diode
+  TVS diodes provide protection to a transceiver by         drop of the second diode that is forwarded biased.
+
+clamping a surge voltage to a safe level. TVS diodes have       CAN      CAN_H  CAN Bus
+high impedance below and low impedance above their          Transceiver  CAN_L
+breakdown voltage. A TVS Zener diode has its junction
+optimized to absorb the high peak energy of a transient                         NUP2105L
+event, while a standard Zener diode is designed and
+specified to clamp a steady state voltage.                  Figure 7. High-Speed and Fault Tolerant CAN TVS
+                                                                                   Protection Circuit
+  Figure 7 provides an example of a dual bidirectional
+TVS diode array that can be used for protection with the
+high-speed CAN network. The bidirectional array is created
+from four identical Zener TVS diodes. The clamping
+voltage of the composite device is equal to the breakdown
+
+http://onsemi.com
+             6
+                                    NUP2105L
+
+                            PACKAGE DIMENSIONS
+
+                                   SOT-23 (TO-236)
+                                     CASE 318-08
+                                        ISSUE AK
+
+         A                                            NOTES:
+            L                                          1. DIMENSIONING AND TOLERANCING PER ANSI
+                                                            Y14.5M, 1982.
+            3                                          2. CONTROLLING DIMENSION: INCH.
+                                                       3. MAXIMUM LEAD THICKNESS INCLUDES LEAD
+                     BS                                     FINISH THICKNESS. MINIMUM LEAD
+                                                            THICKNESS IS THE MINIMUM THICKNESS OF
+      1        2                                            BASE MATERIAL.
+                                                       4. 318-01 THRU -07 AND -09 OBSOLETE, NEW
+                                                            STANDARD 318-08.
+
+                                                              INCHES                         MILLIMETERS
+
+V        G                                                    DIM MIN                   MAX  MIN MAX
+
+                                                              A 0.1102 0.1197                2.80  3.04
+
+                                                              B 0.0472 0.0551                1.20  1.40
+
+                                                              C 0.0350 0.0440                0.89  1.11
+
+                     C                                        D 0.0150 0.0200                0.37  0.50
+
+                                                              G 0.0701 0.0807                1.78  2.04
+
+                  H                                           H 0.0005 0.0040                0.013 0.100
+
+   D                     K         J                          J 0.0034 0.0070                0.085 0.177
+
+                                                              K 0.0140 0.0285                0.35  0.69
+
+                                                              L 0.0350 0.0401                0.89  1.02
+
+                                                              S 0.0830 0.1039                2.10  2.64
+
+                                                              V 0.0177 0.0236                0.45  0.60
+
+                                                      STYLE 27:
+                                                        PIN 1. CATHODE
+                                                              2. CATHODE
+                                                              3. CATHODE
+
+                            SOLDERING FOOTPRINT*
+
+                         0.95         0.95
+                         0.037        0.037
+
+                                                       2.0
+                                                      0.079
+
+                             0.9
+                            0.035
+
+                            0.8
+
+                            0.031
+
+                                        SCALE 10:1
+                                                       mm
+                                                      inches
+
+                     *For additional information on our Pb-Free strategy and soldering
+                      details, please download the ON Semiconductor Soldering and
+                      Mounting Techniques Reference Manual, SOLDERRM/D.
+
+                                   http://onsemi.com
+                                                7
+                                                           NUP2105L
+
+Honeywell and SDS are registered trademarks of Honeywell International Inc.
+DeviceNet is a trademark of Rockwell Automation.
+
+ON Semiconductor and  are registered trademarks of Semiconductor Components Industries, LLC (SCILLC). SCILLC reserves the right to make changes without further notice
+
+to any products herein. SCILLC makes no warranty, representation or guarantee regarding the suitability of its products for any particular purpose, nor does SCILLC assume any liability
+
+arising out of the application or use of any product or circuit, and specifically disclaims any and all liability, including without limitation special, consequential or incidental damages.
+
+"Typical" parameters which may be provided in SCILLC data sheets and/or specifications can and do vary in different applications and actual performance may vary over time. All
+
+operating parameters, including "Typicals" must be validated for each customer application by customer's technical experts. SCILLC does not convey any license under its patent rights
+
+nor the rights of others. SCILLC products are not designed, intended, or authorized for use as components in systems intended for surgical implant into the body, or other applications
+
+intended to support or sustain life, or for any other application in which the failure of the SCILLC product could create a situation where personal injury or death may occur. Should
+
+Buyer purchase or use SCILLC products for any such unintended or unauthorized application, Buyer shall indemnify and hold SCILLC and its officers, employees, subsidiaries, affiliates,
+
+and distributors harmless against all claims, costs, damages, and expenses, and reasonable attorney fees arising out of, directly or indirectly, any claim of personal injury or death
+
+associated with such unintended or unauthorized use, even if such claim alleges that SCILLC was negligent regarding the design or manufacture of the part. SCILLC is an Equal
+
+Opportunity/Affirmative Action Employer. This literature is subject to all applicable copyright laws and is not for resale in any manner.
+
+PUBLICATION ORDERING INFORMATION
+
+LITERATURE FULFILLMENT:                                    N. American Technical Support: 800-282-9855 Toll Free  ON Semiconductor Website: http://onsemi.com
+ Literature Distribution Center for ON Semiconductor       USA/Canada                                             Order Literature: http://www.onsemi.com/litorder
+ P.O. Box 61312, Phoenix, Arizona 85082-1312 USA                                                                  For additional information, please contact your
+ Phone: 480-829-7710 or 800-344-3860 Toll Free USA/Canada  Japan: ON Semiconductor, Japan Customer Focus Center   local Sales Representative.
+ Fax: 480-829-7709 or 800-344-3867 Toll Free USA/Canada     2-9-1 Kamimeguro, Meguro-ku, Tokyo, Japan 153-0051
+ Email: orderlit@onsemi.com                                 Phone: 81-3-5773-3850                                                           NUP2105L/D
+
+                                                           http://onsemi.com
+                                                                        8
+

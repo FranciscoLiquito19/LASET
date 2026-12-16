@@ -1,0 +1,1392 @@
+Data Sheet        Signal and Power Isolated RS-485
+            Transceiver with ±15 kV ESD Protection
+
+                               ADM2582E/ADM2587E
+
+FEATURES                                                                                                             FUNCTIONAL BLOCK DIAGRAM
+
+Isolated RS-485/RS-422 transceiver, configurable as half or                                                     VCC                                             VISOOUT
+   full duplex
+                                                                                                                     isoPower DC-TO-DC CONVERTER
+isoPower integrated isolated dc-to-dc converter
+±15 kV ESD protection on RS-485 input/output pins                                                                    OSCILLATOR                      RECTIFIER
+Complies with ANSI/TIA/EIA-485-A-98 and ISO 8482:1987(E)
+ADM2582E data rate: 16 Mbps                                                                                                                       REGULATOR              VISOIN
+ADM2587E data rate: 500 kbps
+5 V or 3.3 V operation                                                                                          DIGITAL ISOLATION iCoupler                      TRANSCEIVER
+Connect up to 256 nodes on one bus
+Open- and short-circuit, fail-safe receiver inputs                                                         TxD                ENCODE                 DECODE                                  Y
+High common-mode transient immunity: >25 kV/µs                                                                                                                        D
+Thermal shutdown protection
+Safety and regulatory approvals                                                                                                                                                              Z
+
+   UL recognition: 2500 V rms for 1 minute per UL 1577                                                     DE                 ENCODE                 DECODE
+   VDE Certificates of Conformity
+                                                                                                           RxD                DECODE                 ENCODE                              A
+      DIN EN 60747-5-2 (VDE 0884 Part 2): 2003-01                                                                                                                     R
+      VIORM = 560 V peak
+Operating temperature range: -40°C to +85°C                                                                                                                                              B
+Highly integrated, 20-lead, wide-body SOIC package
+                                                                                                           RE                               ADM2582E/ADM2587E
+APPLICATIONS
+                                                                                                                     GND1             ISOLATION                 GND2                            08111-001
+Isolated RS-485/RS-422 interfaces                                                                                                      BARRIER
+Industrial field networks
+Multipoint data transmission systems                                                                                                      Figure 1.
+
+GENERAL DESCRIPTION                                                                                        The ADM2582E/ADM2587E driver has an active high enable.
+                                                                                                           An active low receiver enable is also provided, which causes the
+The ADM2582E/ADM2587E are fully integrated signal and                                                      receiver output to enter a high impedance state when disabled.
+power isolated data transceivers with ±15 kV ESD protection
+and are suitable for high speed communication on multipoint                                                The devices have current limiting and thermal shutdown
+transmission lines. The ADM2582E/ADM2587E include an                                                       features to protect against output short circuits and situations
+integrated isolated dc-to-dc power supply, which eliminates the                                            where bus contention may cause excessive power dissipation.
+need for an external dc-to-dc isolation block.                                                             The parts are fully specified over the industrial temperature
+                                                                                                           range and are available in a highly integrated, 20-lead, wide-body
+They are designed for balanced transmission lines and comply                                               SOIC package.
+with ANSI/TIA/EIA-485-A-98 and ISO 8482:1987(E).
+                                                                                                           The ADM2582E/ADM2587E contain isoPower technology that
+The devices integrate Analog Devices, Inc., iCoupler® technology                                           uses high frequency switching elements to transfer power through
+to combine a 3-channel isolator, a three-state differential line driver,                                   the transformer. Special care must be taken during printed circuit
+a differential input receiver, and Analog Devices isoPower® dc-to-                                         board (PCB) layout to meet emissions standards. Refer to the
+dc converter into a single package. The devices are powered by a                                           AN-0971 Application Note, Control of Radiated Emissions with
+single 5 V or 3.3 V supply, realizing a fully integrated signal and                                        isoPower Devices, for details on board layout considerations.
+power isolated RS-485 solution.
+
+Rev. G      Document Feedback
+
+Information furnished by Analog Devices is believed to be accurate and reliable. However, no
+
+responsibility is assumed by Analog Devices for its use, nor for any infringements of patents or other     One Technology Way, P.O. Box 9106, Norwood, MA 02062-9106, U.S.A.
+
+rights of third parties that may result from its use. Specifications subject to change without notice. No  Tel: 781.329.4700 ©2009­2018 Analog Devices, Inc. All rights reserved.
+
+license is granted by implication or otherwise under any patent or patent rights of Analog Devices.
+
+Trademarks and registered trademarks are the property of their respective owners.                          Technical Support                                    www.analog.com
+ADM2582E/ADM2587E                                                                                                                         Data Sheet
+
+TABLE OF CONTENTS                                                                                          Test Circuits..................................................................................... 13
+                                                                                                           Switching Characteristics .............................................................. 14
+Features .............................................................................................. 1  Circuit Description......................................................................... 15
+Applications....................................................................................... 1
+Functional Block Diagram .............................................................. 1                    Signal Isolation ........................................................................... 15
+General Description ......................................................................... 1              Power Isolation ........................................................................... 15
+Revision History ............................................................................... 2           Truth Tables................................................................................. 15
+Specifications..................................................................................... 4        Thermal Shutdown .................................................................... 15
+                                                                                                             Open- and Short-Circuit, Fail-Safe Receiver Inputs.............. 15
+  ADM2582E Timing Specifications ............................................ 5                              DC Correctness and Magnetic Field Immunity........................... 15
+  ADM2587E Timing Specifications ............................................ 5                            Applications Information .............................................................. 17
+  ADM2582E/ADM2587E Package Characteristics................... 5                                             PCB Layout and Electromagnetic Interference (EMI).......... 17
+  ADM2582E/ADM2587E Regulatory Information .................. 6                                              Insulation Lifetime ..................................................................... 18
+  ADM2582E/ADM2587E Insulation and Safety-Related                                                            Isolated Power Supply Considerations .................................... 19
+  Specifications ................................................................................ 6          Typical Applications................................................................... 20
+  ADM2582E/ADM2587E VDE 0884 Insulation                                                                    Outline Dimensions ....................................................................... 22
+  Characteristics .............................................................................. 6           Ordering Guide .......................................................................... 22
+Absolute Maximum Ratings............................................................ 7
+  ESD Caution.................................................................................. 7          6/2011--Rev. B to Rev. C
+Pin Configuration and Function Descriptions............................. 8                                 Changes to Features Section and Figure 1 .....................................1
+Typical Performance Characteristics ............................................. 9                        Changes to Table 4.............................................................................4
+                                                                                                           Changes to Table 5.............................................................................5
+REVISION HISTORY                                                                                           Deleted Table 6; Renumbered Sequentially ...................................5
+                                                                                                           Added Thermal Resistance JA Parameter, Table 8 .......................6
+5/2018--Rev. F to Rev. G                                                                                   Changes to Table 9.............................................................................6
+Changes to Table 10.......................................................................... 8            Changes to Table 10 ..........................................................................7
+Deleted Electromagnetic Interference (EMI) Considerations                                                  Changes to Table 13 ....................................................................... 14
+Section.............................................................................................. 16   Moved DC Correctness and Magnetic Field Immunity
+Changes to PCB Layout and Electromagnetic Interference                                                     Section.............................................................................................. 14
+(EMI) Section.................................................................................. 17         Changes to PCB Layout Section and Figure 35.......................... 16
+Changes to Figure 35...................................................................... 18              Changes to Figure 39...................................................................... 17
+Changes to PCB Layout Reference ............................................... 19                         Changes to Typical Applications Section and Figure 40 ........... 18
+Changes to Ordering Guide .......................................................... 22
+
+9/2016--Rev. E to Rev. F
+Changes to Ordering Guide .......................................................... 20
+
+10/2014--Rev. D to Rev. E
+Changes to Table 12........................................................................ 14
+
+9/2014--Rev. C to Rev. D
+Changes to Figure 9 .......................................................................... 9
+
+Rev. G | Page 2 of 22
+Data Sheet                                                                                                       ADM2582E/ADM2587E
+
+3/2011--Rev. A to Rev. B                                                                      Changes to Differential Output Voltage, Loaded Parameter,
+Removed Pending from Safety and Regulatory                                                    Table 1 ................................................................................................. 3
+Approvals........................................................................ Throughout  Changes to Table 5 ............................................................................ 5
+Changed Minimum External Air Gap (Clearance) Value and                                        Added Table 6; Renumbered Sequentially.....................................5
+Minimum External Tracking (Creepage) Value............................5                       Change to Pin 8 Description, Table 11...........................................7
+Added Text to the ADM2582E/ADM2587E VDE 0884                                                  Changes to Figure 5 and Figure 6 ................................................... 8
+Insulation Characteristics Section .................................................5         Changes to Table 13 and Table 14 .................................................14
+
+9/2010--Rev. 0 to Rev. A                                                                      9/2009--Revision 0: Initial Version
+Changes to Features Section ............................................................1
+
+Rev. G | Page 3 of 22
+ADM2582E/ADM2587E                                                                                                 Data Sheet
+
+SPECIFICATIONS
+
+All voltages are relative to their respective ground; 3.0  VCC  5.5 V. All minimum/maximum specifications apply over the entire
+recommended operation range, unless otherwise noted. All typical specifications are at TA = 25°C, VCC = 5 V unless otherwise noted.
+
+Table 1.                                     Symbol Min         Typ              Max  Unit Test Conditions
+Parameter
+ADM2587E SUPPLY CURRENT                      ICC
+
+   Data Rate  500 kbps                                          90                    mA VCC = 3.3 V, 100  load between Y and
+
+ADM2582E SUPPLY CURRENT                                                                       Z
+   Data Rate = 16 Mbps
+                                                                72                    mA VCC = 5 V, 100  load between Y and Z
+ISOLATED SUPPLY VOLTAGE
+DRIVER                                                          125                   mA VCC = 3.3 V, 54  load between Y and
+
+   Differential Outputs                                                                       Z
+      Differential Output Voltage, Loaded
+                                                                98                    mA VCC = 5 V, 54  load between Y and Z
+      |VOD| for Complementary Output States
+      Common-Mode Output Voltage                                                 120  mA 120  load between Y and Z
+      |VOC| for Complementary Output States
+      Short-Circuit Output Current           ICC
+   Output Leakage Current (Y, Z)
+                                                                                 150  mA 120  load between Y and Z
+   Logic Inputs DE, RE, TxD
+      Input Threshold Low                                                        230  mA 54  load between Y and Z
+      Input Threshold High
+      Input Current                          VISOUT             3.3
+
+RECEIVER                                     |VOD2|  2.0                         3.6  V       RL = 100  (RS-422), see Figure 23
+   Differential Inputs                                                                        RL = 54  (RS-485), see Figure 23
+      Differential Input Threshold Voltage           1.5                         3.6  V       -7 V  VTEST1  12 V, see Figure 24
+      Input Voltage Hysteresis                                                                RL = 54  or 100 , see Figure 23
+      Input Current (A, B)                   |VOD3|  1.5                         3.6  V       RL = 54  or 100 , see Figure 23
+                                                                                              RL = 54  or 100 , see Figure 23
+      Line Input Resistance                  |VOD|                               0.2  V
+   Logic Outputs                                                                              DE = 0 V, RE = 0 V, VCC = 0 V or 3.6 V,
+                                             VOC                                 3.0  V       VIN = 12 V
+      Output Voltage Low                                                                      DE = 0 V, RE = 0 V, VCC = 0 V or 3.6 V,
+      Output Voltage High                    |VOC|                               0.2  V       VIN = -7 V
+      Short-Circuit Current
+COMMON-MODE TRANSIENT IMMUNITY1              IOS                                 200  mA      DE, RE, TxD
+                                                                                              DE, RE, TxD
+                                             IO                                  30   µA      DE, RE, TxD
+
+                                                     -30                              µA
+
+                                             VIL     0.3 × VCC                        V
+
+                                             VIH                                 0.7 × VCC V
+
+                                             II      -10        0.01             10   µA
+
+                                             VTH     -200       -125             -30  mV -7 V < VCM < +12 V
+
+                                             VHYS               15                    mV VOC = 0 V
+
+                                             II                                  125  µA      DE = 0 V, VCC = 0 V or 3.6 V, VIN = 12 V
+
+                                                     -100                             µA      DE = 0 V, VCC = 0 V or 3.6 V, VIN = -7 V
+
+                                             RIN     96                               k       -7 V < VCM < +12 V
+
+                                             VOL                0.2              0.4  V       IO = 1.5 mA, VA - VB = -0.2 V
+
+                                             VOH     VCC - 0.3 VCC - 0.2              V       IO = -1.5 mA, VA - VB = 0.2 V
+
+                                                                                 100  mA
+
+                                                     25                               kV/µs VCM = 1 kV, transient magnitude = 800 V
+
+1 CM is the maximum common-mode voltage slew rate that can be sustained while maintaining specification-compliant operation. VCM is the common-mode potential
+ difference between the logic and bus sides. The transient magnitude is the range over which the common-mode is slewed. The common-mode voltage slew rates
+ apply to both rising and falling common-mode voltage edges.
+
+                                                          Rev. G | Page 4 of 22
+Data Sheet                                                                                                        ADM2582E/ADM2587E
+
+ADM2582E TIMING SPECIFICATIONS
+
+TA = -40°C to +85°C.
+
+Table 2.                           Symbol Min Typ Max Unit Test Conditions
+Parameter
+DRIVER                                       16           Mbps
+
+   Maximum Data Rate               tDPLH          63 100 ns                 RL = 54 , CL1 = C L2 = 100 pF, see Figure 25 and Figure 29
+   Propagation Delay, Low to High  tDPHL
+   Propagation Delay, High to Low  tSKEW          64 100 ns                 RL = 54 , CL1 = C L2 = 100 pF, see Figure 25 and Figure 29
+   Output Skew                     tDR, tDF
+   Rise Time/Fall Time             tZL, tZH       18      ns                RL = 54 , CL1 = CL2 = 100 pF, see Figure 25 and Figure 29
+   Enable Time                     tLZ, tHZ
+   Disable Time                                      15 ns                  RL = 54 , CL1 = CL2 = 100 pF, see Figure 25 and Figure 29
+RECEIVER
+   Propagation Delay, Low to High                    120 ns                 RL = 110 , CL = 50 pF, see Figure 26 and Figure 31
+   Propagation Delay, High to Low
+   Output Skew1                                      150 ns                 RL = 110 , CL = 50 pF, see Figure 26 and Figure 31
+   Enable Time
+   Disable Time                    tRPLH          94 110 ns                 CL = 15 pF, see Figure 27 and Figure 30
+                                   tRPHL          95 110 ns                 CL = 15 pF, see Figure 27 and Figure 30
+                                   tSKEW          1 12 ns                   CL = 15 pF, see Figure 27 and Figure 30
+                                   tZL, tZH                                 RL = 1 k, CL = 15 pF, see Figure 28 and Figure 32
+                                   tLZ, tHZ                15 ns            RL = 1 k, CL = 15 pF, see Figure 28 and Figure 32
+                                                           15 ns
+
+1 Guaranteed by design.
+
+ADM2587E TIMING SPECIFICATIONS
+
+TA = -40°C to +85°C.
+
+Table 3.
+
+Parameter                          Symbol Min Typ Max Unit Test Conditions
+
+DRIVER
+
+Maximum Data Rate                            500          kbps
+
+Propagation Delay, Low to High tDPLH         250 503 700 ns                 RL = 54 , CL1 = C L2 = 100 pF, see Figure 25 and Figure 29
+
+Propagation Delay, High to Low tDPHL         250 510 700 ns                 RL = 54 , CL1 = C L2 = 100 pF, see Figure 25 and Figure 29
+
+Output Skew                        tSKEW          7  100 ns                 RL = 54 , CL1 = CL2 = 100 pF, see Figure 25 and Figure 29
+
+Rise Time/Fall Time                tDR, tDF  200     1100 ns                RL = 54 , CL1 = CL2 = 100 pF, see Figure 25 and Figure 29
+
+Enable Time                        tZL, tZH          2.5 µs RL = 110 , CL = 50 pF, see Figure 26 and Figure 31
+
+Disable Time                       tLZ, tHZ          200 ns RL = 110 , CL = 50 pF, see Figure 26 and Figure 31
+
+RECEIVER
+
+Propagation Delay, Low to High tRPLH              91 200 ns CL = 15 pF, see Figure 27 and Figure 30
+
+Propagation Delay, High to Low tRPHL              95 200 ns CL = 15 pF, see Figure 27 and Figure 30
+
+Output Skew                        tSKEW          4 30 ns CL = 15 pF, see Figure 27 and Figure 30
+
+Enable Time                        tZL, tZH          15   ns                RL = 1 k, CL = 15 pF, see Figure 28 and Figure 32
+
+Disable Time                       tLZ, tHZ          15   ns                RL = 1 k, CL = 15 pF, see Figure 28 and Figure 32
+
+ADM2582E/ADM2587E PACKAGE CHARACTERISTICS
+
+Table 4.                                          Symbol  Min Typ Max Unit                                        Test Conditions
+Parameter                                         RI-O                                                            f = 1 MHz
+Resistance (Input-to-Output)1                     CI-O            1012                                        
+Capacitance (Input-to-Output)1                    CI
+Input Capacitance2                                                3                                           pF
+
+                                                                  4                                           pF
+
+1 Device considered a 2-terminal device: short together Pin 1 to Pin 10 and short together Pin 11 to Pin 20.
+2 Input capacitance is from any input data pin to ground.
+
+                                                     Rev. G | Page 5 of 22
+ADM2582E/ADM2587E                                                                                                                Data Sheet
+
+ADM2582E/ADM2587E REGULATORY INFORMATION
+
+Table 5. ADM2582E/ADM2587E Approvals
+
+Organization Approval Type                                   Notes
+                                                             In accordance with UL 1577, each ADM2582E/ADM2587E is proof tested
+UL   Recognized under the Component                          by applying an insulation test voltage  3000 V rms for 1 second.
+
+     Recognition Program of Underwriters                     In accordance with DIN EN 60747-5-2, each ADM2582E/ADM2587E is
+                                                             proof tested by applying an insulation test voltage  1050 VPEAK for
+     Laboratories, Inc.                                      1 second.
+
+VDE  Certified according to DIN EN 60747-5-2
+
+     (VDE 0884 Part 2): 2003-01
+
+ADM2582E/ADM2587E INSULATION AND SAFETY-RELATED SPECIFICATIONS
+
+Table 6.                                             Symbol  Value      Unit   Conditions
+Parameter                                            L(I01)  2500       V rms
+Rated Dielectric Insulation Voltage                  L(I02)  7.7        mm     1-minute duration
+Minimum External Air Gap (Clearance)                                           Measured from input terminals to output terminals,
+                                                     CTI     7.6        mm     shortest distance through air
+Minimum External Tracking (Creepage)                                           Measured from input terminals to output terminals,
+                                                             0.017 min  mm     shortest distance along body
+Minimum Internal Gap (Internal Clearance)                    >175       V      Insulation distance through insulation
+Tracking Resistance (Comparative Tracking Index)             IIIa              DIN IEC 112/VDE 0303-1
+Isolation Group                                                                Material Group (DIN VDE 0110: 1989-01, Table 1)
+
+ADM2582E/ADM2587E VDE 0884 INSULATION CHARACTERISTICS
+
+This isolator is suitable for basic electrical isolation only within the safety limit data. Maintenance of the safety data must be ensured by
+means of protective circuits.
+An asterisk (*) on packages denotes VDE 0884 Part 2 approval.
+
+Table 7.                                             Conditions                                                Symbol Characteristic Unit
+Description
+CLASSIFICATIONS                                      DIN VDE 0110, see Table 1                                 VIORM       I to IV   V peak
+                                                                                                               VPR         I to III
+   Installation Classification per DIN VDE 0110 for  VIORM × 1.875 = VPR, 100% production tested,                          I to II   V peak
+      Rated Mains Voltage                            tm = 1 sec, partial discharge < 5 pC                                  40/85/21
+      150 V rms                                      VIORM × 1.6 = VPR, tm = 60 sec, partial discharge < 5 pC              2         V peak
+      300 V rms                                      VIORM × 1.2 = VPR, tm = 60 sec, partial discharge < 5 pC                        V peak
+      400 V rms                                      Transient overvoltage, tTR = 10 sec                                   560
+                                                     Maximum value allowed in the event of a failure                                 V peak
+   Climatic Classification                                                                                                 1050
+   Pollution Degree                                  VIO = 500 V                                                                     °C
+VOLTAGE                                                                                                                    896       mA
+   Maximum Working Insulation Voltage                                                                                      672       mA
+   Input-to-Output Test Voltage                                                                                                      
+                                                                                                               VTR         4000
+      Method b1
+                                                                                                               TS          150
+      Method a                                                                                                 IS, INPUT   265
+         After Environmental Tests, Subgroup 1                                                                 IS, OUTPUT  335
+         After Input and/or Safety Test,                                                                       RS          >109
+            Subgroup 2/Subgroup 3
+
+   Highest Allowable Overvoltage
+SAFETY-LIMITING VALUES
+
+   Case Temperature
+   Input Current
+   Output Current
+   Insulation Resistance at TS
+
+                                                     Rev. G | Page 6 of 22
+Data Sheet                                                                           ADM2582E/ADM2587E
+
+ABSOLUTE MAXIMUM RATINGS                                          Table 9. Maximum Continuous Working Voltage1
+
+TA = 25°C, unless otherwise noted. All voltages are relative to   Parameter          Max Unit Reference Standard
+their respective ground.
+
+Table 8.                                                          AC Voltage
+Parameter
+VCC                                   Rating                      Bipolar Waveform   424 V peak 50-year minimum
+Digital Input Voltage (DE, RE, TxD)   -0.5 V to +7 V                                                      lifetime
+Digital Output Voltage (RxD)          -0.5 V to VDD + 0.5 V
+Driver Output/Receiver Input Voltage  -0.5 V to VDD + 0.5 V       Unipolar Waveform
+Operating Temperature Range           -9 V to +14 V
+Storage Temperature Range             -40°C to +85°C              Basic Insulation   560 V peak Maximum approved
+ESD (Human Body Model) on             -55°C to +150°C                                                     working voltage per
+                                      ±15 kV                                                              VDE 0884 Part 2
+   A, B, Y, and Z pins
+ESD (Human Body Model) on Other Pins  ±2 kV                       DC Voltage
+Thermal Resistance JA                 50°C/W
+Lead Temperature                                                  Basic Insulation   560 V peak Maximum approved
+                                      260°C                                                               working voltage per
+   Soldering (10 sec)                 215°C                                                               VDE 0884 Part 2
+   Vapor Phase (60 sec)               220°C
+   Infrared (15 sec)                                              1 Refers to continuous voltage magnitude imposed across the isolation
+                                                                   barrier. See the Insulation Lifetime section for more details.
+
+                                                                  ESD CAUTION
+
+Stresses at or above those listed under Absolute Maximum
+Ratings may cause permanent damage to the product. This is a
+stress rating only; functional operation of the product at these
+or any other conditions above those indicated in the operational
+section of this specification is not implied. Operation beyond
+the maximum operating conditions for extended periods may
+affect product reliability.
+
+                                      Rev. G | Page 7 of 22
+ADM2582E/ADM2587E                                                                                                  Data Sheet
+PIN CONFIGURATION AND FUNCTION DESCRIPTIONS
+
+                                        GND1 1                          20 GND2
+                                          VCC 2                         19 VISOIN
+                                                                        18 A
+                                        GND1 3
+                                          RxD 4  ADM2582E 17 B
+                                           RE 5  ADM2587E
+                                           DE 6
+                                          TxD 7     TOP VIEW 16 GND2
+                                          VCC 8  (Not to Scale) 15 Z
+
+                                        GND1 9                          14 GND2
+                                        GND1 10                         13 Y
+
+                                                                        12 VISOOUT
+                                                                        11 GND2
+
+                                        NOTES                                       08111-002
+                                        1. PIN 12 AND PIN 19 MUST BE
+
+                                           CONNECTED EXTERNALLY.
+
+                                               Figure 2. Pin Configuration
+
+Table 10. Pin Function Description
+
+Pin No. Mnemonic Description
+
+1   GND1     Ground, Logic Side.
+
+2   VCC      Logic Side Power Supply. It is recommended that a 0.1 µF and a 0.01 µF decoupling capacitor be fitted between
+             Pin 2 and Pin 1. See Figure 35 for layout recommendations.
+
+3   GND1     Ground, Logic Side.
+
+4   RxD      Receiver Output Data. This output is high when (A - B)  -30 mV and low when (A - B)  ­200 mV.
+             The output is tristated when the receiver is disabled, that is, when RE is driven high.
+
+5   RE       Receiver Enable Input. This is an active-low input. Driving this input low enables the receiver; driving it
+             high disables the receiver.
+
+6   DE       Driver Enable Input. Driving this input high enables the driver; driving it low disables the driver.
+
+7   TxD      Driver Input. Data to be transmitted by the driver is applied to this input.
+
+8   VCC      Logic Side Power Supply. It is recommended that a 0.1 µF and a 10 µF decoupling capacitor be fitted between
+             Pin 8 and Pin 9. See Figure 35 for layout recommendations.
+
+9   GND1     Ground, Logic Side.
+
+10  GND1     Ground, Logic Side.
+
+11, 14 GND2  Ground for Isolated DC-to-DC Converter. It is recommended to connect Pin 11 and Pin 14 together through one
+             ferrite bead to PCB ground. See Figure 35 for layout recommendations.
+
+12  VISOOUT  Isolated Power Supply Output. This pin must be connected externally to VISOIN. It is recommended that a reservoir
+
+             capacitor of 10 µF and a decoupling capacitor of 0.1 µF be fitted between Pin 12 and Pin 11.
+
+13  Y        Driver Noninverting Output
+
+15  Z        Driver Inverting Output
+
+16  GND2     Ground, Bus Side. Do not connect this pin to Pin 14 and Pin 11. See Figure 35 for layout recommendations.
+
+17  B        Receiver Inverting Input.
+
+18  A        Receiver Noninverting Input.
+
+19  VISOIN   Isolated Power Supply Input. This pin must be connected externally to VISOOUT. It is recommended that a
+             0.1 µF and a 0.01 µF decoupling capacitor be fitted between Pin 19 and Pin 20. Connect this pin through a ferrite
+             bead and short trace length to VISOOUT for operation. See Figure 35 for layout recommendations.
+
+20  GND2     Ground, Bus Side.
+
+                                                 Rev. G | Page 8 of 22
+Data Sheet                                                                                                                                                                                 ADM2582E/ADM2587E
+
+TYPICAL PERFORMANCE CHARACTERISTICS                                                                                                                     140
+
+           180
+
+SUPPLY CURRENT, ICC (mA)  160                                                                                            SUPPLY CURRENT, ICC (mA)       120
+                                                          RL = 54                                                                                                                       RL = 54
+
+                          140                                                                                                                           100
+
+                          120                                                                                                                           80            RL = 120
+                                                          RL = 120
+
+                          100
+
+                          80                                                                                                                            60
+                                                        NO LOAD
+
+                          60
+
+                          40                                                                                                                            40
+                                                                                                                                                                                      NO LOAD
+                          20
+                                                                                                                                                        20
+
+                          0                                                            08111-103                                                        0                                                                08111-105
+
+                          ­40  ­15  10                              35  60         85                                                                       ­40  ­15                       10         35  60         85
+
+                                    TEMPERATURE (°C)                                                                                                                  TEMPERATURE (°C)
+
+                          Figure 3. ADM2582E Supply Current (ICC) vs. Temperature                                                                           Figure 6. ADM2587E Supply Current (ICC) vs. Temperature
+                                (Data Rate = 16 Mbps, DE = 3.3 V, VCC = 3.3 V)                                                                                    (Data Rate = 500 kbps, DE = 3.3 V, VCC = 3.3 V)
+
+                          140                                                                                                                           72
+
+                                                                                                                                                        70
+
+                          120       RL = 54                                                                              DRIVER PROPAGATION DELAY (ns)
+
+                                                                                                                                                        68
+
+SUPPLY CURRENT, ICC (mA)  100                                                                                                                           66
+                                                          RL = 120
+                                                                                                                                                        64
+                           80                                                                                                                                                  tDPHL
+
+                          60                                                                                                                            62
+                                                        NO LOAD                                                                                                                     tDPLH
+
+                          40                                                                                                                            60
+
+                                                                                                                                                        58
+
+                                                                                                                                                        56
+
+                                                                                                                                                        54
+
+                          20
+
+                                                                                                                                                        52
+
+                          0                                                            08111-104                                                        50                                                               08111-107
+
+                          ­40  ­15  10                              35  60         85                                                                   ­40      ­15  10                              35  60         85
+
+                                    TEMPERATURE (°C)                                                                                                                  TEMPERATURE (°C)
+
+                          Figure 4. ADM2582E Supply Current (ICC) vs. Temperature                 Figure 7. ADM2582E Differential Driver Propagation Delay vs. Temperature
+                                  (Data Rate = 16 Mbps, DE = 5 V, VCC = 5 V)
+
+                          120                                                                                                                           600
+
+                                                                                                                                                        580
+
+SUPPLY CURRENT, ICC (mA)  100                                                                                            DRIVER PROPAGATION DELAY (ns)  560
+                                                          RL = 54
+                                                                                                                                                        540
+                           80                                                                                                                                                                  tDPLH
+
+                          60        RL = 120                                                                                                            520
+                                                                                                                                                                                     tDPHL
+
+                                                                                                                                                        500
+
+                                                                                                                                                        480
+
+                          40                                                                                                                            460
+
+                                                        NO LOAD                                                                                         440
+                          20
+
+                                                                                                                                                        420
+
+                          0                                                            08111-106                                                        400                                                              08111-108
+
+                          ­40  ­15  10                              35  60         85                                                                   ­40      ­15                       10         35  60         85
+
+                                    TEMPERATURE (°C)                                                                                                                  TEMPERATURE (°C)
+
+                          Figure 5. ADM2587E Supply Current (ICC) vs. Temperature                 Figure 8. ADM2587E Differential Driver Propagation Delay vs. Temperature
+                                  (Data Rate = 500 kbps, DE = 5 V, VCC = 5 V)
+
+                                                                                                  Rev. G | Page 9 of 22
+ADM2582E/ADM2587E                                                                                                                                                               Data Sheet
+
+                                                                                                                                              60
+
+                             TxD                                                                                                              50
+
+                                                                                  08111-109                                                   40
+
+                     1                                                                                                   OUTPUT CURRENT (mA)  30
+
+                                              Y                                                                                               20
+                                              Z
+                     3                                                                                                                        10
+
+                     CH1 2.0V CH2 2.0V              M10.00ns         A CH1 1.28V                                                              0                                                                08111-112
+                     CH3 2.0V
+                                                                                                                                                    0  1    2   3               4                          5
+
+                                                                                                                                                            OUTPUT VOLTAGE (V)
+
+                             Figure 9. ADM2582E Driver Propagation Delay                                     Figure 12. Receiver Output Current vs. Receiver Output Low Voltage
+
+                                                                                                                                              4.75
+
+                                                                                                                                              4.74
+
+                                                                                                                                              4.73
+
+                                                                                  08111-110                                                   4.72
+
+                                                                                                                        OUTPUT VOLTAGE(V)     4.71
+
+                                            TxD                                                                                               4.70
+                     1
+
+                                                                                                                                              4.69
+
+                                              Z                                                                                               4.68
+
+                                              Y                                                                                               4.67
+                     3
+
+                                                                                                                                              4.66
+
+                     CH1 2.0V CH2 2.0V              M200ns           A CH1 2.56V                                                              4.65                                                             08111-113
+                     CH3 2.0V
+                                                                                                                                                  ­40  ­15  10  35              60                         85
+
+                                                                                                                                                            TEMPERATURE (°C)
+
+                             Figure 10. ADM2587E Driver Propagation Delay                                                                         Figure 13. Receiver Output High Voltage vs. Temperature
+
+                     0                                                                                                                        0.32
+
+                     ­10                                                                                                                      0.30
+
+OUTPUT CURRENT (mA)  ­20                                                             08111-111
+
+                                                                                                                      OUTPUT VOLTAGE (V)      0.28
+
+                     ­30
+
+                                                                                                                                              0.26
+
+                     ­40
+
+                                                                                                                                              0.24
+
+                     ­50
+
+                     ­60                                                                                                                      0.22
+
+                     ­70                                                                                                                      0.20                                                             08111-114
+
+                          0  1                   2          3        4            5                                                               ­40  ­15  10  35              60                         85
+
+                                                 OUTPUT VOLTAGE (V)                                                                                         TEMPERATURE (°C)
+
+Figure 11. Receiver Output Current vs. Receiver Output High Voltage                                                                               Figure 14. Receiver Output Low Voltage vs. Temperature
+
+                                                                                     Rev. G | Page 10 of 22
+Data Sheet                                                                                                                                                                    ADM2582E/ADM2587E
+
+                                                                                                                                                                100
+
+                                                                                                                               RECEIVER PROPAGATION DELAY (ns)  99
+
+                                              B                                                                                                                 98
+
+                                                                                                                                                                97
+
+                                                                                                                                                                96
+
+                                                                   A                                                                                            95                tRPHL
+                                 1
+                                                                                                                                                                94
+                                                                 RxD
+
+                                                                                                                                                                93
+
+                                 3                                                                                                                              92
+                                                                                                                                                                                                        tRPLH
+
+                                                                                                                                                                91
+
+                                                                                                         08111-115                                              90                                                               08111-118
+
+                                    CH1 2.0V CH2 2.0V                           M10.00ns    A CH1 2.56V                                                         ­40      ­15  10                               35  60        85
+                                    CH3 2.0V
+                                                                                                                                                                              TEMPERATURE (°C)
+
+                                         Figure 15. ADM2582E Receiver Propagation Delay                                                     Figure 18. ADM2587E Receiver Propagation Delay vs. Temperature
+
+                                                                                                                                                                3.33
+
+                                                                      A                                                        ISOLATED SUPPLY VOLTAGE (V)      3.32
+
+                                                                                                                                                                3.31
+
+                                                                             B                                                                                  3.30
+                                 1
+
+                                                                                                                                                                3.29
+
+                                                                                                                                                                                                                   NO LOAD
+
+                                                                                                                                                                3.28                                               RL = 120
+                                                                                                                                                                                                                   RL = 54
+
+                                                                           RxD                                                                                  3.27
+                                 3
+
+                                    CH1 2.0V CH2 2.0V                           M10.00ns    A CH1 2.56V  08111-116                                              3.26                                                             08111-119
+                                    CH3 2.0V
+                                                                                                                                                                ­40      ­15  10                               35  60        85
+
+                                                                                                                                                                              TEMPERATURE (°C)
+
+                                         Figure 16. ADM2587E Receiver Propagation Delay                                                                         Figure 19. ADM2582E Isolated Supply Voltage vs. Temperature
+                                                                                                                                                                                (VCC = 3.3 V, Data Rate = 16 Mbps)
+
+                                 98                                                                                                                             3.36
+
+RECEIVER PROPAGATION DELAY (ns)                                                                                                                                 3.35
+
+                                 97                                                                                            ISOLATED SUPPLY VOLTAGE (V)      3.34
+
+                                 96                                                                                                                             3.33
+                                                                            tRPHL
+                                                                                                                                                                3.32
+                                 95
+                                                                                     tRPLH                                                                      3.31
+
+                                 94                                                                                                                             3.30
+
+                                                                                                                                                                3.29
+
+                                 93                                                                                                                             3.28                                               NO LOAD
+
+                                                                                                                                                                3.27                                               RL = 120
+                                                                                                                                                                                                                   RL = 54
+                                                                                                                                                                3.26
+                                 92                                                                                 08111-117                                       ­40                                                          08111-120
+
+                                    ­40  ­15                          10        35          60           85                                                              ­15  10                               35  60        85
+
+                                                       TEMPERATURE (°C)                                                                                                       TEMPERATURE (°C)
+
+Figure 17. ADM2582E Receiver Propagation Delay vs. Temperature                                                                                                  Figure 20. ADM2582E Isolated Supply Voltage vs. Temperature
+                                                                                                                                                                                 (VCC = 5 V, Data Rate = 16 Mbps)
+
+                                                                                                                    Rev. G | Page 11 of 22
+ADM2582E/ADM2587E                                                                                                               Data Sheet
+
+60                                                                                   40
+                                                                                                                   RL = 54
+                              RL = 54
+50                                                                                   35
+
+ISOLATED SUPPLY CURRENT (mA)                                                         30
+
+                                                                                                                                                                08111-1214025RL = 120
+                              RL = 120
+                                                                                                                                             ISOLATED SUPPLY CURRENT (mA)20
+30
+                                                                                                                                                                                                                                                                                                                                                                                   08111-122
+          NO LOAD                                                                    15
+
+20
+
+10                                                                                   10
+                                                                                                                   NO LOAD
+
+                                                                                      5
+
+0                                                                                    0
+
+­40  ­15  10                            35  60  85                                   ­40  ­15  10                           35  60  85
+
+          TEMPERATURE (°C)                                                                     TEMPERATURE (°C)
+
+Figure 21. ADM2582E Isolated Supply Current vs. Temperature                          Figure 22. ADM2587E Isolated Supply Current vs. Temperature
+                (VCC = 3.3 V, Data Rate = 16 Mbps)                                                   (VCC = 3.3 V, Data Rate = 500 kbps)
+
+                                                             Rev. G | Page 12 of 22
+Data Sheet                                                                                                            ADM2582E/ADM2587E
+
+TEST CIRCUITS
+
+                   Y           RL
+TxD                             2
+
+                   Z  VOD2                                                                                            VOUT       VCC
+                                                                                                                                     S2
+                               RL                                                                       Y                    RL
+                                                                                                                  S1       110
+                               2              VOC
+                                                                                                        Z               CL
+                                                   08111-003                          TxD                               50pF                   08111-006
+                                                                                       DE
+
+     Figure 23. Driver Voltage Measurement                                                   Figure 26. Driver Enable/Disable
+
+            Y                  375                                                                   A
+
+TxD                   VOD3 60
+
+            Z                  375                                                                   B  RE                    VOUT
+                                          VTEST                                                                       CL
+                                                                                                                                    08111-007
+                                                   08111-004
+                                                                                           Figure 27. Receiver Propagation Delay
+     Figure 24. Driver Voltage Measurement
+
+                                                                                      +1.5V                                         VCC
+                                                                                                 S1
+                   Y                      CL                                                                          RL
+TxD                         RL                                                        ­1.5V
+                                                                                                                                               S2
+                   Z                      CL                                                            RE
+                                                                                                                      CL VOUT
+                                                                                                                                                          08111-008
+                                                   08111-005                          RE IN
+
+     Figure 25. Driver Propagation Delay                                                     Figure 28. Receiver Enable/Disable
+
+                                                              Rev. G | Page 13 of 22
+ADM2582E/ADM2587E                                                                                                                                     Data Sheet
+
+SWITCHING CHARACTERISTICS
+
+    VCC
+
+                                VCC/2  VCC/2                                                                                                                               VCC
+                                                  tDPHL
+0V                                                                                                                                            0.5VCC
+                         tDPLH                                                                              DE    0.5VCC                                                   0V
+
+Z                                                                                                                                            tLZ
+                1/2VO
+
+        VO
+
+Y                                                                                                                 tZL     2.3V
+
+ +VO                                                                                                        Y, Z                                     VOL + 0.5V
+VDIFF                                                                                                                                        tHZ
+ ­VO           90% POINT               VDIFF = V(Y) ­ V(Z)       90% POINT                                                                                       VOL
+                                                                                                                                                     VOH ­ 0.5V  VOH
+       10% POINT                                                         10% POINT                                tZH     2.3V
+                        tDR                                     tDF
+                                                                                    08111-009               Y, Z
+
+tSKEW = tDPHL ­ tDPLH                                                                                                                                                           08111-011
+
+           Figure 29. Driver Propagation Delay, Rise/Fall Timing                                                       Figure 31. Driver Enable/Disable Timing
+
+                                                                                                            RE    0.5VCC                      0.5VCC             0.7VCC
+                                                                                                                                             tLZ                 0.3VCC
+
+A­B    0V                                                   0V                                                    tZL
+ RxD
+                                                                                                            RO            1.5V
+
+       tRPLH                                                tRPHL                                                               OUTPUT LOW        VOL + 0.5V
+
+                                                                         VOH                                                                                     VOL
+
+                                                                                                                  tZH                        tHZ
+
+                                                                                                                                OUTPUT HIGH                      VOH
+
+              1.5V tSKEW = |tRPLH ­ tRPHL|                         1.5V                                     RO                                    VOH ­ 0.5V
+
+                                                                                    08111-010                             1.5V                                                  08111-012
+
+                                                                         VOL                                0V
+
+       Figure 30. Receiver Propagation Delay                                                                      Figure 32. Receiver Enable/Disable Timing
+
+                                                                                    Rev. G | Page 14 of 22
+Data Sheet                                                                                  ADM2582E/ADM2587E
+
+CIRCUIT DESCRIPTION                                                    Table 13. Receiving (see Table 11 for Abbreviations)
+
+SIGNAL ISOLATION                                                                    Inputs                  Output
+
+The ADM2582E/ADM2587E signal isolation is implemented on               A-B                  RE           RxD
+the logic side of the interface. The part achieves signal isolation
+by having a digital isolation section and a transceiver section         -0.03 V             L or NC      H
+(see Figure 1). Data applied to the TxD and DE pins and referenced
+to logic ground (GND1) are coupled across an isolation barrier          -0.2 V              L or NC      L
+to appear at the transceiver section referenced to isolated ground
+(GND2). Similarly, the single-ended receiver output signal,            -0.2 V < A - B < -0.03 V L or NC  X
+referenced to isolated ground in the transceiver section, is
+coupled across the isolation barrier to appear at the RXD pin          Inputs open          L or NC      H
+referenced to logic ground.
+                                                                       X                    H            Z
+POWER ISOLATION
+                                                                       THERMAL SHUTDOWN
+The ADM2582E/ADM2587E power isolation is implemented
+using an isoPower integrated isolated dc-to-dc converter. The          The ADM2582E/ADM2587E contain thermal shutdown circuitry
+dc-to-dc converter section of the ADM2582E/ADM2587E works              that protects the parts from excessive power dissipation during
+on principles that are common to most modern power supplies. It        fault conditions. Shorting the driver outputs to a low impedance
+is a secondary side controller architecture with isolated pulse-width  source can result in high driver currents. The thermal sensing
+modulation (PWM) feedback. VCC power is supplied to an                 circuitry detects the increase in die temperature under this
+oscillating circuit that switches current into a chip-scale air core   condition and disables the driver outputs. This circuitry is
+transformer. Power transferred to the secondary side is rectified      designed to disable the driver outputs when a die temperature
+and regulated to 3.3 V. The secondary (VISO) side controller           of 150°C is reached. As the device cools, the drivers are reenabled
+regulates the output by creating a PWM control signal that is          at a temperature of 140°C.
+sent to the primary (VCC) side by a dedicated iCoupler data
+channel. The PWM modulates the oscillator circuit to control           OPEN- AND SHORT-CIRCUIT, FAIL-SAFE RECEIVER
+the power being sent to the secondary side. Feedback allows for        INPUTS
+significantly higher power and efficiency.
+                                                                       The receiver inputs have open- and short-circuit, fail-safe
+TRUTH TABLES                                                           features that ensure that the receiver output is high when the
+                                                                       inputs are open or shorted. During line-idle conditions, when no
+The truth tables in this section use the abbreviations found in        driver on the bus is enabled, the voltage across a terminating
+Table 11.                                                              resistance at the receiver input decays to 0 V. With traditional
+                                                                       transceivers, receiver input thresholds specified between -200 mV
+Table 11. Truth Table Abbreviations                                    and +200 mV mean that external bias resistors are required on the
+                                                                       A and B pins to ensure that the receiver outputs are in a known
+Letter      Description                                                state. The short-circuit, fail-safe receiver input feature eliminates
+                                                                       the need for bias resistors by specifying the receiver input threshold
+H           High level                                                 between -30 mV and -200 mV. The guaranteed negative threshold
+                                                                       means that when the voltage between A and B decays to 0 V, the
+L           Low level                                                  receiver output is guaranteed to be high.
+
+X           Don't care                                                 DC CORRECTNESS AND MAGNETIC FIELD IMMUNITY
+
+Z           High impedance (off )                                      The digital signals transmit across the isolation barrier using
+                                                                       iCoupler technology. This technique uses chip-scale transformer
+NC          Disconnected                                               windings to couple the digital signals magnetically from one
+                                                                       side of the barrier to the other. Digital inputs are encoded into
+Table 12. Transmitting (see Table 11 for Abbreviations)                waveforms that are capable of exciting the primary transformer
+                                                                       winding. At the secondary winding, the induced waveforms are
+        Inputs                       Outputs                           decoded into the binary value that was originally transmitted.
+
+DE          TxD           Y          Z                                 Positive and negative logic transitions at the isolator input cause
+                                                                       narrow (~1 ns) pulses to be sent to the decoder via the transformer.
+H           H             H          L                                 The decoder is bistable and is, therefore, either set or reset by the
+                                                                       pulses, indicating input logic transitions. In the absence of logic
+H           L             L          H                                 transitions at the input for more than 1 µs, periodic sets of refresh
+                                                                       pulses indicative of the correct input state are sent to ensure dc
+L           X             Z          Z                                 correctness at the output. If the decoder receives no internal pulses
+                                                                       of more than approximately 5 µs, the input side is assumed to be
+
+                                                         Rev. G | Page 15 of 22
+ADM2582E/ADM2587E                                                                                                                                                Data Sheet
+
+unpowered or nonfunctional, in which case, the isolator output                        For example, at a magnetic field frequency of 1 MHz, theMAXIMUM ALLOWABLE CURRENT (kA)
+is forced to a default state by the watchdog timer circuit.                           maximum allowable magnetic field of 0.2 kgauss induces a
+                                                                                      voltage of 0.25 V at the receiving coil. This is about 50% of the
+This situation should occur in the ADM2582E/ADM2587E                                  sensing threshold and does not cause a faulty output transition.
+devices only during power-up and power-down operations. The                           Similarly, if such an event occurs during a transmitted pulse
+limitation on the ADM2582E/ADM2587E magnetic field                                    (and is of the worst-case polarity), it reduces the received pulse
+immunity is set by the condition in which induced voltage in                          from >1.0 V to 0.75 V, which is still well above the 0.5 V sensing
+the transformer receiving coil is sufficiently large to either                        threshold of the decoder.
+falsely set or reset the decoder. The following analysis defines
+the conditions under which this can occur.                                            The preceding magnetic flux density values correspond to
+                                                                                      specific current magnitudes at given distances from the
+The 3.3 V operating condition of the ADM2582E/ADM2587E                                ADM2582E/ADM2587E transformers. Figure 34 expresses
+is examined because it represents the most susceptible mode of                        these allowable current magnitudes as a function of frequency
+operation. The pulses at the transformer output have an amplitude                     for selected distances. As shown in Figure 34, the ADM2582E/
+of >1.0 V. The decoder has a sensing threshold of about 0.5 V,                        ADM2587E are extremely immune and can be affected only by
+thus establishing a 0.5 V margin in which induced voltages can                        extremely large currents operated at high frequency very close
+be tolerated. The voltage induced across the receiving coil is                        to the component. For the 1 MHz example, a 0.5 kA current must
+given by                                                                              be placed 5 mm away from the ADM2582E/ADM2587E to affect
+                                                                                      component operation.
+     V = (-d/dt)rn2; n = 1, 2, ... , N
+                                                                                                   1k
+where:
+ is magnetic flux density (gauss).                                                                                                                                DISTANCE = 1m
+N is the number of turns in the receiving coil.
+rn is the radius of the nth turn in the receiving coil (cm).                                      100
+
+Given the geometry of the receiving coil in the ADM2582E/                                                             10
+ADM2587E and an imposed requirement that the induced                                                                           DISTANCE = 100mm
+voltage be, at most, 50% of the 0.5 V margin at the decoder, a
+maximum allowable magnetic field is calculated as shown in                                                              1
+Figure 33.                                                                                                                                   DISTANCE = 5mm
+
+            100                                                                                                       0.1
+
+MAXIMUM ALLOWABLE MAGNETIC FLUX  10                                                                                   0.01
+   DENSITY (kGauss)                                                                                                        1k
+                                                                                                                               10k  100k                     1M  10M             100M  08111-020
+
+                                                                                                                               MAGNETIC FIELD FREQUENCY (Hz)
+
+                                 1                                                                                             Figure 34. Maximum Allowable Current for Various
+                                                                                                                                  Current-to-ADM2582E/ADM2587E Spacings
+
+                                 0.1                                                  Note that in combinations of strong magnetic field and high
+                                                                                      frequency, any loops formed by printed circuit board (PCB)
+                               0.01                                                   traces can induce error voltages sufficiently large to trigger the
+                                                                                      thresholds of succeeding circuitry. Take care in the layout of
+                                                                                      such traces to avoid this possibility.
+
+0.001                                 10k  100k  1M  10M             100M  08111-019
+       1k
+
+                                      MAGNETIC FIELD FREQUENCY (Hz)
+
+Figure 33. Maximum Allowable External Magnetic Flux Density
+
+                                                                           Rev. G | Page 16 of 22
+Data Sheet                                                                                ADM2582E/ADM2587E
+
+APPLICATIONS INFORMATION                                               frequency and the 360 MHz secondary side rectifying
+                                                                       frequency and harmonics.
+PCB LAYOUT AND ELECTROMAGNETIC
+INTERFERENCE (EMI)                                                     To pass the EN55022 radiated emissions standard, the following
+                                                                       additional layout guidelines are recommended:
+The ADM2582E/ADM2587E isolated RS-422/RS-485 transceiver
+contains an isoPower integrated dc-to-dc converter, requiring               · Do not connect the VISOOUT pin to a power plane;
+no external interface circuitry for the logic interfaces. Power                   connect between VISOOUT and VISOIN using a PCB trace.
+supply bypassing is required at the input and output supply pins                  Ensure that VISOIN (Pin 19) connects through the L1
+(see Figure 35). The power supply section of the ADM2582E/                        ferrite to VISOOUT (Pin 12), as shown in Figure 35.
+ADM2587E uses a 180 MHz oscillator frequency to pass power
+efficiently through its chip-scale transformers. In addition, the           · If using a four layer PCB, place an embedded stitching
+normal operation of the data section of the iCoupler introduces                   capacitor between GND1 and GND2 using internal
+switching transients on the power supply pins.                                    layers of the PCB planes. An embedded PCB capacitor
+                                                                                  is created when two metal planes in a PCB overlap
+Bypass capacitors are required for several operating frequencies.                 each other and are separated by dielectric material.
+Noise suppression requires a low inductance, high frequency                       This capacitor provides a return path for high
+capacitor, whereas ripple suppression and proper regulation                       frequency common-mode noise currents across the
+require a large value capacitor. These capacitors are connected                   isolation gap.
+between Pin 1 (GND1) and Pin 2 (VCC) and Pin 8 (VCC) and
+Pin 9 (GND1) for VCC. The VISOIN and VISOOUT capacitors are                 · If using a two layer PCB, place a high voltage discrete
+connected between Pin 11 (GND2) and Pin 12 (VISOOUT) and                          capacitor that connects between GND1 (Pin 10) and
+Pin 19 (VISOIN) and Pin 20 (GND2). To suppress noise and reduce                   GND2 (Pin 11). This capacitor provides a return path
+ripple, a parallel combination of at least two capacitors is required             for high frequency common-mode noise currents
+with the smaller of the two capacitors located closest to the device.             across the isolation gap.
+The recommended capacitor values are 0.1 µF and 10 µF for
+VISOOUT at Pin 11 and Pin 12 and VCC at Pin 8 and Pin 9. Capacitor          · Ensure that GND2 (Pin 14) connects to GND2 (Pin 11)
+values of 0.01 µF and 0.1 µF are recommended for VISOIN at                        on the inside (device side) of the C1 100 nF capacitor.
+Pin 19 and Pin 20 and VCC at Pin 1 and Pin 2. The recommended
+best practice is to use a very low inductance ceramic capacitor,            · Ensure that the C1 capacitor connects between VISOOUT
+or its equivalent, for the smaller value. The total lead length                   (Pin 12) and GND2 (Pin 11) on the device side of the
+between both ends of the capacitor and the input power supply                     L1 and L2 ferrites.
+pin should not exceed 10 mm.
+                                                                            · Ensure that GND2 (Pin 16) is connected to GND2
+The dc-to-dc converter section of the ADM2582E/ADM2587E                           (Pin 11) on the outside (bus side) of the L2 ferrite, as
+components must operate, out of necessity, at a very high                         shown in Figure 35.
+frequency to allow efficient power transfer through the small
+transformers. This creates high frequency currents that can                 · Ensure that there is a keep out area for the GND2
+propagate in circuit board ground and power planes, causing edge                  plane in the PCB layout around the L1 and L2 ferrites.
+and dipole radiation.                                                             The keep out area means there must not be a GND2
+                                                                                  fill on any layer below the L1 and L2 ferrites.
+The ADM2582E/ADM2587E features an internal split paddle,
+lead frame on the bus side. For the best noise suppression, filter          · Locate the power delivery circuit in close proximity to
+both the GND2 pins (Pin 11 and Pin 14) and VISOOUT signals of                     the ADM2582E/ADM2587E device, so that the VCC
+the integrated dc-to-dc converter for high frequency currents.                    trace is as short as possible.
+Use surface-mount ferrite beads in series with the signals before
+routing back to the device. See Figure 35 for the recommended          See the AN-1349 Application Note, PCB Implementation Guidelines
+PCB layout. The impedance of the ferrite bead is chosen to be          to Minimize Radiated Emissions on the ADM2582E/ADM2587E RS-
+about 2 k between the 100 MHz and 1 GHz frequency range                485/RS-422 Transceivers, for more information. Evaluation boards
+to reduce the emissions at the 180 MHz primary switching               and user guides are available for two layer and four layer PCB
+                                                                       EN55022 radiated emissions compliant designs. See UG-916 and
+                                                                       UG-044 for more information.
+
+Rev. G | Page 17 of 22
+ADM2582E/ADM2587E                                                                                                              Data Sheet
+
+GND1                     10nF                DIGITAL                            10nF            GND2
+  VCC              100nF                   ISOLATION                                 100nF
+                                                                                                      VISOIN
+GND1                                    1                 TRANSCEIVER   20
+                                        2
+  VCC                                   3                          R    19
+GND1                                    4
+GND1                                    5                        D      18  PCB TRACE
+                                        6
+                                                                        17  CONNECTING
+                                                                            PIN 11 AND PIN 14
+
+                                                                        16                      GND2
+
+                                                                        15
+
+                            7                                           14
+
+                            8                                           13                  L1
+
+                            9              isoPOWER                     12                                 VISOOUT
+
+                                           DC-TO-DC CONVERTER                                          GND2
+                                                                                                10µF
+                   10µF     10                                          11
+                     100nF
+                                                                            C1              L2
+
+                                                                            100nF  FERRITE
+                                                                                    BEADS
+
+                            STITCHING CAPACITOR ACROSS                                                              08111-035
+                            ISOLATION BARRIER REQUIRED
+                            FOR EN55022/CISPR22 CLASS B
+
+                                                                        PCB KEEP OUT AREA
+
+                                           Figure 35. Recommended PCB Layout
+
+In applications involving high common-mode transients, ensure               The insulation lifetime of the ADM2582E/ADM2587E depends08111-021
+that board coupling across the isolation barrier is minimized.              on the voltage waveform type imposed across the isolation barrier.
+Furthermore, design the board layout such that any coupling                 The iCoupler insulation structure degrades at different rates,08111-023
+that does occur equally affects all pins on a given component               depending on whether the waveform is bipolar ac, unipolar ac,
+side. Failure to ensure this can cause voltage differentials between        or dc. Figure 36, Figure 37, and Figure 38 illustrate these different08111-022
+pins exceeding the absolute maximum ratings for the device,                 isolation voltage waveforms.
+thereby leading to latch-up and/or permanent damage.                        Bipolar ac voltage is the most stringent environment. A 50-year
+                                                                            operating lifetime under the bipolar ac condition determines
+The ADM2582E/ADM2587E dissipate approximately 650 mW                        the Analog Devices recommended maximum working voltage.
+of power when fully loaded. Because it is not possible to apply a           In the case of unipolar ac or dc voltage, the stress on the insulation
+heat sink to an isolation device, the devices primarily depend              is significantly lower. This allows operation at higher working
+on heat dissipation into the PCB through the GND pins. If the               voltages while still achieving a 50-year service life. The working
+devices are used at high ambient temperatures, provide a thermal            voltages listed in Table 9 can be applied while maintaining the
+path from the GND pins to the PCB ground plane. The board                   50-year minimum lifetime, provided the voltage conforms to either
+layout in Figure 35 shows enlarged pads for Pin 1, Pin 3, Pin 9,            the unipolar ac or dc voltage cases. Any cross insulation voltage
+Pin 10, Pin 11, Pin 14, Pin 16, and Pin 20. Implement multiple              waveform that does not conform to Figure 37 or Figure 38 should
+vias from the pad to the ground plane to reduce the temperature             be treated as a bipolar ac waveform, and its peak voltage should
+inside the chip significantly. The dimensions of the expanded               be limited to the 50-year lifetime voltage value listed in Table 9.
+pads are at the discretion of the designer and dependent on the
+available board space.                                                                                     RATED PEAK VOLTAGE
+
+INSULATION LIFETIME                                                                                        0V
+
+All insulation structures eventually break down when subjected to                                     Figure 36. Bipolar AC Waveform
+voltage stress over a sufficiently long period. The rate of insulation
+degradation is dependent on the characteristics of the voltage                                            RATED PEAK VOLTAGE
+waveform applied across the insulation. Analog Devices conducts
+an extensive set of evaluations to determine the lifetime of the                                           0V
+insulation structure within the ADM2582E/ADM2587E.
+                                                                                                           Figure 37. DC Waveform
+Accelerated life testing is performed using voltage levels higher
+than the rated continuous working voltage. Acceleration factors for                                       RATED PEAK VOLTAGE
+several operating conditions are determined, allowing calculation
+of the time to failure at the working voltage of interest. The values                                      0V
+shown in Table 9 summarize the peak voltages for 50 years of                         NOTES
+service life in several operating conditions. In many cases, the                     1. THE VOLTAGE IS SHOWN AS SINUSODIAL FOR ILLUSTRATION
+working voltage approved by agency testing is higher than the
+50-year service life voltage. Operation at working voltages higher                       PURPOSES ONLY. IT IS MEANT TO REPRESENT ANY VOLTAGE
+than the service life voltage listed leads to premature insulation                       WAVEFORM VARYING BETWEEN 0 AND SOME LIMITING VALUE.
+failure.                                                                                 THE LIMITING VALUE CAN BE POSITIVE OR NEGATIVE, BUT THE
+                                                                                         VOLTAGE CANNOT CROSS 0V.
+
+                                                                                                     Figure 38. Unipolar AC Waveform
+
+                                           Rev. G | Page 18 of 22
+Data Sheet                                                                                                                     ADM2582E/ADM2587E
+
+ISOLATED POWER SUPPLY CONSIDERATIONS                                                Table 14. Typical Maximum External Current Available
+
+The typical output voltage of the integrated isoPower dc-to-dc                      on VISOOUT
+isolated supply is 3.3 V. The isolated supply in the ADM2587E is
+capable of supplying a current of 55 mA when the junction                           External Load Current (mA) RT                        System Configuration
+temperature of the device is kept below 120°C. It is important to
+note that the current available on the VISOOUT pin is the total current             15                                         54        Double terminated
+available and includes the current required to supply the
+internal RS-485 circuitry.                                                                                                               bus with RT = 110 
+The ADM2587E can typically supply 15 mA externally on
+VISOOUT when the driver is switching at 500 kbps loaded with 54 ,                   29                                         120       Single terminated bus
+while the junction temperature of the part is less than 120°C.
+                                                                                    46                                         Unloaded Unterminated bus
+                                                                           VCC
+                                                                               VCC  The ADM2582E typically has no current available externally
+                                                                                    on VISOOUT.
+
+                                                                                    When external current is drawn from the VISOOUT pin, there is
+                                                                                    an increased risk of generating radiated emissions due to the
+                                                                                    high frequency switching elements used in the isoPower dc to-dc
+                                                                                    converter. Special care must be taken during PCB layout to
+                                                                                    meet emissions standards. See Application Note AN-0971,
+                                                                                    Control of Radiated Emissions with isoPower Devices, for details
+                                                                                    on board layout considerations.
+
+                                                                                            VISOOUT                                 EXTERNAL
+                                                                                                                                       LOAD
+
+                                    isoPower DC-TO-DC CONVERTER                                                                          GND
+                                                                                                                                     GND2
+            GND1                    OSCILLATOR
+
+                                                                                    RECTIFIER
+
+                                                                                                             VISOIN
+
+                                                                                    REGULATOR
+
+                               TxD  DIGITAL ISOLATION iCoupler                                  TRANSCEIVER
+            500kbps                                   ENCODE                                                                Y
+
+                                                                                    DECODE             D     Z
+
+            VCC
+
+                  DE                ENCODE                                          DECODE                                           RT
+
+                                                                                                             A
+
+            RxD                                                                     ENCODE                R  B
+                                                DECODE
+
+                  RE                                                                ADM2582E/ADM2587E
+
+                                    GND1                ISOLATION                                    GND2                                08111-038
+                                                         BARRIER
+
+                                    Figure 39. ADM2587E Typical Maximum External Current Measurements
+
+                                                        Rev. G | Page 19 of 22
+ADM2582E/ADM2587E                                                                                Data Sheet
+
+TYPICAL APPLICATIONS                                              Figure 41 and Figure 42 show typical applications of the
+                                                                  ADM2582E/ADM2587E in half duplex and full duplex RS-485
+An example application of the ADM2582E/ADM2587E for a full-       network configurations. Up to 256 transceivers can be connected to
+duplex RS-485 node is shown in the circuit diagram of Figure 40.  the RS-485 bus. To minimize reflections, terminate the line at the
+Refer to the PCB Layout and Electromagnetic Interference          receiving end in its characteristic impedance and keep stub lengths
+(EMI) section for the recommended placement of the capacitors     off the main line as short as possible. For half-duplex operation, this
+shown in this circuit diagram. Placement of the RT termination    means that both ends of the line must be terminated because either
+resistors depends on the location of the node and the network     end can be the receiving end.
+configuration. Refer to the AN-960 Application Note,
+RS-485/ RS-422 Circuit Implementation Guide, for guidance on
+termination.
+
+3.3V/5V POWER
+     SUPPLY
+
+    100nF 10µF 100nF 10nF  VCC                                                             VISOOUT  100nF 10µF
+VCC                             isoPower DC-TO-DC CONVERTER
+
+                           OSCILLATOR                                        RECTIFIER
+
+                                                                             REGULATOR              VISOIN                    10nF
+                                                                                                    100nF
+
+                           DIGITAL ISOLATION iCoupler                                      TRANSCEIVER
+                                                                                                                           Y
+
+                      TxD                     ENCODE                         DECODE        D
+
+                                                                                                    Z
+
+MICROCONTROLLER       DE                      ENCODE                         DECODE
+       AND UART
+                                                                                                    A
+                GND1
+                      RxD
+
+                                              DECODE                         ENCODE           R     B                         RT
+
+                      RE                                          ADM2582E/ADM2587E
+                                        GND1
+                                                                  ISOLATION          GND2
+                                                                   BARRIER
+                                                                                                                                    08111-124
+
+                      Figure 40. Example Circuit Diagram Using the ADM2582E/ADM2587E
+
+                                              Rev. G | Page 20 of 22
+Data Sheet                                                                                                                       ADM2582E/ADM2587E
+
+                                              MAXIMUM NUMBER OF TRANSCEIVERS ON BUS = 256
+
+      ADM2582E/                                                                                                                          ADM2582E/
+      ADM2587E
+                                                                                                                                          ADM2587E
+                                 A
+                                                                                                                                    A
+
+RxD         R    B                                                                                                                  B    R          RxD
+
+RE                                        RT                                                                      RT                                RE
+
+DE               Z                                                                                                                                                     DE
+                                                                                                                                    Z
+
+TxD   D          Y                                                                                                                  Y           D   TxD
+
+                                              A     BZ                    Y  A                          BZ     Y
+
+                                                 R                                                   R
+
+                                    ADM2582E/           D                    ADM2582E/                      D
+
+                                    ADM2587E                                 ADM2587E
+
+                                                 RxD RE DE TxD                         RxD RE DE TxD
+
+NOTES                                                                                                                                                                      08111-027
+1. RT IS EQUAL TO THE CHARACTERISTIC IMPEDANCE OF THE CABLE.
+2. ISOLATION NOT SHOWN.
+
+                                              Figure 41. ADM2582E/ADM2587E Typical Half-Duplex RS-485 Network
+
+      MASTER                                          MAXIMUM NUMBER OF NODES = 256                                                      SLAVE
+         R
+                                    A                                                                                            Y
+      D                             B RT
+RxD                                 Z                                                                                                           D   TxD
+  RE                                Y
+  DE                                                                                                                             Z
+
+TxD                                                                                                                                                 DE
+
+                                                                                                                               B                    RE
+                                                                                                                  RT
+                                                                                                                                         R          RxD
+                                                                                                                               A
+
+      ADM2582E/                                                                                                                          ADM2582E/
+      ADM2587E                                                                                                                           ADM2587E
+
+                                                  AB    ZY                   AB                             ZY
+                                    SLAVE                                                                                 SLAVE
+
+                                                R                                                    R
+                                                                       D                                                   D
+
+                 ADM2582E/                                                                                                    ADM2582E/
+
+                 ADM2587E                                                                                                     ADM2587E
+
+                                                 RxD RE DE TxD                         RxD RE DE TxD
+
+NOTES                                                                                                                                                                      08111-028
+1. RT IS EQUAL TO THE CHARACTERISTIC IMPEDANCE OF THE CABLE.
+2. ISOLATION NOT SHOWN.
+
+                                              Figure 42. ADM2582E/ADM2587E Typical Full Duplex RS-485 Network
+
+                                                                             Rev. G | Page 21 of 22
+ADM2582E/ADM2587E                                                                                                                                                               Data Sheet
+
+OUTLINE DIMENSIONS
+
+                                                   13.00 (0.5118)
+                                                   12.60 (0.4961)
+
+                                               20                                      11
+
+                                                                                                      7.60 (0.2992)
+
+                                                                                                      7.40 (0.2913)
+
+                                               1                                       10             10.65 (0.4193)
+
+                                                                                                      10.00 (0.3937)
+
+                                0.30 (0.0118)                                                         2.65 (0.1043)                   0.75 (0.0295)
+                                0.10 (0.0039)                                                         2.35 (0.0925)                   0.25 (0.0098) 45°
+
+                            COPLANARITY                                                                                           8°               1.27 (0.0500)
+                                   0.10                                                                                           0°               0.40 (0.0157)
+
+                                                 1.27                                  0.51 (0.0201)  SEATING        0.33 (0.0130)
+                                               (0.0500)                                0.31 (0.0122)  PLANE          0.20 (0.0079)
+
+                                                 BSC
+
+                                                                  COMPLIANT TO JEDEC STANDARDS MS-013-AC                                                          06-07-2006-A
+                                                CONTROLLING DIMENSIONS ARE IN MILLIMETERS; INCH DIMENSIONS
+                                                (IN PARENTHESES) ARE ROUNDED-OFF MILLIMETER EQUIVALENTS FOR
+                                                REFERENCE ONLY AND ARE NOT APPROPRIATE FOR USE IN DESIGN.
+
+                                               Figure 43. 20-Lead Standard Small Outline Package [SOIC_W]
+                                                                             Wide Body
+                                                                              (RW-20)
+
+                                                        Dimensions shown in millimeters and (inches)
+
+ORDERING GUIDE              Data Rate  Temperature                                         Package Description                                                                  Package
+                            (Mbps)     Range                                               20-Lead SOIC_W                                                                       Option
+Model1                      16         -40°C to +85°C                                      20-Lead SOIC_W                                                                       RW-20
+ADM2582EBRWZ                16         -40°C to +85°C                                      20-Lead SOIC_W                                                                       RW-20
+ADM2582EBRWZ-REEL7          0.5        -40°C to +85°C                                      20-Lead SOIC_W                                                                       RW-20
+ADM2587EBRWZ                0.5        -40°C to +85°C                                      ADM2582E Evaluation Board                                                            RW-20
+ADM2587EBRWZ-REEL7                                                                         ADM2582E EMI Compliant Evaluation Board
+EVAL-ADM2582EEBZ                                                                           ADM2587E Evaluation Board
+EVAL-ADM2582EEMIZ                                                                          ADM2587E EMI Compliant Evaluation Board
+EVAL-ADM2587EEBZ                                                                           ADM2587E Arduino Evaluation Board
+EVAL-ADM2587EEMIZ                                                                          ADM2587E Raspberry Pi Evaluation Board
+EVAL-ADM2587EARDZ                                                                          ADM2587E Isolated RS-485 Repeater Evaluation Board
+EVAL-ADM2587ERPIZ
+EVAL-ADM2587EEB2Z
+
+1 Z = RoHS Compliant Part.
+
+©2009­2018 Analog Devices, Inc. All rights reserved. Trademarks and
+registered trademarks are the property of their respective owners.
+
+                                                                     D08111-0-5/18(G)
+
+                                                                                       Rev. G | Page 22 of 22
+
