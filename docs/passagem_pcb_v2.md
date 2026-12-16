@@ -282,7 +282,8 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
     de cada etapa. Uma via abaixo disto só se aceita se chegar ao plano por pista. O DRC não avisa.
 - **Pendentes pequenos:**
   - **Compras:** a lista de material e os códigos LCSC ainda não têm as 5 peças novas (C112, C113, C114,
-    FB7 e R96) nem a ferrite nova (BLM18HE152SN1D, na FB6 e na FB7). Tratar na etapa das compras.
+    FB7 e R96) nem a ferrite nova (BLM18HE152SN1D, da FB2 à FB7; as FB2 a FB5 mudaram de 600 Ω
+    para 1,5 kΩ a 16/12/2026). Tratar na etapa das compras.
 - **Não aplicado:** a fase B e o desenho do interior do U3 em `desenho_u3.py`. O bloco resolveu de
   outra forma as ligações curtas do U1 e as vias de alimentação do U3; o estudo fica só como registo.
 

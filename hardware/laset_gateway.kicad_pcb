@@ -19297,7 +19297,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "600 Ohm @ 100 MHz"
+		(property "Value" "1,5k @ 100 MHz (BLM18HE152SN1D)"
 			(at 0 -1.43 0)
 			(layer "B.Fab")
 			(uuid "c53b9e11-eaad-4405-acf8-dfdddc9423ed")
@@ -29805,7 +29805,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "600 Ohm @ 100 MHz"
+		(property "Value" "1,5k @ 100 MHz (BLM18HE152SN1D)"
 			(at 0 -1.43 0)
 			(layer "B.Fab")
 			(uuid "06cc3f2c-63ef-4382-b1f6-6c5c898ce6b2")
@@ -34562,7 +34562,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "600 Ohm @ 100 MHz"
+		(property "Value" "1,5k @ 100 MHz (BLM18HE152SN1D)"
 			(at 0 -1.43 0)
 			(layer "B.Fab")
 			(uuid "ce60cbca-be8e-419b-bf42-13400c49d853")
@@ -35710,7 +35710,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "600 Ohm @ 100 MHz"
+		(property "Value" "1,5k @ 100 MHz (BLM18HE152SN1D)"
 			(at 0 -1.43 0)
 			(layer "B.Fab")
 			(uuid "1dd7038b-90a7-423c-a8f4-e5bbc61d066e")

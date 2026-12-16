@@ -39,6 +39,7 @@ curto-circuito não depende disto: usa a R10 (CSA/CSB).
 | Carga mínima do U14 | 10 mA no VISO; com menos pode haver ruído e, em alguns casos, dados errados | só os 10 kΩ da R90 (0,3 mA) e o que se ligar ao J11. Uma resistência de 330 Ω entre VISO_PWM e GND_PWM resolve (33 mW). **Aplicado a 15/12/2026**: R96 |
 | Ferrite na alimentação analógica do U4 (LAN8742A) | a figura 3-23 mostra uma, antes do VDD1A, do VDD2A, das 49,9 Ω e dos magnéticos; a figura 3-21 não a mostra | não há |
 | Valor da FB6 e da FB7 | cerca de 2 kΩ entre 100 MHz e 1 GHz | a FB6 era de 600 Ω a 100 MHz. **Aplicado a 15/12/2026**: FB6 e FB7 são a Murata BLM18HE152SN1D, 1,5 kΩ a 100 MHz e a 1 GHz, 500 mA ([datasheet](https://docs.rs-online.com/b59e/A700000008507985.pdf)) |
+| Valor da FB2 à FB5 (CAN) | cerca de 2 kΩ entre 100 MHz e 1 GHz (p. 25); a placa de avaliação usa 1,8 kΩ e também a BLM18HE152SN1D (UG-1372) | eram de 600 Ω a 100 MHz. **Aplicado a 16/12/2026**: BLM18HE152SN1D, como a FB6 e a FB7 |
 | Capacidade de costura do U7 | necessária para a classe B de emissões (figura 35) | não há; já estava registado como risco em `auditoria_pcb.md` |
 
 ## 4. Condensadores que existem mas estão longe do pino
@@ -52,6 +53,12 @@ Não é preciso mudar o esquema. Corrigir na etapa de cada zona, se houver espa�
 | U4.6 (VDDCR) | C45, 470 pF (o C44, 1 µF, está a 2,0 mm) | 7,7 mm | Ethernet |
 | U6.3 (VCC) | C71, 100 nF (o C70, 10 µF, está a 0,2 mm) | 2,2 mm (antes 3,9) | U6, feita a 15/12/2026 |
 | U6.4 (VIO) | C72, 100 nF / C73, 10 nF | 2,2 (antes 2,5) / 3,5 mm | U6, feita a 15/12/2026 |
+| U5.19 e U6.19 (VISOOUT) | C65 e C75, 220 nF | longe: em B.Cu, com vias dos dois lados | CAN, por fazer |
+| U5.16 e U6.16 (VISOIN) | C66 e C76, 100 nF | longe: em B.Cu, com vias dos dois lados | CAN, por fazer |
+
+O datasheet do ADM3057E (p. 25) exige no máximo 2 mm de pista, ao todo, entre os condensadores de baixa ESR e os
+pinos VCC, VIO, VISOIN e VISOOUT. O guia UG-1372 (p. 3) manda também não ter planos por baixo nem ao lado das
+ferrites, e ligar os dois pinos GNDISO (18 e 20) entre si do lado do chip, antes da ferrite.
 
 ## 5. Verificado e sem faltas
 
@@ -63,7 +70,7 @@ Não é preciso mudar o esquema. Corrigir na etapa de cada zona, se houver espa�
   tomadas centrais com 100 nF. O REGOFF pode ficar solto.
 - **U8 (MAX3227E):** 4 × 100 nF na bomba de carga e 100 nF no VCC.
 - **U5 e U6 (ADM3057E):** VCC 10 µF + 100 nF, VIO e VISOIN 100 nF + 10 nF, VISOOUT 10 µF + 220 nF,
-  duas ferrites em cada. **Confirmado só por excertos de pesquisa:** o PDF não abriu a partir deste PC.
+  duas ferrites em cada. Confirmado no datasheet (Rev. D, p. 15 e 25) a 16/12/2026.
 
 ## 6. O que esta auditoria não cobre
 
@@ -74,6 +81,8 @@ Não é preciso mudar o esquema. Corrigir na etapa de cada zona, se houver espa�
 ## 7. Fontes
 
 - ADM2582E, Rev. G: <https://www.fdi.ucm.es/profesor/mendias/TFE/recursos/PMOD/ADM2582E_2587E.pdf>
+- ADM3055E/ADM3057E, Rev. D: <https://www.analog.com/media/en/technical-documentation/data-sheets/adm3055e-adm3057e.pdf>
+- Guia da placa EVAL-ADM3055EEBZ, UG-1372, Rev. A: <https://www.analog.com/media/en/technical-documentation/user-guides/EVAL-ADM3055EEBZ-UG-1372.pdf>
 - ADuM6401, Rev. A: <https://docs.rs-online.com/9d5c/0900766b812d72ac.pdf>
 - LM5177, SNVSBU4F: <https://www.ti.com/lit/ds/symlink/lm5177.pdf>
 - TPS62162: <https://www.ti.com/lit/ds/symlink/tps62162.pdf>

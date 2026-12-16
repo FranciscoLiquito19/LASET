@@ -4457,7 +4457,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "600 Ohm @ 100 MHz"
+		(property "Value" "1,5k @ 100 MHz (BLM18HE152SN1D)"
 			(at 104.14 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5571,7 +5571,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "600 Ohm @ 100 MHz"
+		(property "Value" "1,5k @ 100 MHz (BLM18HE152SN1D)"
 			(at 104.14 64.77 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6515,7 +6515,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "600 Ohm @ 100 MHz"
+		(property "Value" "1,5k @ 100 MHz (BLM18HE152SN1D)"
 			(at 119.38 219.71 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8187,7 +8187,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "600 Ohm @ 100 MHz"
+		(property "Value" "1,5k @ 100 MHz (BLM18HE152SN1D)"
 			(at 119.38 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
