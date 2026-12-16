@@ -1,6 +1,6 @@
 # Passagem de contexto: PCB v2 (para continuar noutro PC ou noutro chat)
 
-Última atualização: 15/12/2026. Ramo `feedback-stor-v2`.
+Última atualização: 16/12/2026. Ramo `feedback-stor-v2`.
 
 ## 1. Como trabalhamos
 
@@ -76,8 +76,8 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
 
 - 70 × 70 mm, 4 camadas: F.Cu, In1 = GND, In2 = +3V3 com uma região de +5V, B.Cu.
 - MCU U3 = STM32H563VIT6 (LQFP100).
-- DRC: **0 erros graves, 0 avisos, 141 ligações por fazer.** 212 peças,
-  1495 pistas e 328 vias. ERC: só o erro antigo dos dois VCAP do U3. Paridade com o esquema: 0 diferenças. Corredor +5V («coluna esquerda» do `largura_5v.py`): 2,32 mm.
+- DRC: **0 erros graves, 0 avisos, 0 ligações por fazer.** 213 peças,
+  2154 pistas e 417 vias. ERC: só o erro antigo dos dois VCAP do U3. Paridade com o esquema: 0 diferenças. Corredor +5V («coluna esquerda» do `largura_5v.py`): 1,69 mm.
 - **Feito:**
   - disposição, planos, andar de potência;
   - pistas de porta HO1, HO2, LO1 e LO2, e bloco HB1/SW1/CSA/CSB;
@@ -249,24 +249,75 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
     - aceite assim pelo avaliador: C70 com 1 só via +5V (entre o C71.1 e o U6.3 não cabe outra); via GND (137,6; 144,3)
       partilhada por C71, C35 e C27; as 3 pistas de baixo a 0,175–0,178 mm umas das outras;
     - a placa anterior está em `hardware/_copias/antes_u6/`.
+  - **RS485 e recuo junto ao J12** (16/12, com OK do avaliador):
+    - lado isolado do RS485 ligado: RS485_A, RS485_B, T485 (terminação) e GNDISO_485, 13 ligações; 53 troços e 10 vias novas;
+    - a via de massa do D6.3 passou de (167,51; 129,85) para (164,78; 129,5). O FB6.2 deixou a via (155,71; 133,49) e usa as
+      duas que já existiam por cima dele;
+    - os planos GND_CAN1 (In1 e In2) recuaram de x 109,6 para x 111,3, entre y 154,9 e 166,8, por causa dos pads do J12.
+      O `isolamento.py` passou de 7 / 0 / 41 para 7 / 0 / 33 pares (SUP / INT / ENT);
+    - larguras dos planos e `anel.py` sem mudança;
+    - aceite assim pelo avaliador: RS485_A e RS485_B passam por cima das aberturas da FB6 e da FB7; o JP3.2 fica entre o
+      conector e o díodo; do conector ao U7, o RS485_A tem 11,1 mm e o RS485_B 18,8 mm (diferença de 7,7 mm). O RS485_A vai a
+      direito em B.Cu, sem o desvio que igualava os comprimentos;
+    - a placa anterior está em `hardware/_copias/antes_isolados/`.
+  - **correções dos datasheets e últimas ligações** (16/12, com OK do avaliador; a R97 com OK do professor). **A placa fica sem
+    ligações por fazer:**
+    - no esquema: R97 nova (499 Ω 1 %, 0402) entre o U4.4 (XO) e o Y2.3 (rede nova XO_Y); pegadas do Y1 e do Y2 de
+      2,5 × 2,0 mm; R30 e C45 em 0402;
+    - peças movidas (centro em mm; F = cima, B = baixo):
+
+      | Peça | Antes | Agora |
+      |---|---|---|
+      | R97 | – | F (147,75; 119,34) 90° |
+      | R30 | B (138,912; 115,9) | F (150,28; 119,7) 90° |
+      | C45 | B (139,05; 118,438) | F (145,91; 119,05) 180° |
+      | C40 | B (149,05; 119,688) 90° | B (148,4; 119,7) 90° |
+      | C47 | B (148,9; 114,625) | F (149,45; 114,3) 0° |
+      | Y2 | F (147,8; 116,5) | F (147,9; 116,6) 0° |
+      | C64 | B (120,945; 156,375) | B (119,85; 156,2) 90° |
+      | C65 | B (117,92; 156,4) | F (120,305; 156,75) 180° |
+      | C66 | B (117,91; 154,65) | F (116,5; 156,75) 180° |
+      | C67 | B (114,61; 154,65) | B (115,7; 156,1) 180° |
+      | FB2 | B (117,907; 158,15) | B (117,95; 156,9) 90° |
+      | FB3 | B (114,638; 156,4) | B (122,04; 158,45) −90° |
+      | C74 | B (137,445; 158,375) | B (136,35; 158,2) 90° |
+      | C75 | B (134,42; 158,4) | F (136,805; 158,75) 180° |
+      | C76 | B (134,41; 156,65) | F (133,0; 158,75) 180° |
+      | C77 | B (131,11; 156,65) | B (132,2; 158,1) 180° |
+      | FB4 | B (134,407; 160,15) | B (134,45; 158,9) 90° |
+      | FB5 | B (131,137; 158,4) | B (138,54; 160,45) −90° |
+      | C105 | 0° | mesmo sítio, 180° |
+      | C106 | B (154,925; 146,305) | F (156,17; 144,19) −90° |
+      | R96 | F (156,9; 144,25) | B (156,0; 148,0) 180° |
+
+    - C65, C66, C75 e C76: 1,6 mm de pista ao todo, sem vias (pedido: ≤ 2 mm). RBIAS com 1,7 mm. OSC_IN com 8,6 mm
+      (passa à volta do Y1);
+    - CAN1, CAN2, PWM e os restantes sinais (GPIO, GPS, I2C, RS232, SWDIO, PG) ligados. GPIO a ≥ 1 mm e GPS a ≥ 0,5 mm dos nós
+      ruidosos do U1;
+    - VIN_RAW em x = 108,9: 0,8 mm de largura entre as duas vias, para ficar a 0,303 mm do I2C1_G e a 0,325 mm do GPIO6;
+    - aberturas da FB6 e da FB7 nos planos alargadas 0,25 mm, menos o lado de cima da FB6 (regra 10);
+    - aceite assim pelo avaliador: U14.8 com 2 vias; U14.2 sem via própria; C20, C21 e C33 e pinos 10 e 27 do U3 sem via GND
+      mais perto; D8 ligado ao J12 por um ramal, e não no caminho do barramento; coluna +5V com 1,69 mm (era 2,32) e +3V3 à
+      direita do U3 com 1,63 mm (era 1,88);
+    - a placa e as folhas anteriores estão em `hardware/_copias/antes_datasheets/`.
 - **Regras que ficam a valer nas etapas seguintes:**
   - **1.** Sinais Ethernet rápidos a ≥ 0,5 mm (objetivo 0,8) dos pads e pistas FB, COMP, CZ, SS, RT,
     SLOPE e CFG do U1, na mesma camada. O pior caso hoje é o ETH_TXD0, a 0,61 mm do R7.2.
   - **2.** Nenhum dos 13 sinais do bloco na zona do U1: x 115–140,2 e y 105–124,6.
   - **3.** Em B.Cu, nada por baixo do Y1, (140,65; 134,57)–(144,9; 138,12), nem do Y3,
     (140,5; 138,47)–(142,85; 142,53), exceto as redes do próprio cristal, GND e +3V3.
-  - **4.** OSC_IN e OSC_OUT ≤ 10 mm (hoje 7,7 e 6,7).
+  - **4.** OSC_IN e OSC_OUT ≤ 10 mm (hoje 8,6 e 6,7).
   - **5.** Sem vias de outras redes nos recortes +3V3 da In2 nem na tira +5V de baixo (coordenadas na
     secção 4 do `prompt_vias_planos.md`).
   - **5b.** Corredor +5V da saída do U1 até à coluna da esquerda ≥ 1,5 mm, medido com
     `largura_5v.py`. O DRC não avisa disto. As vias do resto da placa estreitam-no: na prova da placa
     inteira mede 1,84 mm com o plano do U1 e 2,36 mm com a versão aplicada, por isso **mede-se depois de
-    cada etapa**. Com as ligações aos planos: 2,32 mm na placa e 1,81 mm na prova. A ferramenta anterior a 15/12/2026 media mal (tratava os furos do plano como falhas no
+    cada etapa**. Com as ligações aos planos: 2,32 mm na placa e 1,81 mm na prova. **Com tudo ligado (16/12): 1,69 mm.** A ferramenta anterior a 15/12/2026 media mal (tratava os furos do plano como falhas no
     cobre): os valores antigos, como 0,38 mm, não servem.
   - **5c.** Plano +3V3 da In2 ≥ 0,55 mm em todos os caminhos medidos por `largura_5v.py`, da saída do U2 até à
-    coluna esquerda, ao U4, à direita do U3 e ao U6 (hoje 0,55 / 0,55 / 1,88 / 0,98 mm). Os pontos apertados são
+    coluna esquerda, ao U4, à direita do U3 e ao U6 (hoje 0,55 / 0,55 / 1,63 / 0,98 mm). Os pontos apertados são
     perto de (146,3; 124,4) e (145,9; 112,5), e já existiam antes do U2. A tira +5V de baixo tem de ficar
-    ≥ 0,6 mm (hoje 1,06, na placa e na prova da placa inteira). O DRC não avisa.
+    ≥ 0,6 mm (hoje 1,06). O DRC não avisa.
   - **6.** Vias fora dos pads SMD e a > 2 mm dos pinos do U1, exceto as redes do próprio U1.
   - **7.** Potência com a largura da classe, ou 0,5 mm em troços curtos. Exceção aceite: pistas +3V3
     finas junto aos pinos do U3, do U4 e do U7.
@@ -278,12 +329,22 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
   - **9.** CSA, CSB, SW1, SW2, HB, HO e LO a ≥ 4 mm de FB, COMP, SS, RT, SLOPE e CFG, na mesma camada. O
     mínimo hoje é 4,25 mm, entre pinos do próprio U1 (SLOPE–SW2 e CFG–HB2). Nas pistas CSA/CSB, o mínimo é
     4,39 mm, da CSB à CFG.
+  - **10.** Sem planos por baixo nem ao lado das ferrites dos conversores isolados (FB2 a FB7), e ≤ 2 mm de pista, ao todo,
+    entre os condensadores e os pinos VISOIN e VISOOUT dos ADM3057E (U5 e U6). Razões e páginas dos datasheets em
+    `auditoria_datasheets.md`. As aberturas In1 e In2 têm 0,25 mm de margem à volta do courtyard de cada ferrite. **Exceção
+    aceite:** o lado de cima da abertura da FB6 (y 131,64) fica rente ao courtyard, sem os 0,25 mm, porque alargá-lo cortava
+    o cobre à volta da via GND_485 (155,70; 131,40).
   - **Anel das vias de plano:** ≥ 75 % do anel no pedaço principal do plano da sua rede, medido com `anel.py` depois
     de cada etapa. Uma via abaixo disto só se aceita se chegar ao plano por pista. O DRC não avisa.
+- **Auditoria «datasheet contra placa»** (16/12): `docs/auditoria_datasheets.md`. Tem 7 correções obrigatórias (cristais Y1 e Y2,
+  R97 nova, R30, C45, condensadores e ferrites dos CAN, C106). **Aplicadas a 16/12/2026** na placa e no esquema.
 - **Pendentes pequenos:**
+  - **Firmware:** não desligar o Auto-MDIX do U4 (LAN8742A). Os pares de transmissão e receção chegam trocados ao J3 e só
+    funciona com ele ligado, como vem por omissão.
   - **Compras:** a lista de material e os códigos LCSC ainda não têm as 5 peças novas (C112, C113, C114,
     FB7 e R96) nem a ferrite nova (BLM18HE152SN1D, da FB2 à FB7; as FB2 a FB5 mudaram de 600 Ω
-    para 1,5 kΩ a 16/12/2026). Tratar na etapa das compras.
+    para 1,5 kΩ a 16/12/2026). Falta também a R97 (499 Ω 1 %, 0402), e a R30 (12,1 kΩ 1 %) e o C45 (470 pF) passaram a
+    0402: os códigos têm de mudar. Tratar na etapa das compras.
 - **Não aplicado:** a fase B e o desenho do interior do U3 em `desenho_u3.py`. O bloco resolveu de
   outra forma as ligações curtas do U1 e as vias de alimentação do U3; o estudo fica só como registo.
 
@@ -359,11 +420,38 @@ aceitável.
 3. ~~Ligações aos planos (`prompt_vias_planos.md`).~~ Feito e aplicado a 15/12/2026 (secção 3). A massa do C71 e do C72 ficou
    feita com a zona do U6.
 4. ~~Zona do U6.~~ Feito e aplicado a 15/12/2026 (secção 3).
-5. **Lados isolados (CAN1, CAN2, RS485 e PWM):** todas as ligações que faltam, 70, e o recuo dos planos GND_CAN1 junto
-   ao J12, cujos pads estão a 0,85 mm deles, na horizontal (regra 8).
-6. Restantes sinais: Freerouting como ajuda (importar o SES só numa cópia e rever) ou à mão.
-7. ~~Ligações Kelvin do R10, resto do LM5177.~~ Feito a 15/12/2026 (secção 3). Serigrafia, Gerbers, stocks e preços (mudar os
-   códigos LCSC das 0402).
+5. **Lados isolados.** ~~RS485 e recuo dos planos GND_CAN1 junto ao J12.~~ Feito e aplicado a 16/12/2026 (secção 3). ~~CAN1, CAN2 e
+   PWM, com as correções da `auditoria_datasheets.md`.~~ Feito e aplicado a 16/12/2026 (secção 3).
+6. ~~Restantes sinais.~~ Feito e aplicado a 16/12/2026: 0 ligações por fazer.
+7. ~~Ligações Kelvin do R10, resto do LM5177.~~ Feito a 15/12/2026 (secção 3).
+
+**A partir daqui, a placa tem todas as ligações feitas. Próximos passos, por esta ordem:**
+
+8. **Acabar a auditoria das peças** (`auditoria_datasheets.md`, secção 5), **antes da serigrafia**: se uma pegada estiver
+   errada, mexe-se outra vez nas pistas. Comparar o desenho do fabricante com a pegada (pads, furos, pino 1, polaridade):
+
+   | Peça | Datasheet a descarregar | O que confirmar |
+   |---|---|---|
+   | J1 | Molex 43650-0224 (desenho) | pads, patilhas, qual é o pino 1 |
+   | J4 a J13 | JST PH SMD (B3B-PH-SM4-TB) | pads, patilhas, qual é o pino 1 |
+   | F1 | Littelfuse 451/453 | pads |
+   | L1 | Bourns SRP1245A | pads e altura |
+   | L2 | Bourns SRN6045TA e Sunlord SWPA6045S | escolher uma (a Bourns estava sem stock) e ver se a Sunlord encaixa |
+   | C3 | Panasonic FK SMD, EEE-FK2A470P | **suspeita:** pode ter 10 mm de diâmetro, e a pegada é `CP_Elec_8x10` |
+   | C14 | por escolher (o `bom.csv` só diz «série OS-CON 10 V») | escolher a referência e ver se encaixa em `CP_Elec_6.3x7.7` |
+   | D1, D2, D3 | SMCJ60CA, MB510 e Würth 150060VS75000 | pads e polaridade do D2 e do D3 |
+
+   Falta também o Y3 (NX3215SA, versão de 7 pF) e as medidas da pegada dos MOSFET Q1 a Q4 (TDSON-8) no desenho da Infineon.
+9. **Serigrafia:** 337 avisos (171 textos sobrepostos, 151 em cima de pads, 15 junto à borda). Arrumar as referências; marcar
+   bem o pino 1, a polaridade e os nomes dos conectores.
+10. **Lista de compras:**
+    - o `hardware/bom/lcsc.csv` é ainda quase todo da versão antiga e **não se pode usar como está**: tem o STM32H743,
+      os JST de furo passante, o HR911105A e os cristais Yangxing de 3,2 × 2,5 mm, que já não encaixam no Y1 e no Y2
+      (agora de 2,5 × 2,0 mm, para o CTS 425F22A025M0000);
+    - o `bom.csv` está mais perto da placa; juntar as peças novas e as mudanças indicadas em «Pendentes pequenos» (secção 3);
+    - ver stocks e preços.
+11. **Última revisão e Gerbers:** todas as verificações outra vez, PDF do esquema novo (o atual não tem a R97), Gerbers,
+    furação e ficheiro de posições, e vê-los num visualizador antes de encomendar.
 
 **Depois de cada etapa:** `drc_resumo.py`, `largura_5v.py`, `isolamento.py` e `anel.py`, as regras da secção 3 e a
 prova da placa inteira (secção 1). Já não se corre o `auditoria.py` 5 vezes.
@@ -387,10 +475,11 @@ TX 14,97 / 16,40 mm, com 2 vias cada; RX 11,87 / 13,53 mm (o RXP mudou com o des
    `%USERPROFILE%\ferramentas_ext\freerouting\cli\`, ou definir `FREEROUTING` com o caminho do
    `.exe`.
 4. `git pull` no ramo `feedback-stor-v2`. A pasta `hardware/_copias/` não está no git: faz uma
-   cópia de segurança nova antes de gravar.
+   cópia de segurança nova antes de gravar. Os PDFs dos fabricantes e as ferramentas do avaliador
+   (`hardware/_copias/avaliador/`) também não estão: levam-se à parte, se forem precisos.
 5. Teste rápido: `python drc_resumo.py ../laset_gateway.kicad_pcb` deve dar 0 erros graves, 0 avisos e
-   141 ligações por fazer (ou menos, se já houver etapas novas). Se der 166, essa cópia do git ainda não tem a zona do
-   U6; se der 256, também não tem as ligações aos planos; se der 278, também não tem o rearranjo do U2; se der 310, também não tem o andar do U1; se der 319, também não tem as peças em falta; se der 451, também não tem o bloco Ethernet + RS485.
+   0 ligações por fazer. Se der 128, essa cópia do git ainda não tem as correções dos datasheets nem as últimas ligações; se der 141, também não tem o RS485 nem o recuo
+   do J12; se der 166, também não tem a zona do U6; se der 256, também não tem as ligações aos planos; se der 278, também não tem o rearranjo do U2; se der 310, também não tem o andar do U1; se der 319, também não tem as peças em falta; se der 451, também não tem o bloco Ethernet + RS485.
 
 ## 7. Como começar num chat novo
 

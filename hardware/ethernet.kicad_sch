@@ -3046,6 +3046,26 @@
 	)
 	(wire
 		(pts
+			(xy 101.6 184.15) (xy 101.6 186.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b9cc6358-d24f-5541-92a8-3e22267bb921")
+	)
+	(wire
+		(pts
+			(xy 101.6 176.53) (xy 101.6 173.99)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5cbad620-e0b8-53fc-807d-47d25d8c49e1")
+	)
+	(wire
+		(pts
 			(xy 309.88 147.32) (xy 307.34 147.32)
 		)
 		(stroke
@@ -3824,6 +3844,26 @@
 		)
 		(uuid "fbd4198a-6e6c-5421-abab-692e8c577b62")
 	)
+	(label "XO_Y"
+		(at 101.6 186.69 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c6b22ffd-b4ad-51f3-bec2-a662658975a9")
+	)
+	(label "XO"
+		(at 101.6 173.99 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "888da93e-c8f3-5c03-aec9-0dec87e2cd73")
+	)
 	(label "VDDCR"
 		(at 39.37 73.66 90)
 		(effects
@@ -3884,7 +3924,7 @@
 		)
 		(uuid "1f23b9b8-e0c6-5211-a180-cf4dc17cebe4")
 	)
-	(label "XO"
+	(label "XO_Y"
 		(at 80.01 173.99 90)
 		(effects
 			(font
@@ -4104,7 +4144,7 @@
 		)
 		(uuid "f174a83e-14d2-5404-bc5a-12835f63c98d")
 	)
-	(label "XO"
+	(label "XO_Y"
 		(at 66.04 160.02 0)
 		(effects
 			(font
@@ -4470,6 +4510,86 @@
 			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 101.6 180.34 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "29986288-d40e-5e5a-a66d-1faebe654ac8")
+		(property "Reference" "R97"
+			(at 103.632 179.07 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "499 1%"
+			(at 103.632 181.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 101.6 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 101.6 180.34 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "8f8a4983-d299-553a-8328-d959a4b66e30")
+		)
+		(pin "2"
+			(uuid "0179a219-ea3f-5ed3-900a-adbacb89dfee")
+		)
+		(instances
+			(project "laset_gateway"
+				(path "/acbebbab-b0d6-517f-9001-4e71757022f0/21ae1676-f6cb-5b92-b211-0c231034d1e1"
+					(reference "R97")
+					(unit 1)
 				)
 			)
 		)
@@ -4899,7 +5019,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Crystal:Crystal_SMD_3225-4Pin_3.2x2.5mm"
+		(property "Footprint" "Crystal:Crystal_SMD_2520-4Pin_2.5x2.0mm"
 			(at 59.69 160.02 0)
 			(hide yes)
 			(show_name no)
@@ -7792,7 +7912,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
 			(at 39.37 110.49 0)
 			(hide yes)
 			(show_name no)
@@ -8576,7 +8696,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
 			(at 52.07 80.01 0)
 			(hide yes)
 			(show_name no)
