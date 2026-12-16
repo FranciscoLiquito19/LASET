@@ -50,8 +50,8 @@ Não é preciso mudar o esquema. Corrigir na etapa de cada zona, se houver espa�
 | U1.31 (VCC, alimenta as portas dos MOSFET) | C7, 47 µF | 3,3 mm (antes 5,8) | U1, feita a 15/12/2026 |
 | U2 (TPS62162): pinos 7 (SW), 6 (VOS) e 1 (PGND) | L2, 2,2 µH, e C16, 22 µF | de bordo a bordo: L2 a 2,2 mm do pino 7; C16 a 2,7 mm do pino 6 e a 1,5 mm do pino 1 (antes, ao centro: 8,4, 14,9 e 14,7 mm) | U2, feita a 15/12/2026 |
 | U4.6 (VDDCR) | C45, 470 pF (o C44, 1 µF, está a 2,0 mm) | 7,7 mm | Ethernet |
-| U6.3 (VCC) | C71, 100 nF (o C70, 10 µF, está a 0,2 mm) | 3,9 mm | CAN |
-| U6.4 (VIO) | C72, 100 nF / C73, 10 nF | 2,5 / 3,5 mm | CAN |
+| U6.3 (VCC) | C71, 100 nF (o C70, 10 µF, está a 0,2 mm) | 2,2 mm (antes 3,9) | U6, feita a 15/12/2026 |
+| U6.4 (VIO) | C72, 100 nF / C73, 10 nF | 2,2 (antes 2,5) / 3,5 mm | U6, feita a 15/12/2026 |
 
 ## 5. Verificado e sem faltas
 

@@ -6,6 +6,10 @@ Vais continuar a PCB do gateway multiprotocolo do LASET (MEEC/ISEP). O repositó
 em **português de Portugal**. O Francisco nunca tinha feito uma PCB: explica o que fazes em
 linguagem simples, mas sem encher.
 
+> **Esta etapa está feita (15/12/2026).** As ligações aos planos estão aplicadas na placa; a massa do
+> C71 e do C72 ficou feita com a zona do U6. O documento fica pelas regras de colocação (secção 6) e pelas coordenadas dos
+> recortes e das zonas reservadas (secções 4 e 5). O estado atual está em `passagem_pcb_v2.md`.
+
 ## 1. A tarefa
 
 Fechar as ligações por fazer das redes de **massa e alimentação**: GND, as massas isoladas
@@ -77,7 +81,7 @@ resultado antes de passar à seguinte.
   - **In2, chamada "PWR"**: plano +3V3 na parte comum, com uma região +5V (prioridade maior) em
     `(109.6,113.8)-(144.3,124.8)`, `(109.6,124.8)-(124.9,146.3)` e `(124.9,143.9)-(140.5,148.3)`.
     Esta última parte tem dois recortes, de y 143.9 a 146.55, por onde o plano +3V3 desce até às
-    vias do U6: x `128.45-129.95` (via do C73.1) e x `134.45-135.95` (via do U6.4 e do C72.1).
+    vias do U6: x `128.45-129.95` (via do C73.1) e x `134.45-135.95` (via do U6.4; o C72.1 está em F.Cu).
     Por baixo dos recortes ficam 1,74 mm de +5V: **não ponhas aí vias de outras redes**, que
     estrangulam a alimentação do U6.
   - **B.Cu** (baixo): componentes e sinais.
@@ -98,17 +102,19 @@ resultado antes de passar à seguinte.
   em x 133 e corre junto ao bordo de cima em y 101), e o bloco dos pinos 35–38 do U1 (HB1, SW1,
   CSA, CSB, com 4 vias entre a fila de pinos e o pad central). Não apagues nem movas nenhuma
   pista ou via existente.
-- +3V3 do U6, também feito (variante 1, 13/12/2026): vias em (135,2; 145,85) e (129,2; 145,85).
+- +3V3 do U6, também feito (variante 1, 13/12/2026): vias em (135,2; 145,97) (antes em y 145,85) e (129,2; 145,85).
 
-## 5. Situação de partida (medida a 15/12/2026, depois do bloco Ethernet + RS485, das peças em falta, do andar do U1 e do U2)
+## 5. Situação atual (medida a 15/12/2026, depois de aplicadas as ligações aos planos): etapa feita
+
+Por fazer na placa: 141 ligações, já com a zona do U6 (antes desta etapa, 256).
 
 | Rede | Por ligar | Notas |
 |---|---|---|
-| GND | 57 | todos os pads por ligar estão sobre o plano In1 |
-| GND_CAN1 / GND_CAN2 / GND_485 / GND_PWM | 2 / 2 / 2 / 1 | todos os pads estão sobre a ilha da rede (In1 e In2) |
-| +3V3 | 23 | U2, L2, C16, U3, U4, U7, os seus condensadores e o J3.3 já estão ligados, tal como U6.4, C72.1 e C73.1 (variante 1). **Não estão sobre o plano**: R14.1, R9.1, TP3.1 e o grupo U5.4, C62.1 e C63.1, já ligado entre si (dentro da região +5V da In2 ou encostados a ela) |
-| +5V | 5 | 5 pads, todos sobre a região +5V. O U2, o U5, o R7.1 e o U1.20 já estão ligados |
-| GNDISO_*, VISO_*, VISOOUT* (CAN1, CAN2, 485, PWM) | 28 | **não têm plano**: são ligações locais com pistas (ferrites e condensadores do conversor isolado). Ficam para o fim e só se forem curtas e óbvias; senão, para o Francisco |
+| GND | 0 (antes 57) | feito; o C71.2 e o C72.2 ficaram para a zona do U6 |
+| GND_CAN1 / GND_CAN2 / GND_485 / GND_PWM | 0 (antes 2 / 2 / 2 / 1) | feito |
+| +3V3 | 0 (antes 23) | feito. A R14.1, a R9.1, o TP3.1 e o grupo U5.4, C62.1 e C63.1 não estão sobre o plano e chegam lá por pista |
+| +5V | 0 (antes 5) | feito |
+| GNDISO_*, VISO_*, VISOOUT* (CAN1, CAN2, 485, PWM) | 28 | **não têm plano**: são ligações locais com pistas (ferrites e condensadores do conversor isolado). Continuam por fazer |
 
 Os pads que não estão sobre o plano da sua rede **não** se resolvem com uma via ali mesmo. Ou se
 liga com uma pista curta até um ponto onde o plano existe (verifica que o ponto da via está
