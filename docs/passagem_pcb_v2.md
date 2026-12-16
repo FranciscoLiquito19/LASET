@@ -475,8 +475,11 @@ TX 14,97 / 16,40 mm, com 2 vias cada; RX 11,87 / 13,53 mm (o RXP mudou com o des
    `%USERPROFILE%\ferramentas_ext\freerouting\cli\`, ou definir `FREEROUTING` com o caminho do
    `.exe`.
 4. `git pull` no ramo `feedback-stor-v2`. A pasta `hardware/_copias/` não está no git: faz uma
-   cópia de segurança nova antes de gravar. Os PDFs dos fabricantes e as ferramentas do avaliador
-   (`hardware/_copias/avaliador/`) também não estão: levam-se à parte, se forem precisos.
+   cópia de segurança nova antes de gravar. As ferramentas do avaliador estão em
+   `hardware/ferramentas/avaliador/`. Os datasheets estão no ramo **temporário** `datasheets-temp`: descarregá-los para uma
+   pasta fora do projeto, com
+   `git clone -b datasheets-temp --single-branch https://github.com/FranciscoLiquito19/LASET.git laset-datasheets`.
+   Nunca juntar esse ramo aos outros; quando já não fizer falta: `git push origin --delete datasheets-temp`.
 5. Teste rápido: `python drc_resumo.py ../laset_gateway.kicad_pcb` deve dar 0 erros graves, 0 avisos e
    0 ligações por fazer. Se der 128, essa cópia do git ainda não tem as correções dos datasheets nem as últimas ligações; se der 141, também não tem o RS485 nem o recuo
    do J12; se der 166, também não tem a zona do U6; se der 256, também não tem as ligações aos planos; se der 278, também não tem o rearranjo do U2; se der 310, também não tem o andar do U1; se der 319, também não tem as peças em falta; se der 451, também não tem o bloco Ethernet + RS485.
