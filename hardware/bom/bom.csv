@@ -1,82 +1,87 @@
 ﻿Referências;Qtd;Valor;Footprint;Fabricante;Referência do fabricante;Preço unit. (€);Subtotal (€);Tipo de preço;Fonte
-C1, C2;2;4,7 uF 100 V;C_1210_3225Metric;Murata;GRM32 4,7 uF 100 V;0,60;1,20;estimativa;—
-C3;1;47 uF 100 V;CP_Elec_8x10;Panasonic;EEE-FK2A470P;0,50;0,50;estimativa;—
-C4;1;18 nF (SS);C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,03;estimativa;—
-C5;1;56 nF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,03;estimativa;—
-C6;1;2,2 nF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,03;estimativa;—
-C7;1;47 uF 10 V X5R (VCC);C_1206_3216Metric;Murata;GRM31 X5R/X7R (10–22 uF);0,15;0,15;estimativa;—
-C8, C10, C111;3;100 nF 25 V;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,09;estimativa;—
-C9;1;180 pF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,03;estimativa;—
-C11, C12, C13, C16, C109, C110;6;22 uF 10 V;C_1206_3216Metric;Murata;GRM31 X5R/X7R (10–22 uF);0,15;0,90;estimativa;—
-C14;1;100 uF 10 V polímero;CP_Elec_6.3x7.7;Panasonic;série OS-CON 10 V;0,80;0,80;estimativa;—
-C15;1;10 uF 10 V;C_0603_1608Metric;Murata;GRM18 X5R (4,7–10 uF);0,08;0,08;estimativa;—
-C20, C21, C22, C23, C24, C26, C27, C30, C33, C36, C40, C41, C42, C48, C49, C61, C62, C66, C71, C72, C76, C81, C83, C84, C86, C87, C88, C89, C90, C92, C94, C104, C106;33;100 nF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,99;estimativa;—
-C25, C43;2;4,7 uF;C_0603_1608Metric;Murata;GRM18 X5R (4,7–10 uF);0,08;0,16;estimativa;—
-C28, C29, C32, C44, C93, C95;6;1 uF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,18;estimativa;—
-C31, C39;2;10 pF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,06;estimativa;—
-C34, C35;2;2,2 uF;C_0805_2012Metric;Murata;GRM21 X7R 2,2 uF;0,06;0,12;estimativa;—
-C37, C38, C46, C47;4;15 pF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,12;estimativa;—
-C45;1;470 pF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,03;estimativa;—
-C50;1;1 nF 2 kV;C_1206_3216Metric;Vishay;VJ1206 1 nF 2 kV;0,30;0,30;estimativa;—
-C60, C64, C70, C74, C80, C82, C96, C103, C105;9;10 uF;C_1206_3216Metric;Murata;GRM31 X5R/X7R (10–22 uF);0,15;1,35;estimativa;—
-C63, C67, C73, C77, C85;5;10 nF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,15;estimativa;—
-C65, C75;2;220 nF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,06;estimativa;—
-C68, C78;2;4,7 nF;C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,06;estimativa;—
-C107;1;100 nF 100 V (VIN do LM5177);C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,03;estimativa;—
-C108;1;100 nF 100 V (alta freq.);C_0603_1608Metric;Murata;GRM18 X7R/C0G;0,03;0,03;estimativa;—
-D1;1;SMCJ60CA (V_BR 66,7 V);D_SMC;Littelfuse;SMCJ60CA;0,45;0,45;consultado;DigiKey (EUR, 1 un., 23/11/2026)
-D2;1;MB510 (100 V, 5 A, SMC);D_SMC;Panjit;MB510_R1_00001;0,51;0,51;consultado;DigiKey (EUR, 1 un., 23/11/2026)
-D3;1;Verde;LED_0603_1608Metric;Würth;150060VS75000;0,08;0,08;estimativa;—
-D4, D5;2;NUP2105L;SOT-23;onsemi;NUP2105LT1G;0,34;0,68;consultado;DigiKey (EUR, 1 un., 23/11/2026)
-D6;1;SM712;SOT-23;Semtech;SM712.TCT;1,65;1,65;consultado;RS (EUR, 25 un., 23/11/2026)
-D7, D8;2;PRTR5V0U2X;SOT-143;Nexperia;PRTR5V0U2X,215;0,71;1,42;consultado;DigiKey (EUR, 1 un., 23/11/2026)
-D9, D10;2;ESDA6V1-5SC6;SOT-23-6;STMicroelectronics;ESDA6V1-5SC6;0,25;0,50;consultado;DigiKey (EUR, 1 un., 23/11/2026)
-F1;1;3 A 125 V DC (0451003.MRL);Fuse_Littelfuse-NANO2-451_453;Littelfuse;0451003.MRL (3 A, 125 V DC);1,20;1,20;estimativa;—
-FB1;1;600R;L_0603_1608Metric;Murata;BLM18AG601SN1D;0,05;0,05;estimativa;—
-FB2, FB3, FB4, FB5, FB6;5;600 Ohm @ 100 MHz;L_0603_1608Metric;Murata;BLM18AG601SN1D;0,05;0,25;estimativa;—
-J1;1;Entrada 5-60 V (Micro-Fit 3.0);Molex_Micro-Fit_3.0_43650-0224_1x02-1MP_P3.00mm_Vertical;Molex;0436500224 (vertical SMD, patilhas soldadas, 8,5 A);1,40;1,40;consultado;Octopart (1,42 USD, 04/12/2026, conversão aproximada)
-J2;1;SWD (SWCLK, GND, SWDIO, NRST);PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Left;genérico;1x4 2,54 mm SMD;0,20;0,20;estimativa;—
-J3;1;JXD6-0001NL (SMD, magnéticos integrados);RJ45_Pulse_JXD6-0001NL_Horizontal;Pulse;JXD6-0001NL (RJ45 SMD com magnéticos, Auto-MDIX);2,70;2,70;consultado;LCSC C5359047 (3,12 USD, 1 un., 04/12/2026, conversão aproximada)
-J4;1;CAN FD 1 (CANH, CANL, GND isolada);JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical;JST;B3B-PH-SM4-TB(LF)(SN);0,20;0,20;consultado;LCSC C160353 (0,21 USD, 5 un., 04/12/2026)
-J5;1;CAN FD 2 (CANH, CANL, GND isolada);JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical;JST;B3B-PH-SM4-TB(LF)(SN);0,20;0,20;consultado;LCSC C160353 (0,21 USD, 5 un., 04/12/2026)
-J6;1;RS485 (A, B, GND isolada);JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical;JST;B3B-PH-SM4-TB(LF)(SN);0,20;0,20;consultado;LCSC C160353 (0,21 USD, 5 un., 04/12/2026)
-J7;1;"RS232 (TXD, RXD, GND; cabo para DE-9)";JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical;JST;B3B-PH-SM4-TB(LF)(SN);0,20;0,20;consultado;LCSC C160353 (0,21 USD, 5 un., 04/12/2026)
-J8;1;I2C1 (3V3, SDA, SCL, GND);JST_PH_B4B-PH-SM4-TB_1x04-1MP_P2.00mm_Vertical;JST;B4B-PH-SM4-TB(LF)(SN);0,20;0,20;consultado;LCSC C160354 (0,20 USD, 5 un., 04/12/2026)
-J9, J12;2;I2C2 (3V3, SDA, SCL, GND);JST_PH_B4B-PH-SM4-TB_1x04-1MP_P2.00mm_Vertical;JST;B4B-PH-SM4-TB(LF)(SN);0,20;0,40;consultado;LCSC C160354 (0,20 USD, 5 un., 04/12/2026)
-J10;1;GPS (3V3, GND, TX, RX, PPS);JST_PH_B5B-PH-SM4-TB_1x05-1MP_P2.00mm_Vertical;JST;B5B-PH-SM4-TB(LF)(SN);0,28;0,28;consultado;LCSC C265085 (0,30 USD, 5 un., 04/12/2026)
-J11;1;PWM isolado (PWM1-3, FALHA, VISO, GND_ISO);JST_PH_B6B-PH-SM4-TB_1x06-1MP_P2.00mm_Vertical;JST;B6B-PH-SM4-TB(LF)(SN);0,25;0,25;consultado;LCSC C471518 (0,23 USD, 04/12/2026)
-J13;1;GPIO (3V3, GPIO1-6, GND);JST_PH_B8B-PH-SM4-TB_1x08-1MP_P2.00mm_Vertical;JST;B8B-PH-SM4-TB(LF)(SN);0,40;0,40;consultado;LCSC C495548 (0,44 USD, 1 un., 09/12/2026)
+C1, C2;2;4,7 uF 100 V;C_1210_3225Metric;Samsung;CL32B475KCVZNWE (4,7 µF, 100 V, X7R, ±10 %);1,13;2,26;consultado;"LCSC C17288249 (1,2119 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
+C3;1;22 uF 100 V;CP_Elec_8x10;Panasonic;EEE-FK2A220P (22 µF, 100 V, eletrolítico, ±20 %, 8 × 10,2 mm, 105 °C);1,02;1,02;consultado;DigiKey (EUR, 1 un., 16/12/2026)
+C4;1;18 nF (SS);C_0402_1005Metric;Yageo;CC0402KRX7R7BB183 (18 nF, 16 V, X7R, ±10 %);0,0015;0,0015;consultado;"LCSC C107016 (0,0016 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+C5;1;56 nF;C_0402_1005Metric;Yageo;CC0402KRX7R9BB563 (56 nF, 50 V, X7R, ±10 %);0,0059;0,0059;consultado;"LCSC C5182419 (0,0063 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+C6;1;2,2 nF;C_0402_1005Metric;Yageo;CC0402KRX7R9BB222 (2,2 nF, 50 V, X7R, ±10 %);0,0016;0,0016;consultado;"LCSC C106861 (0,0017 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+C7;1;47 uF 10 V X5R (VCC);C_1206_3216Metric;Samsung;CL31A476MPHNNNE (47 µF, 10 V, X5R, ±20 %);0,0831;0,0831;consultado;"LCSC C96123 (0,0889 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+C8, C10, C111;3;100 nF 25 V;C_0603_1608Metric;Yageo;CC0603KRX7R9BB104 (100 nF, 50 V, X7R, ±10 %);0,0041;0,0123;consultado;"LCSC C14663 (0,0044 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+C9;1;180 pF;C_0603_1608Metric;Samsung;CL10C181JB8NNNC (180 pF, 50 V, C0G, ±5 %);0,0111;0,0111;consultado;"LCSC C17096 (0,0119 USD, 50 un., 16/12/2026; 1 € = 1,0704 USD)"
+C11, C12, C13, C16, C109, C110;6;22 uF 10 V;C_1206_3216Metric;Samsung;CL31B226KPHNNNE (22 µF, 10 V, X7R, ±10 %);0,0625;0,38;consultado;"LCSC C87996 (0,0669 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+C14;1;100 uF 10 V polímero;CP_Elec_6.3x7.7;Panasonic;16SVPC100M (100 µF, 16 V, polímero, ±20 %, 6,3 × 5,9 mm, ESR 24 mΩ);0,66;0,66;consultado;"LCSC C136275 (0,7113 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
+C15;1;10 uF 10 V;C_0603_1608Metric;Samsung;CL10A106MA8NRNC (10 µF, 25 V, X5R, ±20 %);0,0230;0,0230;consultado;"LCSC C96446 (0,0246 USD, 20 un., 16/12/2026; 1 € = 1,0704 USD)"
+C20, C21, C22, C23, C24, C26, C27, C30, C33, C36, C40, C41, C42, C48, C49, C61, C62, C66, C71, C72, C76, C81, C83, C84, C86, C87, C88, C89, C90, C92, C94, C104, C106;33;100 nF;C_0603_1608Metric;Yageo;CC0603KRX7R9BB104 (100 nF, 50 V, X7R, ±10 %);0,0041;0,14;consultado;"LCSC C14663 (0,0044 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+C25, C43;2;4,7 uF;C_0603_1608Metric;Samsung;CL10A475KO8NNNC (4,7 µF, 16 V, X5R, ±10 %);0,0127;0,0254;consultado;"LCSC C19666 (0,0136 USD, 10 un., 16/12/2026; 1 € = 1,0704 USD)"
+C28, C29, C32, C44, C93, C95;6;1 uF;C_0603_1608Metric;Samsung;CL10B105KA8NNNC (1 µF, 25 V, X7R, ±10 %);0,0078;0,0465;consultado;"LCSC C29936 (0,0083 USD, 10 un., 16/12/2026; 1 € = 1,0704 USD)"
+C31, C39;2;10 pF;C_0603_1608Metric;Samsung;CL10C100JB8NNNC (10 pF, 50 V, C0G, ±5 %);0,0062;0,0123;consultado;"LCSC C1634 (0,0066 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+C34, C35;2;2,2 uF;C_0805_2012Metric;Samsung;CL21B225KAFNNNE (2,2 µF, 25 V, X7R, ±10 %);0,0192;0,0385;consultado;"LCSC C19110 (0,0206 USD, 10 un., 16/12/2026; 1 € = 1,0704 USD)"
+C37, C38, C46, C47;4;15 pF;C_0603_1608Metric;Samsung;CL10C150JB8NNNC (15 pF, 50 V, C0G, ±5 %);0,0105;0,0419;consultado;"LCSC C1644 (0,0112 USD, 50 un., 16/12/2026; 1 € = 1,0704 USD)"
+C45;1;470 pF;C_0402_1005Metric;Murata;GRM1555C1H471JA01D (470 pF, 50 V, C0G, ±5 %);0,0091;0,0091;consultado;"LCSC C76971 (0,0097 USD, 50 un., 16/12/2026; 1 € = 1,0704 USD)"
+C50;1;1 nF 2 kV;C_1206_3216Metric;FH (Fenghua);1206B102K202NT (1 nF, 2 kV, X7R, ±10 %);0,0147;0,0147;consultado;"LCSC C9196 (0,0157 USD, 30 un., 16/12/2026; 1 € = 1,0704 USD)"
+C60, C64, C70, C74, C80, C82, C96, C103, C105;9;10 uF;C_1206_3216Metric;Samsung;CL31B106KAHNNNE (10 µF, 25 V, X7R, ±10 %);0,0737;0,66;consultado;"LCSC C14860 (0,0789 USD, 20 un., 16/12/2026; 1 € = 1,0704 USD)"
+C63, C67, C73, C77, C85;5;10 nF;C_0603_1608Metric;FH (Fenghua);0603B103K500NT (10 nF, 50 V, X7R, ±10 %);0,0037;0,0187;consultado;"LCSC C57112 (0,004 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+C65, C75;2;220 nF;C_0603_1608Metric;Samsung;CL10B224KA8NNNC (220 nF, 25 V, X7R, ±10 %);0,0074;0,0148;consultado;"LCSC C21120 (0,0079 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+C68, C78;2;4,7 nF;C_0603_1608Metric;FH (Fenghua);0603B472K500NT (4,7 nF, 50 V, X7R, ±10 %);0,0038;0,0077;consultado;"LCSC C53987 (0,0041 USD, 50 un., 16/12/2026; 1 € = 1,0704 USD)"
+C107;1;100 nF 100 V (VIN do LM5177);C_0603_1608Metric;Samsung;CL10B104KC8NNNC (100 nF, 100 V, X7R, ±10 %);0,0074;0,0074;consultado;"LCSC C15725 (0,0079 USD, 50 un., 16/12/2026; 1 € = 1,0704 USD)"
+C108;1;100 nF 100 V (alta freq.);C_0603_1608Metric;Samsung;CL10B104KC8NNNC (100 nF, 100 V, X7R, ±10 %);0,0074;0,0074;consultado;"LCSC C15725 (0,0079 USD, 50 un., 16/12/2026; 1 € = 1,0704 USD)"
+C112, C114;2;100 nF;C_0402_1005Metric;Samsung;CL05B104KB54PNC (100 nF, 50 V, X7R, ±10 %);0,0080;0,0161;consultado;"LCSC C307331 (0,0086 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+C113;1;10 nF;C_0402_1005Metric;Samsung;CL05B103KB5NNNC (10 nF, 50 V, X7R, ±10 %);0,0030;0,0030;consultado;"LCSC C15195 (0,0032 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+D1;1;SMCJ60CA (V_BR 66,7 V);D_SMC;Littelfuse;SMCJ60CA (TVS bidirecional, 60 V, 1500 W);0,21;0,21;consultado;"LCSC C151290 (0,2207 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+D2;1;MB510 (100 V, 5 A, SMC);D_SMC;Panjit;MB510_R1_00001 (Schottky, 100 V, 5 A);0,16;0,16;consultado;"LCSC C391527 (0,1731 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+D3;1;Verde;LED_0603_1608Metric;Würth;150060VS75000 (LED verde);0,19;0,19;consultado;"JLCPCB C6848499 (0,2035 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
+D4, D5;2;NUP2105L;SOT-23;onsemi;NUP2105LT1G (ESD para CAN);0,0659;0,13;consultado;"LCSC C14486 (0,0705 USD, 10 un., 16/12/2026; 1 € = 1,0704 USD)"
+D6;1;SM712;SOT-23;Semtech;SM712.TCT (ESD para RS485);0,39;0,39;consultado;"LCSC C12067 (0,4188 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
+D7, D8;2;PRTR5V0U2X;SOT-143;Nexperia;PRTR5V0U2X,215 (ESD);0,24;0,48;consultado;"LCSC C12333 (0,2575 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+D9, D10;2;ESDA6V1-5SC6;SOT-23-6;STMicroelectronics;ESDA6V1-5SC6 (ESD);0,20;0,39;consultado;"LCSC C6650 (0,2089 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+F1;1;3 A 125 V DC (0451003.MRL);Fuse_Littelfuse-NANO2-451_453;Littelfuse;0451003.MRL (3 A, 125 V);0,21;0,21;consultado;"LCSC C13982 (0,2238 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+FB1;1;600R;L_0603_1608Metric;Murata;BLM18AG601SN1D (600 Ω a 100 MHz);0,0089;0,0089;consultado;"LCSC C19330 (0,0095 USD, 50 un., 16/12/2026; 1 € = 1,0704 USD)"
+FB2, FB3, FB4, FB5, FB6, FB7;6;1,5k @ 100 MHz (BLM18HE152SN1D);L_0603_1608Metric;Murata;BLM18HE152SN1D (1,5 kΩ a 100 MHz, ±25 %);0,0466;0,28;consultado;"LCSC C82155 (0,0499 USD, 10 un., 16/12/2026; 1 € = 1,0704 USD)"
+J1;1;Entrada 5-60 V (Micro-Fit 3.0);Molex_Micro-Fit_3.0_43650-0224_1x02-1MP_P3.00mm_Vertical;Molex;0436500224 (Micro-Fit 3.0 43650-0224, 2 vias, vertical SMD);0,96;0,96;consultado;"LCSC C587657 (1,0239 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
+J2;1;SWD (SWCLK, GND, SWDIO, NRST);PinHeader_1x04_P2.54mm_Vertical_SMD_Pin1Left;hanxia;HX PZ2.54-1x4P TP-ZQ (barra 1×4, 2,54 mm, SMD, pino 1 à esquerda (Type B));0,0457;0,0457;consultado;"LCSC C42453971 (0,0489 USD, 10 un., 16/12/2026; 1 € = 1,0704 USD)"
+J3;1;JXD6-0001NL (SMD, magnéticos integrados);RJ45_Pulse_JXD6-0001NL_Horizontal;Pulse;JXD6-0001NL (RJ45 SMD com magnéticos);6,65;6,65;consultado;DigiKey (EUR, 1 un., 16/12/2026)
+J4;1;CAN FD 1 (CANH, CANL, GND isolada);JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical;JST;B3B-PH-SM4-TB(LF)(SN) (PH 2,0 mm, 3 vias, SMD);0,24;0,24;consultado;"LCSC C160353 (0,2541 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+J5;1;CAN FD 2 (CANH, CANL, GND isolada);JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical;JST;B3B-PH-SM4-TB(LF)(SN) (PH 2,0 mm, 3 vias, SMD);0,24;0,24;consultado;"LCSC C160353 (0,2541 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+J6;1;RS485 (A, B, GND isolada);JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical;JST;B3B-PH-SM4-TB(LF)(SN) (PH 2,0 mm, 3 vias, SMD);0,24;0,24;consultado;"LCSC C160353 (0,2541 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+J7;1;"RS232 (TXD, RXD, GND; cabo para DE-9)";JST_PH_B3B-PH-SM4-TB_1x03-1MP_P2.00mm_Vertical;JST;B3B-PH-SM4-TB(LF)(SN) (PH 2,0 mm, 3 vias, SMD);0,24;0,24;consultado;"LCSC C160353 (0,2541 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+J8;1;I2C1 (3V3, SDA, SCL, GND);JST_PH_B4B-PH-SM4-TB_1x04-1MP_P2.00mm_Vertical;JST;B4B-PH-SM4-TB(LF)(SN) (PH 2,0 mm, 4 vias, SMD);0,26;0,26;consultado;"LCSC C160354 (0,2827 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+J9, J12;2;I2C2 (3V3, SDA, SCL, GND);JST_PH_B4B-PH-SM4-TB_1x04-1MP_P2.00mm_Vertical;JST;B4B-PH-SM4-TB(LF)(SN) (PH 2,0 mm, 4 vias, SMD);0,26;0,53;consultado;"LCSC C160354 (0,2827 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+J10;1;GPS (3V3, GND, TX, RX, PPS);JST_PH_B5B-PH-SM4-TB_1x05-1MP_P2.00mm_Vertical;JST;B5B-PH-SM4-TB(LF)(SN) (PH 2,0 mm, 5 vias, SMD);0,21;0,21;consultado;"LCSC C265085 (0,221 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+J11;1;PWM isolado (PWM1-3, FALHA, VISO, GND_ISO);JST_PH_B6B-PH-SM4-TB_1x06-1MP_P2.00mm_Vertical;JST;B6B-PH-SM4-TB(LF)(SN) (PH 2,0 mm, 6 vias, SMD);0,38;0,38;consultado;"LCSC C471518 (0,4062 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+J13;1;GPIO (3V3, GPIO1-6, GND);JST_PH_B8B-PH-SM4-TB_1x08-1MP_P2.00mm_Vertical;JST;B8B-PH-SM4-TB(LF)(SN) (PH 2,0 mm, 8 vias, SMD);0,55;0,55;consultado;"LCSC C495548 (0,5928 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
 JP1, JP2, JP3;3;Terminação 120 Ohm (ponte de solda);SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm;—;cobre na PCB;0,00;0,00;sem custo;—
 JP6;1;BOOT0;SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm;—;cobre na PCB;0,00;0,00;sem custo;—
-L1;1;SRP1245A-180M (18 uH, Isat 11 A);L_Bourns_SRP1245A;Bourns;SRP1245A-180M;1,25;1,25;consultado;DigiKey (EUR, 1 un., 23/11/2026)
-L2;1;2,2 uH;L_Bourns_SRN6045TA;Bourns;SRN6045TA-2R2M;0,40;0,40;estimativa;—
-Q1;1;BSC070N10LS5 (buck alto);TDSON-8-1;Infineon;BSC070N10LS5ATMA1;1,60;1,60;estimativa;—
-Q2;1;BSC070N10LS5 (buck baixo);TDSON-8-1;Infineon;BSC070N10LS5ATMA1;1,60;1,60;estimativa;—
-Q3;1;BSC070N10LS5 (boost alto);TDSON-8-1;Infineon;BSC070N10LS5ATMA1;1,60;1,60;estimativa;—
-Q4;1;BSC070N10LS5 (boost baixo);TDSON-8-1;Infineon;BSC070N10LS5ATMA1;1,60;1,60;estimativa;—
-Q5, Q6;2;AO3401A;SOT-23;AOS;AO3401A (MOSFET P, 30 V, 4 A, SOT-23);0,05;0,10;consultado;LCSC C15127 (0,05 USD, 10 un., 09/12/2026)
-R1;1;41,2k;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
-R2;1;20,5k;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
-R3;1;13,3k (CFG);R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
-R4;1;90,9k (SLOPE);R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
-R5;1;75k (400 kHz);R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
-R6;1;2,0k;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
-R7;1;40,2k;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
-R8, R9, R14, R20, R31, R32, R63, R65, R66, R73, R90, R91, R92, R93, R95;15;10k;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,30;estimativa;—
-R10;1;10 mOhm 1 W (R_CS);R_2512_6332Metric;Vishay;WSL2512R0100FEA (10 mOhm 1 W);0,60;0,60;estimativa;—
-R11, R12;2;10;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,04;estimativa;—
-R13;1;10 mOhm (R_ISNS);R_2512_6332Metric;Vishay;WSL2512R0100FEA (10 mOhm 1 W);0,60;0,60;estimativa;—
-R21, R64, R74;3;1k;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,06;estimativa;—
-R30;1;12,1k 1%;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
-R33;1;1,5k;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
-R34, R35, R36, R37;4;49,9 1%;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,08;estimativa;—
-R38;1;1M;R_1206_3216Metric;Yageo;série RC1206;0,03;0,03;estimativa;—
-R41, R42, R43, R44;4;62 1%;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,08;estimativa;—
-R45;1;120 1%;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
-R61, R62, R71, R72;4;2,2k;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,08;estimativa;—
-R80, R81, R94;3;33;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,06;estimativa;—
-R82;1;100;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,02;estimativa;—
-R87, R88, R89;3;47;R_0603_1608Metric;Yageo;série RC0603 1 %;0,02;0,06;estimativa;—
+L1;1;SRP1245A-180M (18 uH, Isat 11 A);L_Bourns_SRP1245A;Bourns;SRP1245A-180M (18 µH, Isat 11 A);1,57;1,57;consultado;"LCSC C5926042 (1,6757 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
+L2;1;2,2 uH;L_Bourns_SRN6045TA;Bourns;SRN6045TA-2R2Y (2,2 µH, ±30 %, Isat 9,5 A);0,27;0,27;consultado;"LCSC C1332316 (0,292 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+Q1;1;BSC070N10LS5 (buck alto);TDSON-8-1;Infineon;BSC070N10LS5ATMA1 (MOSFET N, 100 V, 7 mΩ, nível lógico);2,57;2,57;consultado;DigiKey (EUR, 1 un., 16/12/2026)
+Q2;1;BSC070N10LS5 (buck baixo);TDSON-8-1;Infineon;BSC070N10LS5ATMA1 (MOSFET N, 100 V, 7 mΩ, nível lógico);2,57;2,57;consultado;DigiKey (EUR, 1 un., 16/12/2026)
+Q3;1;BSC070N10LS5 (boost alto);TDSON-8-1;Infineon;BSC070N10LS5ATMA1 (MOSFET N, 100 V, 7 mΩ, nível lógico);2,57;2,57;consultado;DigiKey (EUR, 1 un., 16/12/2026)
+Q4;1;BSC070N10LS5 (boost baixo);TDSON-8-1;Infineon;BSC070N10LS5ATMA1 (MOSFET N, 100 V, 7 mΩ, nível lógico);2,57;2,57;consultado;DigiKey (EUR, 1 un., 16/12/2026)
+Q5, Q6;2;AO3401A;SOT-23;AOS;AO3401A (MOSFET P, 30 V, 4 A);0,0743;0,15;consultado;"LCSC C15127 (0,0795 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+R1;1;41,2k;R_0603_1608Metric;UNI-ROYAL;0603WAF4122T5E (41,2 kΩ, 0603, 1 %, 100 mW);0,0015;0,0015;consultado;"LCSC C23166 (0,0016 USD, 10 un., 16/12/2026; 1 € = 1,0704 USD)"
+R2;1;20,5k;R_0603_1608Metric;UNI-ROYAL;0603WAF2052T5E (20,5 kΩ, 0603, 1 %, 100 mW);0,0018;0,0018;consultado;"LCSC C22910 (0,0019 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R3;1;13,3k (CFG);R_0402_1005Metric;Yageo;RC0402FR-0713K3L (13,3 kΩ, 0402, 1 %, 62,5 mW);0,0009;0,0009;consultado;"LCSC C274352 (0,001 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R4;1;90,9k (SLOPE);R_0402_1005Metric;UNI-ROYAL;0402WGF9092TCE (90,9 kΩ, 0402, 1 %, 62,5 mW);0,0011;0,0011;consultado;"LCSC C26989 (0,0012 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R5;1;75k (400 kHz);R_0402_1005Metric;UNI-ROYAL;0402WGF7502TCE (75 kΩ, 0402, 1 %, 62,5 mW);0,0010;0,0010;consultado;"LCSC C25798 (0,0011 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R6;1;2,0k;R_0402_1005Metric;UNI-ROYAL;0402WGF2001TCE (2 kΩ, 0402, 1 %, 62,5 mW);0,0018;0,0018;consultado;"LCSC C4109 (0,0019 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R7;1;40,2k;R_0402_1005Metric;UNI-ROYAL;0402WGF4022TCE (40,2 kΩ, 0402, 1 %, 62,5 mW);0,0009;0,0009;consultado;"LCSC C25893 (0,001 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R8;1;10k;R_0402_1005Metric;UNI-ROYAL;0402WGF1002TCE (10 kΩ, 0402, 1 %, 62,5 mW);0,0009;0,0009;consultado;"LCSC C25744 (0,001 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R9, R14, R20, R31, R32, R63, R65, R66, R73, R90, R91, R92, R93, R95;14;10k;R_0603_1608Metric;UNI-ROYAL;0603WAF1002T5E (10 kΩ, 0603, 1 %, 100 mW);0,0016;0,0222;consultado;"LCSC C25804 (0,0017 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R10;1;10 mOhm 1 W (R_CS);R_2512_6332Metric;Vishay;WSL2512R0100FEA (10 mΩ, 1 W, 1 %);0,34;0,34;consultado;"LCSC C844901 (0,3632 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+R11, R12;2;10;R_0603_1608Metric;UNI-ROYAL;0603WAF100JT5E (10 Ω, 0603, 1 %, 100 mW);0,0012;0,0024;consultado;"LCSC C22859 (0,0013 USD, 20 un., 16/12/2026; 1 € = 1,0704 USD)"
+R13;1;10 mOhm (R_ISNS);R_2512_6332Metric;Vishay;WSL2512R0100FEA (10 mΩ, 1 W, 1 %);0,34;0,34;consultado;"LCSC C844901 (0,3632 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
+R21, R64, R74;3;1k;R_0603_1608Metric;UNI-ROYAL;0603WAF1001T5E (1 kΩ, 0603, 1 %, 100 mW);0,0014;0,0042;consultado;"LCSC C21190 (0,0015 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R30;1;12,1k 1%;R_0402_1005Metric;UNI-ROYAL;0402WGF1212TCE (12,1 kΩ, 0402, 1 %, 62,5 mW);0,0011;0,0011;consultado;"LCSC C25852 (0,0012 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R33;1;1,5k;R_0603_1608Metric;UNI-ROYAL;0603WAF1501T5E (1,5 kΩ, 0603, 1 %, 100 mW);0,0014;0,0014;consultado;"LCSC C22843 (0,0015 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R34, R35, R36, R37;4;49,9 1%;R_0603_1608Metric;UNI-ROYAL;0603WAF499JT5E (49,9 Ω, 0603, 1 %, 100 mW);0,0018;0,0071;consultado;"LCSC C23185 (0,0019 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R38;1;1M;R_1206_3216Metric;UNI-ROYAL;1206W4F1004T5E (1 MΩ, 1206, 1 %, 250 mW, 200 V);0,0036;0,0036;consultado;"LCSC C17927 (0,0039 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R41, R42, R43, R44;4;62 1%;R_0603_1608Metric;UNI-ROYAL;0603WAF620JT5E (62 Ω, 0603, 1 %, 100 mW);0,0016;0,0064;consultado;"LCSC C23222 (0,0017 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R45;1;120 1%;R_0603_1608Metric;UNI-ROYAL;0603WAF1200T5E (120 Ω, 0603, 1 %, 100 mW);0,0016;0,0016;consultado;"LCSC C22787 (0,0017 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R61, R62, R71, R72;4;2,2k;R_0603_1608Metric;UNI-ROYAL;0603WAF2201T5E (2,2 kΩ, 0603, 1 %, 100 mW);0,0014;0,0056;consultado;"LCSC C4190 (0,0015 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R80, R81, R94;3;33;R_0603_1608Metric;UNI-ROYAL;0603WAF330JT5E (33 Ω, 0603, 1 %, 100 mW);0,0018;0,0053;consultado;"LCSC C23140 (0,0019 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R82;1;100;R_0603_1608Metric;UNI-ROYAL;0603WAF1000T5E (100 Ω, 0603, 1 %, 100 mW);0,0016;0,0016;consultado;"LCSC C22775 (0,0017 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R87, R88, R89;3;47;R_0603_1608Metric;Yageo;RC0603FR-0747RL (47 Ω, 0603, 1 %, 100 mW);0,0020;0,0059;consultado;"LCSC C114623 (0,0021 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R96;1;330;R_0603_1608Metric;UNI-ROYAL;0603WAF3300T5E (330 Ω, 0603, 1 %, 100 mW);0,0013;0,0013;consultado;"LCSC C23138 (0,0014 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
+R97;1;499 1%;R_0402_1005Metric;UNI-ROYAL;0402WGF4990TCE (499 Ω, 0402, 1 %, 62,5 mW);0,0010;0,0010;consultado;"LCSC C4125 (0,0011 USD, 100 un., 16/12/2026; 1 € = 1,0704 USD)"
 TP1;1;VIN;TestPoint_Pad_D1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
 TP2;1;+5V;TestPoint_Pad_D1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
 TP3;1;+3V3;TestPoint_Pad_D1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
@@ -86,20 +91,20 @@ TP6;1;PWM2;TestPoint_Pad_D1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
 TP7;1;PWM3;TestPoint_Pad_D1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
 TP8;1;GND_PWM;TestPoint_Pad_D1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
 TP9;1;PPS;TestPoint_Pad_D1.5mm;—;pad na PCB;0,00;0,00;sem custo;—
-U1;1;LM5177;HTSSOP-38-1EP_4.4x9.7mm_P0.5mm_EP2.9x4.7mm;Texas Instruments;LM5177DCPR;6,45;6,45;consultado;Capítulo Projecto (nov. 2026)
-U2;1;TPS62162;WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias;Texas Instruments;TPS62162DSGR;1,35;1,35;consultado;Capítulo Projecto (nov. 2026)
-U3;1;STM32H563VIT6;LQFP-100_14x14mm_P0.5mm;STMicroelectronics;STM32H563VIT6;7,20;7,20;consultado;LCSC C6937834 (7,79 USD, 1 un., 09/12/2026, conversão aproximada)
-U4;1;LAN8742A-CZ;VQFN-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm_ThermalVias;Microchip;LAN8742A-CZ-TR;1,30;1,30;consultado;Capítulo Projecto (nov. 2026)
-U5, U6;2;ADM3057EBRWZ;SOIC-20W_7.5x12.8mm_P1.27mm;Analog Devices;ADM3057EBRWZ;13,67;27,34;consultado;Capítulo Projecto (nov. 2026)
-U7;1;ADM2582EBRWZ;SOIC-20W_7.5x12.8mm_P1.27mm;Analog Devices;ADM2582EBRWZ;13,97;13,97;consultado;Capítulo Projecto (nov. 2026)
-U8;1;MAX3227EEAE;SSOP-16_5.3x6.2mm_P0.65mm;Analog Devices (Maxim);MAX3227EEAE+;5,96;5,96;consultado;Capítulo Projecto (nov. 2026)
-U14;1;ADuM6401ARWZ;SOIC-16W_7.5x10.3mm_P1.27mm;Analog Devices;ADUM6401ARWZ;14,91;14,91;consultado;Capítulo Projecto (nov. 2026)
-Y1, Y2;2;25 MHz (C_L 10 pF);Crystal_SMD_3225-4Pin_3.2x2.5mm;CTS;425F22A025M0000 (C_L 10 pF);0,65;1,30;consultado;DigiKey (0,70 USD, 1 un., 23/11/2026, conversão aproximada)
-Y3;1;32,768 kHz (C_L 7 pF);Crystal_SMD_3215-2Pin_3.2x1.5mm;NDK;NX3215SA-32.768KHZ-EXS00A-MU00746 (C_L 7 pF);0,30;0,30;estimativa;—
+U1;1;LM5177;HTSSOP-38-1EP_4.4x9.7mm_P0.5mm_EP2.9x4.7mm;Texas Instruments;LM5177DCPR;6,02;6,02;consultado;"LCSC C7425536 (6,4389 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
+U2;1;TPS62162;WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias;Texas Instruments;TPS62162DSGR;1,07;1,07;consultado;"LCSC C40256 (1,1476 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
+U3;1;STM32H563VIT6;LQFP-100_14x14mm_P0.5mm;STMicroelectronics;STM32H563VIT6 (LQFP-100, 2 MB de Flash);9,64;9,64;consultado (sem stock);DigiKey (EUR, 1 un., 16/12/2026)
+U4;1;LAN8742A-CZ;VQFN-24-1EP_4x4mm_P0.5mm_EP2.5x2.5mm_ThermalVias;Microchip;LAN8742A-CZ-TR;1,32;1,32;consultado;"LCSC C621424 (1,409 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
+U5, U6;2;ADM3057EBRWZ;SOIC-20W_7.5x12.8mm_P1.27mm;Analog Devices;ADM3057EBRWZ-RL (a mesma peça em fita);15,17;30,34;consultado;"LCSC C658109 (16,2365 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
+U7;1;ADM2582EBRWZ;SOIC-20W_7.5x12.8mm_P1.27mm;Analog Devices;ADM2582EBRWZ-REEL7 (a mesma peça em fita);8,49;8,49;consultado;"LCSC C39494 (9,0923 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
+U8;1;MAX3227EEAE;SSOP-16_5.3x6.2mm_P0.65mm;Analog Devices (Maxim);MAX3227EEAE+ (SSOP-16);7,52;7,52;consultado (sem stock);"LCSC C1544067 (8,053 USD, 1 un., 16/12/2026; 1 € = 1,0704 USD)"
+U14;1;ADuM6401ARWZ;SOIC-16W_7.5x10.3mm_P1.27mm;Analog Devices;ADUM6401ARWZ (SOIC-16W, 5000 V rms, 1 Mbit/s);17,99;17,99;consultado (sem stock);DigiKey (EUR, 1 un., 16/12/2026)
+Y1, Y2;2;25 MHz (C_L 10 pF);Crystal_SMD_2520-4Pin_2.5x2.0mm;CTS;425F22A025M0000 (25 MHz, C_L 10 pF, ±20 ppm, ESR 80 Ω);0,64;1,28;consultado;DigiKey (EUR, 1 un., 16/12/2026)
+Y3;1;32,768 kHz (C_L 7 pF);Crystal_SMD_3215-2Pin_3.2x1.5mm;NDK;NX3215SA-32.768KHZ-EXS00A-MU00746 (32,768 kHz, C_L 7 pF, ±20 ppm);0,28;0,28;consultado;"LCSC C5136773 (0,2976 USD, 5 un., 16/12/2026; 1 € = 1,0704 USD)"
 
-;;Placa: total consultado;;;;;92,77
-;;Placa: total estimativa;;;;;18,57
-;;Placa: total;;;;;111,34
+;;Placa: total consultado;;;;;115,48
+;;Placa: total estimativa;;;;;0,00
+;;Placa: total (inclui o U3, o U8 e o U14, sem stock);;;;;115,48
 
 Fora do esquema;Qtd;Item;;Fabricante;Referência do fabricante;Preço unit. (€);Subtotal (€);Tipo de preço;Fonte
 ;1;Placa de avaliação para o firmware;;STMicroelectronics;NUCLEO-H563ZI (mesmo MCU da placa);28,99;28,99;consultado;RS Irlanda (EUR, 1 un., sem IVA, 09/12/2026)
@@ -110,4 +115,4 @@ Fora do esquema;Qtd;Item;;Fabricante;Referência do fabricante;Preço unit. (€
 ;1;Cabos para ensaios (Ethernet, adaptador JST PH/DE-9, par entrançado, alimentação);;—;—;15,00;15,00;estimativa;—
 ;;Fora do esquema: total;;;;;91,66
 
-;;Projeto (placa + fora do esquema);;;;;203,00
+;;Projeto (placa + fora do esquema);;;;;207,14

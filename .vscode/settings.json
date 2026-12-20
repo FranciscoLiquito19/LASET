@@ -34,5 +34,6 @@
     "latex-workshop.synctex.afterBuild.enabled": true,
 
     "latex-workshop.message.error.show": true,
-    "latex-workshop.message.warning.show": false
+    "latex-workshop.message.warning.show": false,
+    "cmake.sourceDirectory": "C:/Users/Francisco Liquito/Desktop/LASET/firmware"
 }

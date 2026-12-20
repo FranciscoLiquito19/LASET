@@ -58,6 +58,7 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
 | `medir_u7.py placa` | Comprimento das ligações do C81 e do C80 aos pinos 8 e 9 do U7, de centro a centro, e distância destas peças ao cobre isolado. Só leitura. |
 | **`isolamento.py placa`** | Distância entre os lados isolados (CAN1, CAN2, RS485, PWM) e o resto (regra 8, secção 3), em três listas: SUP (mesma face), INT (mesma camada interior) e ENT (camadas diferentes, medido na horizontal). **O DRC não avisa disto**: correr depois de cada etapa. Não conta os pads sem ligação. Só leitura. |
 | **`anel.py placa [limite]`** | Parte do anel de cada via de massa ou alimentação que assenta no plano da sua rede (mínimo 75 %, secção 3). Só conta o pedaço principal do plano, não as ilhas soltas. Nas vias abaixo do limite, diz se chegam ao plano por pista. **O DRC não avisa disto**: correr depois de cada etapa. Só leitura. |
+| **`compara_bom.py`** | Compara o `bom.csv` e o `lcsc.csv` com a placa: referência, valor, pegada e quantidade. Correr sempre que a placa ou a lista mudem. Só leitura. |
 | `folgas_u3.py placa` | Mede o canal U3/U6 e a coluna U3/U7 (folgas e lugares de via). |
 | `variante1_u6.py entrada saida` | **Já aplicado** (variante 1, secção 4): desce o U6, os passivos, a barreira CAN2 e o bordo do plano GND. Não correr outra vez. |
 | `variante1_3v3.py entrada saida` | **Já aplicado**, a seguir ao anterior: vias e pistas +3V3 do U6 e os dois recortes na região +5V da In2. |
@@ -342,10 +343,7 @@ Python: `"C:\Program Files\KiCad\10.0\bin\python.exe"` (KiCad 10.0.8). Correr de
   - **Espaçadores ≥ 10 mm** por baixo da placa: o J13 está em B.Cu e tem 6,6 mm de altura, ou 8,6 mm com a ficha.
   - **Firmware:** não desligar o Auto-MDIX do U4 (LAN8742A). Os pares de transmissão e receção chegam trocados ao J3 e só
     funciona com ele ligado, como vem por omissão.
-  - **Compras:** a lista de material e os códigos LCSC ainda não têm as 5 peças novas (C112, C113, C114,
-    FB7 e R96) nem a ferrite nova (BLM18HE152SN1D, da FB2 à FB7; as FB2 a FB5 mudaram de 600 Ω
-    para 1,5 kΩ a 16/12/2026). Falta também a R97 (499 Ω 1 %, 0402), e a R30 (12,1 kΩ 1 %) e o C45 (470 pF) passaram a
-    0402: os códigos têm de mudar. Tratar na etapa das compras.
+  - **Compras:** lista acertada com a placa a 16/12/2026 (secção 5, ponto 10). Falta decidir o U3, o U8 e o U14, que estão sem stock.
 - **Não aplicado:** a fase B e o desenho do interior do U3 em `desenho_u3.py`. O bloco resolveu de
   outra forma as ligações curtas do U1 e as vias de alimentação do U3; o estudo fica só como registo.
 
@@ -433,7 +431,7 @@ aceitável.
    - **C3:** de 47 µF para **22 µF / 100 V** no esquema e na placa (só o valor, com OK do professor). A 100 V, a série FK não tem
      47 µF em 8 mm, e uma peça de 10 mm não cabe entre o C1 e o C14. Panasonic EEE-FK2A220P, com a EEEFK2A220L como alternativa.
    - **C14:** Panasonic 16SVPC100M (100 µF, 16 V). **L2:** Bourns SRN6045TA-2R2Y, com a Sunlord SWPA6045S2R2NT como alternativa.
-     Não mudam a placa nem o esquema; entram na lista de compras (ponto 10).
+     Só mudou o `bom.csv`.
    - Os ficheiros anteriores estão em `hardware/_copias/antes_c3/`.
 9. ~~Serigrafia.~~ Feito e aplicado a 16/12/2026, com OK do avaliador. Os avisos passaram de 337 para 3. Só mudou a serigrafia.
    - **Avisos que ficam:** 3 linhas do desenho do J3 (RJ45) junto à borda, porque o conector sai da placa. São aceites.
@@ -448,12 +446,44 @@ aceitável.
    - **29 referências escondidas na serigrafia por falta de espaço** (continuam na camada Fab). Em cima: C45, C63, C71, C72, C112, C113,
      C114, R30, R97, H1, H2. Em baixo: C4, C15, C20, C25, C32, C38, C39, C44, C87, C92, C95, R2, R4, R20, R33, R36, R62, Y3.
    - A placa e o `.kicad_pro` anteriores estão em `hardware/_copias/antes_serigrafia/`.
-10. **Lista de compras:**
-    - o `hardware/bom/lcsc.csv` é ainda quase todo da versão antiga e **não se pode usar como está**: tem o STM32H743,
-      os JST de furo passante, o HR911105A e os cristais Yangxing de 3,2 × 2,5 mm, que já não encaixam no Y1 e no Y2
-      (agora de 2,5 × 2,0 mm, para o CTS 425F22A025M0000);
-    - o `bom.csv` está mais perto da placa; juntar as peças novas e as mudanças indicadas em «Pendentes pequenos» (secção 3);
-    - ver stocks e preços.
+10. **Lista de compras.** Feita a 16/12/2026; **falta o OK do avaliador**. Não se mexeu na placa nem no esquema, e nada foi encomendado.
+    - **`hardware/bom/bom.csv`:** igual à placa em referência, valor e pegada: 0 diferenças (eram 24). Confirmar com o
+      `compara_bom.py`. Todas as peças têm a referência completa.
+    - **`hardware/bom/lcsc.csv`:** novo, com código LCSC, stock, preço, quantidade para 2 placas montadas e alternativas, com a data da
+      consulta. O antigo ficou em `lcsc_placa_antiga.csv`. O `gerador/jlcpcb.py` já não lê este formato (e não se deve correr).
+    - **Sem stock, por decidir** (as trocas são só proposta):
+      - **U3** (STM32H563VIT6): nem LCSC, nem DigiKey, nem loja da ST. Proposta: STM32H563VGT6, com os mesmos pinos e 1 MB de Flash
+        em vez de 2 MB.
+      - **U8** (MAX3227EEAE+): sem stock na LCSC, mas **262 un. na DigiKey** (segunda volta): já não é preciso trocá-lo pelo
+        TI TRS3227EIDBR.
+      - **U14** (ADuM6401ARWZ): a DigiKey espera 37 un. a 28/12/2026. Proposta: ADUM6401CRWZ, a mesma peça com canais de 25 Mbit/s.
+    - **Stock baixo na LCSC, mas há na DigiKey:** C3, J3 e Q1 a Q4. Os cristais Y1 e Y2 não existem na LCSC; também há na DigiKey.
+    - **C1 e C2:** Samsung CL32B475KCVZNWE. A 60 V ficam com cerca de 1,3 µF cada. A curva desta referência exata não está publicada;
+      o valor vem da CL32B475KCVZW6, da mesma série.
+    - **J2:** só serve a barra do tipo B (hanxia TP-ZQ, C42453971). A TP-YQ é espelhada.
+    - **Os stocks mudam:** repetir a consulta no dia da encomenda.
+    - **Segunda volta (16/12/2026): Mouser, DigiKey e Farnell.** Relatório completo em
+      [`docs/compras_lojas_v2.md`](compras_lojas_v2.md); **à espera da resposta do avaliador**. Ficheiros novos:
+      `hardware/bom/lojas.csv` (81 originais, 43 propostas, 3 embalagens diferentes e 7 reservas) e
+      `hardware/bom/carregar_mouser.csv`, `carregar_digikey.csv` e `carregar_farnell.csv` (para as ferramentas de listas das lojas).
+      Com as trocas propostas, a DigiKey cobre tudo exceto o **U3** e o **U7**. A Mouser e a Farnell não abriram à leitura automática:
+      no `lojas.csv` estão todas «por confirmar». Custo para 2 placas: cerca de 386 € sem IVA só em peças, ou 419 a 434 € na JLCPCB
+      com montagem (sem fabrico nem portes).
+    - **Falta fazer, por esta ordem:**
+      1. **Resposta do avaliador** ao relatório da segunda volta.
+      2. **Decisões do professor** sobre as trocas da tabela «Precisam do professor» (secção 3 do relatório): U3 → VGT6, U14 → CRWZ,
+         C1/C2, C7, C14, C15, C50, C107/C108, D2 → SK510C, D7/D8, D9/D10 e Y3 → ABS07.
+      3. **Decisões do Francisco** sobre a tabela «O Francisco decide»: J2 (Würth 61000418221), C4, C5, C9, C25/C43, 1 µF, 10 µF 1206,
+         10 nF / 4,7 nF, as 15 resistências Yageo, as Panasonic ERJ, R2 e R3.
+      4. **Confirmar à mão** (secção 5 do relatório): stock do U3 e do U7 na Mouser e na Farnell (procurar também a VGT6); U14 na
+         Mouser e CRWZ na DigiKey; U8 na DigiKey; capacidade à tensão de trabalho de C7, C15, C60 e C107 (Murata no SimSurfing,
+         pedir a curva à Yageo); C14 original se der para esperar por 28/12; portes no carrinho de cada loja.
+      5. **Carregar as listas** nas ferramentas da DigiKey, Mouser e Farnell (secção 6 do relatório), exportar o resultado e preencher
+         os «por confirmar» do `lojas.csv`. **Não passar a lista para o carrinho:** originais e alternativas estão em linhas
+         separadas e ficariam compradas a dobrar.
+      6. **Escolher entre (a) peças nas lojas e (b) JLCPCB com montagem.** Em (b), a JLCPCB não tem stock de J3, U8, U14 e Y1/Y2.
+      7. Depois das decisões: passar as trocas aprovadas para o `bom.csv` (e para o esquema e a placa, se mudar algum valor ou
+         pegada), correr o `compara_bom.py` (tem de dar 0 diferenças) e repetir a consulta de stock no dia da encomenda.
 11. **Última revisão e Gerbers:** todas as verificações outra vez, PDF do esquema novo (o atual não tem a R97 nem o C3 de 22 µF), Gerbers,
     furação e ficheiro de posições, e vê-los num visualizador antes de encomendar.
 
