@@ -6,7 +6,7 @@
 #include "mensagem.h"
 #include "encaminhamento_regras.h"
 
-#define FIRMWARE_VERSAO "0.2.0"
+#define FIRMWARE_VERSAO "0.3.0"     /* 0.3: STM32H563 (PCB v2) */
 /* O bit 7 do campo "tipo" marca a mensagem como urgente (RF14); os bits 0-6 são o tipo. */
 #define TIPO_URGENTE 0x80
 #define TIPO(m)      ((m)->c.tipo & 0x7F)
@@ -22,6 +22,7 @@ BaseType_t encaminhamento_entrada_isr(const mensagem_t *m, BaseType_t *acordar);
 void encaminhamento_estado(void);
 extern tabela_t tabela;
 extern volatile uint32_t can_bus_off[2];   /* recuperações de bus-off por controlador */
+extern volatile uint32_t can_perdidas[2];  /* tramas perdidas com a FIFO de receção cheia */
 
 /* can.c */
 int  can_autoteste(void);                 /* 0 = os dois FDCAN passaram em loopback */
@@ -34,6 +35,7 @@ uint8_t len_valida_canfd(uint16_t n);      /* arredonda para um comprimento CAN 
 
 /* serie.c */
 void serie_iniciar(void);
+void serie_estado(void);
 int  pc_serie_enviar(const mensagem_t *m);
 int  rs485_enviar(const mensagem_t *m);
 int  rs232_enviar_bruto(const mensagem_t *m);
@@ -46,6 +48,7 @@ int  sincronizacao_estado(uint32_t *freq_hz, int64_t *utc_s);  /* 1 = sincroniza
 /* pwm.c */
 void pwm_iniciar(void);
 int  pwm_comando(const mensagem_t *m);
+uint32_t pwm_paragens(void);             /* paragens pela entrada de falha desde o arranque */
 
 /* eth.c */
 void eth_iniciar(void);

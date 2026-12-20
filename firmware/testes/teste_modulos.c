@@ -197,6 +197,11 @@ static void t_config(void)
     VERIFICA(config_comando(&c, g, 1, r, &nr) == 1);
     uint8_t ap[] = { CFG_APAGAR_REGRAS };
     VERIFICA(config_comando(&c, ap, 1, r, &nr) == 0 && c.tabela.n_regras == 0);
+    /* velocidades série: abaixo de BAUD_MIN o UART do H5 não arranca, por isso é recusada */
+    uint8_t serie_ok[] = { CFG_SERIE, 0x80,0x25,0,0, 0x40,0x42,0x0F,0 };    /* 9600 e 1 000 000 */
+    uint8_t serie_lenta[] = { CFG_SERIE, 0xC0,0x12,0,0, 0x40,0x42,0x0F,0 }; /* 4800 */
+    VERIFICA(config_comando(&c, serie_ok, 9, r, &nr) == 0 && c.baud_rs232 == 9600 && c.baud_rs485 == 1000000);
+    VERIFICA(config_comando(&c, serie_lenta, 9, r, &nr) < 0 && c.baud_rs232 == 9600);
 }
 
 static void t_trama_pc_modulo(void)

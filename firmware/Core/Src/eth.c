@@ -4,8 +4,9 @@
  *    endereço e porta de onde veio o último datagrama do PC.
  *  - TCP (porta 5001): configuração. Fluxo de tramas COBS + CRC, como na série;
  *    um cliente de cada vez.
- * Os descritores e os buffers do DMA estão na SRAM do domínio D2, sem cache (MPU em
- * sistema.c); os dados copiam-se de e para os pbufs do LwIP. */
+ * Os descritores e os buffers do DMA ficam na SRAM normal (o Cortex-M33 do H5 não tem
+ * cache de dados, por isso não há problemas de coerência com o DMA); os dados copiam-se
+ * de e para os pbufs do LwIP. */
 #include <string.h>
 #include "placa.h"
 #include "app.h"
@@ -21,7 +22,7 @@
 #include "lwip/tcp.h"
 #include "netif/ethernet.h"
 
-#define PHY_END   0          /* PHYAD0 = 0 (esquema, folha 3; também na NUCLEO) */
+#define PHY_END   ETH_PHY_ENDERECO
 #define PHY_BCR   0
 #define PHY_BSR   1
 #define PHY_SCSR  31
@@ -30,10 +31,10 @@
 #define TX_N      8
 
 ETH_HandleTypeDef heth;
-static ETH_DMADescTypeDef desc_rx[ETH_RX_DESC_CNT] __attribute__((section(".eth_desc"), aligned(32)));
-static ETH_DMADescTypeDef desc_tx[ETH_TX_DESC_CNT] __attribute__((section(".eth_desc"), aligned(32)));
-static uint8_t buf_rx[RX_N][BUF_ETH] __attribute__((section(".eth_buf"), aligned(32)));
-static uint8_t buf_tx[BUF_ETH] __attribute__((section(".eth_buf"), aligned(32)));
+static ETH_DMADescTypeDef desc_rx[ETH_RX_DESC_CNT] __attribute__((aligned(4)));
+static ETH_DMADescTypeDef desc_tx[ETH_TX_DESC_CNT] __attribute__((aligned(4)));
+static uint8_t buf_rx[RX_N][BUF_ETH] __attribute__((aligned(4)));
+static uint8_t buf_tx[BUF_ETH] __attribute__((aligned(4)));
 static uint8_t *livres[RX_N];
 static int n_livres;
 
@@ -111,13 +112,25 @@ static err_t netif_iniciar(struct netif *n)
     return ERR_OK;
 }
 
+/* Reset do LAN8742A pelo ETH_NRST (o pino fica a 0 desde gpio_iniciar). Depois do
+ * reset, o PHY arranca o cristal Y2 e só então dá os 50 MHz do REFCLKO, sem os quais
+ * o MAC não sai do reset por software. Na NUCLEO o pino não está ligado ao PHY. */
+static void phy_reset(void)
+{
+    HAL_GPIO_WritePin(ETH_NRST_PORTA, ETH_NRST_PINO, GPIO_PIN_RESET);
+    vTaskDelay(2);                                 /* >= 1 ms; a folha pede >= 100 us */
+    HAL_GPIO_WritePin(ETH_NRST_PORTA, ETH_NRST_PINO, GPIO_PIN_SET);
+    vTaskDelay(pdMS_TO_TICKS(10));
+}
+
 static int hw_iniciar(void)
 {
     uint32_t u = HAL_GetUIDw0() ^ HAL_GetUIDw1() ^ HAL_GetUIDw2();
     /* endereço administrado localmente, derivado do identificador único do MCU */
-    uint8_t m[6] = { 0x02, 0x4C, (uint8_t)(u >> 24), (uint8_t)(u >> 16), (uint8_t)(u >> 8), (uint8_t)u };
+    const uint8_t m[6] = { 0x02, 0x4C, (uint8_t)(u >> 24), (uint8_t)(u >> 16), (uint8_t)(u >> 8), (uint8_t)u };
     memcpy(mac, m, 6);
     for (unsigned i = 0; i < RX_N; i++) livres[n_livres++] = buf_rx[i];
+    phy_reset();
     heth.Instance = ETH;
     heth.Init.MACAddr = mac;
     heth.Init.MediaInterface = HAL_ETH_RMII_MODE;
@@ -127,14 +140,14 @@ static int hw_iniciar(void)
     if (HAL_ETH_Init(&heth) != HAL_OK) return -1;   /* p. ex. sem os 50 MHz do PHY */
     HAL_ETH_SetMDIOClockRange(&heth);
     /* autonegociação (o PHY já arranca assim pelos pinos MODE, mas fica explícito) */
-    HAL_ETH_WritePHYRegister(&heth, PHY_END, PHY_BCR, 0x1000 | 0x0200);
+    if (HAL_ETH_WritePHYRegister(&heth, PHY_END, PHY_BCR, 0x1000 | 0x0200) != HAL_OK) return -2;
     return 0;
 }
 
 static void verificar_ligacao(void)
 {
     uint32_t bsr = 0, scsr = 0;
-    HAL_ETH_ReadPHYRegister(&heth, PHY_END, PHY_BSR, &bsr);     /* o bit de ligação é "latch low" */
+    (void)HAL_ETH_ReadPHYRegister(&heth, PHY_END, PHY_BSR, &bsr);   /* o bit de ligação é "latch low" */
     if (HAL_ETH_ReadPHYRegister(&heth, PHY_END, PHY_BSR, &bsr) != HAL_OK) return;
     int up = (bsr & 0x0004) && (bsr & 0x0020);                   /* ligação + autonegociação feita */
     if (up && !ligado) {
@@ -144,13 +157,13 @@ static void verificar_ligacao(void)
         HAL_ETH_GetMACConfig(&heth, &mc);
         mc.Speed = (v & 2) ? ETH_SPEED_100M : ETH_SPEED_10M;
         mc.DuplexMode = (v & 4) ? ETH_FULLDUPLEX_MODE : ETH_HALFDUPLEX_MODE;
-        HAL_ETH_SetMACConfig(&heth, &mc);
-        HAL_ETH_Start_IT(&heth);
+        (void)HAL_ETH_SetMACConfig(&heth, &mc);
+        (void)HAL_ETH_Start_IT(&heth);
         netif_set_link_up(&nif);
         ligado = 1;
         consola_printf("Ethernet: ligação a %s Mbit/s, %s duplex\r\n", (v & 2) ? "100" : "10", (v & 4) ? "full" : "half");
     } else if (!up && ligado) {
-        HAL_ETH_Stop_IT(&heth);
+        (void)HAL_ETH_Stop_IT(&heth);
         netif_set_link_down(&nif);
         ligado = 0;
         consola_printf("Ethernet: sem ligação\r\n");
@@ -284,7 +297,7 @@ int eth_enviar(const mensagem_t *m)
 void eth_iniciar(void)
 {
     fila_tx = xQueueCreateStatic(TX_N, sizeof(mensagem_t), fila_tx_buf, &fila_tx_q);
-    tarefa = xTaskCreateStatic(tarefa_eth, "eth", 1024, NULL, 3, pilha, &tcb);
+    tarefa = xTaskCreateStatic(tarefa_eth, "eth", sizeof pilha / sizeof pilha[0], NULL, 3, pilha, &tcb);
 }
 
 void eth_estado(void)

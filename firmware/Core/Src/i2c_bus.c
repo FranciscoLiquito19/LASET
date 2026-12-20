@@ -63,13 +63,17 @@ static void pino_modo(GPIO_TypeDef *porta, uint16_t pino, uint32_t modo)
     HAL_GPIO_Init(porta, &g);
 }
 
-/* Standard mode (RF01), núcleo a 120 MHz: PRESC 11 (100 ns), SCLL 5 us, SCLH 4 us,
- * SDADEL 200 ns, SCLDEL 500 ns -> ~100 kHz. */
+/* Standard mode (RF01), núcleo a 240 MHz (PCLK1). Valores dos campos do TIMINGR e tempos
+ * (RM0481): PRESC = 15 -> tPRESC = 16 / 240 MHz = 66,7 ns; SCLL = SCLH = 74 -> tLOW =
+ * tHIGH = 75 x 66,7 ns = 5,0 us; SDADEL = 3 -> 200 ns; SCLDEL = 7 -> 8 x 66,7 = 533 ns.
+ * Período >= 10 us, ou seja <= 100 kHz (a subida e a sincronização só o alongam), dentro
+ * da UM10204: tLOW >= 4,7 us, tHIGH >= 4,0 us, tSU;DAT >= 250 ns. */
+#define I2C_TIMING  ((15UL << 28) | (7UL << 20) | (3UL << 16) | (74UL << 8) | 74UL)
 static int periferico_iniciar(const canal_i2c_t *c)
 {
     I2C_HandleTypeDef *h = c->h;
     h->Instance = c->inst;
-    h->Init.Timing = 0xB0422731;
+    h->Init.Timing = I2C_TIMING;
     h->Init.OwnAddress1 = 0;
     h->Init.AddressingMode = I2C_ADDRESSINGMODE_7BIT;
     h->Init.DualAddressMode = I2C_DUALADDRESS_DISABLE;
@@ -78,7 +82,7 @@ static int periferico_iniciar(const canal_i2c_t *c)
     h->Init.GeneralCallMode = I2C_GENERALCALL_DISABLE;
     h->Init.NoStretchMode = I2C_NOSTRETCH_DISABLE;
     if (HAL_I2C_Init(h) != HAL_OK) return -1;
-    HAL_I2CEx_ConfigAnalogFilter(h, I2C_ANALOGFILTER_ENABLE);
+    if (HAL_I2CEx_ConfigAnalogFilter(h, I2C_ANALOGFILTER_ENABLE) != HAL_OK) return -1;
     return 0;
 }
 
@@ -116,7 +120,7 @@ static void i2c_desligar(uint8_t canal)
 {
     const canal_i2c_t *c = &CANAIS[canal];
     ligado[canal] = 0;
-    if (c->h->Instance) HAL_I2C_DeInit(c->h);
+    if (c->h->Instance) (void)HAL_I2C_DeInit(c->h);
     HAL_GPIO_WritePin(c->scl_porta, c->scl_pino, GPIO_PIN_RESET);   /* nível antes do modo */
     HAL_GPIO_WritePin(c->sda_porta, c->sda_pino, GPIO_PIN_RESET);
     pino_modo(c->scl_porta, c->scl_pino, GPIO_MODE_OUTPUT_OD);       /* SCL primeiro */
@@ -144,8 +148,8 @@ static int i2c_ligar(uint8_t canal)
 
 void i2c_bus_iniciar(void)
 {
-    __HAL_RCC_GPIOB_CLK_ENABLE();
-    __HAL_RCC_GPIOE_CLK_ENABLE();
+    __HAL_RCC_GPIOA_CLK_ENABLE();          /* PWR */
+    __HAL_RCC_GPIOB_CLK_ENABLE();          /* SCL, SDA */
     for (uint8_t canal = 0; canal < 2; canal++) {
         i2c_desligar(canal);            /* estado conhecido: rede a 0 V, linhas a 0 */
         i2c_ligar(canal);               /* por omissão os sensores ficam ligados */
@@ -210,7 +214,7 @@ int i2c_executar(uint8_t canal, const mensagem_t *m)
     if (st == HAL_TIMEOUT || st == HAL_BUSY) {
         /* barramento preso (por exemplo um escravo a segurar SDA): reinicia o periférico
          * e liberta o barramento para a operação seguinte não ficar também presa */
-        HAL_I2C_DeInit(h);
+        (void)HAL_I2C_DeInit(h);
         if (barramento_libertar(&CANAIS[canal]) != 0 || periferico_iniciar(&CANAIS[canal]) != 0)
             i2c_desligar(canal);
     }

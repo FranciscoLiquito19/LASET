@@ -101,7 +101,8 @@ void can_arrancar(void)
         fila_fc[i] = xQueueCreateStatic(1, sizeof(trama_t), fila_fc_buf[i], &fila_fc_q[i]);
         mutex_tx[i] = xSemaphoreCreateMutexStatic(&mutex_tx_mem[i]);
     }
-    xTaskCreateStatic(tarefa_isotp, "isotp", 768, NULL, 4, isotp_pilha, &isotp_tcb);
+    xTaskCreateStatic(tarefa_isotp, "isotp", sizeof isotp_pilha / sizeof isotp_pilha[0], NULL, 4,
+                      isotp_pilha, &isotp_tcb);
 #if defined(LASET_CAN_LOOPBACK)
     can_configurar(FDCAN_MODE_INTERNAL_LOOPBACK);   /* NUCLEO sem transceivers */
 #else
@@ -109,7 +110,8 @@ void can_arrancar(void)
 #endif
     FDCAN_HandleTypeDef *hs[2] = { &hfdcan1, &hfdcan2 };
     for (int i = 0; i < 2; i++) {
-        if (HAL_FDCAN_ActivateNotification(hs[i], FDCAN_IT_RX_FIFO0_NEW_MESSAGE | FDCAN_IT_BUS_OFF, 0) != HAL_OK)
+        if (HAL_FDCAN_ActivateNotification(hs[i], FDCAN_IT_RX_FIFO0_NEW_MESSAGE | FDCAN_IT_RX_FIFO0_MESSAGE_LOST |
+                                                  FDCAN_IT_BUS_OFF, 0) != HAL_OK)
             Error_Handler();
         if (HAL_FDCAN_Start(hs[i]) != HAL_OK) Error_Handler();
     }
@@ -120,6 +122,8 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *h, uint32_t its)
     BaseType_t acordar = pdFALSE;
     FDCAN_RxHeaderTypeDef rx;
     mensagem_t m;
+    /* a FIFO do H5 só tem 3 elementos: se encher, a trama nova perde-se (conta-se) */
+    if (its & FDCAN_IT_RX_FIFO0_MESSAGE_LOST) can_perdidas[h == &hfdcan1 ? 0 : 1]++;
     if (!(its & FDCAN_IT_RX_FIFO0_NEW_MESSAGE)) return;
     while (HAL_FDCAN_GetRxFifoFillLevel(h, FDCAN_RX_FIFO0) > 0) {
         if (HAL_FDCAN_GetRxMessage(h, FDCAN_RX_FIFO0, &rx, m.dados) != HAL_OK) break;
@@ -154,6 +158,7 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *h, uint32_t its)
  * normalizada (o controlador espera 128 x 11 bits recessivos antes de voltar), sem a
  * qual o CAN ficava parado até ao próximo reset. */
 volatile uint32_t can_bus_off[2];
+volatile uint32_t can_perdidas[2];
 
 void HAL_FDCAN_ErrorStatusCallback(FDCAN_HandleTypeDef *h, uint32_t its)
 {

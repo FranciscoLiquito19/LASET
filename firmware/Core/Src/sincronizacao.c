@@ -105,9 +105,9 @@ static void tarefa_gps(void *arg)
 
 void sincronizacao_iniciar(void)
 {
-    __HAL_TIM_CLEAR_FLAG(&htim2, TIM_FLAG_UPDATE | TIM_FLAG_CC1);
-    __HAL_TIM_ENABLE_IT(&htim2, TIM_IT_UPDATE | TIM_IT_CC1);
+    __HAL_TIM_CLEAR_FLAG(&htim_pps, TIM_FLAG_UPDATE | TIM_FLAG_CC1);
+    __HAL_TIM_ENABLE_IT(&htim_pps, TIM_IT_UPDATE | TIM_IT_CC1);
     TIM_CCxChannelCmd(TIM2, TIM_CHANNEL_1, TIM_CCx_ENABLE);
-    __HAL_TIM_ENABLE(&htim2);
-    xTaskCreateStatic(tarefa_gps, "gps", 512, NULL, 2, gps_pilha, &gps_tcb);
+    __HAL_TIM_ENABLE(&htim_pps);
+    xTaskCreateStatic(tarefa_gps, "gps", sizeof gps_pilha / sizeof gps_pilha[0], NULL, 2, gps_pilha, &gps_tcb);
 }
