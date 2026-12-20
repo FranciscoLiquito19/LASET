@@ -1,6 +1,6 @@
 # Passagem de contexto: PCB v2 (para continuar noutro PC ou noutro chat)
 
-Última atualização: 16/12/2026. Ramo `feedback-stor-v2`.
+Última atualização: 20/12/2026. Ramo `feedback-stor-v2`.
 
 ## 1. Como trabalhamos
 
@@ -42,7 +42,7 @@
   - pcbnew: `board.Delete(item)` (o `Remove` dá segfault). Vias:
     `PCB_VIA.GetWidth(pcbnew.F_Cu)`. O DRC numa cópia precisa do `.kicad_pro` e do `.kicad_dru` ao
     lado, com o mesmo nome da placa.
-  - O firmware fica para depois (port para o H563). Stocks e preços ficam para o fim.
+  - O firmware fica para depois (port para o H563: o que falta está no fim da secção 5). Stocks e preços ficam para o fim.
 
 ## 2. Ferramentas (em `hardware/ferramentas/`, com o Python do KiCad)
 
@@ -499,6 +499,55 @@ prova da placa inteira (secção 1). Já não se corre o `auditoria.py` 5 vezes.
 Também falta o executor medir os comprimentos e as vias dos pares Ethernet, só leitura:
 TX 14,97 / 16,40 mm, com 2 vias cada; RX 11,87 / 13,53 mm (o RXP mudou com o desvio do J3.3), RXP com
 3 vias e RXN com 1.
+
+### Firmware: port para o STM32H563 (por fazer; verificado a 20/12/2026)
+
+O firmware (`firmware/`) **ainda é para o STM32H743ZIT6 (LQFP-144)** e não serve para esta placa.
+O `CMakeLists.txt`, a HAL, o startup e o `STM32H7_FLASH.ld` são do H7, e os relógios estão a 480 MHz
+(o H563 só vai até 250 MHz). Nem compila para o U3. Os módulos sem hardware (encaminhamento, COBS,
+CRC, ISO-TP, NMEA, configuração e os testes no PC) não dependem do chip e ficam como estão.
+
+**Pinos: firmware contra a placa atual** (lidos do U3 em `laset_gateway.kicad_pcb` e `mcu.kicad_sch`):
+
+| Função | No firmware | Na placa | Estado |
+|---|---|---|---|
+| CAN1 / CAN2 RX, TX | PD0/PD1, PB5/PB6 | igual | certo |
+| ETH REF_CLK, MDIO, CRS_DV, MDC, RXD0, RXD1 | PA1, PA2, PA7, PC1, PC4, PC5 | igual | certo |
+| ETH TX_EN, TXD0, TXD1 | PG11, PG13, PB13 | **PA5, PC10, PB15** | mudar |
+| ETH_NRST (reset do U4) | não usado | **PD7** | acrescentar |
+| PWM1, PWM2, PWM3 | TIM1: PE9, PE11, PE13 | **TIM15_CH2 PE6, TIM15_CH1 PE5, TIM4_CH2 PB7** | mudar |
+| PWM_FALHA | PE15 (TIM1_BKIN) | **PE3 (TIM15_BKIN)** | mudar |
+| RS232 | USART2: PD5/PD6 | **PC6/PC7 (USART6)** | trocado |
+| RS485 | USART6: PC6/PC7, DE em PG8 | **PD5/PD6, DE em PD4 (USART2)** | trocado |
+| GPS | UART7: PE7/PE8 | igual | certo |
+| I2C1 SCL, SDA | PB8, PB9 | igual | certo |
+| I2C2 SCL, SDA | PB10, PB11 | **PB10, PB12** | mudar |
+| I2C1_PWR, I2C2_PWR | PE5, PE6 | **PA8, PA9** | mudar (ver aviso) |
+| CAN1_SILENT, CAN2_SILENT | PG2, PG3 | **PC12, PB4** | mudar |
+| PG_5V, PG_3V3 | PF2, PF3 | **PE10, PE12** | mudar (o LQFP-100 não tem porta F) |
+| LED | PB0 | igual | certo |
+| GPIO1–6 | não usados | PD12–PD15, PC8, PC9 | por decidir |
+
+**Aviso:** o último commit do firmware (1e4ec1f, «em curso») liga a alimentação dos sensores I2C em
+PE5/PE6. Na placa nova, esses pinos são as saídas PWM2 e PWM1.
+
+**Outras coisas a mudar no port:**
+- **Relógios:** cristal de 25 MHz (Y1), PLL para ≤ 250 MHz; recalcular o relógio do FDCAN
+  (1 Mbit/s + 8 Mbit/s com BRS) e o prescaler das PWM (TIM15 e TIM4, 50 Hz com 0,5 µs). O PWM3 (TIM4) não
+  tem break: pará-lo por firmware na interrupção do break do TIM15.
+- **Configuração na flash** (`flash_config.c`): no H5 os setores são de 8 KB, a escrita é de 128 bits e o
+  erro de ECC chega por NMI, não por BusFault. Com o **STM32H563VGT6** (proposta por falta de stock), só há
+  1 MB e o banco 2 começa em 0x08080000.
+- **Memória, cache e MPU:** o H5 não tem as zonas D1/D2/D3 do H7; rever o linker e os buffers da Ethernet.
+- **Datasheets:** não desligar o Auto-MDIX do U4 (os pares chegam trocados ao J3); o LSE (Y3, 32,768 kHz)
+  pode precisar da excitação «médio alta» ou superior.
+- **`firmware/testes/pinos.py`:** ainda compara com `hardware/gerador/folha_mcu.py` (a tabela do H743);
+  tem de passar a ler o esquema novo.
+- **README do firmware e placa de desenvolvimento:** passar de NUCLEO-H753ZI para NUCLEO-H563ZI e
+  confirmar que os pinos acima estão livres nela (consola no VCP).
+
+Ordem sugerida: `placa.h`, `stm32h7xx_hal_msp.c` (→ H5) e `pinos.py` a ler o esquema atual; depois os
+relógios, a flash, a memória e a Ethernet; por fim compilar e testar na NUCLEO-H563ZI.
 
 ## 6. Montar o ambiente noutro PC
 
