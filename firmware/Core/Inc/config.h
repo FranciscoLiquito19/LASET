@@ -11,6 +11,10 @@
 
 #define CONFIG_MAGIA   0x4C534554UL   /* "LSET" */
 #define CONFIG_VERSAO  1
+/* Velocidades série aceites. O mínimo vem do UART do STM32H563: com OVER8 e o núcleo a
+ * 240 MHz, BRR <= 0xFFFF dá cerca de 7,3 kbit/s; abaixo disso o HAL_UART_Init falha. */
+#define BAUD_MIN       9600UL
+#define BAUD_MAX       10000000UL
 
 typedef struct {
     uint32_t magia;

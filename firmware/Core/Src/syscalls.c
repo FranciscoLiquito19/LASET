@@ -1,4 +1,5 @@
-/* Chamadas de sistema mínimas para a newlib (sem sistema de ficheiros). */
+/* Chamadas de sistema mínimas para a newlib (sem sistema de ficheiros). A saída padrão
+ * vai para a consola, que só existe na NUCLEO. */
 #include <errno.h>
 #include <sys/stat.h>
 #include "placa.h"
@@ -6,7 +7,11 @@
 int _write(int fd, char *p, int n)
 {
     (void)fd;
-    HAL_UART_Transmit(&huart3, (uint8_t *)p, (uint16_t)n, 100);   /* consola */
+#if defined(PLACA_NUCLEO)
+    (void)HAL_UART_Transmit(&huart_consola, (uint8_t *)p, (uint16_t)n, 100);
+#else
+    (void)p;
+#endif
     return n;
 }
 int _read(int fd, char *p, int n)        { (void)fd; (void)p; (void)n; errno = ENOSYS; return -1; }

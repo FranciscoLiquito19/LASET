@@ -112,7 +112,7 @@ int config_comando(config_t *c, const uint8_t *cmd, uint16_t n, uint8_t *resp, u
     case CFG_SERIE: {
         if (n < 9) return -1;
         uint32_t a = le32(cmd + 1), b = le32(cmd + 5);
-        if (a < 1200 || a > 10000000 || b < 1200 || b > 10000000) return -1;
+        if (a < BAUD_MIN || a > BAUD_MAX || b < BAUD_MIN || b > BAUD_MAX) return -1;
         c->baud_rs232 = a;
         c->baud_rs485 = b;
         break;

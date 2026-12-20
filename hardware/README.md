@@ -13,8 +13,8 @@ cada pino. Assim cada alteração fica revista em PR, como o relatório.
 > histórico. A placa (70 × 70 mm, SMD nos dois lados) vai ser feita à mão no KiCad 10 a partir
 > deste esquema, seguindo os critérios de `docs/prompt_pcb_70x70.md` (secção 8). O resto deste
 > README descreve a versão gerada por código (STM32H743) e vai ser atualizado com a placa nova.
-> Também por atualizar: o firmware (passa para a HAL do STM32H5; placa de desenvolvimento
-> NUCLEO-H563ZI) e o Capítulo 5 do relatório.
+> O firmware já foi passado para o STM32H563 (HAL do STM32H5; placa de desenvolvimento
+> NUCLEO-H563ZI): ver `firmware/PORTE_H563.md`. Falta atualizar o Capítulo 5 do relatório.
 
 ## Abrir o projeto (esquema e placa)
 

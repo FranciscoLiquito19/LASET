@@ -1,7 +1,8 @@
 # Verificação automática em cada push e pull request:
 #  - compila o relatório (TeX Live completo) e guarda o PDF como artefacto;
 #  - verifica as ligações do esquema (hardware/gerador/verificar.py) e corre o ERC do KiCad 9;
-#  - compila o firmware para a NUCLEO e para a PCB e corre os testes no PC.
+#  - compila o firmware (STM32H563) para a NUCLEO e para a PCB, sem avisos, corre os testes
+#    no PC e confere os pinos do firmware com a placa (firmware/testes/pinos.py).
 # O ERC ainda não bloqueia o merge (continue-on-error): o relatório fica nos artefactos.
 # Quando o primeiro ERC estiver limpo, retirar o continue-on-error.
 name: CI
@@ -79,8 +80,9 @@ jobs:
         run: |
           cmake -B build && cmake --build build && ./build/teste_modulos && ./build/teste_robustez
           python3 ../ferramentas/laset_pc.py autoteste
-          python3 -I pinos.py
-      - name: Compilar para a NUCLEO-H753ZI
+      - name: Pinos do firmware contra a placa
+        run: python3 -I firmware/testes/pinos.py
+      - name: Compilar para a NUCLEO-H563ZI
         working-directory: firmware
         run: |
           cmake -B build-nucleo -DPLACA=NUCLEO -DCMAKE_TOOLCHAIN_FILE=cmake/gcc-arm-none-eabi.cmake

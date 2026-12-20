@@ -1,4 +1,5 @@
-/* Configuração do FreeRTOS para o gateway LASET (Cortex-M7 a 480 MHz).
+/* Configuração do FreeRTOS para o gateway LASET (STM32H563, Cortex-M33 a 240 MHz, porto
+ * ARM_CM33_NTZ: sem TrustZone, tudo em modo privilegiado).
  * Só alocação estática: filas, tarefas e blocos são criados no arranque (Capítulo 5). */
 #ifndef FREERTOS_CONFIG_H
 #define FREERTOS_CONFIG_H
@@ -7,7 +8,7 @@
 extern uint32_t SystemCoreClock;
 
 #define configUSE_PREEMPTION                    1
-#define configUSE_PORT_OPTIMISED_TASK_SELECTION 1
+#define configUSE_PORT_OPTIMISED_TASK_SELECTION 0   /* escolha genérica, em C */
 #define configUSE_TICKLESS_IDLE                 0
 #define configCPU_CLOCK_HZ                      (SystemCoreClock)
 #define configTICK_RATE_HZ                      ((TickType_t)1000)
@@ -44,7 +45,14 @@ extern uint32_t SystemCoreClock;
 #define configTIMER_QUEUE_LENGTH                10
 #define configTIMER_TASK_STACK_DEPTH            512
 
-/* Prioridades de interrupção: o STM32H7 tem 4 bits de prioridade. */
+/* Porto ARMv8-M: FPU ligada, sem MPU do FreeRTOS e sem TrustZone. */
+#define configENABLE_FPU                        1
+#define configENABLE_MPU                        0
+#define configENABLE_TRUSTZONE                  0
+#define configRUN_FREERTOS_SECURE_ONLY          0
+#define configENABLE_MVE                        0
+
+/* Prioridades de interrupção: o STM32H5 tem 4 bits de prioridade. */
 #define configPRIO_BITS                         4
 #define configLIBRARY_LOWEST_INTERRUPT_PRIORITY         15
 #define configLIBRARY_MAX_SYSCALL_INTERRUPT_PRIORITY    5
@@ -63,8 +71,7 @@ extern uint32_t SystemCoreClock;
 #define INCLUDE_uxTaskGetStackHighWaterMark     1
 #define INCLUDE_xTaskGetCurrentTaskHandle       1
 
-/* O SysTick é partilhado com a HAL (ver stm32h7xx_it.c); PendSV e SVC vão para o porto. */
-#define vPortSVCHandler    SVC_Handler
-#define xPortPendSVHandler PendSV_Handler
+/* O porto define SysTick_Handler, PendSV_Handler e SVC_Handler com os nomes do vetor.
+ * A base de tempo da HAL passa para o TIM6 (stm32h5xx_hal_timebase_tim.c). */
 
 #endif

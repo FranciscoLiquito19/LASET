@@ -38,8 +38,9 @@ saídas PWM, TP8 massa isolada do PWM, TP9 PPS do GPS.
 
 ## 3. Programar
 
-1. Ligar o cabo SWD a J2 (mesma ordem de pinos do conector SWD das NUCLEO: 1 +3V3,
-   2 SWCLK, 3 GND, 4 SWDIO, 5 NRST, 6 SWO).
+1. Ligar o cabo SWD a J2 (esquema v2, 4 pinos: 1 SWCLK, 2 GND, 3 SWDIO, 4 NRST). O J2 não
+   tem 3,3 V: ligar também o T_VCC (VDD de referência) do ST-LINK ao TP3 (+3V3), porque o
+   ST-LINK precisa de ver a tensão da placa para programar.
 2. Compilar o firmware para esta placa:
    ```sh
    cd firmware
